@@ -114,19 +114,34 @@ function AutoControls({ auto }: { auto: ReturnType<typeof useAutoTrader> }) {
 				<AutoChoice
 					startDisabled={busy || !settings || auto.phase === "closing"}
 					onStart={(mode) => setStarting(choiceFields(mode))}
+					status={
+						<AutoStatusCard
+							on={trading}
+							title={title}
+							subtitle={subtitle}
+							equity={formatUSD(plan?.equity)}
+							actionLabel="Pause"
+							busy={auto.pending === "pause"}
+							disabled={busy || auto.phase === "closing"}
+							onToggle={trading && !settings ? () => void auto.pause() : undefined}
+						/>
+					}
 				/>
 			)}
 
-			<AutoStatusCard
-				on={trading}
-				title={title}
-				subtitle={subtitle}
-				equity={formatUSD(plan?.equity)}
-				actionLabel="Pause"
-				busy={auto.pending === "pause"}
-				disabled={busy || auto.phase === "closing"}
-				onToggle={trading && !settings ? () => void auto.pause() : undefined}
-			/>
+			{trading && settings && (
+				<AutoStatusCard
+					on={trading}
+					title={title}
+					subtitle={subtitle}
+					equity={formatUSD(plan?.equity)}
+					actionLabel="Pause"
+					busy={auto.pending === "pause"}
+					disabled={busy || auto.phase === "closing"}
+					onToggle={trading && !settings ? () => void auto.pause() : undefined}
+					className="-mx-3 border-t"
+				/>
+			)}
 
 			{expiresSoon && status?.validUntil && (
 				<div className="flex items-center justify-between gap-3 text-xs">

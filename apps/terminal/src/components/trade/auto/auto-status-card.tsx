@@ -1,4 +1,5 @@
-import { CaretRightIcon, PauseIcon, PlayIcon, SpinnerGapIcon } from "@phosphor-icons/react";
+import { CaretRightIcon, SpinnerGapIcon } from "@phosphor-icons/react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { AutoIconStack } from "./auto-icon-stack";
 
@@ -13,6 +14,11 @@ interface Props {
 	disabled?: boolean;
 	onToggle?: () => void;
 	onMarkets?: () => void;
+	className?: string;
+}
+
+function Label({ children }: { children: ReactNode }) {
+	return <span className="text-2xs tracking-micro text-fg-muted uppercase">{children}</span>;
 }
 
 export function AutoStatusCard({
@@ -26,45 +32,37 @@ export function AutoStatusCard({
 	disabled,
 	onToggle,
 	onMarkets,
+	className,
 }: Props) {
 	return (
-		<div className="flex flex-col gap-4 rounded-12 bg-control p-4">
-			<div className="flex items-center gap-3">
-				<span
-					className={cn(
-						"grid size-9 shrink-0 place-items-center rounded-full",
-						on ? "bg-success-soft text-market-up" : "bg-control-hover text-fg-muted",
+		<div className={cn("flex flex-col border-b border-stroke-weak", className)}>
+			<div className="grid grid-cols-2 gap-3 px-3 py-3">
+				<div className="flex min-w-0 flex-col gap-1">
+					<Label>Status</Label>
+					<span className={cn("text-sm font-medium", on && "text-market-up")}>{title}</span>
+					<span className="truncate text-2xs text-fg-muted tabular-nums">{subtitle}</span>
+				</div>
+				<div className="flex min-w-0 flex-col gap-1">
+					<Label>Account equity</Label>
+					<span className="text-sm font-medium tabular-nums">{equity}</span>
+					{onToggle && (
+						<button
+							type="button"
+							onClick={onToggle}
+							disabled={disabled || busy}
+							className="inline-flex items-center gap-1 self-start text-2xs text-fg-secondary hover:text-fg disabled:opacity-50"
+						>
+							{busy && <SpinnerGapIcon className="size-3 animate-spin" />}
+							{actionLabel}
+						</button>
 					)}
-				>
-					{on ? <PlayIcon weight="fill" className="size-4" /> : <PauseIcon weight="fill" className="size-4" />}
-				</span>
-				<span className="flex min-w-0 flex-1 flex-col">
-					<span className="text-sm font-medium">{title}</span>
-					<span className="text-xs text-fg-muted tabular-nums">{subtitle}</span>
-				</span>
-				{onToggle && (
-					<button
-						type="button"
-						onClick={onToggle}
-						disabled={disabled || busy}
-						className={cn(
-							"inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-colors disabled:opacity-50",
-							on ? "bg-control-hover text-fg hover:bg-fill-hover" : "bg-fill text-fg-inverse hover:opacity-90",
-						)}
-					>
-						{busy && <SpinnerGapIcon className="size-3.5 animate-spin" />}
-						{actionLabel}
-					</button>
-				)}
-			</div>
-			<div className="grid grid-cols-3 gap-2 text-xs">
-				<Metric label="Account equity" value={equity} />
+				</div>
 			</div>
 			{onMarkets && markets && (
 				<button
 					type="button"
 					onClick={onMarkets}
-					className="group -mx-2 -mb-2 flex items-center gap-3 rounded-8 px-2 py-2 text-left transition-colors hover:bg-control-hover"
+					className="flex items-center gap-3 border-t border-stroke-weak px-3 py-3 text-left transition-colors hover:bg-control"
 				>
 					<AutoIconStack coins={markets} max={5} />
 					<span className="flex-1 text-xs text-fg-secondary">
@@ -75,15 +73,6 @@ export function AutoStatusCard({
 					<CaretRightIcon weight="bold" className="size-3 text-fg-muted" />
 				</button>
 			)}
-		</div>
-	);
-}
-
-function Metric({ label, value, className }: { label: string; value: string; className?: string }) {
-	return (
-		<div className="flex flex-col gap-0.5">
-			<span className="text-2xs text-fg-muted">{label}</span>
-			<span className={cn("tabular-nums", className)}>{value}</span>
 		</div>
 	);
 }
