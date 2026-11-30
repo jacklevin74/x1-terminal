@@ -26,7 +26,6 @@ const globalSettingsSchema = z.object({
 		marketOrderSlippagePercent: z.number().optional(),
 		marginMode: z.enum(["cross", "isolated"]).optional(),
 		positionsActiveTab: z.string().optional(),
-		mobileActiveTab: z.string().optional(),
 		theme: z.enum(["dark", "light"]).optional(),
 		network: z.enum(["mainnet", "testnet"]).optional(),
 	}),
@@ -42,7 +41,6 @@ const DEFAULT_GLOBAL_SETTINGS = {
 	marketOrderSlippagePercent: DEFAULT_MARKET_ORDER_SLIPPAGE_PERCENT,
 	marginMode: "cross" as MarginMode,
 	positionsActiveTab: "positions",
-	mobileActiveTab: "chart",
 	theme: "dark" as Theme,
 	network: getNetwork() as Network,
 } as const;
@@ -55,7 +53,6 @@ interface GlobalSettingsStore {
 	marketOrderSlippagePercent: number;
 	marginMode: MarginMode;
 	positionsActiveTab: string;
-	mobileActiveTab: string;
 	theme: Theme;
 	network: Network;
 	actions: {
@@ -66,7 +63,6 @@ interface GlobalSettingsStore {
 		setMarketOrderSlippagePercent: (percent: number) => void;
 		setMarginMode: (mode: MarginMode) => void;
 		setPositionsActiveTab: (tab: string) => void;
-		setMobileActiveTab: (tab: string) => void;
 		setNetwork: (network: Network) => void;
 	};
 }
@@ -90,7 +86,6 @@ const useGlobalSettingsStore = create<GlobalSettingsStore>()(
 				},
 				setMarginMode: (mode) => set({ marginMode: mode }),
 				setPositionsActiveTab: (tab) => set({ positionsActiveTab: tab }),
-				setMobileActiveTab: (tab) => set({ mobileActiveTab: tab }),
 				setNetwork: (network) => {
 					set({ network });
 					if (typeof window !== "undefined") window.location.reload();
@@ -109,7 +104,6 @@ const useGlobalSettingsStore = create<GlobalSettingsStore>()(
 				marketOrderSlippagePercent: state.marketOrderSlippagePercent,
 				marginMode: state.marginMode,
 				positionsActiveTab: state.positionsActiveTab,
-				mobileActiveTab: state.mobileActiveTab,
 				theme: state.theme,
 				network: getDemoAddress() ? getStoredNetwork() : state.network,
 			}),
@@ -193,10 +187,6 @@ export function useHideSmallBalances() {
 
 export function usePositionsActiveTab() {
 	return useGlobalSettingsStore((state) => state.positionsActiveTab);
-}
-
-export function useMobileActiveTab() {
-	return useGlobalSettingsStore((state) => state.mobileActiveTab);
 }
 
 export function useNetwork() {

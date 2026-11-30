@@ -10,8 +10,8 @@ import { useSubscription, useUserPositions } from "@/lib/hyperliquid";
 import { toNumber } from "@/lib/trade/numbers";
 import { useGlobalSettingsActions, usePositionsActiveTab } from "@/stores/use-global-settings-store";
 import { WalletModal } from "../components/wallet-modal";
+import { MobileAccountView } from "./mobile-account-view";
 import { MobileBalancesTab } from "./mobile-balances-tab";
-import { MobileBottomNavSpacer } from "./mobile-bottom-nav";
 import { MobileFundingTab } from "./mobile-funding-tab";
 import { MobileHistoryTab } from "./mobile-history-tab";
 import { MobileOrdersHistoryTab } from "./mobile-orders-history-tab";
@@ -69,21 +69,21 @@ export function MobilePositionsView({ className }: Props) {
 	const tabContentClass = cn("flex-1 min-h-0 flex flex-col pt-0", isPending && "opacity-70");
 
 	return (
-		<div className={cn("flex-1 min-h-0 flex flex-col bg-surface", className)}>
-			<Tabs value={activeTab} onValueChange={handleTabChange} className="flex-1 min-h-0 flex flex-col">
+		<div className={cn("flex flex-col bg-surface", className)}>
+			<Tabs value={activeTab} onValueChange={handleTabChange} variant="underline" className="flex-1 flex flex-col">
 				<div
 					className={cn(
-						"shrink-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+						"h-10 shrink-0 overflow-x-auto overflow-y-hidden border-b border-stroke-weak [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
 						"mask-r-from-[calc(100%-1.5rem)] mask-r-to-100%",
 					)}
 				>
-					<TabsList className="pl-3 pr-6 min-w-full w-max">
+					<TabsList className="h-full w-max min-w-full border-b-0 pr-6 pl-3">
 						{MOBILE_POSITIONS_TABS.map((tab) => {
 							const count = getTabCount(tab.value);
 							const loading = isTabLoading(tab.value);
 
 							return (
-								<TabsTrigger key={tab.value} value={tab.value}>
+								<TabsTrigger key={tab.value} value={tab.value} className="h-full py-0">
 									{tab.label}
 									{loading ? (
 										<Spinner className="size-3 text-fg-muted" />
@@ -95,7 +95,7 @@ export function MobilePositionsView({ className }: Props) {
 						})}
 					</TabsList>
 				</div>
-				<div className="flex-1 min-h-0 flex flex-col overflow-y-auto">
+				<div className="flex-1 flex flex-col">
 					{!isConnected ? (
 						<EmptyState />
 					) : (
@@ -108,6 +108,9 @@ export function MobilePositionsView({ className }: Props) {
 							</TabsContent>
 							<TabsContent value="balances" className={tabContentClass}>
 								<MobileBalancesTab />
+							</TabsContent>
+							<TabsContent value="account" className={tabContentClass}>
+								<MobileAccountView />
 							</TabsContent>
 							<TabsContent value="twap" className={tabContentClass}>
 								<MobileTwapTab />
@@ -123,7 +126,6 @@ export function MobilePositionsView({ className }: Props) {
 							</TabsContent>
 						</>
 					)}
-					<MobileBottomNavSpacer />
 				</div>
 			</Tabs>
 		</div>

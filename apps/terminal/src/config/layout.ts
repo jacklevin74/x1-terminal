@@ -29,8 +29,6 @@ export const SIDEBAR_LAYOUT = {
 export const TOKEN_SELECTOR_ROW_HEIGHT_PX = 40;
 export const TOKEN_SELECTOR_OVERSCAN = 10;
 
-export const MOBILE_BOTTOM_NAV_HEIGHT_PX = 56;
-
 export const APP_HEADER_HEIGHT_CLASS = "h-12";
 export const APP_FOOTER_HEIGHT_CLASS = "h-6";
 export const APP_BANNER_HEIGHT_CLASS = "h-8";

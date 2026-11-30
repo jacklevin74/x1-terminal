@@ -3,7 +3,6 @@ import {
 	APP_FOOTER_OFFSET_CLASS,
 	APP_HEADER_OFFSET_CLASS,
 	APP_HEADER_PLUS_BANNER_OFFSET_CLASS,
-	MOBILE_BOTTOM_NAV_HEIGHT_PX,
 	MOBILE_BREAKPOINT_PX,
 } from "@/config/layout";
 import { TabTitleSync } from "@/hooks/use-document-title";
@@ -82,27 +81,12 @@ function MobileLoadingFallback() {
 					<div className="h-4 w-16 rounded-4 bg-surface animate-pulse" />
 				</div>
 			</div>
-			<div className="border-t border-stroke-weak pb-[env(safe-area-inset-bottom)]">
-				<div className="flex items-stretch">
-					<NavSkeleton />
-					<NavSkeleton />
-					<NavSkeleton />
-					<NavSkeleton />
-					<NavSkeleton />
+			<div className="px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]">
+				<div className="grid grid-cols-2 gap-2">
+					<div className="h-11 rounded-8 bg-surface animate-pulse" />
+					<div className="h-11 rounded-8 bg-surface animate-pulse" />
 				</div>
 			</div>
-		</div>
-	);
-}
-
-function NavSkeleton() {
-	return (
-		<div
-			className="flex-1 flex flex-col items-center justify-center gap-1 py-2"
-			style={{ minHeight: MOBILE_BOTTOM_NAV_HEIGHT_PX }}
-		>
-			<div className="size-5 rounded-4 bg-surface animate-pulse" />
-			<div className="h-2 w-8 rounded-4 bg-surface animate-pulse" />
 		</div>
 	);
 }

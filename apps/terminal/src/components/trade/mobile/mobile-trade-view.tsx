@@ -1,6 +1,6 @@
-import { Button, Checkbox, Slider } from "@hypeterminal/ui";
+import { Button, ButtonIcon, Checkbox, Slider } from "@hypeterminal/ui";
 import { t } from "@lingui/core/macro";
-import { PencilIcon, SpinnerGapIcon } from "@phosphor-icons/react";
+import { PencilIcon, SpinnerGapIcon, XIcon } from "@phosphor-icons/react";
 import { type ChangeEvent, useEffect, useState } from "react";
 import { useConnection, useSwitchChain, useWalletClient } from "wagmi";
 import { InfoRow, InfoRowGroup } from "@/components/ui/info-row";
@@ -45,15 +45,15 @@ import { WalletModal } from "../components/wallet-modal";
 import { MarginModeModal } from "../tradebox/margin-mode-modal";
 import { OrderToast } from "../tradebox/order-toast";
 import { TradeHeader } from "../tradebox/trade-header";
-import { MobileBottomNavSpacer } from "./mobile-bottom-nav";
 
 const ORDER_TEXT = UI_TEXT.ORDER_ENTRY;
 
 interface Props {
 	className?: string;
+	onClose?: () => void;
 }
 
-export function MobileTradeView({ className }: Props) {
+export function MobileTradeView({ className, onClose }: Props) {
 	const mode = useTradeMode();
 	const { address, isConnected } = useConnection();
 	const { data: walletClient, isLoading: isWalletLoading, error: walletClientError } = useWalletClient();
@@ -318,7 +318,7 @@ export function MobileTradeView({ className }: Props) {
 	const priceColorClass = change24h !== null ? getValueColorClass(change24h) : "text-fg";
 
 	return (
-		<div className={cn("flex flex-col h-full min-h-0 bg-surface", className)}>
+		<div className={cn("flex flex-col min-h-0 bg-surface", className)}>
 			<MarginModeModal
 				open={showMarginDialog}
 				onOpenChange={(open) => {
@@ -337,9 +337,9 @@ export function MobileTradeView({ className }: Props) {
 				showLeverage={capabilities.isLeveraged}
 				onApply={async (mode: MarginMode, lev: number) => applyMarginAndLeverage(mode, lev)}
 			/>
-			<div className="shrink-0 h-12 px-3 flex items-center justify-between gap-3 border-b border-stroke-weak bg-surface">
+			<div className="shrink-0 h-12 pl-3 pr-1 flex items-center gap-3 border-b border-stroke-weak bg-surface">
 				<TokenSelector selectedMarket={market} onValueChange={handleMarketChange} />
-				<div className="text-right">
+				<div className="ml-auto text-right">
 					<div className={cn("text-base font-medium tabular-nums", priceColorClass)}>
 						{formatPrice(markPx || null, { szDecimals: market?.szDecimals })}
 					</div>
@@ -350,15 +350,17 @@ export function MobileTradeView({ className }: Props) {
 						</div>
 					)}
 				</div>
+				{onClose && (
+					<ButtonIcon variant="ghost" intent="neutral" size="sm" aria-label={t`Close`} onClick={onClose}>
+						<XIcon className="size-4" />
+					</ButtonIcon>
+				)}
 			</div>
 			<TradeModeSwitch mode={mode} />
 			{mode === "auto" ? (
-				<>
-					<div className="flex-1 min-h-0 overflow-y-auto bg-surface">
-						<AutoTradePanel />
-					</div>
-					<MobileBottomNavSpacer className="bg-surface" />
-				</>
+				<div className="flex-1 min-h-0 overflow-y-auto bg-surface">
+					<AutoTradePanel />
+				</div>
 			) : (
 				<>
 					<div className="flex-1 min-h-0 overflow-y-auto bg-surface">
@@ -537,7 +539,6 @@ export function MobileTradeView({ className }: Props) {
 							{buttonContent.text}
 						</Button>
 					</div>
-					<MobileBottomNavSpacer className="bg-surface" />
 				</>
 			)}
 
