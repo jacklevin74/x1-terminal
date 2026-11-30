@@ -1,4 +1,4 @@
-import { SegmentedControlItem, SegmentedControls } from "@hypeterminal/ui";
+import { Tabs, TabsList, TabsTrigger } from "@hypeterminal/ui";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
@@ -6,10 +6,8 @@ import {
 	MY_TIER,
 	me,
 	move,
-	pad,
 	path,
 	pnlClass,
-	prizeFor,
 	roundDates,
 	signedUsd,
 	type TierId,
@@ -17,16 +15,12 @@ import {
 	tierIds,
 	tiers,
 	traderName,
-	usd,
 	useTimeLeft,
 } from "./data";
-import { Halftone } from "./halftone";
 import { Identicon, RankMove, RoundSpark } from "./parts";
 import { RoundStatus } from "./round-status";
 import { RulesPopover } from "./rules-popover";
-import { TraderRow } from "./trader-row";
-
-const PLACE = ["1st place", "2nd place", "3rd place"];
+import { TopThree } from "./top-three";
 
 export function TournamentBoardMobile() {
 	const [tierId, setTierId] = useState<TierId>(MY_TIER);
@@ -36,52 +30,30 @@ export function TournamentBoardMobile() {
 	return (
 		<div className="flex flex-col">
 			<div className="flex flex-col px-4 pt-6">
-				<div className="flex items-center justify-between">
-					<h1 className="text-lg font-semibold">Tournament</h1>
+				<h1 className="text-lg font-semibold">Tournament</h1>
+				<RoundStatus dates={roundDates(t.ms)} className="mt-2" />
+			</div>
+
+			<div className="mt-4 flex h-10 items-stretch justify-between border-b border-stroke-weak px-4">
+				<Tabs value={tierId} onValueChange={(v) => setTierId(v as TierId)} variant="underline" className="h-full">
+					<TabsList className="h-full border-b-0">
+						{tierIds.map((id) => (
+							<TabsTrigger key={id} value={id} className="h-full py-0">
+								{tiers[id].label}
+							</TabsTrigger>
+						))}
+					</TabsList>
+				</Tabs>
+				<div className="flex items-center">
 					<RulesPopover tier={tier} />
 				</div>
-				<RoundStatus dates={roundDates(t.ms)} className="mt-1" />
-				<SegmentedControls value={tierId} onValueChange={(v) => setTierId(v as TierId)} fullWidth className="mt-4">
-					{tierIds.map((id) => (
-						<SegmentedControlItem key={id} value={id}>
-							{tiers[id].label}
-						</SegmentedControlItem>
-					))}
-				</SegmentedControls>
 			</div>
 
 			<div
 				key={tierId}
-				className="flex flex-col gap-2 px-4 pt-4 duration-200 motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-97"
+				className="flex flex-col px-4 pt-4 duration-200 motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-97"
 			>
-				<div className="flex flex-col overflow-hidden rounded-16 bg-surface">
-					<div
-						className="relative isolate flex flex-col gap-3 overflow-hidden px-5 py-5 text-fg"
-						style={{ backgroundColor: "color-mix(in oklch, var(--color-x1-blue) 32%, var(--color-background))" }}
-					>
-						<Halftone ink="color-mix(in oklch, var(--color-x1-cyan) 40%, var(--color-x1-blue))" />
-						<div className="flex flex-col gap-1">
-							<span className="text-xs text-fg-muted">Round 1 prize pool</span>
-							<span className="flex items-baseline gap-1.5 text-2xl leading-none font-semibold tracking-tight tabular-nums">
-								{usd(tier.pot)}
-							</span>
-						</div>
-						<span className="text-sm text-fg-secondary tabular-nums">
-							{t.d}d {pad(t.h)}h {pad(t.m)}m {pad(t.s)}s left
-						</span>
-					</div>
-					{tier.traders.slice(0, 3).map((r) => (
-						<div key={r.address} className="flex flex-col gap-3 p-4 pt-5">
-							<div className="flex items-baseline justify-between">
-								<span className="text-xs text-fg-muted">{PLACE[r.rank - 1]}</span>
-								<span className="flex items-baseline gap-1 text-lg leading-none font-semibold tracking-tight tabular-nums">
-									{usd(prizeFor(tier, r.rank))}
-								</span>
-							</div>
-							<TraderRow r={r} />
-						</div>
-					))}
-				</div>
+				<TopThree tier={tier} />
 			</div>
 
 			<div className="flex flex-col px-2 pt-8 pb-2">

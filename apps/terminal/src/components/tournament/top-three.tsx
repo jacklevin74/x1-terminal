@@ -14,11 +14,11 @@ export function TopThree({ tier, className }: Props) {
 	return (
 		<section
 			className={cn(
-				"grid grid-cols-[220px_repeat(3,minmax(0,1fr))] gap-2 rounded-16 bg-surface p-2 text-fg",
+				"grid grid-cols-[220px_repeat(3,minmax(0,1fr))] gap-2 rounded-16 bg-surface p-2 text-fg max-md:grid-cols-1",
 				className,
 			)}
 		>
-			<div className="flex flex-col justify-between p-3">
+			<div className="flex flex-col justify-between gap-4 p-3">
 				<div className="flex flex-col gap-1">
 					<span className="text-xs text-fg-muted">Round 1 prize pool</span>
 					<span className="flex items-baseline gap-1.5 text-2xl leading-none font-semibold tracking-tight tabular-nums">
