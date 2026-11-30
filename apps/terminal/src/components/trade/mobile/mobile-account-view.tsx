@@ -22,7 +22,6 @@ import { formatPercent, formatUSD } from "@/lib/format";
 import { toNumberOrZero } from "@/lib/trade/numbers";
 import { useDepositModalActions } from "@/stores/use-global-modal-store";
 import { WalletModal } from "../components/wallet-modal";
-import { MobileBottomNavSpacer } from "./mobile-bottom-nav";
 
 const ACCOUNT_TEXT = UI_TEXT.ACCOUNT_PANEL;
 
@@ -74,7 +73,6 @@ export function MobileAccountView({ className }: MobileAccountViewProps) {
 						{t`Connect Wallet`}
 					</Button>
 				</div>
-				<MobileBottomNavSpacer />
 				<WalletModal open={walletModalOpen} onOpenChange={setWalletModalOpen} />
 			</div>
 		);
@@ -189,8 +187,6 @@ export function MobileAccountView({ className }: MobileAccountViewProps) {
 					</InfoRowGroup>
 				</div>
 			</div>
-
-			<MobileBottomNavSpacer />
 		</div>
 	);
 }

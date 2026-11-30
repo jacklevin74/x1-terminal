@@ -57,6 +57,7 @@ export const MOBILE_POSITIONS_TABS = [
 	{ value: "positions", label: "Positions" },
 	{ value: "orders", label: "Orders" },
 	{ value: "balances", label: "Balances" },
+	{ value: "account", label: "Account" },
 	{ value: "twap", label: "TWAP" },
 	{ value: "history", label: "Trades" },
 	{ value: "orders-history", label: "Order Hist." },
