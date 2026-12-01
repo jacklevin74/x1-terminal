@@ -181,6 +181,11 @@ export async function signedCall(
 		},
 	});
 	assertAccount();
+	// Server-clock baseline for confirming a completed close; the local clock may be skewed.
+	// A failed read must not block the close: it only disables that confirmation path.
+	const before =
+		action === "flatten" ? await json(endpoint(api, "status", master), { signal }, fetcher).catch(() => null) : null;
+	assertAccount();
 	let result: Awaited<ReturnType<typeof json>>;
 	try {
 		result = await json(
@@ -216,7 +221,13 @@ export async function signedCall(
 		// Confirm via a read; never retry an ambiguous mutation.
 		const current = await json(endpoint(api, "status", master), { signal }, fetcher);
 		assertAccount();
-		const completedClose = action === "flatten" && current.state === "paused" && current.lastCycle >= timestamp;
+		// The executor already ran the close: paused, with a cycle newer than the pre-request read.
+		const completedClose =
+			action === "flatten" &&
+			before !== null &&
+			current.state === "paused" &&
+			typeof current.lastCycle === "number" &&
+			current.lastCycle > (typeof before.lastCycle === "number" ? before.lastCycle : 0);
 		if (
 			current.registered === true &&
 			current.master?.toLowerCase() === master.toLowerCase() &&

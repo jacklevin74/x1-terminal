@@ -301,7 +301,54 @@ it("verifies a minimal close acknowledgement through status without repeating th
 		).state,
 	).toBe("flatten-requested");
 	expect(posts).toBe(1);
-	expect(reads).toBe(1);
+	expect(reads).toBe(2); // server-clock baseline before the POST, verification after it
+});
+function closeFixture(before: Record<string, unknown> | null, after: Record<string, unknown>) {
+	const s = server(),
+		owner = privateKeyToAccount(generatePrivateKey());
+	let posts = 0;
+	const fetcher: typeof fetch = async (url, options) => {
+		if (options?.method) {
+			posts++;
+			return Response.json({ ok: true });
+		}
+		if (new URL(String(url)).searchParams.get("op") !== "status") return s.fetcher(url, options);
+		const record = posts ? after : before;
+		return record
+			? Response.json({ registered: true, master: owner.address, ...record })
+			: Response.json({ error: "unavailable" }, { status: 503 });
+	};
+	const run = () =>
+		signedCall(
+			"flatten",
+			{},
+			{
+				master: owner.address,
+				assertAccount: () => {},
+				sign: (r) => owner.signTypedData(r),
+				fetcher,
+				api: "https://example.com/api/copybot",
+			},
+		);
+	return { run, posts: () => posts };
+}
+it("confirms an already completed close from server cycle times, whatever the local clock says", async () => {
+	// Server clock far behind the local clock: the old `lastCycle >= Date.now()` check rejected this.
+	const behind = closeFixture({ state: "active", lastCycle: 1000 }, { state: "paused", lastCycle: 2000 });
+	expect((await behind.run()).state).toBe("paused");
+	expect(behind.posts()).toBe(1);
+	// Server clock far ahead: a cycle from before the request must not count as the close.
+	const future = Date.now() + 3_600_000;
+	const stale = closeFixture({ state: "paused", lastCycle: future }, { state: "paused", lastCycle: future });
+	await expect(stale.run()).rejects.toThrow("state could not be verified");
+	expect(stale.posts()).toBe(1);
+});
+it("still sends the close when the baseline status read fails, without guessing completion", async () => {
+	const queued = closeFixture(null, { state: "flatten-requested" });
+	expect((await queued.run()).state).toBe("flatten-requested");
+	const unknown = closeFixture(null, { state: "paused", lastCycle: Date.now() + 1000 });
+	await expect(unknown.run()).rejects.toThrow("state could not be verified");
+	expect(unknown.posts()).toBe(1);
 });
 it("does not report an unverified close as accepted or automatically retry it", async () => {
 	const s = server(),
