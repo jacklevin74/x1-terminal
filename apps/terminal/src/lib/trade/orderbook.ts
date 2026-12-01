@@ -48,24 +48,42 @@ export function getTickSizes(price: number | undefined): number[] {
 	return [base, base * 2, base * 5, base * 10, base * 100, base * 1000];
 }
 
+const TICK_INDEX_TOLERANCE = 1e-12;
+const TICK_MAX_DECIMALS = 12;
+
+function getTickScale(tickSize: number): { scale: number; tickUnits: number } | null {
+	for (let decimals = 0, scale = 1; decimals <= TICK_MAX_DECIMALS; decimals++, scale *= 10) {
+		const units = tickSize * scale;
+		const rounded = Math.round(units);
+		if (rounded > 0 && Math.abs(units - rounded) <= TICK_INDEX_TOLERANCE * rounded)
+			return { scale, tickUnits: rounded };
+	}
+	return null;
+}
+
 export function aggregateLevels(levels: BookLevel[], tickSize: number, side: "bid" | "ask"): BookLevel[] {
 	if (!tickSize || !levels.length) return levels;
 
-	const round =
-		side === "bid"
-			? (p: number) => Math.floor(p / tickSize) * tickSize
-			: (p: number) => Math.ceil(p / tickSize) * tickSize;
-
+	const isBid = side === "bid";
 	const grouped = new Map<number, number>();
 	for (const { price, size } of levels) {
-		const key = round(price);
+		const ticks = price / tickSize;
+		const nearest = Math.round(ticks);
+		const key =
+			Math.abs(ticks - nearest) <= TICK_INDEX_TOLERANCE * Math.max(1, Math.abs(nearest))
+				? nearest
+				: isBid
+					? Math.floor(ticks)
+					: Math.ceil(ticks);
 		grouped.set(key, (grouped.get(key) ?? 0) + size);
 	}
 
-	const sorted = [...grouped.entries()].sort((a, b) => (side === "bid" ? b[0] - a[0] : a[0] - b[0]));
+	const tickScale = getTickScale(tickSize);
+	const sorted = [...grouped.entries()].sort((a, b) => (isBid ? b[0] - a[0] : a[0] - b[0]));
 	let total = 0;
-	return sorted.map(([price, size]) => {
+	return sorted.map(([index, size]) => {
 		total += size;
+		const price = tickScale ? (index * tickScale.tickUnits) / tickScale.scale : index * tickSize;
 		return { price, size, total };
 	});
 }
