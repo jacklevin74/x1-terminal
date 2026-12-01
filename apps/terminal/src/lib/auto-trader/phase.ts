@@ -42,8 +42,12 @@ export function isTrading(phase: AutoTraderPhase) {
 	return phase === "active" || phase === "waiting" || phase === "stopped" || phase === "closing";
 }
 
+// Legacy settings store builder markets by bare name ("GOOGL" for "xyz:GOOGL"), so a bare
+// name still matches a prefixed one. Two different explicit dexes are different markets.
 export function sameMarket(a: string, b: string) {
-	return a === b || a.split(":").at(-1) === b.split(":").at(-1);
+	if (a === b) return true;
+	if (a.includes(":") && b.includes(":")) return false;
+	return a.split(":").at(-1) === b.split(":").at(-1);
 }
 
 export function managesMarket(settings: AutoTraderSettings | undefined, universe: readonly string[], coin: string) {
