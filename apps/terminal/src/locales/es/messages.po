@@ -380,7 +380,7 @@ msgid "Connect your wallet to view funding payments."
 msgstr "Conecta tu billetera para ver pagos de financiamiento."
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:130
-#: src/components/trade/positions/orders-tab.tsx:184
+#: src/components/trade/positions/orders-tab.tsx:185
 msgid "Connect your wallet to view open orders."
 msgstr "Conecta tu billetera para ver órdenes abiertas."
 
@@ -746,7 +746,7 @@ msgstr ""
 msgid "Failed to load balances."
 msgstr "Error al cargar saldos."
 
-#: src/components/trade/chart/kline-chart.tsx:326
+#: src/components/trade/chart/kline-chart.tsx:328
 msgid "Failed to load chart."
 msgstr ""
 
@@ -756,7 +756,7 @@ msgid "Failed to load funding history."
 msgstr "Error al cargar historial de financiamiento."
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:138
-#: src/components/trade/positions/orders-tab.tsx:189
+#: src/components/trade/positions/orders-tab.tsx:190
 msgid "Failed to load open orders."
 msgstr "Error al cargar órdenes abiertas."
 
@@ -980,7 +980,7 @@ msgid "Live fast top of book with refreshed depth at every size."
 msgstr ""
 
 #: src/components/trade/chart/chart-panel.tsx:65
-#: src/components/trade/chart/kline-chart.tsx:325
+#: src/components/trade/chart/kline-chart.tsx:327
 #: src/components/ui/spinner.tsx:9
 msgid "Loading"
 msgstr "Cargando"
@@ -1005,7 +1005,7 @@ msgstr "Cargando historial de financiamiento..."
 msgid "Loading markets..."
 msgstr "Cargando mercados..."
 
-#: src/components/trade/positions/orders-tab.tsx:185
+#: src/components/trade/positions/orders-tab.tsx:186
 msgid "Loading open orders..."
 msgstr "Cargando órdenes abiertas..."
 
@@ -1275,7 +1275,7 @@ msgid "No markets found."
 msgstr "No se encontraron mercados."
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:147
-#: src/components/trade/positions/orders-tab.tsx:194
+#: src/components/trade/positions/orders-tab.tsx:195
 msgid "No open orders."
 msgstr "Sin órdenes abiertas."
 
@@ -1604,6 +1604,7 @@ msgstr ""
 msgid "Resetting..."
 msgstr ""
 
+#: src/components/trade/components/jurisdiction-gate.tsx:86
 #: src/components/trade/mobile/offline-banner.tsx:80
 #: src/components/trade/tradebox/deposit-modal.tsx:132
 #: src/components/trade/tradebox/leverage-control.tsx:192
@@ -2194,6 +2195,10 @@ msgstr ""
 msgid "TWAP Orders"
 msgstr "Órdenes TWAP"
 
+#: src/components/trade/components/jurisdiction-gate.tsx:77
+msgid "Unable to verify your location"
+msgstr ""
+
 #: src/components/trade/tradebox/account-panel.tsx:213
 msgid "Unified Account Leverage"
 msgstr ""
@@ -2214,7 +2219,7 @@ msgstr ""
 msgid "Unknown error"
 msgstr ""
 
-#: src/components/trade/chart/datafeed.ts:275
+#: src/components/trade/chart/datafeed.ts:258
 msgid "Unknown symbol: {symbolName}"
 msgstr "Símbolo desconocido: {symbolName}"
 
@@ -2232,7 +2237,7 @@ msgid "Unsaved settings. Save before enabling. Changes to an active trader apply
 msgstr ""
 
 #. placeholder {0}: String(resolution)
-#: src/components/trade/chart/datafeed.ts:315
+#: src/components/trade/chart/datafeed.ts:298
 msgid "Unsupported resolution: {0}"
 msgstr "Resolución no soportada: {0}"
 
@@ -2301,6 +2306,10 @@ msgstr ""
 #: src/components/trade/tradebox/deposit/shared-ui.tsx:116
 msgid "Wallet not connected"
 msgstr "Billetera no conectada"
+
+#: src/components/trade/components/jurisdiction-gate.tsx:81
+msgid "We could not confirm that our products and services are available in your location, so the terminal has not been loaded. Check your connection, allow this site in any content blocker, then retry."
+msgstr ""
 
 #: src/components/trade/tradebox/account-panel.tsx:110
 #: src/components/trade/tradebox/account-panel.tsx:113

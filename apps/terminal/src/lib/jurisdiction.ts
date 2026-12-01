@@ -5,6 +5,8 @@ export async function checkJurisdiction(signal?: AbortSignal): Promise<boolean> 
 	const response = await fetch("/api/jurisdiction", { cache: "no-store", signal });
 	if (!response.ok) throw new Error("Location check unavailable");
 	const data = await response.json();
+	// The API answers `unknown` when it could not determine the country; that is a failed check, not an allowed one.
+	if (data?.unknown === true) throw new Error("Location could not be determined");
 	if (typeof data?.restricted !== "boolean") throw new Error("Invalid location response");
 	return data.restricted;
 }

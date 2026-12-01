@@ -380,7 +380,7 @@ msgid "Connect your wallet to view funding payments."
 msgstr "Connect your wallet to view funding payments."
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:130
-#: src/components/trade/positions/orders-tab.tsx:184
+#: src/components/trade/positions/orders-tab.tsx:185
 msgid "Connect your wallet to view open orders."
 msgstr "Connect your wallet to view open orders."
 
@@ -746,7 +746,7 @@ msgstr "Failed to load balances"
 msgid "Failed to load balances."
 msgstr "Failed to load balances."
 
-#: src/components/trade/chart/kline-chart.tsx:326
+#: src/components/trade/chart/kline-chart.tsx:328
 msgid "Failed to load chart."
 msgstr "Failed to load chart."
 
@@ -756,7 +756,7 @@ msgid "Failed to load funding history."
 msgstr "Failed to load funding history."
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:138
-#: src/components/trade/positions/orders-tab.tsx:189
+#: src/components/trade/positions/orders-tab.tsx:190
 msgid "Failed to load open orders."
 msgstr "Failed to load open orders."
 
@@ -980,7 +980,7 @@ msgid "Live fast top of book with refreshed depth at every size."
 msgstr "Live fast top of book with refreshed depth at every size."
 
 #: src/components/trade/chart/chart-panel.tsx:65
-#: src/components/trade/chart/kline-chart.tsx:325
+#: src/components/trade/chart/kline-chart.tsx:327
 #: src/components/ui/spinner.tsx:9
 msgid "Loading"
 msgstr "Loading"
@@ -1005,7 +1005,7 @@ msgstr "Loading funding history..."
 msgid "Loading markets..."
 msgstr "Loading markets..."
 
-#: src/components/trade/positions/orders-tab.tsx:185
+#: src/components/trade/positions/orders-tab.tsx:186
 msgid "Loading open orders..."
 msgstr "Loading open orders..."
 
@@ -1275,7 +1275,7 @@ msgid "No markets found."
 msgstr "No markets found."
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:147
-#: src/components/trade/positions/orders-tab.tsx:194
+#: src/components/trade/positions/orders-tab.tsx:195
 msgid "No open orders."
 msgstr "No open orders."
 
@@ -1604,6 +1604,7 @@ msgstr "Resets in"
 msgid "Resetting..."
 msgstr "Resetting..."
 
+#: src/components/trade/components/jurisdiction-gate.tsx:86
 #: src/components/trade/mobile/offline-banner.tsx:80
 #: src/components/trade/tradebox/deposit-modal.tsx:132
 #: src/components/trade/tradebox/leverage-control.tsx:192
@@ -2194,6 +2195,10 @@ msgstr "TWAP order value too small. Min is ${min}, which is ${TWAP_MIN_NOTIONAL_
 msgid "TWAP Orders"
 msgstr "TWAP Orders"
 
+#: src/components/trade/components/jurisdiction-gate.tsx:77
+msgid "Unable to verify your location"
+msgstr "Unable to verify your location"
+
 #: src/components/trade/tradebox/account-panel.tsx:213
 msgid "Unified Account Leverage"
 msgstr "Unified Account Leverage"
@@ -2214,7 +2219,7 @@ msgstr "Unified shares one balance across spot and perps."
 msgid "Unknown error"
 msgstr "Unknown error"
 
-#: src/components/trade/chart/datafeed.ts:275
+#: src/components/trade/chart/datafeed.ts:258
 msgid "Unknown symbol: {symbolName}"
 msgstr "Unknown symbol: {symbolName}"
 
@@ -2232,7 +2237,7 @@ msgid "Unsaved settings. Save before enabling. Changes to an active trader apply
 msgstr "Unsaved settings. Save before enabling. Changes to an active trader apply on its next cycle."
 
 #. placeholder {0}: String(resolution)
-#: src/components/trade/chart/datafeed.ts:315
+#: src/components/trade/chart/datafeed.ts:298
 msgid "Unsupported resolution: {0}"
 msgstr "Unsupported resolution: {0}"
 
@@ -2301,6 +2306,10 @@ msgstr "Wallet ({0})"
 #: src/components/trade/tradebox/deposit/shared-ui.tsx:116
 msgid "Wallet not connected"
 msgstr "Wallet not connected"
+
+#: src/components/trade/components/jurisdiction-gate.tsx:81
+msgid "We could not confirm that our products and services are available in your location, so the terminal has not been loaded. Check your connection, allow this site in any content blocker, then retry."
+msgstr "We could not confirm that our products and services are available in your location, so the terminal has not been loaded. Check your connection, allow this site in any content blocker, then retry."
 
 #: src/components/trade/tradebox/account-panel.tsx:110
 #: src/components/trade/tradebox/account-panel.tsx:113
