@@ -1,4 +1,4 @@
-import { Dropdown } from "@hypeterminal/ui";
+import { Dropdown, Tabs, TabsList, TabsTrigger } from "@hypeterminal/ui";
 import { CaretRightIcon, CheckIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -19,7 +19,6 @@ import {
 	type Window,
 } from "./data";
 import { Identicon } from "./identicon";
-import { Pill } from "./pill";
 import { Surface, SurfaceTitle } from "./surface";
 import { TraderDetail } from "./trader-detail";
 import { TwoPane } from "./two-pane";
@@ -60,7 +59,7 @@ function sortText(t: DirTrader, key: SortKey, window: Window) {
 
 function SortHeader({ sort, window, onWindow }: { sort: SortKey; window: Window; onWindow: (w: Window) => void }) {
 	return (
-		<div className="flex h-7 shrink-0 items-center justify-between pr-1 pl-2 text-xs text-fg-muted">
+		<div className="flex h-7 shrink-0 items-center justify-between pr-2 pl-4 text-2xs tracking-micro text-fg-muted uppercase">
 			<span>Trader</span>
 			{sort === "pnl" ? (
 				<Dropdown
@@ -74,7 +73,7 @@ function SortHeader({ sort, window, onWindow }: { sort: SortKey; window: Window;
 					items={WINDOWS.map((w) => ({ label: WINDOW_LABEL[w], active: w === window, onSelect: () => onWindow(w) }))}
 				/>
 			) : (
-				<span className="pr-1">{SORT_LABEL[sort]}</span>
+				<span className="pr-2">{SORT_LABEL[sort]}</span>
 			)}
 		</div>
 	);
@@ -97,7 +96,7 @@ function Browser({ pickedId, onPick }: { pickedId: string | null; onPick: (t: Di
 			detailClassName="flex-1"
 			list={
 				<>
-					<label className="flex h-9 shrink-0 items-center gap-2 rounded-8 bg-control px-3">
+					<label className="flex h-10 shrink-0 items-center gap-2 border-b border-stroke-weak px-4">
 						<MagnifyingGlassIcon className="size-4 text-fg-muted" />
 						<input
 							value={text}
@@ -106,15 +105,19 @@ function Browser({ pickedId, onPick }: { pickedId: string | null; onPick: (t: Di
 							className="min-w-0 flex-1 bg-transparent text-xs outline-none placeholder:text-fg-muted"
 						/>
 					</label>
-					<div className="flex shrink-0 gap-1 overflow-x-auto">
-						{SORT_KEYS.map((k) => (
-							<Pill key={k} on={sort === k} onClick={() => setSort(k)}>
-								{SORT_LABEL[k]}
-							</Pill>
-						))}
+					<div className="flex h-9 shrink-0 items-stretch overflow-x-auto border-b border-stroke-weak px-4">
+						<Tabs value={sort} onValueChange={(v) => setSort(v as SortKey)} variant="underline" className="h-full">
+							<TabsList className="h-full border-b-0">
+								{SORT_KEYS.map((k) => (
+									<TabsTrigger key={k} value={k} className="h-full px-2 py-0">
+										{SORT_LABEL[k]}
+									</TabsTrigger>
+								))}
+							</TabsList>
+						</Tabs>
 					</div>
 					<SortHeader sort={sort} window={window} onWindow={setWindow} />
-					<div className="min-h-0 flex-1 overflow-y-auto pb-4">
+					<div className="min-h-0 flex-1 overflow-y-auto">
 						{list.map((t, i) => (
 							<button
 								key={t.id}
@@ -124,22 +127,18 @@ function Browser({ pickedId, onPick }: { pickedId: string | null; onPick: (t: Di
 									setPushed(true);
 								}}
 								className={cn(
-									"flex w-full items-center gap-2.5 rounded-8 px-2 py-2 text-left text-xs transition-colors",
-									focus?.id === t.id ? "bg-control-hover" : "hover:bg-control",
+									"relative flex h-12 w-full items-center gap-2.5 border-b border-stroke-faint px-4 text-left text-xs transition-colors",
+									focus?.id === t.id ? "bg-band" : "hover:bg-band",
 								)}
 							>
+								{focus?.id === t.id && <span aria-hidden="true" className="absolute inset-y-0 left-0 w-0.5 bg-fg" />}
 								<span className="w-5 text-2xs text-fg-muted tabular-nums">{i + 1}</span>
-								<Identicon id={t.id} className="size-7" />
-								<span className="flex min-w-0 flex-1 flex-col">
-									<span className="truncate font-medium">{t.name}</span>
-									<span className="truncate text-2xs text-fg-muted">
-										Degen {t.degen}, consistency {t.consistency}
-									</span>
-								</span>
+								<Identicon id={t.id} className="size-6" />
+								<span className={cn("min-w-0 flex-1 truncate", focus?.id === t.id && "font-medium")}>{t.name}</span>
+								{pickedId === t.id && <CheckIcon weight="bold" className="size-3.5 text-fg-muted" />}
 								<span className={cn("tabular-nums", sort === "pnl" && pnlTone(t.pnl[window]))}>
 									{sortText(t, sort, window)}
 								</span>
-								{pickedId === t.id && <CheckIcon weight="bold" className="size-3.5" />}
 								<CaretRightIcon className="hidden size-3 text-fg-muted @max-3xl:block" />
 							</button>
 						))}

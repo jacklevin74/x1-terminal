@@ -1,4 +1,5 @@
 import { Button } from "@hypeterminal/ui";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { ConsistencyChart } from "./consistency-chart";
 import {
@@ -36,43 +37,43 @@ interface Props {
 
 export function TraderDetail({ t, actionLabel, actionDisabled, onAction }: Props) {
 	return (
-		<div className="@container flex max-h-full min-h-0 animate-[auto-copy-in_160ms_ease-out] flex-col rounded-12 bg-control">
+		<div className="@container flex max-h-full min-h-0 flex-1 animate-[auto-copy-in_160ms_ease-out] flex-col">
 			<EnterKeyframes />
-			<div className="flex shrink-0 items-center gap-3 p-4 pb-1">
-				<Identicon id={t.id} className="size-11" />
+			<div className="flex h-14 shrink-0 items-center gap-3 border-b border-stroke-weak px-4 @md:px-5">
+				<Identicon id={t.id} className="size-8" />
 				<span className="flex min-w-0 flex-1 flex-col">
 					<span className="truncate text-sm font-medium">{t.name}</span>
 					<span className="truncate text-2xs text-fg-muted">{t.style ?? `${t.id.slice(0, 10)}…${t.id.slice(-6)}`}</span>
 				</span>
-				<span className="text-right text-2xs text-fg-muted">
-					<span className="block text-xs text-fg tabular-nums">{usd(t.equity)}</span>
-					equity
-				</span>
 			</div>
-			<div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 py-3 [mask-image:linear-gradient(to_bottom,transparent,black_12px,black_calc(100%-12px),transparent)]">
-				<div className="grid grid-cols-3 gap-4">
-					{WINDOWS.map((w) => (
-						<span key={w} className="flex flex-col gap-0.5">
-							<span className="text-2xs text-fg-muted">PNL {WINDOW_LABEL[w]}</span>
-							<span className={cn("text-base font-semibold tabular-nums", pnlTone(t.pnl[w]))}>
-								{usd(t.pnl[w], true)}
-							</span>
+			<div className="grid shrink-0 grid-cols-4 border-b border-stroke-weak">
+				<span className="flex min-w-0 flex-col gap-1 px-3 py-3 @md:px-5">
+					<Micro>Equity</Micro>
+					<span className="truncate text-sm font-medium tabular-nums">{usd(t.equity)}</span>
+				</span>
+				{WINDOWS.map((w) => (
+					<span key={w} className="flex min-w-0 flex-col gap-1 border-l border-stroke-weak px-3 py-3 @md:px-5">
+						<Micro>PNL {w === "all" ? "all" : WINDOW_LABEL[w]}</Micro>
+						<span className={cn("truncate text-sm font-medium tabular-nums", pnlTone(t.pnl[w]))}>
+							{usd(t.pnl[w], true)}
 						</span>
-					))}
-				</div>
+					</span>
+				))}
+			</div>
+			<div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-contain px-4 py-4 @md:px-5">
 				<ConsistencyChart t={t} />
-				<div className="grid grid-cols-1 gap-4 @md:grid-cols-2">
-					<div className="flex flex-col gap-2">
-						<span className="flex items-baseline justify-between text-xs">
-							<span className="text-fg-muted">Degen score</span>
-							<span className="tabular-nums">
+				<div className="grid grid-cols-1 gap-6 @md:grid-cols-2">
+					<div className="flex flex-col gap-1">
+						<span className="flex items-baseline justify-between">
+							<Micro>Degen score</Micro>
+							<span className="text-xs tabular-nums">
 								{t.degen} <span className="text-fg-muted">{degenLabel(t.degen)}</span>
 							</span>
 						</span>
 						{(Object.keys(PART_LABEL) as (keyof DegenParts)[]).map((k) => {
 							const v = t.degenParts[k];
 							return (
-								<span key={k} className="grid grid-cols-[110px_1fr_32px] items-center gap-2 text-2xs">
+								<span key={k} className="grid h-6 grid-cols-[110px_1fr_32px] items-center gap-2 text-xs">
 									<span className="text-fg-muted">{PART_LABEL[k]}</span>
 									<Meter value={v} />
 									<span className="text-right tabular-nums">{v === null ? "n/a" : Math.round(v * 100)}</span>
@@ -80,31 +81,19 @@ export function TraderDetail({ t, actionLabel, actionDisabled, onAction }: Props
 							);
 						})}
 					</div>
-					<div className="flex flex-col gap-2">
-						<span className="text-xs text-fg-muted">Activity</span>
-						<span className="flex justify-between text-2xs">
-							<span className="text-fg-muted">Trades a day (14d)</span>
-							<span className="tabular-nums">{tradesText(t)}</span>
-						</span>
-						<span className="flex justify-between text-2xs">
-							<span className="text-fg-muted">Max leverage</span>
-							<span className="tabular-nums">{t.maxLev === null ? "n/a" : `${t.maxLev}x`}</span>
-						</span>
-						<span className="flex justify-between text-2xs">
-							<span className="text-fg-muted">Side {MOOD_MARKET}</span>
-							<span className="tabular-nums">{hypeSide(t.id) ?? "None"}</span>
-						</span>
-						<span className="flex justify-between text-2xs">
-							<span className="text-fg-muted">Followers (example)</span>
-							<span className="tabular-nums">{count(t.followers)}</span>
-						</span>
+					<div className="flex flex-col gap-1">
+						<Micro>Activity</Micro>
+						<Line label="Trades a day (14d)" value={tradesText(t)} />
+						<Line label="Max leverage" value={t.maxLev === null ? "n/a" : `${t.maxLev}x`} />
+						<Line label={`Side ${MOOD_MARKET}`} value={hypeSide(t.id) ?? "None"} />
+						<Line label="Followers (example)" value={count(t.followers)} />
 					</div>
 				</div>
 				{t.positions.length > 0 && (
 					<div className="flex flex-col gap-1">
-						<span className="text-2xs text-fg-muted">Open positions ({t.positions.length})</span>
+						<Micro>Open positions ({t.positions.length})</Micro>
 						{t.positions.slice(0, 4).map((p) => (
-							<span key={p.coin} className="grid grid-cols-[1fr_48px_72px_72px] text-2xs tabular-nums">
+							<span key={p.coin} className="grid h-6 grid-cols-[1fr_48px_72px_72px] items-center text-xs tabular-nums">
 								<span className="truncate">{p.coin.replace(/^xyz:/, "")}</span>
 								<span className={p.szi > 0 ? "text-market-up" : "text-market-down"}>
 									{p.szi > 0 ? "Long" : "Short"}
@@ -116,8 +105,15 @@ export function TraderDetail({ t, actionLabel, actionDisabled, onAction }: Props
 					</div>
 				)}
 			</div>
-			<div className="flex shrink-0 flex-col p-4 pt-1">
-				<Button variant="filled" intent="brand" size="sm" disabled={actionDisabled} onClick={onAction}>
+			<div className="shrink-0 border-t border-stroke-weak p-4">
+				<Button
+					variant="filled"
+					intent="brand"
+					size="md"
+					className="w-full"
+					disabled={actionDisabled}
+					onClick={onAction}
+				>
 					{actionLabel}
 				</Button>
 			</div>
@@ -125,14 +121,24 @@ export function TraderDetail({ t, actionLabel, actionDisabled, onAction }: Props
 	);
 }
 
+function Micro({ children }: { children: ReactNode }) {
+	return <span className="truncate text-2xs tracking-micro text-fg-muted uppercase">{children}</span>;
+}
+
+function Line({ label, value }: { label: string; value: string }) {
+	return (
+		<span className="flex h-6 items-center justify-between text-xs">
+			<span className="text-fg-muted">{label}</span>
+			<span className="tabular-nums">{value}</span>
+		</span>
+	);
+}
+
 function Meter({ value }: { value: number | null }) {
 	return (
-		<span className="h-1.5 rounded-full bg-control-hover">
+		<span className="h-0.5 bg-stroke-weak">
 			{value !== null && (
-				<span
-					className="block h-full rounded-full bg-fg-secondary"
-					style={{ width: `${Math.min(1, Math.max(0, value)) * 100}%` }}
-				/>
+				<span className="block h-full bg-fg-secondary" style={{ width: `${Math.min(1, Math.max(0, value)) * 100}%` }} />
 			)}
 		</span>
 	);
