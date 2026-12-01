@@ -127,6 +127,9 @@ export function createHyperliquidStore(initialConfig: HyperliquidConfig): Hyperl
 	const subscriptionRuntime = new Map<string, SubscriptionRuntime>();
 	const watchdog: StalenessWatchdog = createStalenessWatchdog(WS_RELIABILITY_LIMITS.staleness.checkIntervalMs);
 	const visibilityBuffer = new Map<string, unknown>();
+	// Acquires refused at maxTrackedKeys. They hold no runtime reference, so their
+	// matching release must not decrement one (and must clear the error entry).
+	const rejectedAcquires = new Map<string, number>();
 	const chaos: ChaosState = { messageFrozenUntil: 0, reconnectDropCount: 0 };
 	let singletonsAttached = false;
 	let detachVisibility: (() => void) | undefined;
@@ -207,6 +210,7 @@ export function createHyperliquidStore(initialConfig: HyperliquidConfig): Hyperl
 			let runtime = subscriptionRuntime.get(key);
 			if (!runtime) {
 				if (subscriptionRuntime.size >= WS_RELIABILITY_LIMITS.subscriptions.maxTrackedKeys) {
+					rejectedAcquires.set(key, (rejectedAcquires.get(key) ?? 0) + 1);
 					set((state) => {
 						const entry: SubscriptionEntry = {
 							status: "error",
@@ -355,9 +359,9 @@ export function createHyperliquidStore(initialConfig: HyperliquidConfig): Hyperl
 
 				runtime.promise = subscribe()
 					.then((subscription) => {
-						const runtime = subscriptionRuntime.get(key);
-						if (!runtime) {
-							void subscription.unsubscribe().catch(() => {});
+						// Released while pending (the key may have been re-acquired with a new
+						// runtime since): releaseSubscription owns unsubscribing this one.
+						if (subscriptionRuntime.get(key) !== runtime) {
 							return subscription;
 						}
 
@@ -421,8 +425,7 @@ export function createHyperliquidStore(initialConfig: HyperliquidConfig): Hyperl
 						return subscription;
 					})
 					.catch((error) => {
-						const runtime = subscriptionRuntime.get(key);
-						if (!runtime) {
+						if (subscriptionRuntime.get(key) !== runtime) {
 							return undefined;
 						}
 
@@ -451,6 +454,23 @@ export function createHyperliquidStore(initialConfig: HyperliquidConfig): Hyperl
 		},
 		releaseSubscription: (key) => {
 			const runtime = subscriptionRuntime.get(key);
+			const rejected = rejectedAcquires.get(key);
+			if (rejected) {
+				if (rejected > 1) {
+					rejectedAcquires.set(key, rejected - 1);
+					return;
+				}
+				rejectedAcquires.delete(key);
+				if (!runtime) {
+					set((state) => {
+						if (!state.subscriptions[key]) return state;
+						const nextSubscriptions: SubscriptionMap = { ...state.subscriptions };
+						delete nextSubscriptions[key];
+						return { subscriptions: nextSubscriptions, ...deriveWsState(nextSubscriptions) };
+					});
+				}
+				return;
+			}
 			if (!runtime) {
 				return;
 			}
