@@ -1,4 +1,4 @@
-import { Button } from "@hypeterminal/ui";
+import { Button, Tabs, TabsList, TabsTrigger } from "@hypeterminal/ui";
 import {
 	ArrowCounterClockwiseIcon,
 	ArrowLeftIcon,
@@ -31,7 +31,6 @@ import {
 } from "./data";
 import { Identicon } from "./identicon";
 import { MoodBar } from "./mood-line";
-import { Pill } from "./pill";
 import { Surface, SurfaceTitle } from "./surface";
 import { TraderDetail } from "./trader-detail";
 import { TwoPane } from "./two-pane";
@@ -93,8 +92,13 @@ function TraderTable({ rows, focusId, dimOff, onToggle, onOpen, sort, onSort, fo
 	}
 
 	return (
-		<div className="min-h-0 flex-1 overflow-y-auto pr-0 pb-4">
-			<div className={cn(COLS, "sticky top-0 z-10 bg-overlay pr-2 pb-2 text-2xs text-fg-muted")}>
+		<div className="min-h-0 flex-1 overflow-y-auto">
+			<div
+				className={cn(
+					COLS,
+					"sticky top-0 z-10 h-8 border-b border-stroke-weak bg-overlay pr-4 pl-2 text-2xs text-fg-muted",
+				)}
+			>
 				<span />
 				<span className="@max-3xl:hidden">#</span>
 				<span>Trader</span>
@@ -112,11 +116,12 @@ function TraderTable({ rows, focusId, dimOff, onToggle, onOpen, sort, onSort, fo
 						key={t.id}
 						className={cn(
 							COLS,
-							"rounded-8 text-xs tabular-nums transition-colors",
-							focusId === t.id ? "bg-control-hover" : "hover:bg-control",
+							"relative border-b border-stroke-faint pr-2 pl-2 text-xs tabular-nums transition-colors",
+							focusId === t.id ? "bg-band" : "hover:bg-band",
 							off && "text-fg-disabled",
 						)}
 					>
+						{focusId === t.id && <span aria-hidden="true" className="absolute inset-y-0 left-0 w-0.5 bg-fg" />}
 						<button
 							type="button"
 							aria-label={on ? `Uncheck ${t.name}` : `Check ${t.name}`}
@@ -124,7 +129,7 @@ function TraderTable({ rows, focusId, dimOff, onToggle, onOpen, sort, onSort, fo
 							onClick={() => onToggle(t.id)}
 							className="flex h-full items-center justify-center disabled:cursor-default"
 						>
-							<Check on={on} muted={locked} focused={focusId === t.id} />
+							<Check on={on} muted={locked} />
 						</button>
 						<button
 							type="button"
@@ -133,9 +138,9 @@ function TraderTable({ rows, focusId, dimOff, onToggle, onOpen, sort, onSort, fo
 						>
 							<span className="text-fg-muted @max-3xl:hidden">{i + 1}</span>
 							<span className="flex min-w-0 items-center gap-2.5">
-								<Identicon id={t.id} className={cn("size-7 shrink-0", off && "opacity-40")} />
+								<Identicon id={t.id} className={cn("size-6 shrink-0", off && "opacity-40")} />
 								<span className="flex min-w-0 flex-col">
-									<span className="truncate font-medium">{t.name}</span>
+									<span className={cn("truncate", focusId === t.id && "font-medium")}>{t.name}</span>
 									<span className="truncate text-2xs text-fg-muted">{note}</span>
 								</span>
 							</span>
@@ -162,14 +167,14 @@ function TraderTable({ rows, focusId, dimOff, onToggle, onOpen, sort, onSort, fo
 	);
 }
 
-function Check({ on, muted, focused }: { on: boolean; muted?: boolean; focused: boolean }) {
+function Check({ on, muted }: { on: boolean; muted?: boolean }) {
 	return (
 		<span
 			className={cn(
 				"grid size-4 place-items-center rounded-4",
 				on && !muted && "bg-brand text-fg-inverse",
-				on && muted && (focused ? "bg-overlay text-fg-muted" : "bg-control-hover text-fg-muted"),
-				!on && (focused ? "bg-overlay" : "bg-control-hover"),
+				on && muted && "bg-control-hover text-fg-muted",
+				!on && "bg-control-hover",
 			)}
 		>
 			{on && <CheckIcon weight="bold" className="size-3" />}
@@ -226,45 +231,52 @@ export function BasketEditor({ open, onOpenChange, members, onChange }: Props) {
 			<header className="p-4 pr-14">
 				<SurfaceTitle>Edit basket</SurfaceTitle>
 			</header>
-			<div className={cn("flex flex-col gap-3 px-4 pb-3", pushed && "@max-3xl:hidden")}>
-				<div className="flex gap-1 overflow-x-auto">
-					{PRESETS.map((p) => (
-						<Pill
-							key={p.key}
-							on={preset === p.key}
-							onClick={() => {
-								onChange(presetMembers(p.key));
-								setFocusId(null);
-								toast.success(p.done);
-							}}
-						>
-							{p.label}
-						</Pill>
-					))}
-					{preset === "custom" && (
-						<Pill on onClick={() => undefined}>
-							Custom
-						</Pill>
-					)}
+			<div className={cn("flex flex-col", pushed && "@max-3xl:hidden")}>
+				<div className="flex h-9 items-stretch overflow-x-auto border-t border-stroke-weak px-4">
+					<Tabs
+						value={preset}
+						onValueChange={(v) => {
+							const next = PRESETS.find((p) => p.key === v);
+							if (!next) return;
+							onChange(presetMembers(next.key));
+							setFocusId(null);
+							toast.success(next.done);
+						}}
+						variant="underline"
+						className="h-full"
+					>
+						<TabsList className="h-full border-b-0">
+							{PRESETS.map((p) => (
+								<TabsTrigger key={p.key} value={p.key} className="h-full px-2 py-0 whitespace-nowrap">
+									{p.label}
+								</TabsTrigger>
+							))}
+							{preset === "custom" && (
+								<TabsTrigger value="custom" className="h-full px-2 py-0">
+									Custom
+								</TabsTrigger>
+							)}
+						</TabsList>
+					</Tabs>
 				</div>
-				<div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-12 bg-control p-3">
-					<span className="flex flex-col">
-						<span className="text-2xs text-fg-muted">Counting</span>
+				<div className="flex flex-wrap items-stretch border-t border-stroke-weak">
+					<span className="flex flex-col justify-center gap-1 px-4 py-3">
+						<span className="text-2xs tracking-micro text-fg-muted uppercase">Counting</span>
 						<span className="text-sm font-medium tabular-nums">
 							{ids.length} of {members.length}
 						</span>
 					</span>
-					<span className="flex min-w-[180px] flex-1 flex-col gap-1.5">
-						<span className="flex justify-between text-2xs text-fg-muted">
+					<span className="flex min-w-[220px] flex-1 flex-col justify-center gap-1.5 border-l border-stroke-weak px-4 py-3">
+						<span className="flex justify-between text-2xs tracking-micro text-fg-muted uppercase">
 							<span>{MOOD_MARKET} mood</span>
-							<span className="text-fg tabular-nums">
+							<span className="text-xs tracking-normal text-fg normal-case tabular-nums">
 								{mood.score > 0 ? "+" : ""}
 								{mood.score} {moodLabel(mood.score)}
 							</span>
 						</span>
 						<MoodBar score={mood.score} />
 					</span>
-					<span className="flex gap-2">
+					<span className="flex items-center gap-2 border-l border-stroke-weak px-4 py-3 @max-3xl:w-full @max-3xl:border-t @max-3xl:border-l-0">
 						<Button
 							variant="secondary"
 							intent="neutral"
@@ -379,8 +391,8 @@ function AddTraders({ members, onChange, onBack, focusId, pushed, onOpen, onBack
 				</button>
 				<SurfaceTitle>Add traders</SurfaceTitle>
 			</header>
-			<div className={cn("px-4 pb-3", pushed && "@max-3xl:hidden")}>
-				<label className="flex h-9 items-center gap-2 rounded-8 bg-control px-3">
+			<div className={cn("border-t border-stroke-weak", pushed && "@max-3xl:hidden")}>
+				<label className="flex h-10 items-center gap-2 px-4">
 					<MagnifyingGlassIcon className="size-4 text-fg-muted" />
 					<input
 						value={text}
@@ -421,7 +433,7 @@ function AddTraders({ members, onChange, onBack, focusId, pushed, onOpen, onBack
 					)
 				}
 			/>
-			<div className="flex items-center justify-between gap-3 px-4 pt-2 pb-4">
+			<div className="flex items-center justify-between gap-3 border-t border-stroke-weak px-4 py-3">
 				<span className="text-xs text-fg-muted">{adding.size} selected</span>
 				<Button
 					variant="filled"
