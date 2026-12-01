@@ -21,18 +21,27 @@ function send(res, status, data) {
  res.end(JSON.stringify(data));
 }
 const first = value => (Array.isArray(value) ? value[0] : value);
-function clientIp(req) {
- const value = first(req.headers["x-forwarded-for"]) ?? "";
- const ip = value.split(",")[0].trim();
- return /^[0-9a-fA-F:.]{2,45}$/.test(ip) ? ip : undefined;
+// The EC2 service rate-limits per client on this address, so it must not be caller-controlled.
+// On Vercel only the headers the platform sets itself are used (x-real-ip, x-vercel-forwarded-for);
+// x-forwarded-for is read only off Vercel (tests, a local server), where there is no trusted edge.
+function clientIp(req, env) {
+ const names = env.VERCEL === "1" ? ["x-real-ip", "x-vercel-forwarded-for"] : ["x-real-ip", "x-vercel-forwarded-for", "x-forwarded-for"];
+ for (const name of names) {
+  const value = first(req.headers[name]);
+  if (typeof value !== "string" || !value) continue;
+  const ip = value.split(",")[0].trim();
+  return /^[0-9a-fA-F:.]{2,45}$/.test(ip) ? ip : undefined;
+ }
+ return undefined;
 }
 async function readBody(req) {
  const chunks = [];
  let size = 0;
  for await (const part of req) {
-  size += part.length;
+  const bytes = Buffer.from(part);
+  size += bytes.length;
   if (size > MAX_BODY) return null;
-  chunks.push(Buffer.from(part));
+  chunks.push(bytes);
  }
  return Buffer.concat(chunks);
 }
@@ -52,14 +61,15 @@ export function createHandler({ env = process.env, fetcher = globalThis.fetch, n
    if (keys.some(k => k !== "op" && k !== "owner") || !/^0x[0-9a-fA-F]{40}$/.test(owner)) return send(res, 400, { error: "A valid owner address is required." });
    const declared = Number(first(req.headers["content-length"]) ?? 0);
    if (declared > MAX_BODY) return send(res, 413, { error: "Request too large." });
+   if (req.method === "POST" && first(req.headers["content-type"])?.split(";")[0].trim().toLowerCase() !== "application/json") return send(res, 415, { error: "A JSON body is required." });
    const body = req.method === "POST" ? await readBody(req) : Buffer.alloc(0);
    if (body === null) return send(res, 413, { error: "Request too large." });
-   if (req.method === "POST" && first(req.headers["content-type"])?.split(";")[0].trim() !== "application/json") return send(res, 415, { error: "A JSON body is required." });
 
    // The page calls this same-origin. Refuse browsers sending a different Origin (CSRF defense).
    const host = first(req.headers["x-forwarded-host"]) ?? first(req.headers.host);
    if (!host || !/^[a-z0-9.-]+(:\d+)?$/i.test(host)) return send(res, 400, { error: "Invalid host." });
-   const origin = `${host.startsWith("localhost") || host.startsWith("127.0.0.1") ? "http" : "https"}://${host}`;
+   const hostname = host.replace(/:\d+$/, "").toLowerCase();
+   const origin = `${hostname === "localhost" || hostname === "127.0.0.1" ? "http" : "https"}://${host}`;
    const browserOrigin = first(req.headers.origin);
    if ((browserOrigin && browserOrigin !== origin) || first(req.headers["sec-fetch-site"]) === "cross-site") return send(res, 403, { error: "Cross-site requests are not accepted." });
 
@@ -72,7 +82,7 @@ export function createHandler({ env = process.env, fetcher = globalThis.fetch, n
     "X-Proxy-Ts": ts,
     "X-Proxy-Auth": proxyMac(Buffer.from(secretHex.trim(), "hex"), req.method, pathAndQuery, ts, body),
    };
-   const ip = clientIp(req);
+   const ip = clientIp(req, env);
    if (ip) headers["X-Forwarded-For"] = ip;
    if (req.method === "POST") {
     headers["Content-Type"] = "application/json";
@@ -90,20 +100,23 @@ export function createHandler({ env = process.env, fetcher = globalThis.fetch, n
      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
    } catch (error) {
+    console.error("ec2-keys: upstream request failed:", error?.name ?? "Error", error?.cause?.code ?? "");
     return send(res, error?.name === "TimeoutError" ? 504 : 502, { error: UNAVAILABLE });
    }
    let data;
    try {
     const text = await upstream.text();
-    if (text.length > 65536) throw Error("too large");
+    if (Buffer.byteLength(text) > 65536) throw Error("too large");
     data = JSON.parse(text);
    } catch {
     return send(res, 502, { error: UNAVAILABLE });
    }
-   if (!data || typeof data !== "object") return send(res, 502, { error: UNAVAILABLE });
+   if (!data || typeof data !== "object" || Array.isArray(data)) return send(res, 502, { error: UNAVAILABLE });
    const status = upstream.status >= 200 && upstream.status <= 599 ? upstream.status : 502;
    return send(res, status, data);
-  } catch {
+  } catch (error) {
+   // Name and message only: never the request body, headers or environment.
+   console.error("ec2-keys: unexpected error:", error?.name ?? "Error", error?.message ?? "");
    return send(res, 500, { error: UNAVAILABLE });
   }
  };

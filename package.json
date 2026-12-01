@@ -40,7 +40,8 @@
     "test:analytics": "node --test scripts/builder-analytics.test.js scripts/analytics-remote.test.js",
     "analytics:deploy": "npm run analytics:collect && npm run deploy:vercel",
     "api:agent": "node --env-file-if-exists=.env.agent apps/terminal/scripts/x1-agent.mjs",
-    "test:api-agent": "node --test scripts/x1-agent-client.test.js"
+    "test:api-agent": "node --test scripts/x1-agent-client.test.js",
+    "test:api-proxy": "node --test scripts/ec2-keys-proxy.test.js"
   },
   "devDependencies": {
     "@ai-hero/sandcastle": "0.5.6",
