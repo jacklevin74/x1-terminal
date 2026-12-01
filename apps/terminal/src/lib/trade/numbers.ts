@@ -62,6 +62,7 @@ export function toFixed(value: Numeric, decimals: number): string {
 	return big.toFixed(decimals);
 }
 
+// Truncates toward zero (not a mathematical floor): a signed size never grows in magnitude.
 export function floor(value: Numeric, decimals: number): number | null {
 	const big = toBig(value);
 	if (!big) return null;
@@ -71,9 +72,10 @@ export function floor(value: Numeric, decimals: number): number | null {
 }
 
 export function floorToString(value: Numeric, decimals: number): string {
-	const floored = floor(value, decimals);
-	if (floored === null) return "0";
-	return new Big(floored).toFixed(decimals);
+	const big = toBig(value);
+	if (!big) return "0";
+	const floored = big.round(decimals, Big.roundDown);
+	return (floored.eq(0) ? BIG_ZERO : floored).toFixed(decimals);
 }
 
 export function floorToDecimals(value: number, maxDecimals: number): number {
@@ -81,13 +83,15 @@ export function floorToDecimals(value: number, maxDecimals: number): number {
 }
 
 export function formatDecimalFloor(value: Numeric, maxDecimals: number): string {
-	return floorToString(value, maxDecimals).replace(/\.?0+$/, "");
+	const floored = floorToString(value, maxDecimals);
+	return floored.includes(".") ? floored.replace(/\.?0+$/, "") : floored;
 }
 
 export function limitDecimalInput(input: string, maxDecimals: number): string {
 	if (!input) return input;
 	const decimalIndex = input.indexOf(".");
 	if (decimalIndex === -1) return input;
+	if (maxDecimals <= 0) return input.slice(0, decimalIndex);
 	const decimalsInInput = input.length - decimalIndex - 1;
 	if (decimalsInInput <= maxDecimals) return input;
 	return input.slice(0, decimalIndex + maxDecimals + 1);
