@@ -159,4 +159,110 @@ describe("useSub hook surface", () => {
 		});
 		await act(() => vi.advanceTimersByTimeAsync(0));
 	});
+
+	it("does not release twice when unsubscribe() is called before unmount", async () => {
+		const key = JSON.stringify(["hl", "subscription", "trades", { coin: "BTC" }]);
+		const { subscribe } = createFakeSubscription();
+		let manualUnsubscribe: (() => Promise<void>) | undefined;
+
+		function Manual() {
+			manualUnsubscribe = useSub(key, () => subscribe(), {}).unsubscribe;
+			return null;
+		}
+		function Other() {
+			useSub(key, () => subscribe(), {});
+			return null;
+		}
+
+		act(() => {
+			root.render(createElement(Wrapper, null, createElement(Manual, { key: "manual" }), createElement(Other)));
+		});
+		await act(() => vi.advanceTimersByTimeAsync(0));
+
+		const runtime = getStoreInternals(store).subscriptionRuntime;
+		expect(runtime.get(key)?.refCount).toBe(2);
+
+		await act(async () => {
+			await manualUnsubscribe?.();
+			await manualUnsubscribe?.();
+		});
+		expect(runtime.get(key)?.refCount).toBe(1);
+
+		act(() => {
+			root.render(createElement(Wrapper, null, createElement(Other)));
+		});
+		await act(() => vi.advanceTimersByTimeAsync(0));
+
+		expect(runtime.get(key)?.refCount).toBe(1);
+		expect(store.getState().subscriptions[key]).toBeDefined();
+	});
+
+	it("unsubscribe() from a disabled consumer does not release another consumer's subscription", async () => {
+		const key = JSON.stringify(["hl", "subscription", "trades", { coin: "SOL" }]);
+		const { subscribe } = createFakeSubscription();
+		let disabledUnsubscribe: (() => Promise<void>) | undefined;
+
+		function Disabled() {
+			disabledUnsubscribe = useSub(key, () => subscribe(), { enabled: false }).unsubscribe;
+			return null;
+		}
+		function Other() {
+			useSub(key, () => subscribe(), {});
+			return null;
+		}
+
+		act(() => {
+			root.render(createElement(Wrapper, null, createElement(Disabled), createElement(Other)));
+		});
+		await act(() => vi.advanceTimersByTimeAsync(0));
+
+		await act(async () => {
+			await disabledUnsubscribe?.();
+		});
+
+		expect(getStoreInternals(store).subscriptionRuntime.get(key)?.refCount).toBe(1);
+	});
+
+	// The store subscribes once per key with the first consumer's listener, so that
+	// listener (and its throttled updater) must keep delivering after the first
+	// consumer unmounts while other consumers of the key are still mounted.
+	it("keeps a shared throttled subscription delivering after the first consumer unmounts", async () => {
+		const key = JSON.stringify(["hl", "subscription", "allMids", {}]);
+		const failureSignal = new AbortController().signal;
+		const listeners: Array<(data: unknown) => void> = [];
+		const subscribe = (listener: (data: unknown) => void) => {
+			listeners.push(listener);
+			return Promise.resolve({ unsubscribe: async () => {}, failureSignal });
+		};
+		let seen: unknown;
+
+		function First() {
+			useSub(key, subscribe, { throttleMs: 50 });
+			return null;
+		}
+		function Second() {
+			seen = useSub(key, subscribe, { throttleMs: 50 }).data;
+			return null;
+		}
+
+		act(() => {
+			root.render(createElement(Wrapper, null, createElement(First, { key: "first" }), createElement(Second)));
+		});
+		await act(() => vi.advanceTimersByTimeAsync(0));
+		expect(listeners).toHaveLength(1);
+
+		act(() => {
+			root.render(createElement(Wrapper, null, createElement(Second)));
+		});
+		await act(() => vi.advanceTimersByTimeAsync(0));
+
+		await act(async () => {
+			listeners[0]({ mids: 1 });
+			await vi.advanceTimersByTimeAsync(100);
+			listeners[0]({ mids: 2 });
+			await vi.advanceTimersByTimeAsync(100);
+		});
+
+		expect(seen).toEqual({ mids: 2 });
+	});
 });
