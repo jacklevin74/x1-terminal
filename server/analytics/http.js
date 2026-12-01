@@ -22,3 +22,10 @@ export async function serveAnalytics(req,res) {
  res.setHeader("Content-Type",asset[1]);res.setHeader("Cache-Control","no-store");res.setHeader("X-Content-Type-Options","nosniff");
  res.statusCode=200;res.end(req.method==="HEAD"?undefined:bytes);
 }
+export function analyticsListener(req,res,log=console.error) {
+ void serveAnalytics(req,res).catch(error=>{
+  log(`Analytics request failed: ${error instanceof Error?error.message:"unknown error"}`);
+  if(res.headersSent){res.destroy();return;}
+  res.statusCode=500;res.end(JSON.stringify({error:"Request failed"}));
+ });
+}

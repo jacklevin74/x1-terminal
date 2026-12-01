@@ -1,4 +1,5 @@
-import { mkdir, readFile, writeFile, rename } from "node:fs/promises";
+import { mkdir, readFile, writeFile, rename, rm } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
 import { resolve } from "node:path";
 import { reportParams, dataDirectory } from "./report.js";
 import { validateFill } from "./aggregate.js";
@@ -36,13 +37,16 @@ export async function sqlRows(query,{fetcher=fetch,key=process.env.QUICKNODE_SQL
  return payload.data;
 }
 async function atomicJson(path,value) {
- const temp=`${path}.${process.pid}.tmp`;await writeFile(temp,JSON.stringify(value,null,2)+"\n",{mode:0o600});await rename(temp,path);
+ const temp=`${path}.${process.pid}.${randomUUID()}.tmp`;
+ try{await writeFile(temp,JSON.stringify(value,null,2)+"\n",{mode:0o600,flag:"wx"});await rename(temp,path);}
+ finally{await rm(temp,{force:true}).catch(()=>{});}
 }
 export async function collectToFiles(params,{directory=dataDirectory(),fetcher=fetch,key=process.env.QUICKNODE_SQL_API_KEY,onProgress=()=>{}}={}) {
  if(!key)throw new Error("Set QUICKNODE_SQL_API_KEY in your ignored .env before collecting.");
 
  const folder=resolve(directory,"fills");await mkdir(folder,{recursive:true});const snapshots=[];
- let previous={snapshots:[]};try{previous=JSON.parse(await readFile(resolve(directory,"collection.json"),"utf8"));}catch{}
+ let previous={snapshots:[]};try{previous=JSON.parse(await readFile(resolve(directory,"collection.json"),"utf8"));}
+ catch(error){if(error.code!=="ENOENT")throw new Error(`Cannot read the existing collection.json (${error.code || "invalid JSON"}); it was left unchanged. Repair or move it, then rerun.`,{cause:error});}
  const merged=new Map((Array.isArray(previous.snapshots)?previous.snapshots:[]).filter(s=>s.file?.startsWith(`quicknode-${params.builder}-`)).map(s=>[s.file,s]));
  const collection={source:"quicknode_sql",builder:params.builder,collectedAt:previous.collectedAt??null,coverageNote:"SQL index freshness is provider-dependent. Current-day snapshots are provisional; rerun to refresh.",snapshots:[],run:{from:params.from,to:params.to,startedAt:params.asOf,status:"running",completedDays:[],failedDay:null,error:null}};
  async function saveState(){collection.snapshots=[...merged.values()].sort((a,b)=>a.date.localeCompare(b.date));await atomicJson(resolve(directory,"collection.json"),collection);}
