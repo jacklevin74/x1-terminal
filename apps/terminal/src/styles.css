@@ -292,11 +292,11 @@
     color-scheme: dark;
 
     /* Background */
-    --bg-base: oklch(0.165 0.004 260);
-    --bg-raised: oklch(0.21 0.005 260);
-    --bg-overlay: oklch(0.245 0.005 260);
+    --bg-base: #0f1216;
+    --bg-raised: #191c21;
+    --bg-overlay: #21242b;
     --bg-sunken: #000000;
-    --bg-alternate: oklch(0.21 0.005 260);
+    --bg-alternate: #191c21;
     --bg-band: #ffffff0a;
     --bg-brand: #ececf1;
     --bg-inverse: #ffffff;
@@ -307,9 +307,9 @@
     --text-weak: #ffffff8f;
     --text-brand: #ececf1;
     --text-disabled: #ffffff52;
-    --text-error: #ed7088;
+    --text-error: #ef5165;
     --text-warning: #ffc23d;
-    --text-success: #26a69a;
+    --text-success: #32a690;
     --text-info: #4cb8ff;
     --text-inverse-strong: #000626e5;
     --text-inverse-weak: #000933a6;
@@ -319,8 +319,8 @@
     --fill-strong: #ffffff;
     --fill-weak: #ffffff0f;
     --fill-weaker: #ffffff08;
-    --fill-control: oklch(0.27 0.006 260);
-    --fill-control-hover: oklch(0.31 0.006 260);
+    --fill-control: oklch(0.285 0.012 266);
+    --fill-control-hover: oklch(0.325 0.013 266);
     --fill-hover: #ffffff0f;
     --fill-press: #ffffff1f;
     --fill-selected: #ececf1;
@@ -328,12 +328,12 @@
     --fill-overlay: #00000099;
     --fill-brand-strong: #ececf1;
     --fill-brand-weak: #ececf10f;
-    --fill-error-strong: #ed7088;
-    --fill-error-weak: #ed708814;
+    --fill-error-strong: #ef5165;
+    --fill-error-weak: #ef516514;
     --fill-warning-strong: #ffc23d;
     --fill-warning-weak: #ffc23d14;
-    --fill-success-strong: #26a69a;
-    --fill-success-weak: #26a69a14;
+    --fill-success-strong: #32a690;
+    --fill-success-weak: #32a69014;
     --fill-info-strong: #4cb8ff;
     --fill-info-weak: #4cb8ff14;
     --fill-inverse-strong: #07070a;
@@ -354,12 +354,12 @@
     --stroke-disabled: #ffffff1f;
     --stroke-brand-strong: #ececf1cc;
     --stroke-brand-weak: #ececf133;
-    --stroke-error-strong: #ed7088cc;
-    --stroke-error-weak: #ed708833;
+    --stroke-error-strong: #ef5165cc;
+    --stroke-error-weak: #ef516533;
     --stroke-warning-strong: #ffc23dcc;
     --stroke-warning-weak: #ffc23d33;
-    --stroke-success-strong: #26a69acc;
-    --stroke-success-weak: #26a69a33;
+    --stroke-success-strong: #32a690cc;
+    --stroke-success-weak: #32a69033;
     --stroke-info-strong: #4cb8ffcc;
     --stroke-info-weak: #4cb8ff33;
     --stroke-inverse-strong: #000d4d73;
@@ -370,19 +370,19 @@
     --icon-neutral: #ffffff99;
     --icon-brand: #ececf1cc;
     --icon-disabled: #ffffff1f;
-    --icon-error: #ed7088cc;
+    --icon-error: #ef5165cc;
     --icon-warning: #ffc23dcc;
-    --icon-success: #26a69acc;
+    --icon-success: #32a690cc;
     --icon-info: #4cb8ffcc;
     --icon-inverse: #000d4d73;
     --icon-inverse-strong: #000626e5;
     --icon-inverse-disabled: #0011661a;
 
     /* HyperTerminal Trading Extensions (Dark), TradingView pair */
-    --chart-up: #26a69a;
-    --chart-down: #f05351;
-    --market-up: #26a69a;
-    --market-down: #ed7088;
+    --chart-up: #32a690;
+    --chart-down: #ef5165;
+    --market-up: #32a690;
+    --market-down: #ef5165;
     --market-up-flash: color-mix(in oklab, var(--market-up) 55%, var(--text-strong));
     --market-down-flash: color-mix(in oklab, var(--market-down) 55%, var(--text-strong));
     --market-up-fill: var(--market-up);
