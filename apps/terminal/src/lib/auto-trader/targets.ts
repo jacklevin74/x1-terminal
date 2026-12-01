@@ -72,6 +72,9 @@ export function allowedMarkets(settings: Pick<AutoTraderSettings, "include" | "e
 	);
 }
 // Inputs are live snapshots; missing values remain unavailable, never fabricated zero.
+// Unified spot USDC `total` already is the account equity: do not add unrealized PNL or
+// perp account values to it (same rule as summarizeAccount in lib/positions/account-summary.ts,
+// which is reconciled against a live account). Portfolio margin is deliberately unsupported.
 export function accountEquity(
 	mode: string | undefined,
 	main:
