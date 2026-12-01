@@ -2,6 +2,7 @@ import { t } from "@lingui/core/macro";
 import { useEffect, useRef, useState } from "react";
 import { CHART_MIN_HEIGHT_PX } from "@/config/chart";
 import { loadTradingViewScript } from "@/lib/chart/load-tradingview";
+import { mountMarksHeaderButton } from "@/lib/chart/marks-header-button";
 import {
 	buildChartOverrides,
 	generateChartCssUrl,
@@ -70,6 +71,7 @@ export function TradingViewChart({
 		if (!containerRef.current) return;
 		let disposed = false;
 		let stopIntervalTracking: (() => void) | undefined;
+		let stopMarksButton: (() => void) | undefined;
 		chartReadyRef.current = false;
 
 		const initWidget = async () => {
@@ -157,6 +159,11 @@ export function TradingViewChart({
 					setReadyWidget({ widget, key: `${symbol}:${interval}:${theme}` });
 				});
 
+				widget.headerReady().then(() => {
+					if (disposed || widgetRef.current !== widget) return;
+					stopMarksButton = mountMarksHeaderButton(widget);
+				});
+
 				if (onSwitchToDefaultRef.current) {
 					widget.headerReady().then(() => {
 						if (disposed || widgetRef.current !== widget) return;
@@ -204,6 +211,7 @@ export function TradingViewChart({
 		return () => {
 			disposed = true;
 			stopIntervalTracking?.();
+			stopMarksButton?.();
 			setReadyWidget(null);
 			if (widgetRef.current) {
 				widgetRef.current.remove();

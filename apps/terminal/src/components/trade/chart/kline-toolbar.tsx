@@ -3,6 +3,7 @@ import { t } from "@lingui/core/macro";
 import { CHART_TYPES, type ChartTypeConfig } from "@/config/chart";
 import { FAVORITE_SET, type IntervalConfig, MORE_INTERVALS, STARRED_INTERVALS } from "@/lib/chart/kline-config";
 import { cn } from "@/lib/cn";
+import { ChartMarksToggle } from "./chart-marks-toggle";
 import { type ChartSource, ChartSourceToggle, type ChartSourceToggleIntentHandlers } from "./chart-source-toggle";
 import {
 	chartToolbarChipClass,
@@ -85,6 +86,8 @@ export function KlineToolbar({
 					className="inline-flex shrink-0"
 					popupClassName="min-w-0 w-max"
 				/>
+				<div className={chartToolbarDividerClass} />
+				<ChartMarksToggle />
 			</div>
 			{onChartSourceChange && tradingViewIntentHandlers ? (
 				<ChartSourceToggle
