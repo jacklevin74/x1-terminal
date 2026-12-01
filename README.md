@@ -99,7 +99,7 @@ X1 accounts reconnect across page refreshes from the tab’s existing session ke
 
 ### Restricted-jurisdiction notice
 
-Vercel deployments check `/api/jurisdiction` before mounting trading providers. The endpoint uses Vercel’s `x-vercel-ip-country` header and blocks US access with the configured restriction message. Additional ISO country codes can be supplied in the server-only `RESTRICTED_COUNTRIES` environment variable (comma-separated); US is always included. Responses are not cached. Existing connected X1 accounts can still export their derived key from the notice screen.
+Vercel deployments check `/api/jurisdiction` before mounting trading providers. The endpoint uses Vercel’s `x-vercel-ip-country` header and blocks US access with the configured restriction message. Additional ISO country codes can be supplied in the server-only `RESTRICTED_COUNTRIES` environment variable (comma-separated); US is always included. Responses are not cached. Existing connected X1 accounts can still export their derived key from the notice screen. If the check cannot complete (network error, blocked request, 4-second timeout, or a production response without a usable country), the page retries twice (after 0.5 s and 1.5 s) and then shows an “Unable to verify your location” screen with a Retry button instead of loading the terminal. Dev builds and pages served from `localhost`/`127.0.0.1` still load when the endpoint is missing.
 
 Local Vite does not supply IP-country headers. A missing location endpoint, unknown country, or ordinary fetch failure is not treated as proof of a restricted location; upstream service eligibility restrictions still apply. Deploy the function and frontend together for the country-based notice.
 
