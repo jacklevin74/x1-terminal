@@ -247,8 +247,9 @@ export function createHyperliquidStore(initialConfig: HyperliquidConfig): Hyperl
 				}
 			}
 			runtime.refCount += 1;
-			clearReconnectTimer(runtime);
-			clearCooldownTimer(runtime);
+			// A pending backoff or cooldown timer already owns the next attempt;
+			// another consumer joining the key must not cut it short.
+			if (runtime.reconnectTimer || runtime.cooldownTimer) return;
 
 			set((state) => {
 				const existing = state.subscriptions[key];
