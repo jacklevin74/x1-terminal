@@ -243,6 +243,9 @@ executor remain unchanged. Browser requests use `/api/copybot` and
 and Vercel rewrites, because the upstream does not provide CORS headers.
 Restart local preview after changing proxy configuration. `VITE_COPYBOT_API`
 can point to a compatible HTTPS instance if that instance supports browser CORS.
+`VITE_AUTO_TRADER_SERVER_PUBKEYS` optionally pins the service's sealing key
+(comma-separated base64 keys): when set, the terminal refuses to seal an agent
+key to any key not on the list. Unset means no pin.
 The current integration supports **Mainnet** with X1 Wallet's derived owner
 account and Phantom Ethereum. It blocks the Mainnet service when the terminal is
 on Testnet. Portfolio-margin equity is deliberately unavailable until supported;

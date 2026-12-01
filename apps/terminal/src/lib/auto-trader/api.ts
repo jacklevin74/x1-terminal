@@ -1,6 +1,11 @@
 import nacl from "tweetnacl";
 import { type Address, type Hex, hexToBytes, isAddress, keccak256, toBytes } from "viem";
-import { AUTO_TRADER_API, AUTO_TRADER_BUILDER, AUTO_TRADER_SIGNAL } from "@/config/auto-trader";
+import {
+	AUTO_TRADER_API,
+	AUTO_TRADER_BUILDER,
+	AUTO_TRADER_SERVER_PUBKEYS,
+	AUTO_TRADER_SIGNAL,
+} from "@/config/auto-trader";
 import type { AutoTraderAction, AutoTraderStatus, SealedAgentKey, Signal } from "./types";
 export const AUTH_DOMAIN = { name: "X1CopyBot", version: "1" } as const;
 export const AUTH_TYPES = {
@@ -80,9 +85,26 @@ export function base64Decode(value: string) {
 		throw new Error("Invalid sealing key.");
 	}
 }
-export function sealAgentKey(privateKey: Hex, serverPublicKey: string): SealedAgentKey {
+// `pinned` (VITE_AUTO_TRADER_SERVER_PUBKEYS) is enforced only here, where the key is
+// sealed: pause/close controls keep working if the service rotates its key.
+export function sealAgentKey(
+	privateKey: Hex,
+	serverPublicKey: string,
+	pinned: readonly string[] = AUTO_TRADER_SERVER_PUBKEYS,
+): SealedAgentKey {
 	const publicKey = base64Decode(serverPublicKey);
 	if (publicKey.length !== 32) throw new Error("Invalid server sealing key.");
+	if (pinned.length) {
+		const allowed = pinned.map((key) => {
+			const bytes = base64Decode(key);
+			if (bytes.length !== 32) throw new Error("VITE_AUTO_TRADER_SERVER_PUBKEYS contains an invalid sealing key.");
+			return base64Encode(bytes);
+		});
+		if (!allowed.includes(base64Encode(publicKey)))
+			throw new Error(
+				"Auto Trader returned a sealing key that is not on this terminal's pinned list. The agent key was not sealed or sent.",
+			);
+	}
 	const key = hexToBytes(privateKey);
 	if (key.length !== 32) throw new Error("Invalid agent key.");
 	const ephemeral = nacl.box.keyPair(),
