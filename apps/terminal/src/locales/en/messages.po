@@ -380,7 +380,7 @@ msgid "Connect your wallet to view funding payments."
 msgstr "Connect your wallet to view funding payments."
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:130
-#: src/components/trade/positions/orders-tab.tsx:184
+#: src/components/trade/positions/orders-tab.tsx:185
 msgid "Connect your wallet to view open orders."
 msgstr "Connect your wallet to view open orders."
 
@@ -746,7 +746,7 @@ msgstr "Failed to load balances"
 msgid "Failed to load balances."
 msgstr "Failed to load balances."
 
-#: src/components/trade/chart/kline-chart.tsx:326
+#: src/components/trade/chart/kline-chart.tsx:328
 msgid "Failed to load chart."
 msgstr "Failed to load chart."
 
@@ -756,7 +756,7 @@ msgid "Failed to load funding history."
 msgstr "Failed to load funding history."
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:138
-#: src/components/trade/positions/orders-tab.tsx:189
+#: src/components/trade/positions/orders-tab.tsx:190
 msgid "Failed to load open orders."
 msgstr "Failed to load open orders."
 
@@ -980,7 +980,7 @@ msgid "Live fast top of book with refreshed depth at every size."
 msgstr "Live fast top of book with refreshed depth at every size."
 
 #: src/components/trade/chart/chart-panel.tsx:65
-#: src/components/trade/chart/kline-chart.tsx:325
+#: src/components/trade/chart/kline-chart.tsx:327
 #: src/components/ui/spinner.tsx:9
 msgid "Loading"
 msgstr "Loading"
@@ -1005,7 +1005,7 @@ msgstr "Loading funding history..."
 msgid "Loading markets..."
 msgstr "Loading markets..."
 
-#: src/components/trade/positions/orders-tab.tsx:185
+#: src/components/trade/positions/orders-tab.tsx:186
 msgid "Loading open orders..."
 msgstr "Loading open orders..."
 
@@ -1275,7 +1275,7 @@ msgid "No markets found."
 msgstr "No markets found."
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:147
-#: src/components/trade/positions/orders-tab.tsx:194
+#: src/components/trade/positions/orders-tab.tsx:195
 msgid "No open orders."
 msgstr "No open orders."
 
@@ -2214,7 +2214,7 @@ msgstr "Unified shares one balance across spot and perps."
 msgid "Unknown error"
 msgstr "Unknown error"
 
-#: src/components/trade/chart/datafeed.ts:275
+#: src/components/trade/chart/datafeed.ts:258
 msgid "Unknown symbol: {symbolName}"
 msgstr "Unknown symbol: {symbolName}"
 
@@ -2232,7 +2232,7 @@ msgid "Unsaved settings. Save before enabling. Changes to an active trader apply
 msgstr "Unsaved settings. Save before enabling. Changes to an active trader apply on its next cycle."
 
 #. placeholder {0}: String(resolution)
-#: src/components/trade/chart/datafeed.ts:315
+#: src/components/trade/chart/datafeed.ts:298
 msgid "Unsupported resolution: {0}"
 msgstr "Unsupported resolution: {0}"
 
