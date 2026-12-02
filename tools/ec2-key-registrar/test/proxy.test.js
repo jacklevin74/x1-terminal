@@ -86,7 +86,7 @@ test('Vercel proxy signs requests the service accepts and forwards x-auth and th
  const p=await proxied(t);
  const ok=await p.call(`/api/ec2-keys?op=status&owner=${OWNER}`,{headers:{cookie:'session=secret','x-forwarded-for':'198.51.100.7, 10.0.0.1','x-real-ip':'1.2.3.4'}});
  assert.equal(ok.status,200);assert.deepEqual(JSON.parse(ok.text),{ok:true});
- const sent=p.seen().init.headers;assert.equal(sent.Cookie??sent.cookie,undefined);assert.equal(sent['X-Forwarded-For'],'198.51.100.7');assert.equal(sent['x-real-ip'],undefined);assert.equal(sent.Origin,PROD);
+ const sent=p.seen().init.headers;assert.equal(sent.Cookie??sent.cookie,undefined);assert.equal(sent['X-Forwarded-For'],'1.2.3.4');assert.equal(sent['x-real-ip'],undefined);assert.equal(sent.Origin,PROD);
  const body='{"days":30,"name":"X1 KMS","owner":"'+OWNER+'"}';
  const created=await p.call(`/api/ec2-keys?op=create&owner=${OWNER}`,{method:'POST',headers:{'content-type':'application/json','x-auth':'{"nonce":"n"}',origin:PROD},body});
  assert.equal(created.status,200);const call=p.up.service.calls.find(c=>c[0]==='create');assert.equal(call[2],body);assert.equal(call[3],'{"nonce":"n"}');

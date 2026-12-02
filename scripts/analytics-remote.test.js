@@ -49,6 +49,17 @@ test("uploaded data is served by a fresh API handler without exposing storage/pu
  res=response();await users({method:"GET",url:"/api/builder-users"},res);assert.equal(res.statusCode,200);assert.equal(res.body.source,"remote_snapshot");assert.equal(res.body.users[0].totals.realizedPnl,"2");assert.equal(JSON.stringify(res.body).includes(secret),false);assert.equal(JSON.stringify(res.body).includes(token),false);
  const fresh=(await import(`../api/builder-users.js?fresh=${Date.now()}`)).default;res=response();await fresh({method:"GET",url:"/api/builder-users"},res);assert.equal(res.body.fillCount,1);
 }));
+test("public reads are CDN-cacheable only on success; failures are logged without tokens and never cached",async()=>environment(async()=>{
+ const store=storeMock();globalThis.fetch=store.fetcher;
+ let res=response();await update({method:"POST",headers:{authorization:`Bearer ${secret}`,"content-type":"application/json"},body:snapshot()},res);assert.equal(res.statusCode,200);assert.equal(res.headers["Cache-Control"],"no-store");
+ res=response();await users({method:"GET",url:"/api/builder-users?limit=500&offset=0"},res);assert.equal(res.statusCode,200);assert.equal(res.headers["Cache-Control"],"public, max-age=0, s-maxage=30");
+ res=response();await users({method:"GET",url:"/api/builder-users?limit=999"},res);assert.equal(res.statusCode,400);assert.equal(res.headers["Cache-Control"],"no-store");
+ res=response();await users({method:"POST",url:"/api/builder-users"},res);assert.equal(res.statusCode,405);assert.equal(res.headers["Cache-Control"],"no-store");
+ const logs=[],original=console.error;console.error=(...a)=>logs.push(a.join(" "));
+ try{globalThis.fetch=async()=>{throw new Error(`boom ${token}`);};res=response();await users({method:"GET",url:"/api/builder-users"},res);}finally{console.error=original;}
+ assert.equal(res.statusCode,503);assert.equal(res.headers["Cache-Control"],"no-store");assert.equal(res.body.error,"Analytics data is temporarily unavailable. Retry later.");
+ assert.deepEqual(logs,["builder-users: analytics read failed: Remote analytics storage is unavailable."]);assert.equal(logs.join().includes(token),false);assert.equal(logs.join().includes(secret),false);
+}));
 test("storage failure leaves the prior snapshot intact and does not claim success",async()=>{
  const store=storeMock();await writeRemoteSnapshot(validateSnapshot(snapshot(),builder),{fetcher:store.fetcher,token});
  await assert.rejects(writeRemoteSnapshot(validateSnapshot(snapshot(),builder),{fetcher:async(url,options)=>options?.method==="PUT"?new Response(null,{status:500}):store.fetcher(url,options),token}));assert.equal(store.get().fills[0].closedPnl,"2");
