@@ -16,3 +16,21 @@ export async function withRetry<T>(job: () => Promise<T>, delays: readonly numbe
 	}
 	throw lastError;
 }
+
+const PERSISTENT_BASE_MS = 3000;
+const PERSISTENT_MAX_MS = 30_000;
+const PERSISTENT_WINDOW_MS = 15 * 60_000;
+
+export async function withPersistentRetry<T>(job: () => Promise<T>, windowMs = PERSISTENT_WINDOW_MS): Promise<T> {
+	const deadline = Date.now() + windowMs;
+	let delay = PERSISTENT_BASE_MS;
+	for (;;) {
+		try {
+			return await withRetry(job);
+		} catch (error) {
+			if (Date.now() >= deadline) throw error;
+			await wait(delay);
+			delay = Math.min(delay * 2, PERSISTENT_MAX_MS);
+		}
+	}
+}

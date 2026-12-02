@@ -4,7 +4,7 @@ import { onChartActivation } from "@/lib/chart/activation";
 import { candleSnapshotToBar, filterAndSortBars } from "@/lib/chart/candle";
 import { buildExecutionMarkers, type ExecutionFill } from "@/lib/chart/execution-markers";
 import { type CandleInterval, RESOLUTIONS, resolutionToInterval } from "@/lib/chart/resolution";
-import { withRetry } from "@/lib/chart/retry";
+import { withPersistentRetry, withRetry } from "@/lib/chart/retry";
 import { getCandleStore, streamKey } from "@/lib/chart/store";
 import { coinFromSymbolName, inferPriceScaleFromMids, symbolFromCoin } from "@/lib/chart/symbol";
 import { colorToHex, getChartColors } from "@/lib/chart/theme-colors";
@@ -163,6 +163,9 @@ const configuration: DatafeedConfiguration = {
  * the current bar only. Both leave a hole in the series, so the feed asks the
  * chart to refetch history (`onBarsReset` must call `chart.resetData()`) when
  * the page becomes active or a live bar skips past the last one.
+ * The chart does not ask for history again after `onError`, and it stays
+ * without live bars from then on. The history request therefore keeps retrying
+ * while the network is down (laptop wake) instead of reporting the error.
  */
 export function createDatafeed(
 	getFills: () => readonly ExecutionFill[] = () => [],
@@ -308,7 +311,7 @@ export function createDatafeed(
 					return;
 				}
 
-				const candles = await withRetry(() =>
+				const candles = await withPersistentRetry(() =>
 					getInfoClient().candleSnapshot({
 						coin,
 						interval,
