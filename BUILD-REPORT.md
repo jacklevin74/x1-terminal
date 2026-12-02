@@ -44,7 +44,7 @@ The X1 bridge, XNT rewards/rebates, xDEX swaps, Privy, trader feeds, and copy tr
 
 ## X1 signature compatibility fix
 
-The local X1 extension source (`/Users/yakovlevin/dev/backpack/x1-wallet/packages/extension/src/provider.js`) returns `{ signature: Uint8Array }`; the mobile provider in `backpack/android/App.js` returns the signature directly. The original base64-only assumption caused `atob` to throw for extension signatures. The adapter now accepts direct/wrapped bytes and base64, validates 64-byte length, and hashes the same bytes without changing account derivation. Regression tests reproduce the original failure, verify equivalent derived keys for supported formats, and reject malformed responses before persisting a key.
+The local X1 extension source (`x1-wallet/packages/extension/src/provider.js`) returns `{ signature: Uint8Array }`; the mobile provider in `backpack/android/App.js` returns the signature directly. The original base64-only assumption caused `atob` to throw for extension signatures. The adapter now accepts direct/wrapped bytes and base64, validates 64-byte length, and hashes the same bytes without changing account derivation. Regression tests reproduce the original failure, verify equivalent derived keys for supported formats, and reject malformed responses before persisting a key.
 
 ## Native ETH deposit integration
 
