@@ -30,10 +30,20 @@ export function useSub<TData>(
 
 	const subscribeRef = useRef(subscribe);
 	subscribeRef.current = subscribe;
+	// Releases this hook's own acquire at most once, so a manual unsubscribe()
+	// followed by unmount cannot take a reference held by another consumer.
+	const releaseRef = useRef<(() => void) | null>(null);
 
 	useEffect(() => {
 		if (!enabled) return;
 		const state = store.getState();
+		let released = false;
+		const release = () => {
+			if (released) return;
+			released = true;
+			store.getState().releaseSubscription(key);
+		};
+		releaseRef.current = release;
 		let droppedPayloads = 0;
 		let lastWarningAt = 0;
 
@@ -70,7 +80,7 @@ export function useSub<TData>(
 			return () => {
 				updater.flush();
 				updater.destroy();
-				store.getState().releaseSubscription(key);
+				release();
 			};
 		}
 
@@ -84,7 +94,7 @@ export function useSub<TData>(
 			stalenessThresholdMs,
 			pauseWhenHidden,
 		);
-		return () => store.getState().releaseSubscription(key);
+		return release;
 	}, [dropOversizedPayload, enabled, key, pauseWhenHidden, payloadLimitBytes, stalenessThresholdMs, store, throttleMs]);
 
 	return {
@@ -92,7 +102,7 @@ export function useSub<TData>(
 		status: entry?.status ?? "idle",
 		error: entry?.error,
 		isStale: entry?.isStale ?? false,
-		unsubscribe: async () => store.getState().releaseSubscription(key),
+		unsubscribe: async () => releaseRef.current?.(),
 		failureSignal: entry?.failureSignal,
 	};
 }

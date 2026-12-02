@@ -16,14 +16,23 @@ const DOMAIN_SEPARATOR = keccak256(
 	]),
 );
 
+const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
 const AGENT_TYPEHASH = h("Agent(string source,bytes32 connectionId)");
 const SOURCE_MAINNET = h("a");
 const SOURCE_TESTNET = h("b");
 
 type SignTypedDataParams = Parameters<PrivateKeyAccount["signTypedData"]>[0];
 
+// Must match every field hashed into DOMAIN_SEPARATOR; anything else is signed by viem as requested.
 function isL1AgentDomain(params: SignTypedDataParams): boolean {
-	return params.primaryType === "Agent" && params.domain?.chainId === 1337 && params.domain?.name === "Exchange";
+	const domain = params.domain;
+	return (
+		params.primaryType === "Agent" &&
+		domain?.chainId === 1337 &&
+		domain.name === "Exchange" &&
+		domain.version === "1" &&
+		domain.verifyingContract?.toLowerCase() === ZERO_ADDRESS
+	);
 }
 
 /**
@@ -41,6 +50,7 @@ export function createL1AgentWallet(account: PrivateKeyAccount) {
 				source: string;
 				connectionId: `0x${string}`;
 			};
+			if (source !== "a" && source !== "b") return account.signTypedData(params);
 			const sourceHash = source === "a" ? SOURCE_MAINNET : SOURCE_TESTNET;
 			const structHash = keccak256(concat([AGENT_TYPEHASH, sourceHash, connectionId]));
 			const digest = keccak256(concat(["0x1901", DOMAIN_SEPARATOR, structHash]));
