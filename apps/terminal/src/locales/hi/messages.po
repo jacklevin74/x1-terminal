@@ -380,7 +380,7 @@ msgid "Connect your wallet to view funding payments."
 msgstr "फंडिंग भुगतान देखने के लिए अपना वॉलेट कनेक्ट करें।"
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:130
-#: src/components/trade/positions/orders-tab.tsx:184
+#: src/components/trade/positions/orders-tab.tsx:185
 msgid "Connect your wallet to view open orders."
 msgstr "खुले ऑर्डर देखने के लिए अपना वॉलेट कनेक्ट करें।"
 
@@ -746,7 +746,7 @@ msgstr ""
 msgid "Failed to load balances."
 msgstr "शेष लोड करने में विफल।"
 
-#: src/components/trade/chart/kline-chart.tsx:326
+#: src/components/trade/chart/kline-chart.tsx:328
 msgid "Failed to load chart."
 msgstr ""
 
@@ -756,7 +756,7 @@ msgid "Failed to load funding history."
 msgstr "फंडिंग इतिहास लोड करने में विफल।"
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:138
-#: src/components/trade/positions/orders-tab.tsx:189
+#: src/components/trade/positions/orders-tab.tsx:190
 msgid "Failed to load open orders."
 msgstr "खुले ऑर्डर लोड करने में विफल।"
 
@@ -980,7 +980,7 @@ msgid "Live fast top of book with refreshed depth at every size."
 msgstr ""
 
 #: src/components/trade/chart/chart-panel.tsx:65
-#: src/components/trade/chart/kline-chart.tsx:325
+#: src/components/trade/chart/kline-chart.tsx:327
 #: src/components/ui/spinner.tsx:9
 msgid "Loading"
 msgstr "लोड हो रहा है"
@@ -1005,7 +1005,7 @@ msgstr "फंडिंग इतिहास लोड हो रहा है.
 msgid "Loading markets..."
 msgstr "बाज़ार लोड हो रहे हैं..."
 
-#: src/components/trade/positions/orders-tab.tsx:185
+#: src/components/trade/positions/orders-tab.tsx:186
 msgid "Loading open orders..."
 msgstr "खुले ऑर्डर लोड हो रहे हैं..."
 
@@ -1275,7 +1275,7 @@ msgid "No markets found."
 msgstr "कोई बाज़ार नहीं मिला।"
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:147
-#: src/components/trade/positions/orders-tab.tsx:194
+#: src/components/trade/positions/orders-tab.tsx:195
 msgid "No open orders."
 msgstr "कोई खुला ऑर्डर नहीं।"
 
@@ -2214,7 +2214,7 @@ msgstr ""
 msgid "Unknown error"
 msgstr ""
 
-#: src/components/trade/chart/datafeed.ts:275
+#: src/components/trade/chart/datafeed.ts:258
 msgid "Unknown symbol: {symbolName}"
 msgstr "अज्ञात प्रतीक: {symbolName}"
 
@@ -2232,7 +2232,7 @@ msgid "Unsaved settings. Save before enabling. Changes to an active trader apply
 msgstr ""
 
 #. placeholder {0}: String(resolution)
-#: src/components/trade/chart/datafeed.ts:315
+#: src/components/trade/chart/datafeed.ts:298
 msgid "Unsupported resolution: {0}"
 msgstr "असमर्थित रेजोल्यूशन: {0}"
 
