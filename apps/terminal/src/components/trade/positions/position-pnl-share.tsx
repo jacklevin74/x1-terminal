@@ -60,10 +60,6 @@ export function PositionPnlShare({
 								className="w-full rounded-lg"
 							/>
 						)}
-						<p className="text-xs text-fg-muted">
-							Shows unrealized PNL and return on equity (ROE). Values update while this view is open. Downloading saves
-							the current snapshot.
-						</p>
 						{error && (
 							<p role="alert" className="text-xs text-error">
 								{error}

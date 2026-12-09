@@ -29,7 +29,10 @@ describe("position PNL image", () => {
 		expect(svg).toContain("SHORT 10X");
 	});
 	it("does not fabricate zero values when data is unavailable", () => {
-		const svg = buildPnlCardSvg({ ...data, roe: Number.NaN, pnl: Number.NaN, leverage: Number.NaN });
+		const svg = buildPnlCardSvg({ ...data, roe: Number.NaN, pnl: Number.NaN, leverage: Number.NaN }).replace(
+			/<style>.*?<\/style>/s,
+			"",
+		);
 		expect(svg).not.toContain("NaN");
 		expect(svg).not.toContain("+0.0%");
 		expect(svg).toContain("n/a");

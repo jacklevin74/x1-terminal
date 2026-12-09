@@ -29,7 +29,7 @@ export function TokenSelectorTriggerContent({ selectedMarket }: Props) {
 			{selectedMarket && (
 				<>
 					<AssetDisplay coin={selectedMarket.name} iconUrl={selectedMarket.iconUrl} hideName iconClassName="size-5" />
-					<span className="min-w-0 truncate text-base font-medium text-fg">
+					<span className="min-w-0 truncate font-display text-base font-medium text-fg">
 						{selectedMarket.pairName ?? selectedMarket.name}
 					</span>
 					{badges.map((badge) => (
