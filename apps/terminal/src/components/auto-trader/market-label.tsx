@@ -9,7 +9,7 @@ export function AutoTraderMarketLabel({ coin }: { coin: string }) {
 		<span className="inline-flex items-center gap-2">
 			<span
 				aria-hidden="true"
-				className="inline-flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-fill-weak text-[9px] font-semibold"
+				className="inline-flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full bg-fill-weak text-2xs font-semibold"
 			>
 				{failedSrc === src ? (
 					symbol.slice(0, 2)

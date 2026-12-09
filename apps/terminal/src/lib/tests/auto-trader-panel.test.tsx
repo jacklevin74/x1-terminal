@@ -123,8 +123,16 @@ vi.mock("@hypeterminal/ui", () => {
 		ModalHeader: tag,
 		ModalTitle: tag,
 		ModalContent: tag,
+		Button: ({ children, onClick }: { children: ReactNode; onClick?: () => void }) =>
+			createElement("button", { type: "button", onClick }, children),
 	};
 });
+vi.mock("@/components/trade/components/wallet-modal", () => ({ WalletModal: () => null }));
+vi.mock("@/components/ui/popover", () => ({
+	Popover: ({ children }: { children: ReactNode }) => children,
+	PopoverTrigger: ({ children }: { children: ReactNode }) => createElement("button", { type: "button" }, children),
+	PopoverContent: () => null,
+}));
 // These tests do not call the hosted service or sign any real on-chain action.
 beforeEach(() => {
 	useTradingAccountStore.getState().select(null);

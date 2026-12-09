@@ -27,7 +27,7 @@ function Guard({ label, value }: { label: string; value: boolean | undefined }) 
 	const Icon = passed ? CheckCircleIcon : unknown ? QuestionIcon : WarningCircleIcon;
 	return (
 		<span
-			className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs ${passed ? "border-success/30 bg-success/5" : unknown ? "border-stroke-weak bg-background" : "border-warning/30 bg-warning/5"}`}
+			className={`inline-flex items-center gap-2 rounded-8 px-3 py-2 text-xs ${passed ? "bg-success-soft" : unknown ? "bg-control" : "bg-warning-soft"}`}
 		>
 			<Icon
 				aria-hidden="true"
@@ -52,7 +52,7 @@ export function StatusCard({ status }: { status: AutoTraderStatus }) {
 	}, []);
 	const next = cycleTiming(status, now);
 	return (
-		<section className="space-y-4 rounded-xl border border-stroke-weak bg-surface p-4" aria-label="Auto Trader status">
+		<section className="space-y-4 rounded-8 bg-surface p-4" aria-label="Auto Trader status">
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<h3 className="text-sm font-semibold">
 					<Trans>Executor status</Trans>
@@ -79,7 +79,7 @@ export function StatusCard({ status }: { status: AutoTraderStatus }) {
 			</div>
 			<section
 				aria-label="Next Auto Trader cycle"
-				className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-stroke-weak bg-background px-3 py-2"
+				className="flex flex-wrap items-center justify-between gap-3 rounded-8 bg-control px-3 py-2"
 			>
 				<div>
 					<span className="block text-xs text-fg-muted">
@@ -98,7 +98,7 @@ export function StatusCard({ status }: { status: AutoTraderStatus }) {
 				</p>
 			</section>
 			{status.state === "flatten-requested" && (
-				<output className="block rounded-lg bg-background p-3 text-sm text-warning">
+				<output className="block rounded-8 bg-control p-3 text-sm text-warning">
 					Close request accepted. Waiting for the executor’s next cycle (normally every five minutes). Positions are not
 					confirmed closed yet. Check the next cycle’s orders and fills; do not resend the request while it is queued.
 				</output>
@@ -123,7 +123,7 @@ export function StatusCard({ status }: { status: AutoTraderStatus }) {
 				<Guard label="Minimum equity" value={typeof p?.equity === "number" ? p.equity >= 15 : undefined} />
 			</div>
 			{(p?.skip || p?.sendNote) && (
-				<output className="block rounded-lg bg-background p-3 text-sm text-warning">{p.skip ?? p.sendNote}</output>
+				<output className="block rounded-8 bg-control p-3 text-sm text-warning">{p.skip ?? p.sendNote}</output>
 			)}
 			{p?.killed && (
 				<p className="text-sm text-warning">
