@@ -91,6 +91,7 @@ function Browser({ pickedId, onPick }: { pickedId: string | null; onPick: (t: Di
 	return (
 		<TwoPane
 			pushed={pushed}
+			current={focus?.name ?? ""}
 			onBack={() => setPushed(false)}
 			listClassName="w-[340px] shrink-0"
 			detailClassName="flex-1"
