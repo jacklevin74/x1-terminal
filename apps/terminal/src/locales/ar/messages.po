@@ -23,7 +23,16 @@ msgstr ""
 msgid "{0} short position"
 msgstr ""
 
-#: src/components/trade/tradebox/bridge/amount-entry-screen.tsx:50
+#: src/components/trade/mobile/mobile-positions-tab.tsx:90
+#: src/components/trade/positions/positions-tab.tsx:144
+msgid "{coin} position closed"
+msgstr ""
+
+#: src/components/trade/positions/positions-tab.tsx:144
+msgid "{coin} position reversed"
+msgstr ""
+
+#: src/components/trade/tradebox/bridge/amount-entry-screen.tsx:51
 msgid "{p}%"
 msgstr ""
 
@@ -66,7 +75,7 @@ msgid "7 days"
 msgstr ""
 
 #: src/components/trade/components/global-settings-modal.tsx:88
-#: src/components/trade/tradebox/account-panel.tsx:48
+#: src/components/trade/tradebox/account-panel.tsx:50
 msgid "Account"
 msgstr "الحساب"
 
@@ -78,19 +87,19 @@ msgstr "أرصدة الحساب"
 msgid "Account changed. Review the send again."
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:217
+#: src/components/trade/tradebox/account-panel.tsx:218
 msgid "Account Leverage"
 msgstr ""
 
-#: src/components/auto-trader/auto-trader-panel.tsx:398
+#: src/components/auto-trader/auto-trader-panel.tsx:425
 msgid "Account readiness"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:54
+#: src/components/trade/tradebox/account-panel.tsx:55
 msgid "Account summary"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:229
+#: src/components/trade/tradebox/account-panel.tsx:230
 msgid "Account Summary"
 msgstr ""
 
@@ -119,12 +128,12 @@ msgstr ""
 msgid "Add TP/SL"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-account-view.tsx:102
+#: src/components/trade/mobile/mobile-account-view.tsx:100
 msgid "Address copied"
 msgstr ""
 
 #: src/components/trade/chart/token-selector-content.tsx:96
-#: src/config/nav.tsx:35
+#: src/config/nav.tsx:17
 msgid "All"
 msgstr ""
 
@@ -139,7 +148,8 @@ msgstr ""
 #: src/components/trade/positions/send-modal.tsx:275
 #: src/components/trade/positions/send-modal.tsx:290
 #: src/components/trade/positions/transfer-modal.tsx:242
-#: src/components/trade/tradebox/bridge/amount-entry-screen.tsx:57
+#: src/components/trade/tradebox/bridge/amount-entry-screen.tsx:58
+#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:49
 #: src/components/trade/tradebox/deposit/deposit-form.tsx:44
 msgid "Amount"
 msgstr ""
@@ -152,7 +162,7 @@ msgstr ""
 msgid "Applies to the entire position."
 msgstr ""
 
-#: src/components/auto-trader/auto-trader-panel.tsx:481
+#: src/components/auto-trader/auto-trader-panel.tsx:508
 msgid "Approve 0.05% fee"
 msgstr ""
 
@@ -160,11 +170,11 @@ msgstr ""
 msgid "Approve in wallet..."
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:624
+#: src/components/trade/mobile/mobile-trade-view.tsx:625
 msgid "Approve trading"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:143
+#: src/components/trade/orderbook/orderbook-panel.tsx:157
 msgid "Ask levels"
 msgstr ""
 
@@ -172,8 +182,28 @@ msgstr ""
 msgid "Asset"
 msgstr "الأصل"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:53
+#: src/components/trade/tradebox/bridge/amount-entry-screen.tsx:55
+msgid "Assets"
+msgstr ""
+
+#: src/components/trade/tradebox/order-toast.tsx:111
+msgid "at"
+msgstr ""
+
+#: src/components/auto-trader/auto-trader-panel.tsx:67
 msgid "Auto Trader"
+msgstr ""
+
+#: src/components/auto-trader/auto-trader-panel.tsx:83
+msgid "Auto Trader follows the Mood signal with a trading-only API wallet. You control leverage, markets, minimum order size and the daily loss stop."
+msgstr ""
+
+#: src/components/trade/mobile/mobile-trade-bar.tsx:36
+msgid "Auto trader is live"
+msgstr ""
+
+#: src/components/auto-trader/auto-trader-panel.tsx:96
+msgid "Auto Trader manages positions in the selected trading account, including markets you also trade manually there."
 msgstr ""
 
 #: src/components/auto-trader/settings-card.tsx:30
@@ -185,7 +215,7 @@ msgstr ""
 #: src/components/trade/positions/send-modal.tsx:263
 #: src/components/trade/positions/transfer-modal.tsx:230
 #: src/components/trade/tradebox/deposit/deposit-form.tsx:31
-#: src/components/trade/tradebox/trade-form-fields.tsx:157
+#: src/components/trade/tradebox/trade-form-fields.tsx:156
 msgid "Available"
 msgstr "متاح"
 
@@ -195,7 +225,6 @@ msgid "Avg Price"
 msgstr "متوسط السعر"
 
 #: src/components/trade/tradebox/bridge/bridge-error-screen.tsx:30
-#: src/components/trade/tradebox/bridge/shared-ui.tsx:199
 msgid "Back"
 msgstr ""
 
@@ -207,13 +236,17 @@ msgstr ""
 msgid "Balance available to trade"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:181
+#: src/components/trade/orderbook/orderbook-panel.tsx:195
 msgid "Bid levels"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-account-view.tsx:169
-#: src/components/trade/tradebox/account-panel.tsx:130
-#: src/components/trade/tradebox/account-panel.tsx:133
+#: src/components/trade/tradebox/order-toast.tsx:61
+msgid "Bought"
+msgstr ""
+
+#: src/components/trade/mobile/mobile-account-view.tsx:167
+#: src/components/trade/tradebox/account-panel.tsx:131
+#: src/components/trade/tradebox/account-panel.tsx:134
 msgid "Bridge"
 msgstr ""
 
@@ -227,16 +260,27 @@ msgstr ""
 msgid "Builder Fee"
 msgstr ""
 
-#: src/config/nav.tsx:56
+#: src/config/nav.tsx:38
 msgid "Builders"
 msgstr ""
 
+#: src/components/trade/mobile/mobile-trade-bar.tsx:41
 #: src/components/trade/mobile/mobile-twap-tab.tsx:90
+#: src/components/trade/tradebox/order-toast.tsx:60
+#: src/components/trade/tradebox/order-toast.tsx:62
 msgid "Buy"
 msgstr "شراء"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:820
-#: src/components/trade/mobile/mobile-orders-tab.tsx:314
+#: src/components/trade/mobile/mobile-trade-bar.tsx:41
+msgid "Buy / Long"
+msgstr ""
+
+#: src/components/trade/tradebox/order-toast.tsx:59
+msgid "Buying"
+msgstr ""
+
+#: src/components/auto-trader/auto-trader-panel.tsx:842
+#: src/components/trade/mobile/mobile-orders-tab.tsx:313
 #: src/components/trade/mobile/mobile-position-card.tsx:200
 #: src/components/trade/mobile/mobile-twap-tab.tsx:110
 #: src/components/trade/positions/position-limit-close-modal.tsx:191
@@ -249,7 +293,7 @@ msgstr "شراء"
 msgid "Cancel"
 msgstr "إلغاء"
 
-#: src/components/trade/mobile/mobile-orders-tab.tsx:166
+#: src/components/trade/mobile/mobile-orders-tab.tsx:165
 msgid "Cancel All"
 msgstr ""
 
@@ -257,7 +301,7 @@ msgstr ""
 msgid "Cancel TWAP order"
 msgstr "إلغاء أمر TWAP"
 
-#: src/components/trade/mobile/mobile-orders-tab.tsx:166
+#: src/components/trade/mobile/mobile-orders-tab.tsx:165
 msgid "Canceling..."
 msgstr "جارٍ الإلغاء..."
 
@@ -269,7 +313,11 @@ msgstr ""
 msgid "Change leverage"
 msgstr ""
 
-#: src/components/trade/chart/kline-toolbar.tsx:83
+#: src/components/trade/mobile/mobile-market-panel.tsx:25
+msgid "Chart"
+msgstr ""
+
+#: src/components/trade/chart/kline-toolbar.tsx:84
 msgid "Chart type"
 msgstr ""
 
@@ -279,6 +327,7 @@ msgstr ""
 
 #: src/components/trade/mobile/mobile-position-card.tsx:241
 #: src/components/trade/mobile/mobile-position-card.tsx:271
+#: src/components/trade/mobile/mobile-trade-view.tsx:354
 #: src/components/trade/positions/position-actions-dropdown.tsx:20
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:55
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:117
@@ -286,7 +335,7 @@ msgstr ""
 msgid "Close"
 msgstr "إغلاق"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:727
+#: src/components/auto-trader/auto-trader-panel.tsx:754
 msgid "Close & pause"
 msgstr ""
 
@@ -303,7 +352,7 @@ msgstr ""
 msgid "Close all positions?"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-orders-tab.tsx:259
+#: src/components/trade/mobile/mobile-orders-tab.tsx:258
 msgid "Close Position"
 msgstr ""
 
@@ -312,14 +361,15 @@ msgid "Closed PNL"
 msgstr "Closed PNL"
 
 #: src/components/trade/positions/position-actions-dropdown.tsx:20
-#: src/components/trade/positions/position-row-actions.tsx:29
+#: src/components/trade/positions/position-row-actions.tsx:41
 #: src/components/trade/positions/positions-tab.tsx:328
 msgid "Closing..."
 msgstr "جاري الإغلاق..."
 
-#: src/components/auto-trader/auto-trader-panel.tsx:833
+#: src/components/auto-trader/auto-trader-panel.tsx:855
 #: src/components/trade/positions/position-tpsl-modal.tsx:244
-#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:146
+#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:49
+#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:148
 #: src/components/trade/tradebox/leverage-control.tsx:207
 #: src/components/trade/tradebox/leverage-control.tsx:221
 #: src/components/trade/tradebox/margin-mode-modal.tsx:239
@@ -342,14 +392,19 @@ msgstr ""
 msgid "Confirm transaction in your wallet"
 msgstr ""
 
-#: src/components/auto-trader/auto-trader-panel.tsx:78
-msgid "Connect Rabby, X1 Wallet or Phantom above to configure Auto Trader."
+#: src/components/auto-trader/auto-trader-gate.tsx:30
+msgid "Connect a wallet to configure Auto Trader."
 msgstr ""
 
-#: src/components/trade/mobile/mobile-account-view.tsx:68
-#: src/components/trade/mobile/mobile-account-view.tsx:74
-#: src/components/trade/mobile/mobile-nav-drawer.tsx:174
-#: src/components/trade/mobile/mobile-positions-view.tsx:141
+#: src/components/auto-trader/auto-trader-panel.tsx:78
+#~ msgid "Connect Rabby, X1 Wallet or Phantom above to configure Auto Trader."
+#~ msgstr ""
+
+#: src/components/auto-trader/auto-trader-gate.tsx:33
+#: src/components/trade/mobile/mobile-account-view.tsx:67
+#: src/components/trade/mobile/mobile-account-view.tsx:73
+#: src/components/trade/mobile/mobile-nav-drawer.tsx:176
+#: src/components/trade/mobile/mobile-positions-view.tsx:143
 #: src/components/trade/positions/connect-placeholder.tsx:18
 #: src/lib/trade/use-button-content.ts:49
 msgid "Connect Wallet"
@@ -359,7 +414,7 @@ msgstr "ربط المحفظة"
 msgid "Connect wallet to view account"
 msgstr "اربط المحفظة لعرض الحساب"
 
-#: src/components/trade/mobile/mobile-positions-view.tsx:139
+#: src/components/trade/mobile/mobile-positions-view.tsx:141
 msgid "Connect wallet to view positions"
 msgstr ""
 
@@ -371,12 +426,12 @@ msgstr ""
 msgid "Connect your wallet before resetting mobile access."
 msgstr ""
 
-#: src/components/trade/tradebox/bridge/shared-ui.tsx:78
+#: src/components/trade/tradebox/bridge/shared-ui.tsx:101
 msgid "Connect your wallet to bridge funds"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:101
-#: src/components/trade/positions/balances-tab.tsx:238
+#: src/components/trade/positions/balances-tab.tsx:237
 msgid "Connect your wallet to view balances."
 msgstr "اربط محفظتك لعرض الأرصدة."
 
@@ -385,7 +440,7 @@ msgstr "اربط محفظتك لعرض الأرصدة."
 msgid "Connect your wallet to view funding payments."
 msgstr "اربط محفظتك لعرض مدفوعات التمويل."
 
-#: src/components/trade/mobile/mobile-orders-tab.tsx:130
+#: src/components/trade/mobile/mobile-orders-tab.tsx:129
 #: src/components/trade/positions/orders-tab.tsx:185
 msgid "Connect your wallet to view open orders."
 msgstr "اربط محفظتك لعرض الأوامر المفتوحة."
@@ -409,7 +464,7 @@ msgstr "اربط محفظتك لعرض سجل التداول."
 msgid "Connect your wallet to view TWAP orders."
 msgstr "اربط محفظتك لعرض أوامر TWAP."
 
-#: src/components/trade/mobile/mobile-account-view.tsx:70
+#: src/components/trade/mobile/mobile-account-view.tsx:69
 msgid "Connect your wallet to view your account, positions, and start trading."
 msgstr ""
 
@@ -418,14 +473,14 @@ msgid "Connect your wallet to withdraw funds"
 msgstr ""
 
 #: src/components/trade/footer/footer-bar.tsx:17
-msgid "Connected"
-msgstr "متصل"
+#~ msgid "Connected"
+#~ msgstr "متصل"
 
 #: src/components/trade/footer/footer-bar.tsx:19
 msgid "Connecting"
 msgstr ""
 
-#: src/components/trade/tradebox/bridge/amount-entry-screen.tsx:98
+#: src/components/trade/tradebox/bridge/amount-entry-screen.tsx:99
 msgid "Continue"
 msgstr ""
 
@@ -435,7 +490,7 @@ msgstr ""
 msgid "Copied"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-account-view.tsx:100
+#: src/components/trade/mobile/mobile-account-view.tsx:98
 msgid "Copy address"
 msgstr ""
 
@@ -491,7 +546,7 @@ msgstr ""
 msgid "Creating link..."
 msgstr ""
 
-#: src/components/auto-trader/auto-trader-panel.tsx:670
+#: src/components/auto-trader/auto-trader-panel.tsx:697
 msgid "Creating the dedicated API wallet does not start trading. Register, review your saved settings, then explicitly enable. Renewal replaces the previous Auto Trader key and registration pauses execution."
 msgstr ""
 
@@ -501,19 +556,19 @@ msgstr ""
 msgid "Cross"
 msgstr "متقاطع"
 
-#: src/components/trade/tradebox/account-panel.tsx:92
+#: src/components/trade/tradebox/account-panel.tsx:93
 msgid "Cross maintenance margin reported by Hyperliquid, summed across perpetual DEXs for the selected account."
 msgstr ""
 
-#: src/components/trade/mobile/mobile-account-view.tsx:106
+#: src/components/trade/mobile/mobile-account-view.tsx:104
 msgid "Cross Margin"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:230
+#: src/components/trade/tradebox/account-panel.tsx:231
 msgid "Cross Margin Ratio"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:214
+#: src/components/trade/tradebox/account-panel.tsx:215
 msgid "Cross-perpetual exposure divided by the value of balances used as perpetual collateral. Other spot holdings are excluded."
 msgstr ""
 
@@ -538,19 +593,19 @@ msgid "Daily loss stop reached. Opens and adds are blocked; the executor can onl
 msgstr ""
 
 #: src/components/trade/chart/chart-source-toggle.tsx:46
-#: src/components/trade/chart/tradingview-chart.tsx:177
+#: src/components/trade/chart/tradingview-chart.tsx:186
 msgid "Default"
 msgstr ""
 
-#: src/components/trade/header/top-nav.tsx:78
-#: src/components/trade/mobile/mobile-nav-drawer.tsx:163
-#: src/components/trade/tradebox/account-panel.tsx:120
-#: src/components/trade/tradebox/account-panel.tsx:123
+#: src/components/trade/header/top-nav.tsx:83
+#: src/components/trade/mobile/mobile-nav-drawer.tsx:165
+#: src/components/trade/tradebox/account-panel.tsx:121
+#: src/components/trade/tradebox/account-panel.tsx:124
 #: src/components/trade/tradebox/deposit-modal.tsx:99
 #: src/components/trade/tradebox/deposit-modal.tsx:121
 #: src/components/trade/tradebox/deposit-modal.tsx:142
 #: src/components/trade/tradebox/deposit/deposit-form.tsx:93
-#: src/components/trade/tradebox/trade-form-fields.tsx:172
+#: src/components/trade/tradebox/trade-form-fields.tsx:175
 #: src/lib/trade/use-button-content.ts:73
 msgid "Deposit"
 msgstr "إيداع"
@@ -567,7 +622,7 @@ msgstr ""
 msgid "Deposit successful"
 msgstr ""
 
-#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:63
+#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:65
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:99
 #: src/components/trade/tradebox/bridge/success-screen.tsx:83
 msgid "Destination"
@@ -585,16 +640,16 @@ msgstr ""
 msgid "Direction"
 msgstr "Direction"
 
-#: src/components/trade/mobile/mobile-account-view.tsx:115
+#: src/components/trade/mobile/mobile-account-view.tsx:113
 msgid "Disconnect wallet"
 msgstr ""
 
 #: src/components/trade/footer/footer-bar.tsx:21
-msgid "Disconnected"
-msgstr ""
+#~ msgid "Disconnected"
+#~ msgstr ""
 
 #: src/components/trade/mobile/offline-banner.tsx:87
-#: src/components/trade/tradebox/order-toast.tsx:120
+#: src/components/trade/tradebox/order-toast.tsx:137
 msgid "Dismiss"
 msgstr "تجاهل"
 
@@ -607,6 +662,7 @@ msgid "Display language"
 msgstr ""
 
 #: src/components/trade/tradebox/deposit-modal.tsx:112
+#: src/components/trade/tradebox/order-toast.tsx:53
 msgid "Done"
 msgstr ""
 
@@ -619,15 +675,15 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-orders-tab.tsx:277
+#: src/components/trade/mobile/mobile-orders-tab.tsx:276
 msgid "Edit amount"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-orders-tab.tsx:297
+#: src/components/trade/mobile/mobile-orders-tab.tsx:296
 msgid "Edit price"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:500
+#: src/components/trade/mobile/mobile-trade-view.tsx:502
 msgid "Edit slippage"
 msgstr ""
 
@@ -635,7 +691,7 @@ msgstr ""
 msgid "Edit TP/SL"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-orders-tab.tsx:286
+#: src/components/trade/mobile/mobile-orders-tab.tsx:285
 msgid "Edit value"
 msgstr ""
 
@@ -697,7 +753,7 @@ msgstr "الرسوم المقدرة"
 msgid "Est. P&L at Limit"
 msgstr ""
 
-#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:68
+#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:70
 #: src/components/trade/tradebox/deposit/deposit-form.tsx:70
 msgid "Estimated time"
 msgstr ""
@@ -727,13 +783,17 @@ msgstr ""
 msgid "Explorer"
 msgstr ""
 
-#: src/components/auto-trader/auto-trader-panel.tsx:485
+#: src/components/auto-trader/auto-trader-panel.tsx:512
 msgid "Fail-safe guards block trading on stale signals, expired agents, missing approvals or low equity. The daily loss stop blocks increases in exposure; it cannot guarantee a loss limit."
 msgstr ""
 
 #: src/components/trade/tradebox/order-toast.tsx:171
-msgid "failed"
-msgstr "فشل"
+#~ msgid "failed"
+#~ msgstr "فشل"
+
+#: src/components/trade/tradebox/order-toast.tsx:42
+msgid "Failed"
+msgstr ""
 
 #: src/components/trade/chart/use-kline-trading-lines.ts:73
 msgid "Failed to cancel order"
@@ -749,7 +809,7 @@ msgid "Failed to load balances"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:109
-#: src/components/trade/positions/balances-tab.tsx:240
+#: src/components/trade/positions/balances-tab.tsx:239
 msgid "Failed to load balances."
 msgstr "فشل في تحميل الأرصدة."
 
@@ -762,7 +822,7 @@ msgstr ""
 msgid "Failed to load funding history."
 msgstr "فشل في تحميل سجل التمويل."
 
-#: src/components/trade/mobile/mobile-orders-tab.tsx:138
+#: src/components/trade/mobile/mobile-orders-tab.tsx:137
 #: src/components/trade/positions/orders-tab.tsx:190
 msgid "Failed to load open orders."
 msgstr "فشل في تحميل الأوامر المفتوحة."
@@ -814,7 +874,7 @@ msgstr ""
 msgid "Fill status"
 msgstr ""
 
-#: src/components/trade/tradebox/order-toast.tsx:46
+#: src/components/trade/tradebox/order-toast.tsx:45
 msgid "Filled"
 msgstr "منفذ"
 
@@ -828,8 +888,8 @@ msgid "Flip transfer direction"
 msgstr ""
 
 #: src/components/auto-trader/auto-trader-panel.tsx:56
-msgid "Follow the Mood Ring signal with a trading-only API wallet. You control leverage, markets, minimum order size and the daily loss stop. Loss controls do not guarantee a maximum loss. No returns are promised."
-msgstr ""
+#~ msgid "Follow the Mood Ring signal with a trading-only API wallet. You control leverage, markets, minimum order size and the daily loss stop. Loss controls do not guarantee a maximum loss. No returns are promised."
+#~ msgstr ""
 
 #: src/components/trade/tradebox/twap-order-summary.tsx:37
 msgid "Frequency"
@@ -843,7 +903,7 @@ msgstr ""
 
 #: src/components/trade/chart/token-selector-columns.ts:83
 #: src/components/trade/chart/token-selector-content.tsx:25
-#: src/components/trade/mobile/mobile-chart-view.tsx:92
+#: src/components/trade/mobile/mobile-market-bar.tsx:90
 #: src/components/trade/mobile/mobile-position-card.tsx:187
 msgid "Funding"
 msgstr "التمويل"
@@ -857,7 +917,7 @@ msgid "Funding History"
 msgstr ""
 
 #. placeholder {0}: gas.token.symbol
-#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:111
+#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:113
 msgid "Gas ({0})"
 msgstr ""
 
@@ -865,8 +925,8 @@ msgstr ""
 msgid "Go to Trade"
 msgstr ""
 
-#: src/components/pages/not-found-page.tsx:20
-#: src/components/pages/not-found-page.tsx:23
+#: src/components/pages/not-found-page.tsx:31
+#: src/components/pages/not-found-page.tsx:34
 msgid "Go to trading terminal"
 msgstr "الذهاب إلى منصة التداول"
 
@@ -878,15 +938,19 @@ msgstr ""
 msgid "H"
 msgstr ""
 
+#: src/components/trade/mobile/mobile-market-bar.tsx:62
+msgid "Hide market stats"
+msgstr ""
+
 #: src/components/trade/mobile/mobile-balances-tab.tsx:206
 msgid "Hide small"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:212
+#: src/components/trade/tradebox/account-panel.tsx:213
 msgid "Highest collateral-token maintenance ratio across perpetual DEXs. Isolated margin is deducted from that token’s available balance. A higher ratio means less margin headroom."
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:231
+#: src/components/trade/tradebox/account-panel.tsx:232
 msgid "Highest cross maintenance margin divided by cross account equity across perpetual DEXs."
 msgstr ""
 
@@ -896,6 +960,10 @@ msgstr ""
 
 #: src/components/trade/tradebox/trade-form-twap.tsx:51
 msgid "Hour(s)"
+msgstr ""
+
+#: src/components/auto-trader/auto-trader-panel.tsx:76
+msgid "How it works"
 msgstr ""
 
 #. placeholder {0}: ctx.baseToken
@@ -950,8 +1018,8 @@ msgstr ""
 msgid "Leverage"
 msgstr ""
 
-#: src/components/trade/positions/position-row-actions.tsx:18
-#: src/components/trade/positions/position-row-actions.tsx:26
+#: src/components/trade/positions/position-row-actions.tsx:20
+#: src/components/trade/positions/position-row-actions.tsx:38
 #: src/components/trade/tradebox/trade-header.tsx:96
 msgid "Limit"
 msgstr "محدد"
@@ -967,7 +1035,7 @@ msgstr ""
 msgid "Limit close order placed"
 msgstr ""
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:207
+#: src/components/trade/tradebox/trade-form-fields.tsx:210
 msgid "Limit Price"
 msgstr "السعر المحدد"
 
@@ -988,7 +1056,7 @@ msgstr "سعر التصفية"
 msgid "Liquidated"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:115
+#: src/components/trade/orderbook/orderbook-panel.tsx:133
 msgid "Live fast top of book with refreshed depth at every size."
 msgstr ""
 
@@ -998,7 +1066,7 @@ msgstr ""
 msgid "Loading"
 msgstr "جارٍ التحميل"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:760
+#: src/components/auto-trader/auto-trader-panel.tsx:785
 msgid "Loading Auto Trader status…"
 msgstr ""
 
@@ -1006,7 +1074,7 @@ msgstr ""
 msgid "Loading balances across all chains..."
 msgstr ""
 
-#: src/components/trade/positions/balances-tab.tsx:239
+#: src/components/trade/positions/balances-tab.tsx:238
 msgid "Loading balances..."
 msgstr "جارٍ تحميل الأرصدة..."
 
@@ -1060,6 +1128,10 @@ msgstr ""
 #~ msgid "Long position"
 #~ msgstr ""
 
+#: src/components/auto-trader/auto-trader-panel.tsx:70
+msgid "Loss controls do not guarantee a maximum loss. No returns are promised."
+msgstr ""
+
 #: src/components/trade/tradebox/bridge/asset-selection-screen.tsx:45
 msgid "Low balance"
 msgstr ""
@@ -1072,11 +1144,11 @@ msgstr ""
 msgid "Mainnet"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-account-view.tsx:183
+#: src/components/trade/mobile/mobile-account-view.tsx:181
 msgid "Maintenance Margin"
 msgstr ""
 
-#: src/components/auto-trader/auto-trader-panel.tsx:743
+#: src/components/auto-trader/auto-trader-panel.tsx:770
 msgid "Manage / revoke API wallets"
 msgstr ""
 
@@ -1130,10 +1202,10 @@ msgstr ""
 
 #: src/components/trade/chart/token-selector-columns.ts:51
 #: src/components/trade/chart/token-selector-content.tsx:168
-#: src/components/trade/mobile/mobile-orders-tab.tsx:253
+#: src/components/trade/mobile/mobile-orders-tab.tsx:252
 #: src/components/trade/positions/history-tab.tsx:76
-#: src/components/trade/positions/position-row-actions.tsx:18
-#: src/components/trade/positions/position-row-actions.tsx:29
+#: src/components/trade/positions/position-row-actions.tsx:20
+#: src/components/trade/positions/position-row-actions.tsx:41
 #: src/components/trade/tradebox/trade-header.tsx:90
 msgid "Market"
 msgstr "السوق"
@@ -1152,14 +1224,14 @@ msgstr "أسواق"
 
 #: src/components/auto-trader/settings-card.tsx:159
 #: src/components/trade/chart/token-selector-content.tsx:219
-#: src/components/trade/mobile/mobile-nav-drawer.tsx:77
+#: src/components/trade/mobile/mobile-nav-drawer.tsx:79
 msgid "Markets"
 msgstr ""
 
 #: src/components/trade/positions/position-limit-close-modal.tsx:153
 #: src/components/trade/positions/send-modal.tsx:277
 #: src/components/trade/positions/transfer-modal.tsx:244
-#: src/components/trade/tradebox/bridge/amount-entry-screen.tsx:64
+#: src/components/trade/tradebox/bridge/amount-entry-screen.tsx:65
 #: src/components/trade/tradebox/deposit/deposit-form.tsx:46
 msgid "Max"
 msgstr "الأقصى"
@@ -1215,7 +1287,7 @@ msgstr "المزيد"
 msgid "More details"
 msgstr ""
 
-#: src/components/trade/chart/kline-toolbar.tsx:67
+#: src/components/trade/chart/kline-toolbar.tsx:68
 msgid "More intervals"
 msgstr ""
 
@@ -1262,7 +1334,7 @@ msgid "No balances found"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:117
-#: src/components/trade/positions/balances-tab.tsx:242
+#: src/components/trade/positions/balances-tab.tsx:241
 msgid "No balances found. Deposit funds to start trading."
 msgstr "لم يتم العثور على أرصدة. أودع أموالاً لبدء التداول."
 
@@ -1288,7 +1360,7 @@ msgstr "لا يوجد سوق"
 msgid "No markets found."
 msgstr "لم يتم العثور على أسواق."
 
-#: src/components/trade/mobile/mobile-orders-tab.tsx:147
+#: src/components/trade/mobile/mobile-orders-tab.tsx:146
 #: src/components/trade/positions/orders-tab.tsx:195
 msgid "No open orders."
 msgstr "لا توجد أوامر مفتوحة."
@@ -1297,7 +1369,7 @@ msgstr "لا توجد أوامر مفتوحة."
 msgid "No position to reduce on this side"
 msgstr ""
 
-#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:127
+#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:129
 msgid "No route available. Try a different amount or asset."
 msgstr ""
 
@@ -1319,8 +1391,13 @@ msgstr ""
 msgid "Number of Orders"
 msgstr ""
 
+#: src/components/trade/footer/footer-bar.tsx:21
 #: src/components/trade/footer/footer-bar.tsx:23
 msgid "Offline"
+msgstr ""
+
+#: src/components/trade/footer/footer-bar.tsx:17
+msgid "Online"
 msgstr ""
 
 #: src/components/trade/chart/token-selector-columns.ts:70
@@ -1335,7 +1412,7 @@ msgstr ""
 msgid "Open Interest"
 msgstr "العقود المفتوحة"
 
-#: src/components/trade/mobile/mobile-orders-tab.tsx:156
+#: src/components/trade/mobile/mobile-orders-tab.tsx:155
 msgid "Open Orders"
 msgstr "الأوامر المفتوحة"
 
@@ -1343,11 +1420,11 @@ msgstr "الأوامر المفتوحة"
 msgid "ORACLE"
 msgstr "أوراكل"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:99
+#: src/components/trade/orderbook/orderbook-panel.tsx:104
 msgid "Order Book"
 msgstr "دفتر الأوامر"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:119
+#: src/components/trade/orderbook/orderbook-panel.tsx:137
 msgid "Order book depth per side"
 msgstr ""
 
@@ -1366,8 +1443,8 @@ msgid "Order filled"
 msgstr ""
 
 #: src/components/trade/tradebox/order-toast.tsx:161
-msgid "Order Queue"
-msgstr "قائمة الأوامر"
+#~ msgid "Order Queue"
+#~ msgstr "قائمة الأوامر"
 
 #: src/components/trade/tradebox/bridge/success-screen.tsx:119
 msgid "Order submitted"
@@ -1399,7 +1476,7 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: src/components/pages/not-found-page.tsx:12
+#: src/components/pages/not-found-page.tsx:18
 msgid "Page not found"
 msgstr "الصفحة غير موجودة"
 
@@ -1412,13 +1489,13 @@ msgid "Pairing code"
 msgstr ""
 
 #: src/components/trade/tradebox/order-toast.tsx:166
-msgid "pending"
-msgstr "قيد الانتظار"
+#~ msgid "pending"
+#~ msgstr "قيد الانتظار"
 
 #: src/components/trade/chart/token-selector-content.tsx:97
 #: src/components/trade/positions/transfer-modal.tsx:85
 #: src/components/trade/positions/transfer-modal.tsx:86
-#: src/config/nav.tsx:42
+#: src/config/nav.tsx:24
 msgid "Perp"
 msgstr ""
 
@@ -1431,7 +1508,7 @@ msgstr ""
 msgid "Perps Account"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:91
+#: src/components/trade/tradebox/account-panel.tsx:92
 msgid "Perps Maintenance Margin"
 msgstr ""
 
@@ -1464,7 +1541,11 @@ msgstr ""
 msgid "Place Limit Close"
 msgstr ""
 
-#: src/components/trade/tradebox/order-toast.tsx:48
+#: src/components/trade/mobile/mobile-order-sheet.tsx:19
+msgid "Place order"
+msgstr ""
+
+#: src/components/trade/tradebox/order-toast.tsx:47
 msgid "Placed"
 msgstr ""
 
@@ -1472,32 +1553,32 @@ msgstr ""
 msgid "Plans run about every five minutes. Active does not guarantee live trading: execution also requires the operator's live gate. Paused and dry-run plans send no orders."
 msgstr ""
 
-#: src/components/trade/mobile/mobile-nav-drawer.tsx:105
+#: src/components/trade/mobile/mobile-nav-drawer.tsx:107
 msgid "Platform"
 msgstr ""
 
-#: src/config/nav.tsx:69
+#: src/config/nav.tsx:51
 msgid "Portfolio"
 msgstr "المحفظة"
 
-#: src/components/trade/tradebox/account-panel.tsx:222
+#: src/components/trade/tradebox/account-panel.tsx:223
 msgid "Portfolio Margin Ratio"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:223
+#: src/components/trade/tradebox/account-panel.tsx:224
 msgid "Portfolio margin risk requires portfolio-specific collateral and borrowing data. It is unavailable in this summary."
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:221
+#: src/components/trade/tradebox/account-panel.tsx:222
 msgid "Portfolio Margin Summary"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:72
+#: src/components/trade/tradebox/account-panel.tsx:73
 msgid "Portfolio Value"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:97
-#: src/components/trade/tradebox/trade-form-fields.tsx:182
+#: src/components/trade/tradebox/trade-form-fields.tsx:185
 msgid "Position"
 msgstr "المركز"
 
@@ -1507,22 +1588,22 @@ msgstr ""
 
 #: src/components/trade/mobile/mobile-positions-tab.tsx:90
 #: src/components/trade/positions/positions-tab.tsx:144
-msgid "Position closed — {coin}"
-msgstr ""
+#~ msgid "Position closed — {coin}"
+#~ msgstr ""
 
 #: src/components/trade/positions/positions-tab.tsx:144
-msgid "Position reversed — {coin}"
-msgstr ""
+#~ msgid "Position reversed — {coin}"
+#~ msgstr ""
 
-#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:143
+#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:145
 msgid "Preparing your quote..."
 msgstr ""
 
 #: src/components/trade/chart/token-selector-columns.ts:57
 #: src/components/trade/chart/token-selector-content.tsx:17
 #: src/components/trade/mobile/mobile-history-tab.tsx:110
-#: src/components/trade/mobile/mobile-orders-tab.tsx:252
-#: src/components/trade/orderbook/orderbook-panel.tsx:131
+#: src/components/trade/mobile/mobile-orders-tab.tsx:251
+#: src/components/trade/orderbook/orderbook-panel.tsx:149
 #: src/components/trade/orderbook/trades-panel.tsx:104
 #: src/components/trade/positions/history-tab.tsx:78
 #: src/components/trade/positions/position-limit-close-modal.tsx:140
@@ -1546,7 +1627,7 @@ msgstr ""
 msgid "Price below {tpPriceInput}"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:107
+#: src/components/trade/orderbook/orderbook-panel.tsx:115
 msgid "Price grouping"
 msgstr ""
 
@@ -1575,21 +1656,21 @@ msgid "Rate"
 msgstr "المعدل"
 
 #: src/components/trade/positions/twap-tab.tsx:72
-#: src/components/trade/tradebox/trade-form-fields.tsx:293
-#: src/components/trade/tradebox/trade-form-fields.tsx:297
+#: src/components/trade/tradebox/trade-form-fields.tsx:288
+#: src/components/trade/tradebox/trade-form-fields.tsx:292
 msgid "Reduce Only"
 msgstr "تقليل فقط"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:380
-#: src/components/trade/tradebox/trade-form-fields.tsx:157
+#: src/components/trade/mobile/mobile-trade-view.tsx:382
+#: src/components/trade/tradebox/trade-form-fields.tsx:156
 msgid "Reducible"
 msgstr ""
 
-#: src/components/auto-trader/auto-trader-panel.tsx:461
+#: src/components/auto-trader/auto-trader-panel.tsx:488
 msgid "Refresh checks"
 msgstr ""
 
-#: src/components/auto-trader/auto-trader-panel.tsx:606
+#: src/components/auto-trader/auto-trader-panel.tsx:633
 msgid "Register Auto Trader"
 msgstr ""
 
@@ -1603,14 +1684,14 @@ msgid "Remove {0} from favorites"
 msgstr ""
 
 #: src/components/trade/header/favorites-strip.tsx:81
-msgid "Remove {displayName} from favorites"
-msgstr ""
+#~ msgid "Remove {displayName} from favorites"
+#~ msgstr ""
 
-#: src/components/auto-trader/auto-trader-panel.tsx:738
+#: src/components/auto-trader/auto-trader-panel.tsx:765
 msgid "Remove Auto Trader"
 msgstr ""
 
-#: src/components/auto-trader/auto-trader-panel.tsx:617
+#: src/components/auto-trader/auto-trader-panel.tsx:644
 msgid "Renew API wallet"
 msgstr ""
 
@@ -1626,7 +1707,7 @@ msgstr ""
 msgid "Reset phone access"
 msgstr ""
 
-#: src/components/auto-trader/auto-trader-panel.tsx:644
+#: src/components/auto-trader/auto-trader-panel.tsx:671
 msgid "Reset to saved"
 msgstr ""
 
@@ -1645,8 +1726,8 @@ msgid "Retry"
 msgstr ""
 
 #: src/components/trade/positions/position-actions-dropdown.tsx:41
-#: src/components/trade/positions/position-row-actions.tsx:18
-#: src/components/trade/positions/position-row-actions.tsx:32
+#: src/components/trade/positions/position-row-actions.tsx:20
+#: src/components/trade/positions/position-row-actions.tsx:44
 msgid "Reverse"
 msgstr ""
 
@@ -1662,12 +1743,12 @@ msgstr ""
 msgid "Risk/Reward"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-orders-tab.tsx:244
+#: src/components/trade/mobile/mobile-orders-tab.tsx:243
 #: src/components/trade/mobile/mobile-twap-tab.tsx:96
 msgid "RO"
 msgstr ""
 
-#: src/components/trade/tradebox/order-toast.tsx:52
+#: src/components/trade/tradebox/order-toast.tsx:51
 msgid "Running"
 msgstr ""
 
@@ -1680,10 +1761,11 @@ msgstr ""
 msgid "Runtime"
 msgstr ""
 
-#: src/components/auto-trader/auto-trader-panel.tsx:630
+#: src/components/auto-trader/auto-trader-panel.tsx:657
 msgid "Save settings"
 msgstr ""
 
+#: src/components/trade/tradebox/order-toast.tsx:32
 #: src/components/trade/tradebox/trade-header.tsx:67
 #: src/lib/trade/order-types.ts:17
 msgid "Scale"
@@ -1711,8 +1793,8 @@ msgid "Search markets..."
 msgstr "البحث في الأسواق..."
 
 #: src/components/trade/header/favorites-strip.tsx:70
-msgid "Select {displayName} market"
-msgstr ""
+#~ msgid "Select {displayName} market"
+#~ msgstr ""
 
 #: src/components/trade/chart/token-selector-content.tsx:116
 msgid "Select market"
@@ -1723,9 +1805,20 @@ msgstr ""
 msgid "Select token"
 msgstr "اختر الرمز"
 
+#: src/components/trade/mobile/mobile-trade-bar.tsx:44
 #: src/components/trade/mobile/mobile-twap-tab.tsx:90
+#: src/components/trade/tradebox/order-toast.tsx:60
+#: src/components/trade/tradebox/order-toast.tsx:62
 msgid "Sell"
 msgstr "بيع"
+
+#: src/components/trade/mobile/mobile-trade-bar.tsx:44
+msgid "Sell / Short"
+msgstr ""
+
+#: src/components/trade/tradebox/order-toast.tsx:59
+msgid "Selling"
+msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:187
 msgid "Send"
@@ -1743,6 +1836,10 @@ msgstr ""
 msgid "Send tokens to another account on the Hyperliquid L1."
 msgstr ""
 
+#: src/components/trade/tradebox/order-toast.tsx:41
+msgid "Sending"
+msgstr ""
+
 #: src/components/trade/positions/send-modal.tsx:322
 msgid "Sending..."
 msgstr ""
@@ -1751,7 +1848,7 @@ msgstr ""
 msgid "sent to Hyperliquid"
 msgstr ""
 
-#: src/components/trade/tradebox/order-toast.tsx:50
+#: src/components/trade/tradebox/order-toast.tsx:49
 msgid "Set"
 msgstr ""
 
@@ -1760,8 +1857,8 @@ msgid "Set to {p}%"
 msgstr ""
 
 #: src/components/trade/components/global-settings-modal.tsx:83
-#: src/components/trade/header/top-nav.tsx:97
-#: src/components/trade/mobile/mobile-nav-drawer.tsx:145
+#: src/components/trade/header/top-nav.tsx:102
+#: src/components/trade/mobile/mobile-nav-drawer.tsx:147
 msgid "Settings"
 msgstr "الإعدادات"
 
@@ -1776,6 +1873,10 @@ msgstr ""
 #: src/components/trade/positions/position-tpsl-modal.tsx:130
 #~ msgid "Short position"
 #~ msgstr ""
+
+#: src/components/trade/mobile/mobile-market-bar.tsx:62
+msgid "Show market stats"
+msgstr ""
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:146
 msgid "Show more trades"
@@ -1794,20 +1895,23 @@ msgid "Signer not ready"
 msgstr "المُوقِّع غير جاهز"
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:111
-#: src/components/trade/mobile/mobile-orders-tab.tsx:256
+#: src/components/trade/mobile/mobile-orders-tab.tsx:255
 #: src/components/trade/mobile/mobile-position-card.tsx:166
 #: src/components/trade/mobile/mobile-twap-tab.tsx:116
-#: src/components/trade/orderbook/orderbook-panel.tsx:133
+#: src/components/trade/orderbook/orderbook-panel.tsx:150
 #: src/components/trade/orderbook/trades-panel.tsx:110
 #: src/components/trade/positions/history-tab.tsx:79
 #: src/components/trade/positions/position-limit-close-modal.tsx:123
 #: src/components/trade/positions/position-limit-close-modal.tsx:151
 #: src/components/trade/positions/position-tpsl-modal.tsx:166
 #: src/components/trade/positions/twap-tab.tsx:68
-#: src/components/trade/tradebox/order-toast.tsx:88
-#: src/components/trade/tradebox/trade-form-fields.tsx:222
+#: src/components/trade/tradebox/trade-form-fields.tsx:225
 msgid "Size"
 msgstr "الحجم"
+
+#: src/components/trade/orderbook/orderbook-panel.tsx:125
+msgid "Size and total unit"
+msgstr ""
 
 #: src/components/trade/positions/position-limit-close-modal.tsx:159
 msgid "Size exceeds position"
@@ -1817,10 +1921,10 @@ msgstr ""
 msgid "Size per Suborder"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:422
-#: src/components/trade/mobile/mobile-trade-view.tsx:434
-#: src/components/trade/tradebox/trade-form-fields.tsx:263
-#: src/components/trade/tradebox/trade-form-fields.tsx:275
+#: src/components/trade/mobile/mobile-trade-view.tsx:424
+#: src/components/trade/mobile/mobile-trade-view.tsx:436
+#: src/components/trade/tradebox/trade-form-fields.tsx:258
+#: src/components/trade/tradebox/trade-form-fields.tsx:270
 msgid "Size percentage"
 msgstr ""
 
@@ -1855,6 +1959,10 @@ msgstr "الانزلاق"
 msgid "Slippage tolerance"
 msgstr ""
 
+#: src/components/trade/tradebox/order-toast.tsx:61
+msgid "Sold"
+msgstr ""
+
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:103
 #~ msgid "Soon"
 #~ msgstr ""
@@ -1868,7 +1976,7 @@ msgstr ""
 msgid "Sorted by {0}"
 msgstr "مرتب حسب {0}"
 
-#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:55
+#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:57
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:91
 #: src/components/trade/tradebox/bridge/success-screen.tsx:68
 msgid "Source"
@@ -1879,7 +1987,7 @@ msgstr ""
 #: src/components/trade/mobile/mobile-balances-tab.tsx:222
 #: src/components/trade/positions/transfer-modal.tsx:85
 #: src/components/trade/positions/transfer-modal.tsx:86
-#: src/config/nav.tsx:49
+#: src/config/nav.tsx:31
 msgid "Spot"
 msgstr "فوري"
 
@@ -1888,7 +1996,7 @@ msgstr "فوري"
 msgid "Spot Account"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:173
+#: src/components/trade/orderbook/orderbook-panel.tsx:187
 msgid "Spread"
 msgstr "الفارق"
 
@@ -1956,7 +2064,7 @@ msgstr ""
 
 #: src/components/trade/components/spot-swap-modal.tsx:338
 #: src/components/trade/mobile/mobile-balances-tab.tsx:175
-#: src/components/trade/tradebox/trade-form-fields.tsx:167
+#: src/components/trade/tradebox/trade-form-fields.tsx:164
 msgid "Swap"
 msgstr ""
 
@@ -1968,7 +2076,7 @@ msgstr ""
 msgid "Swap failed"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:397
+#: src/components/trade/mobile/mobile-trade-view.tsx:399
 msgid "Switch size unit"
 msgstr ""
 
@@ -2002,7 +2110,8 @@ msgstr ""
 msgid "Switch to Arbitrum"
 msgstr "التبديل إلى Arbitrum"
 
-#: src/components/trade/testnet-banner.tsx:24
+#: src/components/auto-trader/auto-trader-gate.tsx:22
+#: src/components/trade/testnet-banner.tsx:29
 msgid "Switch to Mainnet"
 msgstr ""
 
@@ -2016,7 +2125,7 @@ msgstr "جاري التبديل..."
 msgid "Take Profit"
 msgstr ""
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:302
+#: src/components/trade/tradebox/trade-form-fields.tsx:297
 msgid "Take Profit / Stop Loss"
 msgstr "جني الأرباح / وقف الخسارة"
 
@@ -2048,15 +2157,23 @@ msgstr ""
 msgid "Testnet"
 msgstr ""
 
-#: src/components/auto-trader/auto-trader-panel.tsx:72
-msgid "The hosted Auto Trader service supports Mainnet only. Switch the terminal to Mainnet to configure it."
+#: src/components/auto-trader/auto-trader-gate.tsx:19
+msgid "The hosted Auto Trader service supports Mainnet only."
 msgstr ""
 
-#: src/components/pages/not-found-page.tsx:15
-msgid "The page you are looking for does not exist."
-msgstr "الصفحة التي تبحث عنها غير موجودة."
+#: src/components/auto-trader/auto-trader-panel.tsx:72
+#~ msgid "The hosted Auto Trader service supports Mainnet only. Switch the terminal to Mainnet to configure it."
+#~ msgstr ""
 
-#: src/components/auto-trader/auto-trader-panel.tsx:650
+#: src/components/pages/not-found-page.tsx:15
+#~ msgid "The page you are looking for does not exist."
+#~ msgstr "الصفحة التي تبحث عنها غير موجودة."
+
+#: src/components/pages/not-found-page.tsx:27
+msgid "This page does not exist or it moved."
+msgstr ""
+
+#: src/components/auto-trader/auto-trader-panel.tsx:677
 msgid "This setup key exists only in this page's memory. Register it before leaving. It is encrypted for the service; it is not saved to browser storage."
 msgstr ""
 
@@ -2091,7 +2208,7 @@ msgstr ""
 msgid "To Spot"
 msgstr ""
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:229
+#: src/components/trade/tradebox/trade-form-fields.tsx:232
 msgid "Toggle size mode"
 msgstr "تبديل وضع الحجم"
 
@@ -2100,11 +2217,11 @@ msgid "TOKEN"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:149
-#: src/components/trade/orderbook/orderbook-panel.tsx:136
+#: src/components/trade/orderbook/orderbook-panel.tsx:151
 msgid "Total"
 msgstr "الإجمالي"
 
-#: src/components/trade/tradebox/account-panel.tsx:218
+#: src/components/trade/tradebox/account-panel.tsx:219
 msgid "Total absolute perpetual position value across DEXs divided by portfolio value. This is account exposure, not an individual order’s leverage setting."
 msgstr ""
 
@@ -2112,7 +2229,7 @@ msgstr ""
 msgid "Total time"
 msgstr ""
 
-#: src/config/nav.tsx:65
+#: src/config/nav.tsx:47
 msgid "Tournament"
 msgstr ""
 
@@ -2146,7 +2263,7 @@ msgid "TP Price"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-position-card.tsx:237
-#: src/components/trade/tradebox/trade-form-fields.tsx:306
+#: src/components/trade/tradebox/trade-form-fields.tsx:301
 msgid "TP/SL"
 msgstr "TP/SL"
 
@@ -2154,7 +2271,7 @@ msgstr "TP/SL"
 msgid "Track on LI.FI Explorer"
 msgstr ""
 
-#: src/components/trade/header/top-nav.tsx:48
+#: src/components/trade/header/top-nav.tsx:53
 msgid "Trade"
 msgstr ""
 
@@ -2166,7 +2283,7 @@ msgstr "سجل التداول"
 msgid "Trade Value"
 msgstr "Trade Value"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:100
+#: src/components/trade/orderbook/orderbook-panel.tsx:107
 msgid "Trades"
 msgstr "الصفقات"
 
@@ -2183,11 +2300,11 @@ msgid "Trading key still approved until {agentExpiresLabel}. Create a new link t
 msgstr ""
 
 #: src/components/trade/chart/chart-source-toggle.tsx:59
-#: src/components/trade/chart/tradingview-chart.tsx:167
+#: src/components/trade/chart/tradingview-chart.tsx:176
 msgid "TradingView"
 msgstr ""
 
-#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:102
+#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:104
 msgid "Transaction breakdown"
 msgstr ""
 
@@ -2212,12 +2329,13 @@ msgstr ""
 msgid "Transferring..."
 msgstr ""
 
-#: src/components/trade/mobile/mobile-orders-tab.tsx:263
+#: src/components/trade/mobile/mobile-orders-tab.tsx:262
 #: src/components/trade/tradebox/advanced-order-dropdown.tsx:86
+#: src/components/trade/tradebox/order-toast.tsx:30
 msgid "Trigger"
 msgstr ""
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:193
+#: src/components/trade/tradebox/trade-form-fields.tsx:196
 msgid "Trigger Price"
 msgstr ""
 
@@ -2247,15 +2365,15 @@ msgstr ""
 msgid "TWAP Orders"
 msgstr "أوامر TWAP"
 
-#: src/components/trade/tradebox/account-panel.tsx:213
+#: src/components/trade/tradebox/account-panel.tsx:214
 msgid "Unified Account Leverage"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:211
+#: src/components/trade/tradebox/account-panel.tsx:212
 msgid "Unified Account Ratio"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:210
+#: src/components/trade/tradebox/account-panel.tsx:211
 msgid "Unified Account Summary"
 msgstr ""
 
@@ -2276,11 +2394,11 @@ msgstr "رمز غير معروف: {symbolName}"
 msgid "Unrealized P&L"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:82
+#: src/components/trade/tradebox/account-panel.tsx:83
 msgid "Unrealized PNL"
 msgstr "الربح والخسارة غير المحققة"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:664
+#: src/components/auto-trader/auto-trader-panel.tsx:691
 msgid "Unsaved settings. Save before enabling. Changes to an active trader apply on its next cycle."
 msgstr ""
 
@@ -2345,18 +2463,18 @@ msgid "Waiting for trades..."
 msgstr "في انتظار الصفقات..."
 
 #. placeholder {0}: shortenAddress(address)
-#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:59
+#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:61
 msgid "Wallet ({0})"
 msgstr ""
 
 #: src/components/trade/components/mobile-agent-sync-modal.tsx:257
-#: src/components/trade/tradebox/bridge/shared-ui.tsx:75
+#: src/components/trade/tradebox/bridge/shared-ui.tsx:98
 #: src/components/trade/tradebox/deposit/shared-ui.tsx:116
 msgid "Wallet not connected"
 msgstr "المحفظة غير متصلة"
 
-#: src/components/trade/tradebox/account-panel.tsx:110
-#: src/components/trade/tradebox/account-panel.tsx:113
+#: src/components/trade/tradebox/account-panel.tsx:111
+#: src/components/trade/tradebox/account-panel.tsx:114
 msgid "Withdraw"
 msgstr "سحب"
 
@@ -2364,19 +2482,19 @@ msgstr "سحب"
 msgid "Yes"
 msgstr ""
 
-#: src/components/trade/testnet-banner.tsx:22
+#: src/components/trade/testnet-banner.tsx:27
 msgid "You are on Testnet"
 msgstr ""
 
-#: src/components/trade/tradebox/bridge/amount-entry-screen.tsx:83
-#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:86
+#: src/components/trade/tradebox/bridge/amount-entry-screen.tsx:84
+#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:88
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:104
 #: src/components/trade/tradebox/bridge/success-screen.tsx:88
 msgid "You receive"
 msgstr ""
 
-#: src/components/trade/tradebox/bridge/amount-entry-screen.tsx:73
-#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:77
+#: src/components/trade/tradebox/bridge/amount-entry-screen.tsx:74
+#: src/components/trade/tradebox/bridge/confirmation-screen.tsx:79
 msgid "You send"
 msgstr ""
 
@@ -2392,13 +2510,17 @@ msgstr ""
 msgid "Your bridge is still processing. Funds are safe."
 msgstr ""
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:181
+#: src/components/trade/tradebox/trade-form-fields.tsx:184
 msgid "Your current open position on this market"
 msgstr ""
 
-#: src/components/auto-trader/auto-trader-panel.tsx:63
-msgid "Your funds stay in your Hyperliquid account. A separate agent can trade but cannot withdraw. Its key is sealed in your browser and stored encrypted by the existing execution service. Your owner key stays in your wallet. Auto Trader manages positions in the selected trading account, including markets you also trade manually there."
+#: src/components/auto-trader/auto-trader-panel.tsx:89
+msgid "Your funds stay in your Hyperliquid account. A separate agent can trade but cannot withdraw. Its key is sealed in your browser and stored encrypted by the existing execution service. Your owner key stays in your wallet."
 msgstr ""
+
+#: src/components/auto-trader/auto-trader-panel.tsx:63
+#~ msgid "Your funds stay in your Hyperliquid account. A separate agent can trade but cannot withdraw. Its key is sealed in your browser and stored encrypted by the existing execution service. Your owner key stays in your wallet. Auto Trader manages positions in the selected trading account, including markets you also trade manually there."
+#~ msgstr ""
 
 #: src/components/trade/tradebox/bridge/success-screen.tsx:47
 msgid "Your funds were successfully deposited."
