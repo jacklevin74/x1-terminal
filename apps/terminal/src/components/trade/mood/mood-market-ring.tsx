@@ -1,6 +1,7 @@
 import { Button, Drawer, DrawerClose, DrawerContent, DrawerTrigger } from "@hypeterminal/ui";
 import { CaretDownIcon, CaretLeftIcon, CaretRightIcon, RobotIcon, XIcon } from "@phosphor-icons/react";
 import { useLayoutEffect, useRef, useState } from "react";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { cn } from "@/lib/cn";
 import { useMarketsInfo } from "@/lib/hyperliquid";
 import type { PoolTrader } from "@/lib/mood/pool";
@@ -19,7 +20,7 @@ import {
 } from "@/lib/mood/signal";
 import { useExchangeScope } from "@/providers/exchange-scope";
 import { useMarketActions } from "@/stores/use-market-store";
-import { MoodBackPill, MoodMarketStepper } from "./mood-back-nav";
+import { MoodMarketStepper } from "./mood-back-nav";
 import { MoodHeroGauge } from "./mood-hero-gauge";
 import { ScoreArc } from "./mood-parts";
 import { MoodTraderPage, MoodTradersCard, MoodTradersPage } from "./mood-traders";
@@ -105,7 +106,7 @@ export function MoodMarketRing({ signal, coin, marketName, score, pool, selected
 						<div className="min-w-0 flex-1">
 							{focused ? (
 								<div key="back" className="mood-fade-in">
-									<MoodBackPill onBack={backToAll} />
+									<Breadcrumb parent="All markets" current={shownName} onBack={backToAll} />
 								</div>
 							) : (
 								<div key="title" className="mood-fade-in">

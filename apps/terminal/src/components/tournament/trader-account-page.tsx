@@ -1,5 +1,3 @@
-import { ArrowLeftIcon } from "@phosphor-icons/react";
-import { Link } from "@tanstack/react-router";
 import { Suspense } from "react";
 import { APP_HEADER_OFFSET_CLASS, APP_HEADER_PLUS_BANNER_OFFSET_CLASS } from "@/config/layout";
 import { TOURNAMENT_PATH } from "@/config/nav";
@@ -12,6 +10,7 @@ import { PortfolioBoard, PortfolioBoardMobile } from "../portfolio/portfolio-boa
 import { TopNav } from "../trade/header/top-nav";
 import { MobileHeader } from "../trade/mobile/mobile-header";
 import { TestnetBanner } from "../trade/testnet-banner";
+import { Breadcrumb } from "../ui/breadcrumb";
 import { findTrader, traderName } from "./data";
 import { Identicon } from "./parts";
 
@@ -27,17 +26,11 @@ function TraderHeader({ address, mobile }: HeaderProps) {
 	const short = `${address.slice(0, 6)}…${address.slice(-4)}`;
 	return (
 		<div className={cn("flex flex-col gap-4", mobile && "px-4 pt-6")}>
-			<Link
-				to={TOURNAMENT_PATH}
-				className="inline-flex w-fit items-center gap-1.5 text-sm text-fg-muted transition-colors hover:text-fg"
-			>
-				<ArrowLeftIcon className="size-3.5" />
-				Tournament
-			</Link>
+			<Breadcrumb parent="Tournament" current={found ? traderName(found.trader) : short} to={TOURNAMENT_PATH} />
 			<div className="flex items-center gap-3">
 				<Identicon id={address} className="size-9 rounded-full" />
 				<div className="flex min-w-0 flex-col">
-					<h1 className="truncate text-lg font-semibold">{found ? traderName(found.trader) : short}</h1>
+					<h1 className="truncate font-sans text-lg font-semibold">{found ? traderName(found.trader) : short}</h1>
 					<span className="truncate text-xs text-fg-muted tabular-nums">
 						{found ? `Rank ${found.trader.rank}, ${found.tier.label.toLowerCase()}` : "Not in the standings"}
 					</span>
