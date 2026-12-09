@@ -120,7 +120,7 @@ function ConnectPrompt({ mobile }: { mobile?: boolean }) {
 		<section
 			className={cn(
 				"flex flex-col items-center gap-4 rounded-8 bg-surface p-10 text-center",
-				mobile ? "mx-2 mt-4" : "mt-5",
+				mobile ? "mx-4 mt-4" : "mt-5",
 			)}
 		>
 			<p className="text-sm text-fg-secondary">Connect a wallet to see your portfolio.</p>
@@ -178,7 +178,7 @@ export function PortfolioBoardMobile({ data, connected, header, readOnly }: Prop
 			</div>
 			{connected && (
 				<>
-					<div key={c.range} className={cn("mt-2 flex flex-col rounded-8 bg-surface py-1 mx-2", enter)}>
+					<div key={c.range} className={cn("mt-2 flex flex-col rounded-8 bg-surface py-1 mx-4", enter)}>
 						{list.map((st) => (
 							<StatRow key={st.label} stat={st} />
 						))}

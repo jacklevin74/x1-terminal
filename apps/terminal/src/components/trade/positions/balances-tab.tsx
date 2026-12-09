@@ -1,4 +1,4 @@
-import { Button, ButtonIcon, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@hypeterminal/ui";
+import { ButtonIcon, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@hypeterminal/ui";
 import { t } from "@lingui/core/macro";
 import { ArrowSquareOutIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
@@ -173,21 +173,20 @@ export function BalancesTab() {
 				</TableCell>
 				<TableCell className={accountCellClass}>
 					{Number(row.total) > 0 && (
-						<Button
-							variant="secondary"
-							intent="neutral"
-							size="xs"
+						<button
+							type="button"
+							className={accountTextLinkClass}
 							onClick={() => setWithdrawAsset(getWithdrawAsset(row.asset))}
 						>
 							Withdraw
-						</Button>
+						</button>
 					)}
 				</TableCell>
 				<TableCell className={accountCellClass}>
 					{canTransfer && (
-						<Button variant="secondary" intent="neutral" size="xs" onClick={() => handleTransferClick(row)}>
+						<button type="button" className={accountTextLinkClass} onClick={() => handleTransferClick(row)}>
 							{row.type === "perp" ? "To Spot" : "To Perps"}
-						</Button>
+						</button>
 					)}
 					{shared && row.asset === DEFAULT_QUOTE_TOKEN && (
 						<span className="text-fg-muted" title="Spot and perps already use this same balance.">
@@ -225,9 +224,9 @@ export function BalancesTab() {
 				</TableCell>
 				<TableCell className={cn(accountCellClass, "text-right")}>
 					{(row.type === "spot" || shared) && available && (
-						<Button variant="secondary" intent="neutral" size="xs" onClick={() => openSwapModal(row.asset)}>
+						<button type="button" className={accountTextLinkClass} onClick={() => openSwapModal(row.asset)}>
 							Swap
-						</Button>
+						</button>
 					)}
 				</TableCell>
 			</TableRow>

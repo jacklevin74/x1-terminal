@@ -90,7 +90,7 @@ interface Props {
 export function PortfolioTop({ c, data, mobile, readOnly }: Props) {
 	if (mobile)
 		return (
-			<div className="mt-4 flex flex-col gap-2 px-2">
+			<div className="mt-4 flex flex-col gap-2 px-4">
 				<Summary c={c} data={data} mobile readOnly={readOnly} />
 				<ChartCard c={c} data={data} height={180} mobile />
 			</div>
