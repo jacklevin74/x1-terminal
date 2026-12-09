@@ -28,6 +28,14 @@
   font-style: italic;
   font-display: swap;
 }
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Regular.woff2") format("woff2");
+  /* One file covers every weight, so the browser does not draw a synthetic bold. */
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 /* ============================================
    HyperTerminal UI — Design Tokens
    Source: Figma variable exports
@@ -45,6 +53,8 @@
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, "SF Mono", monospace;
   --font-wordmark: "Helvetica Neue", var(--font-sans);
+  /* Nav links, uppercase micro labels and main buttons. Not for numbers: its digits are not tabular. */
+  --font-display: "Geist", var(--font-sans);
   --text-wordmark: 16px;
 
   /* ---- Typography Scale (docs/design-system.md §2) ----
@@ -540,6 +550,14 @@
 @layer base {
   * {
     border-color: var(--stroke-weak);
+  }
+
+  .uppercase.tracking-micro {
+    font-family: var(--font-display);
+  }
+
+  h1 {
+    font-family: var(--font-display);
   }
 
   body {
