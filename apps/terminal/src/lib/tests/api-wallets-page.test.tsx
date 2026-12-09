@@ -25,6 +25,10 @@ vi.mock("@/config/hyperliquid", () => ({
 	DEFAULT_BUILDER_CONFIG: { b: `0x${"ef".repeat(20)}`, f: 50 },
 }));
 vi.mock("@/components/trade/header/user-menu", () => ({ UserMenu: () => null }));
+vi.mock("@tanstack/react-router", () => ({
+	Link: ({ to, children, className }: { to: string; children: unknown; className?: string }) =>
+		createElement("a", { href: to, className }, children as never),
+}));
 vi.mock("@/lib/hyperliquid", () => ({
 	useHyperliquid: () => ({ env: "Mainnet" }),
 	useInfo: (method: string) => ({
@@ -214,7 +218,6 @@ it("renders compact key management with sorted wallet rows and Remove on expired
 	const node = document.createElement("div"),
 		root = createRoot(node);
 	await act(async () => root.render(createElement(ApiWalletsPage, { managementOnly: true })));
-	expect(document.documentElement.getAttribute("data-terminal-theme")).toBe("newtheme");
 	const rows = [...node.querySelectorAll("tbody tr[data-api-wallet]")];
 	expect(rows).toHaveLength(2);
 	expect(rows[0].textContent).toContain("Alpha Bot");

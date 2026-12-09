@@ -131,8 +131,8 @@ export function AutoTraderControls({
 	}
 	return (
 		<span className="flex min-w-0 flex-col items-start gap-2 whitespace-normal">
-			<span className="flex flex-wrap items-center gap-1.5">
-				<span className="text-[11px] text-fg-muted">Auto Trader</span>
+			<span className="flex flex-wrap items-center gap-2">
+				<span className="text-xs text-fg-muted">Auto Trader</span>
 				<button
 					type="button"
 					disabled={
@@ -144,7 +144,7 @@ export function AutoTraderControls({
 						(!!selected && status.data.state === "active")
 					}
 					aria-label="Start Auto Trader"
-					className="rounded-md border border-stroke-weak px-2 py-1 text-[11px] text-brand hover:bg-fill-hover disabled:opacity-40"
+					className="inline-flex h-7 items-center rounded-8 bg-control px-3 text-xs font-medium text-fg transition-colors hover:bg-control-hover disabled:cursor-not-allowed disabled:text-fg-disabled disabled:hover:bg-control"
 					onClick={() => {
 						setMessage("");
 						setOpen(true);
@@ -156,7 +156,7 @@ export function AutoTraderControls({
 					type="button"
 					disabled={busy || !selected || status.isError || status.data?.state === "paused" || env !== "Mainnet"}
 					aria-label="Stop Auto Trader"
-					className="rounded-md border border-stroke-weak px-2 py-1 text-[11px] text-error hover:bg-fill-hover disabled:opacity-40"
+					className="inline-flex h-7 items-center rounded-8 bg-control px-3 text-xs font-medium text-error transition-colors hover:bg-control-hover disabled:cursor-not-allowed disabled:text-fg-disabled disabled:hover:bg-control"
 					onClick={() => void run(false)}
 				>
 					Stop
@@ -165,7 +165,7 @@ export function AutoTraderControls({
 			{open && (
 				<fieldset
 					aria-label={`Start Auto Trader for ${agent}`}
-					className="m-0 min-w-0 max-w-sm space-y-2 rounded border border-stroke-weak p-3 text-xs"
+					className="m-0 flex min-w-0 max-w-sm flex-col gap-3 rounded-8 bg-control p-3 text-xs leading-relaxed"
 				>
 					<span className="block">
 						Start using {agent} for {account}? This manages positions in the selected trading account and may cause
@@ -174,7 +174,7 @@ export function AutoTraderControls({
 						minimum order).
 					</span>
 					{(!selected || !status.data?.hasKey) && (
-						<label className="block">
+						<label className="flex flex-col gap-1.5 text-fg-muted">
 							Private key if unavailable on this device
 							<input
 								type="password"
@@ -182,26 +182,34 @@ export function AutoTraderControls({
 								aria-label={`Auto Trader private key for ${agent}`}
 								value={key}
 								onChange={(e) => setKey(e.target.value)}
-								className="mt-1 w-full rounded bg-background p-2"
+								className="h-8 w-full rounded-8 bg-background px-3 font-mono text-xs text-fg outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-stroke-control-focus"
 							/>
 						</label>
 					)}
-					<button type="button" disabled={busy} className="mr-3 text-brand" onClick={() => void run(true)}>
-						{busy ? "Confirm in wallet…" : "Confirm start"}
-					</button>
-					<button
-						type="button"
-						disabled={busy}
-						onClick={() => {
-							setOpen(false);
-							setKey("");
-						}}
-					>
-						Cancel
-					</button>
+					<span className="flex flex-wrap gap-2">
+						<button
+							type="button"
+							disabled={busy}
+							className="inline-flex h-7 items-center rounded-8 bg-brand px-3 text-xs font-medium text-fg-inverse transition-[filter] hover:brightness-110 disabled:cursor-not-allowed disabled:bg-control-hover disabled:text-fg-disabled"
+							onClick={() => void run(true)}
+						>
+							{busy ? "Confirm in wallet…" : "Confirm start"}
+						</button>
+						<button
+							type="button"
+							disabled={busy}
+							className="inline-flex h-7 items-center rounded-8 px-3 text-xs font-medium text-fg transition-colors hover:bg-control-hover disabled:text-fg-disabled"
+							onClick={() => {
+								setOpen(false);
+								setKey("");
+							}}
+						>
+							Cancel
+						</button>
+					</span>
 				</fieldset>
 			)}
-			{message && <output className="max-w-sm text-xs">{message}</output>}
+			{message && <output className="max-w-sm text-xs text-fg-secondary">{message}</output>}
 		</span>
 	);
 }

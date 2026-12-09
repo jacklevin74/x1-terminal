@@ -3,7 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { zeroAddress } from "viem";
 import { useConnection } from "wagmi";
 import { useCopyToClipboard } from "@/hooks/ui/use-copy-to-clipboard";
+import { cn } from "@/lib/cn";
 import { useHyperliquid, useHyperliquidClients, useInfo } from "@/lib/hyperliquid";
+import { apiCard, apiCardTitle, apiError, apiField, apiLabel, apiMessage, apiNote } from "./api-styles";
 
 export function SubaccountsSection() {
 	const { address, connector } = useConnection();
@@ -78,33 +80,29 @@ export function SubaccountsSection() {
 	}
 	return (
 		// biome-ignore lint/correctness/useUniqueElementIds: stable URL hash anchor; useId would break the fragment
-		<section
-			id="subaccounts"
-			aria-label="Subaccounts"
-			className="space-y-3 rounded-xl border border-stroke-weak bg-surface p-4 scroll-mt-4"
-		>
+		<section id="subaccounts" aria-label="Subaccounts" className={cn(apiCard, "scroll-mt-20")}>
 			<div className="flex flex-wrap items-center justify-between gap-3">
-				<h2 className="text-sm font-semibold">Subaccounts</h2>
+				<h2 className={apiCardTitle}>Subaccounts</h2>
 				<button
 					type="button"
 					disabled={!address || busy}
 					onClick={() => void accounts.refetch()}
-					className="text-xs text-brand disabled:opacity-40"
+					className="flex h-7 items-center rounded-8 px-3 text-xs font-medium text-fg transition-colors hover:bg-control disabled:cursor-not-allowed disabled:text-fg-disabled disabled:hover:bg-transparent"
 				>
 					Refresh accounts
 				</button>
 			</div>
 			{address && (
-				<div className="rounded-lg border border-stroke-weak bg-background p-3 text-xs">
+				<div className="rounded-8 bg-control p-3 text-xs">
 					<span className="block text-fg-muted">
 						Connected owner, {connector?.name ?? "Wallet"}, {env}
 					</span>
-					<span className="mt-1 block break-all font-mono" data-subaccounts-owner={address}>
+					<span className="mt-1 block break-all font-mono text-fg-secondary" data-subaccounts-owner={address}>
 						{address}
 					</span>
 				</div>
 			)}
-			<p className="text-xs leading-relaxed text-fg-muted">
+			<p className={apiNote}>
 				Subaccounts have separate trading balances under your owner account. Hyperliquid currently requires $100,000 in
 				trading volume to unlock creation and enforces account limits. Creating one transfers no funds and does not
 				start a bot.
@@ -116,7 +114,7 @@ export function SubaccountsSection() {
 					void create();
 				}}
 			>
-				<label className="min-w-0 flex-1 text-xs text-fg-muted">
+				<label className={cn(apiLabel, "min-w-48 flex-1")}>
 					Subaccount name
 					<input
 						aria-label="Subaccount name"
@@ -125,31 +123,31 @@ export function SubaccountsSection() {
 						disabled={busy || !address}
 						onChange={(e) => setName(e.target.value)}
 						placeholder="e.g. HYPE strategy"
-						className="mt-1 w-full rounded-lg border border-stroke-weak bg-background px-3 py-2 text-sm text-fg outline-none focus:border-brand"
+						className={apiField}
 					/>
 				</label>
 				<button
 					type="submit"
 					disabled={busy || !address || !user || !name.trim()}
-					className="rounded-lg bg-brand px-3 py-2 text-sm font-medium text-fg-inverse disabled:opacity-40"
+					className="h-9 rounded-8 bg-brand px-4 text-sm font-semibold text-fg-inverse transition-[filter] hover:brightness-110 disabled:cursor-not-allowed disabled:bg-control disabled:text-fg-disabled disabled:hover:brightness-100 max-md:h-10"
 				>
 					{busy ? "Confirm in wallet…" : "Create subaccount"}
 				</button>
 			</form>
-			<p className="text-xs text-fg-muted">
+			<p className={apiNote}>
 				Signed by your owner wallet on {env}. Select a subaccount in the top-right menu to trade or configure Auto
 				Trader for it. Funding transfers between accounts are not configured here.
 			</p>
 			{error && (
-				<p role="alert" className="break-words text-xs text-error">
+				<p role="alert" className={apiError}>
 					{error}
 				</p>
 			)}
-			{message && <output className="block break-words text-xs text-brand">{message}</output>}
+			{message && <output className={apiMessage}>{message}</output>}
 			{rows.length ? (
 				<ul className="grid gap-2 sm:grid-cols-2">
 					{rows.map((account) => (
-						<li key={account.subAccountUser} className="min-w-0 rounded-lg border border-stroke-weak p-3">
+						<li key={account.subAccountUser} className="min-w-0 rounded-8 bg-control p-3">
 							<span className="block truncate text-xs font-medium">{account.name}</span>
 							<SubaccountAddress address={account.subAccountUser} />
 						</li>
@@ -173,7 +171,7 @@ function SubaccountAddress({ address }: { address: string }) {
 	const { copy, copied } = useCopyToClipboard(1800);
 	return (
 		<div className="mt-1 flex min-w-0 items-center gap-1">
-			<span className="min-w-0 truncate font-mono text-[11px] text-fg-muted" title={address}>
+			<span className="min-w-0 truncate font-mono text-xs text-fg-muted" title={address}>
 				{address}
 			</span>
 			<button
@@ -181,7 +179,7 @@ function SubaccountAddress({ address }: { address: string }) {
 				aria-label={`Copy subaccount address ${address}`}
 				title={copied ? "Copied" : "Copy address"}
 				onClick={() => void copy(address)}
-				className="inline-flex size-6 shrink-0 items-center justify-center text-brand"
+				className="inline-flex size-6 shrink-0 items-center justify-center rounded-4 text-fg-muted transition-colors hover:bg-control-hover hover:text-fg"
 			>
 				{copied ? <CheckIcon className="size-3.5" /> : <CopyIcon className="size-3.5" />}
 			</button>
