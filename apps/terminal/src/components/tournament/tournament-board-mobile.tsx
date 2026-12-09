@@ -8,14 +8,12 @@ import {
 	move,
 	path,
 	pnlClass,
-	roundDates,
 	signedUsd,
 	type TierId,
 	type Trader,
 	tierIds,
 	tiers,
 	traderName,
-	useTimeLeft,
 } from "./data";
 import { Identicon, RankMove, RoundSpark } from "./parts";
 import { RoundStatus } from "./round-status";
@@ -25,13 +23,12 @@ import { TopThree } from "./top-three";
 export function TournamentBoardMobile() {
 	const [tierId, setTierId] = useState<TierId>(MY_TIER);
 	const tier = tiers[tierId];
-	const t = useTimeLeft();
 
 	return (
 		<div className="flex flex-col">
 			<div className="flex flex-col px-4 pt-6">
 				<h1 className="text-lg font-semibold">Tournament</h1>
-				<RoundStatus dates={roundDates(t.ms)} className="mt-2" />
+				<RoundStatus className="mt-2" />
 			</div>
 
 			<div className="mt-4 flex h-10 items-stretch justify-between border-b border-stroke-weak px-4">
@@ -103,7 +100,7 @@ function MobileRow({ r, you }: RowProps) {
 			<span className="flex min-w-0 flex-1 flex-col">
 				<span className="flex items-center gap-2">
 					<span className="truncate">{traderName(r)}</span>
-					{you && <span className="rounded-full bg-fill px-2 text-2xs font-medium text-fg-inverse">You</span>}
+					{you && <span className="rounded-full bg-fill px-2 text-2xs font-medium text-fg-inverse">Example</span>}
 				</span>
 				<RankMove value={move(r)} className="text-2xs" />
 			</span>

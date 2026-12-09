@@ -20,7 +20,7 @@ export function TopThree({ tier, className }: Props) {
 		>
 			<div className="flex flex-col justify-between gap-4 p-3">
 				<div className="flex flex-col gap-1">
-					<span className="text-xs text-fg-muted">Round 1 prize pool</span>
+					<span className="text-xs text-fg-muted">Example prize pool</span>
 					<span className="flex items-baseline gap-1.5 text-2xl leading-none font-semibold tracking-tight tabular-nums">
 						{usd(tier.pot)}
 					</span>

@@ -9,7 +9,6 @@ import {
 	path,
 	pct,
 	pnlClass,
-	roundDates,
 	signedUsd,
 	type TierId,
 	type Trader,
@@ -18,7 +17,6 @@ import {
 	traderName,
 	usd,
 	usdCompact,
-	useTimeLeft,
 } from "./data";
 import { Identicon, RankMove, RoundSpark } from "./parts";
 import { RoundStatus } from "./round-status";
@@ -30,15 +28,13 @@ const COLS = "grid-cols-[48px_56px_minmax(0,1fr)_128px_136px_96px_104px_104px_96
 export function TournamentBoard() {
 	const [tierId, setTierId] = useState<TierId>(MY_TIER);
 	const tier = tiers[tierId];
-	const t = useTimeLeft();
-	const dates = roundDates(t.ms);
 
 	return (
-		<div className="flex w-full flex-col px-8 pt-8">
+		<div className="mx-auto flex w-full max-w-[1440px] flex-col px-8 pt-8">
 			<header className="flex items-end justify-between gap-8">
 				<div className="flex flex-col gap-2">
 					<h1 className="text-lg font-semibold">Tournament</h1>
-					<RoundStatus dates={dates} />
+					<RoundStatus />
 				</div>
 			</header>
 
@@ -125,7 +121,7 @@ function Row({ r, you }: RowProps) {
 			<span className="flex min-w-0 items-center gap-2">
 				<Identicon id={r.address} className="size-5 rounded-4" />
 				<span className="truncate text-sm">{traderName(r)}</span>
-				{you && <span className="rounded-full bg-fill px-2 py-0.5 text-2xs font-medium text-fg-inverse">You</span>}
+				{you && <span className="rounded-full bg-fill px-2 py-0.5 text-2xs font-medium text-fg-inverse">Example</span>}
 			</span>
 			<span className="text-right text-fg-secondary">{usd(r.accountValue)}</span>
 			<span className={cn("text-right text-sm font-medium", pnlClass(r.pnl))}>{signedUsd(r.pnl)}</span>
