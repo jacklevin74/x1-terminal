@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { APP_NAME } from "@/config/app";
 import { SEO_DEFAULTS } from "@/config/seo";
 import { formatPrice } from "@/lib/format";
 import { type SpotMarketInfo, useSelectedMarketInfo, useSubscription } from "@/lib/hyperliquid";
@@ -38,7 +39,7 @@ export function useDocumentTitle() {
 	useEffect(() => {
 		if (!markPx || !pairName) return;
 		const price = formatPrice(markPx, { szDecimals, style: "decimal" });
-		document.title = `${price} ${pairName} | HypeTerminal`;
+		document.title = `${price} ${pairName} | ${APP_NAME}`;
 	}, [markPx, pairName, szDecimals]);
 
 	useEffect(() => {
