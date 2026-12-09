@@ -1,9 +1,11 @@
 import { Modal, ModalContent, ModalHeader, ModalPopup, ModalTitle } from "@hypeterminal/ui";
 import { Trans } from "@lingui/react/macro";
+import { InfoIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { type Address, type Hex, zeroAddress } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { useConnection, useWalletClient } from "wagmi";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
 	AUTO_TRADER_AGENT_NAME,
 	AUTO_TRADER_BUILDER,
@@ -19,7 +21,9 @@ import { useAutoTraderMutation, useAutoTraderSignal, useAutoTraderStatus } from 
 import { closeRemovedSettingsRequest, removedMarketsForSave } from "@/lib/auto-trader/removed-markets";
 import { accountEquity, validateSettings } from "@/lib/auto-trader/targets";
 import type { AutoTraderSettings } from "@/lib/auto-trader/types";
+import { cn } from "@/lib/cn";
 import { readAgentFromStorage, useAgentWallet, useExchange, useHyperliquid, useInfo } from "@/lib/hyperliquid";
+import { AutoTraderGate } from "./auto-trader-gate";
 import { ForecastPreview } from "./forecast-preview";
 import { HelpTip } from "./help-tip";
 import { autoButton, SettingsCard } from "./settings-card";
@@ -42,46 +46,69 @@ function Check({ label, ok, detail }: { label: string; ok: boolean; detail: stri
 		</li>
 	);
 }
-export function AutoTraderPanel() {
+interface Props {
+	page?: boolean;
+}
+
+export function AutoTraderPanel({ page = false }: Props) {
 	const { address, isConnected } = useTradingAccount(),
 		{ env } = useHyperliquid();
+	const Title = page ? "h1" : "h2";
 	return (
 		// biome-ignore lint/correctness/useUniqueElementIds: stable URL hash anchor for /API#auto-trader links
-		<section id="auto-trader" className="space-y-4 scroll-mt-4" aria-label="Auto Trader">
-			<div>
-				<h2 className="text-2xl font-semibold">
-					<Trans>Auto Trader</Trans>
-				</h2>
-				<p className="mt-2 max-w-4xl text-sm text-fg-muted">
-					<Trans>
-						Follow the Mood Ring signal with a trading-only API wallet. You control leverage, markets, minimum order
-						size and the daily loss stop. Loss controls do not guarantee a maximum loss. No returns are promised.
-					</Trans>
-				</p>
-			</div>
-			<p className="rounded-lg border border-stroke-weak bg-surface p-3 text-xs text-fg-muted">
-				<Trans>
-					Your funds stay in your Hyperliquid account. A separate agent can trade but cannot withdraw. Its key is sealed
-					in your browser and stored encrypted by the existing execution service. Your owner key stays in your wallet.
-					Auto Trader manages positions in the selected trading account, including markets you also trade manually
-					there.
-				</Trans>
-			</p>
-			{env !== "Mainnet" ? (
-				<output className="block text-sm text-warning">
-					<Trans>
-						The hosted Auto Trader service supports Mainnet only. Switch the terminal to Mainnet to configure it.
-					</Trans>
-				</output>
-			) : !isConnected || !address ? (
-				<p className="rounded-xl border border-stroke-weak bg-surface p-4 text-sm">
-					<Trans>Connect Rabby, X1 Wallet or Phantom above to configure Auto Trader.</Trans>
-				</p>
-			) : (
-				<AutoTraderAccount key={address.toLowerCase()} master={address} />
-			)}
+		<section
+			id="auto-trader"
+			className={cn("flex scroll-mt-20 flex-col gap-2", !page && "mt-6")}
+			aria-label="Auto Trader"
+		>
+			<header className="flex flex-wrap items-end justify-between gap-3 pb-3">
+				<div className="min-w-0">
+					<Title className="font-display text-lg font-semibold">
+						<Trans>Auto Trader</Trans>
+					</Title>
+					<p className="mt-1 text-xs text-fg-muted">
+						<Trans>Loss controls do not guarantee a maximum loss. No returns are promised.</Trans>
+					</p>
+				</div>
+				<Popover>
+					<PopoverTrigger className="flex h-8 items-center gap-1.5 rounded-8 px-2 text-xs text-fg-muted transition-colors hover:bg-control hover:text-fg">
+						<InfoIcon className="size-4" />
+						<Trans>How it works</Trans>
+					</PopoverTrigger>
+					<PopoverContent
+						align="end"
+						className="flex w-80 flex-col gap-3 p-4 text-xs leading-relaxed text-fg-secondary"
+					>
+						<p>
+							<Trans>
+								Auto Trader follows the Mood signal with a trading-only API wallet. You control leverage, markets,
+								minimum order size and the daily loss stop.
+							</Trans>
+						</p>
+						<p>
+							<Trans>
+								Your funds stay in your Hyperliquid account. A separate agent can trade but cannot withdraw. Its key is
+								sealed in your browser and stored encrypted by the existing execution service. Your owner key stays in
+								your wallet.
+							</Trans>
+						</p>
+						<p>
+							<Trans>
+								Auto Trader manages positions in the selected trading account, including markets you also trade manually
+								there.
+							</Trans>
+						</p>
+					</PopoverContent>
+				</Popover>
+			</header>
+			<AutoTraderBody env={env} master={isConnected ? address : undefined} />
 		</section>
 	);
+}
+function AutoTraderBody({ env, master }: { env: string; master?: Address }) {
+	if (env !== "Mainnet") return <AutoTraderGate reason="network" />;
+	if (!master) return <AutoTraderGate reason="wallet" />;
+	return <AutoTraderAccount key={master.toLowerCase()} master={master} />;
 }
 function AutoTraderAccount({ master }: { master: Address }) {
 	const { address } = useConnection(),
@@ -387,13 +414,13 @@ function AutoTraderAccount({ master }: { master: Address }) {
 				</p>
 			)}
 			{subaccount && !status.data?.lastCycle && (
-				<output className="block rounded-lg border border-warning/30 bg-warning/5 p-3 text-sm text-warning">
+				<output className="block rounded-8 bg-warning-soft p-3 text-sm text-warning">
 					Waiting for the executor to report a cycle for this subaccount. Registration or an active state alone does not
 					confirm trading. Your main account registration is separate.
 				</output>
 			)}
 			<div className="grid gap-4 lg:grid-cols-[1fr_2fr]">
-				<section className="space-y-4 rounded-xl border border-stroke-weak bg-surface p-4">
+				<section className="space-y-4 rounded-8 bg-surface p-4">
 					<h3 className="text-sm font-semibold">
 						<Trans>Account readiness</Trans>
 					</h3>
@@ -488,7 +515,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 						</Trans>
 					</p>
 				</section>
-				<section className="space-y-4 rounded-xl border border-stroke-weak bg-surface p-4">
+				<section className="space-y-4 rounded-8 bg-surface p-4">
 					<div className="block space-y-2 text-sm">
 						<span>
 							API wallet
@@ -496,7 +523,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 						</span>
 						<select
 							aria-label="Auto Trader API wallet"
-							className="w-full rounded-lg border border-stroke-weak bg-background px-3 py-2"
+							className="w-full rounded-8 bg-control px-3 py-2"
 							disabled={busy}
 							value={selectedAgent}
 							onChange={(e) => {
@@ -516,7 +543,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 							))}
 						</select>
 					</div>
-					<p className="rounded-lg border border-warning/30 bg-warning/5 p-3 text-xs leading-relaxed">
+					<p className="rounded-8 bg-warning-soft p-3 text-xs leading-relaxed">
 						<strong className="text-warning">Fund the selected trading account, not this API wallet.</strong> Auto
 						Trader uses only the selected account’s Hyperliquid balance. API wallets only sign trades and need no
 						separate funding; choosing a different API wallet does not create a separate balance.
@@ -536,7 +563,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 									value={importKey}
 									disabled={busy}
 									onChange={(e) => setImportKey(e.target.value)}
-									className="mt-2 w-full rounded-lg border border-stroke-weak bg-background px-3 py-2"
+									className="mt-2 w-full rounded-8 bg-control px-3 py-2"
 								/>
 							</label>
 							<button
@@ -681,7 +708,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 				</p>
 			)}
 			{registered && (
-				<div className="flex flex-wrap gap-3 rounded-xl border border-stroke-weak bg-surface p-4">
+				<div className="flex flex-wrap gap-3 rounded-8 bg-surface p-4">
 					<span className="inline-flex items-center">
 						<button
 							type="button"
@@ -709,7 +736,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 					<span className="inline-flex items-center">
 						<button
 							type="button"
-							className="rounded-lg border border-stroke-weak px-4 py-2 text-sm disabled:opacity-40"
+							className="rounded-8 bg-control px-4 py-2 text-sm transition-colors hover:bg-control-hover disabled:text-fg-disabled disabled:hover:bg-control"
 							disabled={busy || !selectedMatches || status.isError || status.data?.state === "paused"}
 							onClick={() => void run(() => action("pause"))}
 						>
@@ -720,7 +747,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 					<span className="inline-flex items-center">
 						<button
 							type="button"
-							className="rounded-lg border border-stroke-weak px-4 py-2 text-sm disabled:opacity-40"
+							className="rounded-8 bg-control px-4 py-2 text-sm transition-colors hover:bg-control-hover disabled:text-fg-disabled disabled:hover:bg-control"
 							disabled={busy || status.data?.state === "flatten-requested"}
 							onClick={() => setConfirm("flatten")}
 						>
@@ -746,13 +773,11 @@ function AutoTraderAccount({ master }: { master: Address }) {
 			)}
 			{busy && <output className="block text-sm text-brand">{progress || "Waiting for approval…"}</output>}
 			{error && (
-				<p role="alert" className="rounded-lg border border-error/30 bg-error/5 p-3 text-sm text-error">
+				<p role="alert" className="rounded-8 bg-error-soft p-3 text-sm text-error">
 					{error}
 				</p>
 			)}
-			{message && (
-				<output className="block rounded-lg border border-stroke-weak p-3 text-sm text-brand">{message}</output>
-			)}
+			{message && <output className="block rounded-8 bg-surface p-3 text-sm text-fg-secondary">{message}</output>}
 			{status.data ? (
 				<StatusCard status={{ ...status.data, isSubaccount: !!subaccount || status.data.isSubaccount }} />
 			) : status.isLoading ? (
@@ -760,10 +785,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 					<Trans>Loading Auto Trader status…</Trans>
 				</p>
 			) : null}
-			<section
-				aria-label="Auto Trader preview"
-				className="space-y-3 rounded-xl border border-stroke-weak bg-surface p-4"
-			>
+			<section aria-label="Auto Trader preview" className="space-y-3 rounded-8 bg-surface p-4">
 				<h3 className="text-sm font-semibold">Target preview, live forecast</h3>
 				<ForecastPreview
 					account={master}
@@ -813,7 +835,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 						<div className="flex gap-3">
 							<button
 								type="button"
-								className="flex-1 rounded-lg border border-stroke-weak p-2 text-sm"
+								className="flex-1 rounded-8 bg-control p-2 text-sm"
 								disabled={busy}
 								onClick={() => setConfirm(null)}
 							>

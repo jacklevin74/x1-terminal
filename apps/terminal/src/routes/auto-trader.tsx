@@ -1,18 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ApiShell } from "@/components/api-wallets/api-shell";
+import { apiPage } from "@/components/api-wallets/api-styles";
 import { AutoTraderPanel } from "@/components/auto-trader/auto-trader-panel";
-import { UserMenu } from "@/components/trade/header/user-menu";
+import { buildPageHead } from "@/lib/seo";
 export const Route = createFileRoute("/auto-trader")({
+	head: () => buildPageHead({ title: "Auto Trader", path: "/auto-trader", noIndex: true }),
 	component: () => (
-		<main className="min-h-dvh bg-background p-4 text-fg sm:p-8">
-			<div className="mx-auto max-w-7xl space-y-5">
-				<header className="flex items-center justify-between gap-4">
-					<a href="/API" className="text-sm text-brand">
-						← API wallets
-					</a>
-					<UserMenu />
-				</header>
-				<AutoTraderPanel />
-			</div>
-		</main>
+		<ApiShell>
+			<main className={apiPage}>
+				<AutoTraderPanel page />
+			</main>
+		</ApiShell>
 	),
 });
