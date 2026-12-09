@@ -4,11 +4,12 @@ import { Trans } from "@lingui/react/macro";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import Big from "big.js";
 import { useState } from "react";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { NumberInput } from "@/components/ui/number-input";
 import { PERCENT_OPTIONS } from "@/config/bridge";
 import { isValidUsdInput, usdToTokenAmount } from "@/lib/bridge/format";
 import type { BridgeToken } from "@/lib/lifi/use-balances";
-import { BackButton, HyperCoreUsdcIcon, TokenIcon } from "./shared-ui";
+import { HyperCoreUsdcIcon, TokenIcon } from "./shared-ui";
 
 interface Props {
 	token: BridgeToken;
@@ -51,7 +52,7 @@ export function AmountEntryScreen({ token, initialUsd, onBack, onContinue }: Pro
 
 	return (
 		<div className="flex flex-1 flex-col gap-4">
-			<BackButton onClick={onBack} />
+			<Breadcrumb parent={t`Assets`} current={token.symbol} onBack={onBack} />
 
 			<NumberInput
 				inlineLabel={t`Amount`}
@@ -67,7 +68,7 @@ export function AmountEntryScreen({ token, initialUsd, onBack, onContinue }: Pro
 
 			<div className="flex items-center justify-center gap-3 rounded-8 bg-control p-3">
 				<div className="flex items-center gap-2">
-					<TokenIcon token={token} />
+					<TokenIcon token={token} ring="ring-control" />
 					<div className="text-left">
 						<p className="text-xs text-fg-muted">
 							<Trans>You send</Trans>
@@ -77,7 +78,7 @@ export function AmountEntryScreen({ token, initialUsd, onBack, onContinue }: Pro
 				</div>
 				<ArrowRightIcon className="size-4 shrink-0 text-fg-muted" />
 				<div className="flex items-center gap-2">
-					<HyperCoreUsdcIcon />
+					<HyperCoreUsdcIcon ring="ring-control" />
 					<div className="text-left">
 						<p className="text-xs text-fg-muted">
 							<Trans>You receive</Trans>

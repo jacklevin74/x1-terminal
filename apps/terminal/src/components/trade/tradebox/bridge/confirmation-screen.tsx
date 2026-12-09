@@ -1,14 +1,16 @@
 import { Button } from "@hypeterminal/ui";
+import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { CaretDownIcon, ClockIcon, SpinnerGapIcon, WalletIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import Big from "big.js";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { InfoRow, InfoRowGroup } from "@/components/ui/info-row";
 import { formatSendAmount, formatTokenAmount } from "@/lib/bridge/format";
 import { formatDuration, formatUSD, shortenAddress } from "@/lib/format";
 import type { BridgeToken } from "@/lib/lifi/use-balances";
 import { type BridgeQuote, useBridgeQuote } from "@/lib/lifi/use-quote";
-import { BackButton, disclosureTriggerClass, HyperCoreUsdcIcon, QuoteCountdown, TokenIcon } from "./shared-ui";
+import { disclosureTriggerClass, HyperCoreUsdcIcon, QuoteCountdown, TokenIcon } from "./shared-ui";
 
 interface Props {
 	token: BridgeToken;
@@ -44,7 +46,7 @@ export function ConfirmationScreen({ token, tokenAmount, address, onBack, onConf
 		<div className="flex flex-1 flex-col gap-3">
 			<div>
 				<div className="flex items-center justify-between">
-					<BackButton onClick={onBack} />
+					<Breadcrumb parent={t`Amount`} current={t`Confirm`} onBack={onBack} />
 					{quote ? <QuoteCountdown dataUpdatedAt={dataUpdatedAt} /> : null}
 				</div>
 
