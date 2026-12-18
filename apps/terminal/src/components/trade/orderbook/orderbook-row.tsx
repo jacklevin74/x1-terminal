@@ -15,9 +15,18 @@ interface Props {
 	priceDecimals: number;
 	showInQuote?: boolean;
 	szDecimals: number;
+	inHover?: boolean;
 }
 
-function OrderbookRowComponent({ level, side, maxTotal, priceDecimals, showInQuote = false, szDecimals }: Props) {
+function OrderbookRowComponent({
+	level,
+	side,
+	maxTotal,
+	priceDecimals,
+	showInQuote = false,
+	szDecimals,
+	inHover = false,
+}: Props) {
 	const { setSelectedPrice } = useOrderbookActions();
 	const depthPct = maxTotal > 0 ? (level.total / maxTotal) * 100 : 0;
 	const isAsk = side === "ask";
@@ -44,7 +53,7 @@ function OrderbookRowComponent({ level, side, maxTotal, priceDecimals, showInQuo
 			data-book-side={side}
 			data-book-price={level.price}
 			data-book-total={totalValue}
-			className="group relative h-5 shrink-0 cursor-pointer transition-colors duration-150 hover:bg-control/50 motion-reduce:transition-none"
+			className={cn("group relative h-5 shrink-0 cursor-pointer hover:bg-control", inHover && "bg-control")}
 		>
 			<div
 				className={cn(
@@ -82,6 +91,7 @@ function areEqual(prev: Props, next: Props): boolean {
 		prev.priceDecimals === next.priceDecimals &&
 		prev.showInQuote === next.showInQuote &&
 		prev.szDecimals === next.szDecimals &&
+		prev.inHover === next.inHover &&
 		prev.level.price === next.level.price &&
 		prev.level.size === next.level.size &&
 		prev.level.total === next.level.total &&
