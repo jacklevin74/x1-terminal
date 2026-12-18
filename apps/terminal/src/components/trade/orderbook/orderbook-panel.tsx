@@ -1,7 +1,8 @@
 import { useOrderbookSubscription } from "@hypeterminal/hl-react";
 import { Dropdown, Tabs, TabsContent, TabsList, TabsTrigger, Tooltip, tooltipUnderlineClass } from "@hypeterminal/ui";
 import { t } from "@lingui/core/macro";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { getBaseQuoteFromPairName, getPercent } from "@/domain/market";
 import { formatNumber, szDecimalsToPriceDecimals } from "@/lib/format";
 import { useSelectedMarketInfo } from "@/lib/hyperliquid";
@@ -16,7 +17,9 @@ import {
 	processLevels,
 	withQuoteTotals,
 } from "@/lib/trade/orderbook";
+import { type BookHover, getBookHoverAnchor, getBookHoverStats, isLevelInHover } from "@/lib/trade/orderbook-hover";
 import { useGlobalSettings, useGlobalSettingsActions } from "@/stores/use-global-settings-store";
+import { OrderbookHoverCard } from "./orderbook-hover-card";
 import { OrderbookRow } from "./orderbook-row";
 import { TradesPanel } from "./trades-panel";
 
@@ -36,6 +39,8 @@ export function OrderbookPanel() {
 	const { setShowOrderbookInQuote } = useGlobalSettingsActions();
 
 	const [tab, setTab] = useState("book");
+	const [hover, setHover] = useState<BookHover | null>(null);
+	const bookRef = useRef<HTMLElement>(null);
 
 	const { data: selectedMarket } = useSelectedMarketInfo();
 	const markPx = toNumber(selectedMarket?.markPx);
@@ -83,6 +88,22 @@ export function OrderbookPanel() {
 		active: (i === 1) === showOrderbookInQuote,
 		onSelect: () => setShowOrderbookInQuote(i === 1),
 	}));
+
+	const hoverStats = hover ? getBookHoverStats(hover.side === "ask" ? asks : bids, hover) : null;
+
+	function handleBookHover(target: EventTarget) {
+		const row = target instanceof Element ? target.closest<HTMLElement>("[data-book-price]") : null;
+		if (!row || !bookRef.current || !window.matchMedia("(hover: hover)").matches) return;
+		const price = Number(row.dataset.bookPrice);
+		const side = row.dataset.bookSide === "ask" ? "ask" : "bid";
+		if (hover?.price === price && hover.side === side) return;
+		const anchor = getBookHoverAnchor(
+			row.getBoundingClientRect(),
+			bookRef.current.getBoundingClientRect(),
+			window.innerWidth,
+		);
+		setHover({ side, price, ...anchor });
+	}
 
 	const groupingItems = priceGroupingOptions.map((option) => ({
 		label: option.label,
@@ -151,7 +172,13 @@ export function OrderbookPanel() {
 					<span className="min-w-0 truncate text-right">{t`Total`}</span>
 				</div>
 
-				<div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+				<section
+					ref={bookRef}
+					aria-label={t`Order book levels`}
+					onMouseMove={(e) => handleBookHover(e.target)}
+					onMouseLeave={() => setHover(null)}
+					className="flex min-h-0 flex-1 flex-col overflow-hidden"
+				>
 					<section
 						className="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto [overflow-anchor:none]"
 						aria-label={t`Ask levels`}
@@ -163,6 +190,7 @@ export function OrderbookPanel() {
 										key={`ask-${level.price}`}
 										level={level}
 										side="ask"
+										inHover={isLevelInHover(hover, "ask", level.price)}
 										maxTotal={maxTotal}
 										priceDecimals={priceDecimals}
 										showInQuote={showOrderbookInQuote}
@@ -201,6 +229,7 @@ export function OrderbookPanel() {
 									key={`bid-${level.price}`}
 									level={level}
 									side="bid"
+									inHover={isLevelInHover(hover, "bid", level.price)}
 									maxTotal={maxTotal}
 									priceDecimals={priceDecimals}
 									showInQuote={showOrderbookInQuote}
@@ -216,7 +245,24 @@ export function OrderbookPanel() {
 							);
 						})}
 					</section>
-				</div>
+				</section>
+				{hover &&
+					hoverStats &&
+					createPortal(
+						<div
+							className="pointer-events-none fixed z-50 -translate-y-1/2"
+							style={{ top: hover.top, left: hover.left ?? undefined, right: hover.right ?? undefined }}
+						>
+							<OrderbookHoverCard
+								stats={hoverStats}
+								baseToken={baseToken}
+								quoteToken={quoteToken}
+								priceDecimals={priceDecimals}
+								szDecimals={szDecimals}
+							/>
+						</div>,
+						document.body,
+					)}
 			</TabsContent>
 
 			<TabsContent value="trades" className="flex min-h-0 flex-1 flex-col pt-0">
