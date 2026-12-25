@@ -19,7 +19,7 @@ const prodHex=randomBytes(32).toString('hex'),previewHex=randomBytes(32).toStrin
 const keys=[{tier:'production',secret:Buffer.from(prodHex,'hex')},{tier:'preview',secret:Buffer.from(previewHex,'hex')}];
 
 async function listen(handler){const server=createServer(handler);await new Promise(r=>server.listen(0,'127.0.0.1',r));return {server,url:`http://127.0.0.1:${server.address().port}`};}
-function fakeService(){const calls=[];return {calls,status:o=>{calls.push(['status',o]);return {ok:true};},nonce:o=>{calls.push(['nonce',o]);return {nonce:'n'};},create:async(o,raw,auth)=>{calls.push(['create',o,raw,auth]);return {created:true};},manage:async(op,o,raw)=>{calls.push([op,o,raw]);return {managed:op};}};}
+function fakeService(){const calls=[];return {calls,status:o=>{calls.push(['status',o]);return {ok:true};},nonce:o=>{calls.push(['nonce',o]);return {nonce:'n'};},create:async(o,raw,auth)=>{calls.push(['create',o,raw,auth]);return {created:true};},manage:async(op,o,raw)=>{calls.push([op,o,raw]);return {managed:op};},registration:async(o,raw)=>{calls.push(['registration',o,raw]);return {registered:true};}};}
 async function upstream(t,options={}){
  const service=fakeService(),verify=createProxyVerifier({keys,now:options.now});
  const {server,url}=await listen(createApp({service,verify,production:true,...options}));t.after(()=>server.close());
@@ -90,6 +90,10 @@ test('Vercel proxy signs requests the service accepts and forwards x-auth and th
  const body='{"days":30,"name":"X1 KMS","owner":"'+OWNER+'"}';
  const created=await p.call(`/api/ec2-keys?op=create&owner=${OWNER}`,{method:'POST',headers:{'content-type':'application/json','x-auth':'{"nonce":"n"}',origin:PROD},body});
  assert.equal(created.status,200);const call=p.up.service.calls.find(c=>c[0]==='create');assert.equal(call[2],body);assert.equal(call[3],'{"nonce":"n"}');
+ const signed='{"message":{"action":"register"},"signature":"0x11"}';
+ const registered=await p.call(`/api/ec2-keys?op=registration&owner=${OWNER}`,{method:'POST',headers:{'content-type':'application/json',origin:PROD},body:signed});
+ assert.equal(registered.status,200);assert.deepEqual(p.up.service.calls.find(c=>c[0]==='registration'),['registration',OWNER,signed]);
+ assert.equal((await p.call(`/api/ec2-keys?op=registration&owner=${OWNER}`)).status,405);
  for(const r of [ok,created])assert.ok(!r.text.includes(prodHex));assert.ok(!p.logs.join('\n').includes(prodHex));
  assert.equal(created.headers.get('set-cookie'),null);assert.equal(created.headers.get('cache-control'),'private, no-store, max-age=0');
 });

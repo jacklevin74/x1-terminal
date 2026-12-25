@@ -5,7 +5,7 @@ export const PRODUCTION_ORIGINS = ["https://x1-terminal-20261029.vercel.app"];
 export const PREVIEW_ORIGIN = /^https:\/\/x1-terminal-20261029-[a-z0-9-]{1,80}-jacklevin74s-projects\.vercel\.app$/;
 export const DEV_ORIGINS = ["http://localhost:4173", "http://127.0.0.1:4173"];
 const MAX_BODY = 4096;
-const POST_OPS = new Set(["create", ...MANAGEMENT_OPS]);
+const POST_OPS = new Set(["create", "registration", ...MANAGEMENT_OPS]);
 
 const reply = (res, status, data) => {
 	res.writeHead(status, {
@@ -82,7 +82,7 @@ export function createApp({
 					supported: true,
 					region: "us-east-2",
 					service: "ec2-key-registrar",
-					capabilities: { create: true, manage: true, sign: false, register: false },
+					capabilities: service.capabilities,
 				});
 			if (url.pathname !== "/api/ec2-keys") throw new RequestError(404, "No route.");
 			if ([...url.searchParams.keys()].some((k) => k !== "op" && k !== "owner"))
@@ -101,6 +101,7 @@ export function createApp({
 				throw new RequestError(415, "A JSON body is required.");
 			const raw = body.toString("utf8"),
 				auth = header(req, "x-auth");
+			if (op === "registration") return reply(res, 200, await service.registration(owner, raw));
 			return reply(
 				res,
 				200,

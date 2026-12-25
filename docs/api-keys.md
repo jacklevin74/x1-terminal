@@ -7,7 +7,7 @@ Open [API Keys](https://x1-terminal-20261029.vercel.app/api_keys) and connect th
 
 ## Which service creates the key?
 
-The browser calls the same-origin [Vercel function](../api/ec2-keys.js). It forwards authenticated requests over HTTPS to the configured EC2 key service through CloudFront. Caddy forwards them to the [registrar](../tools/ec2-key-registrar/src/service.js) on EC2. That service calls AWS KMS in us-east-2. The implementation uses no AWS Lambda function for key creation. The separate copybot API and the /keys demo are outside this flow.
+The browser calls the same-origin [Vercel function](../api/ec2-keys.js). It forwards authenticated requests over HTTPS to the configured EC2 key service through CloudFront. Caddy forwards them to the [registrar](../tools/ec2-key-registrar/src/service.js) on EC2. That service calls AWS KMS in us-east-2. The implementation uses no AWS Lambda function for key creation. Registration with the signer goes through one, see below. The separate copybot API and the /keys demo are outside this flow.
 
 The proxy reads EC2_KEYS_URL and EC2_KEYS_PROXY_SECRET on the server. It checks the request origin and signs the method, path, query, timestamp and body hash with HMAC-SHA256. The registrar verifies the proxy signature and checks the owner's authorization separately. Keep production and preview secrets separate. Previews normally allow status reads only.
 
@@ -24,13 +24,15 @@ The [client](../apps/terminal/src/lib/ec2-keys/api.ts) uses `/api/ec2-keys?op=<o
 | POST | create | Submit `{owner,name,days}` with 7, 30 or 90 days of agent validity |
 | POST | rename, disable, enable | Manage an owner-scoped record by opaque ID |
 | POST | delete, cancel-delete | Schedule KMS deletion with a 7–30 day window or cancel it |
+| POST | registration | Relay an owner-signed registration to the signer |
 
 ## Creation and approval
 
 1. The browser validates the nonce response. The owner signs an EIP-712 Request under X1Ec2KeyCreation version 1. The message binds the action, owner target, nonce, timestamp and Keccak-256 hash of the exact JSON body. The browser sends the nonce, timestamp and signature in X-Auth.
 2. The registrar validates the owner, nonce, limits and request state. The [KMS adapter](../tools/ec2-key-registrar/src/kms.js) uses temporary role credentials to call [CreateKey](https://docs.aws.amazon.com/kms/latest/APIReference/API_CreateKey.html) with ECC_SECG_P256K1, SIGN_VERIFY and MultiRegion set to false. KMS generates the key pair.
 3. The registrar calls [GetPublicKey](https://docs.aws.amazon.com/kms/latest/APIReference/API_GetPublicKey.html), validates the public key and derives the Ethereum agent address. The client matches createdAgentId to the returned agent. If creation times out, refresh status before trying again to avoid duplicate charges.
-4. **Authorize on Hyperliquid** requires separate owner confirmation. The browser submits approveAgent through the Hyperliquid exchange API and checks extraAgents through the info API. The registrar advertises sign=false and register=false. Creating a key neither starts a bot nor grants trading authorization.
+4. **Authorize on Hyperliquid** requires separate owner confirmation. The browser submits approveAgent through the Hyperliquid exchange API and checks extraAgents through the info API. The registrar advertises sign=false. Creating a key neither starts a bot nor grants trading authorization.
+5. If the registrar advertises register=true, **Register with signer** and then **Enable signing** each ask for an owner signature (X1ApiKeysRegistration version 1, on Arbitrum). The EC2 service relays it unchanged to a Lambda in the signer account, which verifies it. See [Register with the signer](ec2-keys-api.md#register-with-the-signer).
 
 Agent expiry does not delete the KMS key. Remove the agent on Hyperliquid separately when retiring a key. See the [registrar operations guide](../tools/ec2-key-registrar/README.md) for lifecycle and recovery procedures.
 

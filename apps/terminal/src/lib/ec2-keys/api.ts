@@ -1,4 +1,15 @@
 import { type Address, type Hex, isAddress, keccak256, toBytes } from "viem";
+import {
+	buildRegistrationMessage,
+	type Ec2Registration,
+	isSignerKeyArn,
+	parseRegistration,
+	type RegistrationAction,
+	type RegistrationBinding,
+	type RegistrationLimits,
+	registrationTypedData,
+	type SignRegistration,
+} from "./registration";
 export const EC2_KEYS_DOMAIN = { name: "X1Ec2KeyCreation", version: "1" } as const;
 export const EC2_KEYS_TYPES = {
 	Request: [
@@ -19,6 +30,8 @@ export interface Ec2Key {
 	validUntil: number;
 	state: Ec2KeyState;
 	deletionDate?: number;
+	kmsKeyArn?: string;
+	registration?: Ec2Registration | null;
 }
 export interface Ec2KeysStatus {
 	version: 1;
@@ -27,7 +40,7 @@ export interface Ec2KeysStatus {
 	region: "us-east-2";
 	canCreate: boolean;
 	pending: number;
-	capabilities: { create: true; manage: boolean; sign: false; register: false };
+	capabilities: { create: true; manage: boolean; sign: false; register: boolean };
 	agents: Ec2Key[];
 	createdAgentId?: string;
 	updatedAgentId?: string;
@@ -74,7 +87,7 @@ export function parseEc2Keys(value: unknown, owner: Address): Ec2KeysStatus {
 		data.pending < 0 ||
 		data.capabilities?.create !== true ||
 		data.capabilities.sign !== false ||
-		data.capabilities.register !== false ||
+		typeof data.capabilities.register !== "boolean" ||
 		!Array.isArray(data.agents)
 	)
 		throw Error("EC2 key service returned invalid owner or capabilities.");
@@ -102,6 +115,7 @@ export function parseEc2Keys(value: unknown, owner: Address): Ec2KeysStatus {
 		ids.add(key.id);
 		addresses.add(key.agent.toLowerCase());
 	}
+	const { register } = data.capabilities;
 	for (const field of ["createdAgentId", "updatedAgentId"] as const)
 		if (data[field] !== undefined && (typeof data[field] !== "string" || !ids.has(data[field])))
 			throw Error("EC2 key service returned an unknown key id.");
@@ -113,8 +127,8 @@ export function parseEc2Keys(value: unknown, owner: Address): Ec2KeysStatus {
 		region: "us-east-2",
 		canCreate: data.canCreate,
 		pending: data.pending,
-		capabilities: { create: true, manage: data.capabilities.manage === true, sign: false, register: false },
-		agents: data.agents.map(({ id, agent, name, state, createdAt, validUntil, deletionDate }) => ({
+		capabilities: { create: true, manage: data.capabilities.manage === true, sign: false, register },
+		agents: data.agents.map(({ id, agent, name, state, createdAt, validUntil, deletionDate, ...key }) => ({
 			id,
 			agent,
 			name,
@@ -122,6 +136,9 @@ export function parseEc2Keys(value: unknown, owner: Address): Ec2KeysStatus {
 			createdAt,
 			validUntil,
 			...(state === "pending_deletion" && deletionDate !== undefined ? { deletionDate } : {}),
+			...(register && isSignerKeyArn(key.kmsKeyArn)
+				? { kmsKeyArn: key.kmsKeyArn, registration: parseRegistration(key.registration) }
+				: {}),
 		})),
 		...(data.createdAgentId ? { createdAgentId: data.createdAgentId } : {}),
 		...(data.updatedAgentId ? { updatedAgentId: data.updatedAgentId } : {}),
@@ -234,6 +251,57 @@ export async function manageEc2Key({
 		(op === "rename" && key.name !== name)
 	)
 		throw Error("The key change was not confirmed. Refresh before retrying.");
+	return result;
+}
+/**
+ * Owner-signed registration with the signer. The service relays the signed message to a Lambda that verifies it, so
+ * nothing between this browser and the Lambda can change a field. Never retries a POST.
+ */
+export async function registerEc2Key({
+	action,
+	owner,
+	key,
+	binding,
+	limits,
+	sign,
+	assertOwner,
+	fetcher = fetch,
+}: {
+	action: RegistrationAction;
+	owner: Address;
+	key: Pick<Ec2Key, "id" | "agent" | "kmsKeyArn">;
+	binding: RegistrationBinding;
+	limits: RegistrationLimits;
+	sign: SignRegistration;
+	assertOwner: () => void;
+	fetcher?: typeof fetch;
+}) {
+	assertOwner();
+	const message = buildRegistrationMessage({ action, owner, key, binding, limits }),
+		signature = await sign(registrationTypedData(message));
+	assertOwner();
+	const result = parseEc2Keys(
+		await request(
+			"registration",
+			owner,
+			{
+				method: "POST",
+				headers: { "content-type": "application/json" },
+				body: JSON.stringify({ message, signature }),
+			},
+			fetcher,
+		),
+		owner,
+	);
+	assertOwner();
+	const saved = result.agents.find((k) => k.id === key.id)?.registration;
+	if (
+		result.updatedAgentId !== key.id ||
+		!saved?.registered ||
+		(action === "enable" && !saved.enabled) ||
+		((action === "disable" || action === "register") && saved.enabled)
+	)
+		throw Error("The registration change was not confirmed. Refresh before retrying.");
 	return result;
 }
 export function ec2AgentName(key: Pick<Ec2Key, "agent" | "validUntil">) {
