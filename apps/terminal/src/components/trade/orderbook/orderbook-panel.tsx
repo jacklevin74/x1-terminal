@@ -1,7 +1,7 @@
 import { useOrderbookSubscription } from "@hypeterminal/hl-react";
 import { Dropdown, Tabs, TabsContent, TabsList, TabsTrigger, Tooltip, tooltipUnderlineClass } from "@hypeterminal/ui";
 import { t } from "@lingui/core/macro";
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { getBaseQuoteFromPairName, getPercent } from "@/domain/market";
 import { formatNumber, szDecimalsToPriceDecimals } from "@/lib/format";
@@ -17,7 +17,13 @@ import {
 	processLevels,
 	withQuoteTotals,
 } from "@/lib/trade/orderbook";
-import { type BookHover, getBookHoverAnchor, getBookHoverStats, isLevelInHover } from "@/lib/trade/orderbook-hover";
+import {
+	type BookHover,
+	getBookHoverAnchor,
+	getBookHoverStats,
+	getHoveredLevel,
+	isLevelInHover,
+} from "@/lib/trade/orderbook-hover";
 import { useGlobalSettings, useGlobalSettingsActions } from "@/stores/use-global-settings-store";
 import { OrderbookHoverCard } from "./orderbook-hover-card";
 import { OrderbookRow } from "./orderbook-row";
@@ -39,7 +45,7 @@ export function OrderbookPanel() {
 	const { setShowOrderbookInQuote } = useGlobalSettingsActions();
 
 	const [tab, setTab] = useState("book");
-	const [hover, setHover] = useState<BookHover | null>(null);
+	const [pointer, setHover] = useState<BookHover | null>(null);
 	const bookRef = useRef<HTMLElement>(null);
 
 	const { data: selectedMarket } = useSelectedMarketInfo();
@@ -89,20 +95,44 @@ export function OrderbookPanel() {
 		onSelect: () => setShowOrderbookInQuote(i === 1),
 	}));
 
+	const hover = getHoveredLevel(pointer, asks, bids);
+	const placeCard = useCallback(
+		(card: HTMLDivElement | null) => {
+			if (!card || !pointer) return;
+			const { left, top } = getBookHoverAnchor(
+				pointer,
+				card.getBoundingClientRect(),
+				window.innerWidth,
+				window.innerHeight,
+			);
+			card.style.left = left + "px";
+			card.style.top = top + "px";
+		},
+		[pointer],
+	);
+	useEffect(() => {
+		if (!pointer) return;
+		const clear = () => setHover(null);
+		window.addEventListener("resize", clear);
+		window.addEventListener("scroll", clear, true);
+		return () => {
+			window.removeEventListener("resize", clear);
+			window.removeEventListener("scroll", clear, true);
+		};
+	}, [pointer]);
 	const hoverStats = hover ? getBookHoverStats(hover.side === "ask" ? asks : bids, hover) : null;
 
 	function handleBookHover(target: EventTarget) {
 		const row = target instanceof Element ? target.closest<HTMLElement>("[data-book-price]") : null;
-		if (!row || !bookRef.current || !window.matchMedia("(hover: hover)").matches) return;
+		if (!row || !bookRef.current || !window.matchMedia("(hover: hover)").matches) return setHover(null);
 		const price = Number(row.dataset.bookPrice);
 		const side = row.dataset.bookSide === "ask" ? "ask" : "bid";
-		if (hover?.price === price && hover.side === side) return;
-		const anchor = getBookHoverAnchor(
-			row.getBoundingClientRect(),
-			bookRef.current.getBoundingClientRect(),
-			window.innerWidth,
-		);
-		setHover({ side, price, ...anchor });
+		const index = (side === "ask" ? asks : bids).findIndex((level) => level.price === price);
+		if (index < 0) return setHover(null);
+		if (pointer?.side === side && pointer.index === index) return;
+		const rect = row.getBoundingClientRect();
+		const panel = bookRef.current.getBoundingClientRect();
+		setHover({ side, index, center: rect.top + rect.height / 2, panelLeft: panel.left, panelRight: panel.right });
 	}
 
 	const groupingItems = priceGroupingOptions.map((option) => ({
@@ -250,8 +280,8 @@ export function OrderbookPanel() {
 					hoverStats &&
 					createPortal(
 						<div
-							className="pointer-events-none fixed z-50 -translate-y-1/2"
-							style={{ top: hover.top, left: hover.left ?? undefined, right: hover.right ?? undefined }}
+							className="pointer-events-none fixed z-50 w-max max-w-[100vw] max-h-[100vh] overflow-hidden"
+							ref={placeCard}
 						>
 							<OrderbookHoverCard
 								stats={hoverStats}

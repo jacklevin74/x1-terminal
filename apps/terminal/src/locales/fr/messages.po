@@ -174,7 +174,7 @@ msgstr ""
 msgid "Approve trading"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:184
+#: src/components/trade/orderbook/orderbook-panel.tsx:214
 msgid "Ask levels"
 msgstr ""
 
@@ -240,7 +240,7 @@ msgstr ""
 msgid "Balance available to trade"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:223
+#: src/components/trade/orderbook/orderbook-panel.tsx:253
 msgid "Bid levels"
 msgstr ""
 
@@ -1060,7 +1060,7 @@ msgstr "Prix liq."
 msgid "Liquidated"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:154
+#: src/components/trade/orderbook/orderbook-panel.tsx:184
 msgid "Live fast top of book with refreshed depth at every size."
 msgstr ""
 
@@ -1424,11 +1424,11 @@ msgstr "Ordres ouverts"
 msgid "ORACLE"
 msgstr "ORACLE"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:125
+#: src/components/trade/orderbook/orderbook-panel.tsx:155
 msgid "Order Book"
 msgstr "Carnet d'ordres"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:158
+#: src/components/trade/orderbook/orderbook-panel.tsx:188
 msgid "Order book depth per side"
 msgstr ""
 
@@ -1437,7 +1437,7 @@ msgstr ""
 msgid "Order book in quote asset"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:177
+#: src/components/trade/orderbook/orderbook-panel.tsx:207
 msgid "Order book levels"
 msgstr ""
 
@@ -1611,7 +1611,7 @@ msgstr ""
 #: src/components/trade/chart/token-selector-content.tsx:17
 #: src/components/trade/mobile/mobile-history-tab.tsx:110
 #: src/components/trade/mobile/mobile-orders-tab.tsx:251
-#: src/components/trade/orderbook/orderbook-panel.tsx:170
+#: src/components/trade/orderbook/orderbook-panel.tsx:200
 #: src/components/trade/orderbook/trades-panel.tsx:104
 #: src/components/trade/positions/history-tab.tsx:78
 #: src/components/trade/positions/position-limit-close-modal.tsx:140
@@ -1635,7 +1635,7 @@ msgstr ""
 msgid "Price below {tpPriceInput}"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:136
+#: src/components/trade/orderbook/orderbook-panel.tsx:166
 msgid "Price grouping"
 msgstr ""
 
@@ -1906,7 +1906,7 @@ msgstr "Signataire non prêt"
 #: src/components/trade/mobile/mobile-orders-tab.tsx:255
 #: src/components/trade/mobile/mobile-position-card.tsx:166
 #: src/components/trade/mobile/mobile-twap-tab.tsx:116
-#: src/components/trade/orderbook/orderbook-panel.tsx:171
+#: src/components/trade/orderbook/orderbook-panel.tsx:201
 #: src/components/trade/orderbook/trades-panel.tsx:110
 #: src/components/trade/positions/history-tab.tsx:79
 #: src/components/trade/positions/position-limit-close-modal.tsx:123
@@ -1917,7 +1917,7 @@ msgstr "Signataire non prêt"
 msgid "Size"
 msgstr "Taille"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:146
+#: src/components/trade/orderbook/orderbook-panel.tsx:176
 msgid "Size and total unit"
 msgstr ""
 
@@ -2004,7 +2004,7 @@ msgstr "Spot"
 msgid "Spot Account"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:215
+#: src/components/trade/orderbook/orderbook-panel.tsx:245
 msgid "Spread"
 msgstr "Écart"
 
@@ -2229,7 +2229,7 @@ msgid "TOKEN"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:149
-#: src/components/trade/orderbook/orderbook-panel.tsx:172
+#: src/components/trade/orderbook/orderbook-panel.tsx:202
 msgid "Total"
 msgstr "Total"
 
@@ -2299,7 +2299,7 @@ msgstr "Historique des transactions"
 msgid "Trade Value"
 msgstr "Trade Value"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:128
+#: src/components/trade/orderbook/orderbook-panel.tsx:158
 msgid "Trades"
 msgstr "Transactions"
 

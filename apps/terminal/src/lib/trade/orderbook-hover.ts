@@ -2,10 +2,16 @@ import type { BookLevel } from "@/lib/trade/orderbook";
 
 export interface BookHover {
 	side: "ask" | "bid";
-	price: number;
-	top: number;
-	left: number | null;
-	right: number | null;
+	index: number;
+	center: number;
+	panelLeft: number;
+	panelRight: number;
+}
+
+export function getHoveredLevel(hover: BookHover | null, asks: BookLevel[], bids: BookLevel[]) {
+	if (!hover) return null;
+	const level = (hover.side === "ask" ? asks : bids)[hover.index];
+	return level ? { ...hover, price: level.price } : null;
 }
 
 export interface BookHoverStats {
@@ -14,15 +20,18 @@ export interface BookHoverStats {
 	totalQuote: number;
 }
 
-const CARD_ROOM = 240;
 const CARD_GAP = 8;
 
-export function isLevelInHover(hover: BookHover | null, side: "ask" | "bid", price: number): boolean {
+export function isLevelInHover(
+	hover: (BookHover & { price: number }) | null,
+	side: "ask" | "bid",
+	price: number,
+): boolean {
 	if (!hover || hover.side !== side) return false;
 	return side === "ask" ? price <= hover.price : price >= hover.price;
 }
 
-export function getBookHoverStats(levels: BookLevel[], hover: BookHover): BookHoverStats | null {
+export function getBookHoverStats(levels: BookLevel[], hover: BookHover & { price: number }): BookHoverStats | null {
 	let totalBase = 0;
 	let totalQuote = 0;
 	for (const level of levels) {
@@ -34,8 +43,17 @@ export function getBookHoverStats(levels: BookLevel[], hover: BookHover): BookHo
 	return { avgPrice: totalQuote / totalBase, totalBase, totalQuote };
 }
 
-export function getBookHoverAnchor(row: DOMRect, panel: DOMRect, viewportWidth: number) {
-	const top = row.top + row.height / 2;
-	if (panel.left - CARD_GAP - CARD_ROOM >= 0) return { top, left: null, right: viewportWidth - panel.left + CARD_GAP };
-	return { top, left: panel.right + CARD_GAP, right: null };
+export function getBookHoverAnchor(
+	hover: BookHover,
+	card: Pick<DOMRect, "width" | "height">,
+	viewportWidth: number,
+	viewportHeight: number,
+) {
+	const left = hover.panelLeft - CARD_GAP - card.width;
+	const right = hover.panelRight + CARD_GAP;
+	const clamp = (value: number, max: number) => Math.max(0, Math.min(value, max));
+	return {
+		left: clamp(left >= 0 ? left : right, viewportWidth - card.width),
+		top: clamp(hover.center - card.height / 2, viewportHeight - card.height),
+	};
 }
