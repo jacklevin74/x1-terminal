@@ -30,6 +30,7 @@ export interface PerpOrderFields {
 	markPx: number;
 	maxSize: number;
 	usesTriggerPrice: boolean;
+	triggerReference?: number;
 	triggerPriceNum: number | null;
 	stopOrder: boolean;
 	takeProfitOrder: boolean;

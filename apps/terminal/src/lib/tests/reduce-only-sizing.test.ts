@@ -131,3 +131,27 @@ it("preserves held quantity when toggling reducing input between base and quote"
 	});
 	expect(getSizeValueFromInput({ sizeInput: quote, sizeMode: "quote", price: 1.2345, szDecimals: 5 })).toBe(0.12345);
 });
+
+it.each(["takeProfitMarket", "takeProfitLimit", "stopMarket", "stopLimit"])(
+	"checks both trigger directions and missing prices for %s",
+	(orderType) => {
+		const stopOrder = orderType.startsWith("stop");
+		for (const side of ["buy", "sell"] as const) {
+			const above = stopOrder === (side === "buy");
+			const order = {
+				...context,
+				side,
+				orderType,
+				stopOrder,
+				takeProfitOrder: !stopOrder,
+				usesTriggerPrice: true,
+				usesLimitPrice: orderType.endsWith("Limit"),
+				triggerReference: 105,
+			};
+			expect(validatePerpOrder({ ...order, triggerPriceNum: above ? 106 : 104 }).canSubmit).toBe(true);
+			for (const triggerPriceNum of [null, 105, above ? 104 : 106]) {
+				expect(validatePerpOrder({ ...order, triggerPriceNum }).canSubmit).toBe(false);
+			}
+		}
+	},
+);

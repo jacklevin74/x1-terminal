@@ -7,9 +7,11 @@ import { getPositionDex } from "@/domain/market";
 import { getMarketQuoteToken } from "@/domain/trade/balances";
 import { getLiquidationInfo, getOrderMetrics } from "@/domain/trade/order/metrics";
 import { getOrderPrice } from "@/domain/trade/order/price";
+import { getMidPx } from "@/hooks/trade/use-default-limit-price";
 import { useFeeRates } from "@/hooks/trade/use-fee-rates";
 import { useOrderEntryData } from "@/hooks/trade/use-order-entry-data";
 import { useOrderSubmit } from "@/hooks/trade/use-order-submit";
+import { useTradingAccount } from "@/hooks/use-trading-account";
 import { useAgentRegistration, useAgentStatus, useSelectedMarketInfo, useUserPositions } from "@/lib/hyperliquid";
 import type { MarginMode } from "@/lib/trade/margin-mode";
 import { toNumber, toNumberOrZero } from "@/lib/trade/numbers";
@@ -50,6 +52,7 @@ import {
 import { getOrderbookActionsStore, useSelectedPrice } from "@/stores/use-orderbook-actions-store";
 import { AutoMarketWarning } from "../auto/auto-market-warning";
 import { WalletModal } from "../components/wallet-modal";
+import { LiveOrderTicket } from "./live-order-ticket";
 import { MarginModeModal } from "./margin-mode-modal";
 import { OrderSummary } from "./order-summary";
 import { OrderToast } from "./order-toast";
@@ -110,6 +113,7 @@ export function TradePanel() {
 	const { takerRate, makerRate } = useFeeRates(market?.kind);
 	const selectedPrice = useSelectedPrice();
 	const orderType = useOrderType();
+	const { address: trader } = useTradingAccount();
 	const limitPriceInput = useLimitPrice();
 	const triggerPriceInput = useTriggerPrice();
 	const scaleStartPriceInput = useScaleStart();
@@ -150,10 +154,10 @@ export function TradePanel() {
 	}, [selectedPrice, setOrderType, setLimitPrice]);
 
 	useEffect(() => {
-		if (isSpotMarket && triggerOrder) {
+		if (isSpotMarket && (triggerOrder || orderType === "trailingStop")) {
 			setOrderType("market");
 		}
-	}, [isSpotMarket, triggerOrder, setOrderType]);
+	}, [isSpotMarket, triggerOrder, orderType, setOrderType]);
 
 	const tpPriceNum = toNumber(tpPriceInput);
 	const slPriceNum = toNumber(slPriceInput);
@@ -225,7 +229,8 @@ export function TradePanel() {
 					reduceOnly: isReducing,
 					markPx,
 					maxSize,
-					usesTriggerPrice: usesLimitPriceForOrder(orderType) ? false : isTriggerOrderType(orderType),
+					usesTriggerPrice: triggerOrder,
+					triggerReference: getMidPx(market),
 					triggerPriceNum,
 					stopOrder,
 					takeProfitOrder,
@@ -272,7 +277,7 @@ export function TradePanel() {
 	}
 
 	async function handleSubmit() {
-		if (!validation.canSubmit || isSubmitting) return;
+		if (!validation.canSubmit || isSubmitting || orderType === "trailingStop" || orderType === "chase") return;
 		if (!market || !baseToken || typeof market.assetId !== "number") return;
 
 		await submitOrder({
@@ -284,7 +289,7 @@ export function TradePanel() {
 			price,
 			markPx,
 			slippageBps,
-			reduceOnly,
+			reduceOnly: isReducing,
 			tif,
 			limitPriceInput,
 			triggerPriceInput,
@@ -426,18 +431,37 @@ export function TradePanel() {
 				<div className="flex flex-col gap-2">
 					{approvalError && <div className="text-xs text-market-down">{approvalError}</div>}
 
-					<Button
-						variant="filled"
-						size="md"
-						intent={getCtaIntent(buttonContent.variant)}
-						onClick={buttonContent.action}
-						disabled={buttonContent.disabled}
-						className="w-full"
-						aria-label={buttonContent.text}
-						iconLeft={isSubmitting || isRegistering ? <SpinnerGapIcon className="size-4 animate-spin" /> : undefined}
-					>
-						{buttonContent.text}
-					</Button>
+					{(orderType === "chase" || orderType === "trailingStop") && market && typeof market.assetId === "number" ? (
+						<LiveOrderTicket
+							key={[address, trader, market.name, market.assetId, side, orderType, isAgentReady, needsChainSwitch].join(
+								":",
+							)}
+							owner={trader}
+							mode={orderType}
+							asset={market.assetId}
+							coin={market.name}
+							buy={side === "buy"}
+							size={sizeValue}
+							szDecimals={market.szDecimals}
+							spot={isSpotMarket}
+							mark={markPx}
+							reduceOnly={isReducing}
+							button={buttonContent}
+						/>
+					) : (
+						<Button
+							variant="filled"
+							size="md"
+							intent={getCtaIntent(buttonContent.variant)}
+							onClick={buttonContent.action}
+							disabled={buttonContent.disabled}
+							className="w-full"
+							aria-label={buttonContent.text}
+							iconLeft={isSubmitting || isRegistering ? <SpinnerGapIcon className="size-4 animate-spin" /> : undefined}
+						>
+							{buttonContent.text}
+						</Button>
+					)}
 				</div>
 
 				{renderSummary()}

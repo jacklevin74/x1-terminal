@@ -1,12 +1,17 @@
 import { Dropdown, Tabs, TabsList, TabsTrigger } from "@hypeterminal/ui";
 import { t } from "@lingui/core/macro";
 import { CaretDownIcon } from "@phosphor-icons/react";
-import type { OrderType } from "@/config/trade";
+import { ADVANCED_ORDER_TYPES, type OrderType, SPOT_ALLOWED_TYPES } from "@/config/trade";
 import type { SideLabels } from "@/config/ui-text";
 import { cn } from "@/lib/cn";
 import type { MarketKind } from "@/lib/hyperliquid";
 import type { MarginMode } from "@/lib/trade/margin-mode";
-import { getAdvancedOrderLabel, getShortAdvancedOrderLabel, getTabsOrderType } from "@/lib/trade/order-types";
+import {
+	getAdvancedOrderLabel,
+	getAdvancedOrderTypeLabel,
+	getShortAdvancedOrderLabel,
+	getTabsOrderType,
+} from "@/lib/trade/order-types";
 import type { Side } from "@/lib/trade/types";
 import { SideToggle } from "./side-toggle";
 
@@ -48,25 +53,13 @@ export function TradeHeader({
 	const shortMoreLabel = getShortAdvancedOrderLabel(orderType, t`More`);
 
 	const isSpot = marketKind === "spot";
-	const advancedItems = [
-		...(!isSpot
-			? [
-					{
-						label: t`Stop Market`,
-						active: orderType === "stopMarket",
-						onSelect: () => onOrderTypeChange("stopMarket"),
-					},
-					{
-						label: t`Stop Limit`,
-						active: orderType === "stopLimit",
-						onSelect: () => onOrderTypeChange("stopLimit"),
-					},
-				]
-			: []),
-		{ label: t`TWAP`, active: orderType === "twap", onSelect: () => onOrderTypeChange("twap") },
-		{ label: t`Scale`, active: orderType === "scale", onSelect: () => onOrderTypeChange("scale") },
-	];
-
+	const advancedItems = ADVANCED_ORDER_TYPES.filter((type) => !isSpot || SPOT_ALLOWED_TYPES.includes(type)).map(
+		(type) => ({
+			label: getAdvancedOrderTypeLabel(type),
+			active: orderType === type,
+			onSelect: () => onOrderTypeChange(type),
+		}),
+	);
 	const marginLabel = marginMode === "isolated" ? t`Isolated` : t`Cross`;
 
 	function handleTabChange(value: unknown) {

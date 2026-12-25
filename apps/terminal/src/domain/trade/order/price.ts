@@ -23,7 +23,7 @@ export function getOrderPrice(
 	scaleStartPriceInput: string,
 	scaleEndPriceInput: string,
 ): number {
-	if (orderType === "market" || isTwapOrderType(orderType)) {
+	if (orderType === "market" || orderType === "chase" || orderType === "trailingStop" || isTwapOrderType(orderType)) {
 		return markPx;
 	}
 	if (isStopOrderType(orderType) || isTakeProfitOrderType(orderType)) {

@@ -17,7 +17,6 @@ import { formatDecimalFloor, isPositive, toNumber, toNumberOrZero } from "@/lib/
 import {
 	canUseTpSl as canUseTpSlForOrder,
 	isScaleOrderType,
-	isTriggerOrderType,
 	isTwapOrderType,
 	usesLimitPrice as usesLimitPriceForOrder,
 	usesTriggerPrice as usesTriggerPriceForOrder,
@@ -96,7 +95,6 @@ export function TradeFormFields({
 
 	const isFormDisabled = !isConnected || (!isReducing && availableBalance <= 0);
 
-	const triggerOrder = isTriggerOrderType(orderType);
 	const twapOrder = isTwapOrderType(orderType);
 	const scaleOrder = isScaleOrderType(orderType);
 	const usesLimitPrice = usesLimitPriceForOrder(orderType);
@@ -286,9 +284,9 @@ export function TradeFormFields({
 						{capabilities.hasReduceOnly && (
 							<Checkbox
 								aria-label={t`Reduce Only`}
-								checked={triggerOrder || reduceOnly}
+								checked={reduceOnly}
 								onCheckedChange={(checked) => setReduceOnly(checked === true)}
-								disabled={!isConnected || triggerOrder}
+								disabled={!isConnected}
 								label={t`Reduce Only`}
 							/>
 						)}

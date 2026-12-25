@@ -73,6 +73,8 @@ export const ORDER_TYPES = [
 	"stopLimit",
 	"takeProfitMarket",
 	"takeProfitLimit",
+	"chase",
+	"trailingStop",
 	"twap",
 	"scale",
 ] as const;
@@ -97,6 +99,8 @@ export const ADVANCED_ORDER_TYPES: AdvancedOrderType[] = [
 	"stopLimit",
 	"takeProfitMarket",
 	"takeProfitLimit",
+	"chase",
+	"trailingStop",
 	"twap",
 	"scale",
 ];
@@ -106,11 +110,13 @@ export const ADVANCED_ORDER_GROUPS: Record<AdvancedOrderType, AdvancedOrderGroup
 	stopLimit: "trigger",
 	takeProfitMarket: "trigger",
 	takeProfitLimit: "trigger",
+	chase: "execution",
+	trailingStop: "trigger",
 	twap: "execution",
 	scale: "execution",
 };
 
-export const SPOT_ALLOWED_TYPES: AdvancedOrderType[] = ["twap", "scale"];
+export const SPOT_ALLOWED_TYPES: AdvancedOrderType[] = ["chase", "twap", "scale"];
 
 export const OPEN_ORDER_TYPE_PREFIXES = {
 	takeProfit: "Take Profit",

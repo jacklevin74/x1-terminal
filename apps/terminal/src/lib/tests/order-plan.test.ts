@@ -90,7 +90,7 @@ describe("buildOrderPlan entry (characterization)", () => {
 			triggerPriceInput: "95",
 		});
 		expect(plan.orders).toEqual([
-			{ a: 0, b: true, p: "95", s: "1.5", r: true, t: { trigger: { isMarket: true, triggerPx: "95", tpsl: "sl" } } },
+			{ a: 0, b: true, p: "95", s: "1.5", r: false, t: { trigger: { isMarket: true, triggerPx: "95", tpsl: "sl" } } },
 		]);
 	});
 
@@ -102,14 +102,14 @@ describe("buildOrderPlan entry (characterization)", () => {
 			limitPriceInput: "96",
 		});
 		expect(plan.orders).toEqual([
-			{ a: 0, b: true, p: "96", s: "1.5", r: true, t: { trigger: { isMarket: false, triggerPx: "95", tpsl: "sl" } } },
+			{ a: 0, b: true, p: "96", s: "1.5", r: false, t: { trigger: { isMarket: false, triggerPx: "95", tpsl: "sl" } } },
 		]);
 	});
 
 	it("builds a take-profit-market trigger with tp tpsl", () => {
 		const plan = buildOrderPlan({ ...ENTRY_BASE, orderType: "takeProfitMarket", triggerPriceInput: "110" });
 		expect(plan.orders).toEqual([
-			{ a: 0, b: true, p: "110", s: "1.5", r: true, t: { trigger: { isMarket: true, triggerPx: "110", tpsl: "tp" } } },
+			{ a: 0, b: true, p: "110", s: "1.5", r: false, t: { trigger: { isMarket: true, triggerPx: "110", tpsl: "tp" } } },
 		]);
 	});
 
@@ -121,10 +121,33 @@ describe("buildOrderPlan entry (characterization)", () => {
 			limitPriceInput: "109",
 		});
 		expect(plan.orders).toEqual([
-			{ a: 0, b: true, p: "109", s: "1.5", r: true, t: { trigger: { isMarket: false, triggerPx: "110", tpsl: "tp" } } },
+			{
+				a: 0,
+				b: true,
+				p: "109",
+				s: "1.5",
+				r: false,
+				t: { trigger: { isMarket: false, triggerPx: "110", tpsl: "tp" } },
+			},
 		]);
 	});
 
+	it.each(["takeProfitLimit", "takeProfitMarket", "stopLimit", "stopMarket"] as const)(
+		"honors explicit reduce only for %s",
+		(orderType) => {
+			const plan = buildOrderPlan({
+				...ENTRY_BASE,
+				orderType,
+				reduceOnly: true,
+				triggerPriceInput: "95",
+				limitPriceInput: "94",
+			});
+			expect(plan.orders[0].r).toBe(true);
+		},
+	);
+	it.each(["chase", "trailingStop"] as const)("never downgrades %s to a standard order", (orderType) => {
+		expect(() => buildOrders({ ...ENTRY_BASE, orderType })).toThrow(/live price tracking/);
+	});
 	it("attaches both tp and sl legs on the opposite side with normalTpsl grouping", () => {
 		const plan = buildOrderPlan({
 			...ENTRY_BASE,

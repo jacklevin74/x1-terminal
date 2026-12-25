@@ -74,6 +74,10 @@ msgstr "30 days"
 msgid "7 days"
 msgstr "7 days"
 
+#: src/components/trade/tradebox/live-order-ticket.tsx:224
+msgid "A stop market order follows favorable mark price moves."
+msgstr "A stop market order follows favorable mark price moves."
+
 #: src/components/trade/components/global-settings-modal.tsx:88
 #: src/components/trade/tradebox/account-panel.tsx:50
 msgid "Account"
@@ -170,7 +174,7 @@ msgstr "Approve 0.05% fee"
 msgid "Approve in wallet..."
 msgstr "Approve in wallet..."
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:625
+#: src/components/trade/mobile/mobile-trade-view.tsx:631
 msgid "Approve trading"
 msgstr "Approve trading"
 
@@ -215,7 +219,7 @@ msgstr "Auto Trader settings"
 #: src/components/trade/positions/send-modal.tsx:263
 #: src/components/trade/positions/transfer-modal.tsx:230
 #: src/components/trade/tradebox/deposit/deposit-form.tsx:31
-#: src/components/trade/tradebox/trade-form-fields.tsx:156
+#: src/components/trade/tradebox/trade-form-fields.tsx:154
 msgid "Available"
 msgstr "Available"
 
@@ -236,7 +240,7 @@ msgstr "Back"
 msgid "Back online"
 msgstr "Back online"
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:152
+#: src/components/trade/tradebox/trade-form-fields.tsx:150
 msgid "Balance available to trade"
 msgstr "Balance available to trade"
 
@@ -325,13 +329,21 @@ msgstr "Chart"
 msgid "Chart type"
 msgstr "Chart type"
 
+#: src/lib/trade/order-types.ts:15
+msgid "Chase"
+msgstr "Chase"
+
+#: src/components/trade/tradebox/live-order-ticket.tsx:100
+msgid "Check Open Orders before trying again."
+msgstr "Check Open Orders before trying again."
+
 #: src/components/trade/tradebox/deposit/wrong-network-screen.tsx:28
 msgid "Choose a deposit route"
 msgstr "Choose a deposit route"
 
 #: src/components/trade/mobile/mobile-position-card.tsx:241
 #: src/components/trade/mobile/mobile-position-card.tsx:271
-#: src/components/trade/mobile/mobile-trade-view.tsx:354
+#: src/components/trade/mobile/mobile-trade-view.tsx:356
 #: src/components/trade/positions/position-actions-dropdown.tsx:20
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:55
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:117
@@ -556,7 +568,7 @@ msgstr "Creating the dedicated API wallet does not start trading. Register, revi
 
 #: src/components/trade/tradebox/margin-mode-modal.tsx:33
 #: src/components/trade/tradebox/margin-mode-modal.tsx:78
-#: src/components/trade/tradebox/trade-header.tsx:70
+#: src/components/trade/tradebox/trade-header.tsx:63
 msgid "Cross"
 msgstr "Cross"
 
@@ -580,7 +592,7 @@ msgstr "Cross-perpetual exposure divided by the value of balances used as perpet
 msgid "Current"
 msgstr "Current"
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:151
+#: src/components/trade/tradebox/trade-form-fields.tsx:149
 msgid "Current position available to close on this side; no additional opening margin is required."
 msgstr "Current position available to close on this side; no additional opening margin is required."
 
@@ -609,7 +621,7 @@ msgstr "Default"
 #: src/components/trade/tradebox/deposit-modal.tsx:121
 #: src/components/trade/tradebox/deposit-modal.tsx:142
 #: src/components/trade/tradebox/deposit/deposit-form.tsx:93
-#: src/components/trade/tradebox/trade-form-fields.tsx:175
+#: src/components/trade/tradebox/trade-form-fields.tsx:173
 #: src/lib/trade/use-button-content.ts:73
 msgid "Deposit"
 msgstr "Deposit"
@@ -687,7 +699,7 @@ msgstr "Edit amount"
 msgid "Edit price"
 msgstr "Edit price"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:502
+#: src/components/trade/mobile/mobile-trade-view.tsx:508
 msgid "Edit slippage"
 msgstr "Edit slippage"
 
@@ -775,7 +787,7 @@ msgstr "Exceeds max size"
 msgid "Executed"
 msgstr "Executed"
 
-#: src/components/trade/tradebox/advanced-order-dropdown.tsx:87
+#: src/components/trade/tradebox/advanced-order-dropdown.tsx:89
 msgid "Execution"
 msgstr "Execution"
 
@@ -970,6 +982,14 @@ msgstr "Hour(s)"
 msgid "How it works"
 msgstr "How it works"
 
+#: src/components/trade/tradebox/live-order-ticket.tsx:233
+msgid "Initial limit: {quote}"
+msgstr "Initial limit: {quote}"
+
+#: src/components/trade/tradebox/live-order-ticket.tsx:233
+msgid "Initial trigger: {quote}"
+msgstr "Initial trigger: {quote}"
+
 #. placeholder {0}: ctx.baseToken
 #. placeholder {0}: ctx.quoteToken
 #: src/lib/errors/definitions/spot-balance.ts:19
@@ -999,7 +1019,7 @@ msgstr "IOC (Immediate Or Cancel)"
 
 #: src/components/trade/tradebox/margin-mode-modal.tsx:33
 #: src/components/trade/tradebox/margin-mode-modal.tsx:85
-#: src/components/trade/tradebox/trade-header.tsx:70
+#: src/components/trade/tradebox/trade-header.tsx:63
 msgid "Isolated"
 msgstr "Isolated"
 
@@ -1024,7 +1044,7 @@ msgstr "Leverage"
 
 #: src/components/trade/positions/position-row-actions.tsx:20
 #: src/components/trade/positions/position-row-actions.tsx:38
-#: src/components/trade/tradebox/trade-header.tsx:96
+#: src/components/trade/tradebox/trade-header.tsx:89
 msgid "Limit"
 msgstr "Limit"
 
@@ -1039,7 +1059,7 @@ msgstr "Limit Close"
 msgid "Limit close order placed"
 msgstr "Limit close order placed"
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:210
+#: src/components/trade/tradebox/trade-form-fields.tsx:208
 msgid "Limit Price"
 msgstr "Limit Price"
 
@@ -1186,7 +1206,7 @@ msgstr "Margin & leverage"
 msgid "Margin mode"
 msgstr "Margin mode"
 
-#: src/components/trade/tradebox/trade-header.tsx:127
+#: src/components/trade/tradebox/trade-header.tsx:120
 msgid "Margin mode and leverage"
 msgstr "Margin mode and leverage"
 
@@ -1210,7 +1230,7 @@ msgstr "Mark Price"
 #: src/components/trade/positions/history-tab.tsx:76
 #: src/components/trade/positions/position-row-actions.tsx:20
 #: src/components/trade/positions/position-row-actions.tsx:41
-#: src/components/trade/tradebox/trade-header.tsx:90
+#: src/components/trade/tradebox/trade-header.tsx:83
 msgid "Market"
 msgstr "Market"
 
@@ -1239,6 +1259,10 @@ msgstr "Markets"
 #: src/components/trade/tradebox/deposit/deposit-form.tsx:46
 msgid "Max"
 msgstr "Max"
+
+#: src/components/trade/tradebox/live-order-ticket.tsx:190
+msgid "Maximum buy price"
+msgstr "Maximum buy price"
 
 #: src/components/ui/price-input.tsx:30
 msgid "Mid"
@@ -1269,6 +1293,10 @@ msgstr "Minimum deposit is 5 USDC"
 msgid "Minimum order (USD)"
 msgstr "Minimum order (USD)"
 
+#: src/components/trade/tradebox/live-order-ticket.tsx:190
+msgid "Minimum sell price"
+msgstr "Minimum sell price"
+
 #. placeholder {0}: ctx.minWithdraw
 #: src/lib/errors/definitions/deposit.ts:51
 msgid "Minimum withdrawal is ${0}"
@@ -1282,8 +1310,8 @@ msgstr "Minimum withdrawal is ${MIN_WITHDRAW_USD}"
 msgid "Minute(s)"
 msgstr "Minute(s)"
 
-#: src/components/trade/tradebox/trade-header.tsx:47
-#: src/components/trade/tradebox/trade-header.tsx:48
+#: src/components/trade/tradebox/trade-header.tsx:52
+#: src/components/trade/tradebox/trade-header.tsx:53
 msgid "More"
 msgstr "More"
 
@@ -1441,6 +1469,7 @@ msgstr "Order book in quote asset"
 msgid "Order book levels"
 msgstr "Order book levels"
 
+#: src/components/trade/tradebox/live-order-ticket.tsx:100
 #: src/hooks/trade/use-order-submit.ts:163
 #: src/hooks/trade/use-submit-plan.ts:24
 msgid "Order failed"
@@ -1458,7 +1487,7 @@ msgstr "Order filled"
 msgid "Order submitted"
 msgstr "Order submitted"
 
-#: src/components/trade/tradebox/trade-header.tsx:120
+#: src/components/trade/tradebox/trade-header.tsx:113
 msgid "Order type"
 msgstr "Order type"
 
@@ -1479,8 +1508,8 @@ msgstr "Order will rest until filled or canceled."
 msgid "Orders are sent one at a time. If an order fails or the wallet changes, remaining orders are stopped."
 msgstr "Orders are sent one at a time. If an order fails or the wallet changes, remaining orders are stopped."
 
-#: src/components/trade/tradebox/advanced-order-dropdown.tsx:72
-#: src/components/trade/tradebox/advanced-order-dropdown.tsx:94
+#: src/components/trade/tradebox/advanced-order-dropdown.tsx:74
+#: src/components/trade/tradebox/advanced-order-dropdown.tsx:96
 msgid "Other"
 msgstr "Other"
 
@@ -1586,7 +1615,7 @@ msgid "Portfolio Value"
 msgstr "Portfolio Value"
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:97
-#: src/components/trade/tradebox/trade-form-fields.tsx:185
+#: src/components/trade/tradebox/trade-form-fields.tsx:183
 msgid "Position"
 msgstr "Position"
 
@@ -1603,6 +1632,10 @@ msgstr "Position close actions"
 #~ msgid "Position reversed — {coin}"
 #~ msgstr "Position reversed — {coin}"
 
+#: src/components/trade/tradebox/live-order-ticket.tsx:223
+msgid "Post only. Follows the best bid or ask up to your price bound."
+msgstr "Post only. Follows the best bid or ask up to your price bound."
+
 #: src/components/trade/tradebox/bridge/confirmation-screen.tsx:145
 msgid "Preparing your quote..."
 msgstr "Preparing your quote..."
@@ -1615,6 +1648,7 @@ msgstr "Preparing your quote..."
 #: src/components/trade/orderbook/trades-panel.tsx:104
 #: src/components/trade/positions/history-tab.tsx:78
 #: src/components/trade/positions/position-limit-close-modal.tsx:140
+#: src/components/trade/tradebox/live-order-ticket.tsx:216
 #: src/components/trade/tradebox/price-input-with-percent.tsx:38
 msgid "Price"
 msgstr "Price"
@@ -1634,6 +1668,10 @@ msgstr "Price below {slPriceInput}"
 #: src/components/trade/positions/position-tpsl-modal.tsx:186
 msgid "Price below {tpPriceInput}"
 msgstr "Price below {tpPriceInput}"
+
+#: src/components/trade/tradebox/live-order-ticket.tsx:167
+msgid "Price crossed the proposed trigger before the update. Check the last exchange stop immediately."
+msgstr "Price crossed the proposed trigger before the update. Check the last exchange stop immediately."
 
 #: src/components/trade/orderbook/orderbook-panel.tsx:166
 msgid "Price grouping"
@@ -1664,13 +1702,13 @@ msgid "Rate"
 msgstr "Rate"
 
 #: src/components/trade/positions/twap-tab.tsx:72
-#: src/components/trade/tradebox/trade-form-fields.tsx:288
-#: src/components/trade/tradebox/trade-form-fields.tsx:292
+#: src/components/trade/tradebox/trade-form-fields.tsx:286
+#: src/components/trade/tradebox/trade-form-fields.tsx:290
 msgid "Reduce Only"
 msgstr "Reduce Only"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:382
-#: src/components/trade/tradebox/trade-form-fields.tsx:156
+#: src/components/trade/mobile/mobile-trade-view.tsx:388
+#: src/components/trade/tradebox/trade-form-fields.tsx:154
 msgid "Reducible"
 msgstr "Reducible"
 
@@ -1774,8 +1812,7 @@ msgid "Save settings"
 msgstr "Save settings"
 
 #: src/components/trade/tradebox/order-toast.tsx:32
-#: src/components/trade/tradebox/trade-header.tsx:67
-#: src/lib/trade/order-types.ts:17
+#: src/lib/trade/order-types.ts:21
 msgid "Scale"
 msgstr "Scale"
 
@@ -1913,7 +1950,7 @@ msgstr "Signer not ready"
 #: src/components/trade/positions/position-limit-close-modal.tsx:151
 #: src/components/trade/positions/position-tpsl-modal.tsx:166
 #: src/components/trade/positions/twap-tab.tsx:68
-#: src/components/trade/tradebox/trade-form-fields.tsx:225
+#: src/components/trade/tradebox/trade-form-fields.tsx:223
 msgid "Size"
 msgstr "Size"
 
@@ -1929,10 +1966,10 @@ msgstr "Size exceeds position"
 msgid "Size per Suborder"
 msgstr "Size per Suborder"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:424
-#: src/components/trade/mobile/mobile-trade-view.tsx:436
-#: src/components/trade/tradebox/trade-form-fields.tsx:258
-#: src/components/trade/tradebox/trade-form-fields.tsx:270
+#: src/components/trade/mobile/mobile-trade-view.tsx:430
+#: src/components/trade/mobile/mobile-trade-view.tsx:442
+#: src/components/trade/tradebox/trade-form-fields.tsx:256
+#: src/components/trade/tradebox/trade-form-fields.tsx:268
 msgid "Size percentage"
 msgstr "Size percentage"
 
@@ -2021,12 +2058,11 @@ msgstr "Start and end must differ"
 msgid "Start Price"
 msgstr "Start Price"
 
-#: src/components/trade/tradebox/trade-header.tsx:60
 #: src/lib/trade/order-types.ts:9
 msgid "Stop Limit"
 msgstr "Stop Limit"
 
-#: src/lib/trade/order-types.ts:27
+#: src/lib/trade/order-types.ts:31
 msgid "Stop Lmt"
 msgstr "Stop Lmt"
 
@@ -2039,22 +2075,33 @@ msgstr "Stop Loss"
 msgid "Stop loss removed"
 msgstr "Stop loss removed"
 
-#: src/components/trade/tradebox/trade-header.tsx:55
 #: src/lib/trade/order-types.ts:7
 msgid "Stop Market"
 msgstr "Stop Market"
 
-#: src/lib/trade/order-types.ts:26
+#: src/lib/trade/order-types.ts:30
 msgid "Stop Mkt"
 msgstr "Stop Mkt"
 
 #: src/lib/errors/definitions/trigger.ts:20
-msgid "Stop trigger must be above mark"
-msgstr "Stop trigger must be above mark"
+#~ msgid "Stop trigger must be above mark"
+#~ msgstr "Stop trigger must be above mark"
+
+#: src/lib/errors/definitions/trigger.ts:21
+msgid "Stop trigger must be above mid"
+msgstr "Stop trigger must be above mid"
 
 #: src/lib/errors/definitions/trigger.ts:34
-msgid "Stop trigger must be below mark"
-msgstr "Stop trigger must be below mark"
+#~ msgid "Stop trigger must be below mark"
+#~ msgstr "Stop trigger must be below mark"
+
+#: src/lib/errors/definitions/trigger.ts:36
+msgid "Stop trigger must be below mid"
+msgstr "Stop trigger must be below mid"
+
+#: src/components/trade/tradebox/live-order-ticket.tsx:237
+msgid "Stop updating and keep order"
+msgstr "Stop updating and keep order"
 
 #. placeholder {0}: positions.length
 #: src/components/trade/positions/positions-tab.tsx:366
@@ -2076,7 +2123,7 @@ msgstr "Sum ({quoteToken})"
 
 #: src/components/trade/components/spot-swap-modal.tsx:338
 #: src/components/trade/mobile/mobile-balances-tab.tsx:175
-#: src/components/trade/tradebox/trade-form-fields.tsx:164
+#: src/components/trade/tradebox/trade-form-fields.tsx:162
 msgid "Swap"
 msgstr "Swap"
 
@@ -2088,7 +2135,7 @@ msgstr "Swap direction"
 msgid "Swap failed"
 msgstr "Swap failed"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:399
+#: src/components/trade/mobile/mobile-trade-view.tsx:405
 msgid "Switch size unit"
 msgstr "Switch size unit"
 
@@ -2132,34 +2179,50 @@ msgstr "Switch to Mainnet"
 msgid "Switching..."
 msgstr "Switching..."
 
+#: src/lib/trade/order-types.ts:13
+msgid "Take Limit"
+msgstr "Take Limit"
+
+#: src/lib/trade/order-types.ts:11
+msgid "Take Market"
+msgstr "Take Market"
+
 #: src/components/trade/positions/position-tpsl-modal.tsx:185
 #: src/components/trade/tradebox/tp-sl-section.tsx:85
 msgid "Take Profit"
 msgstr "Take Profit"
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:297
+#: src/components/trade/tradebox/trade-form-fields.tsx:295
 msgid "Take Profit / Stop Loss"
 msgstr "Take Profit / Stop Loss"
 
 #: src/lib/trade/order-types.ts:13
-msgid "Take Profit Limit"
-msgstr "Take Profit Limit"
+#~ msgid "Take Profit Limit"
+#~ msgstr "Take Profit Limit"
 
 #: src/lib/trade/order-types.ts:11
-msgid "Take Profit Market"
-msgstr "Take Profit Market"
+#~ msgid "Take Profit Market"
+#~ msgstr "Take Profit Market"
 
 #: src/components/trade/positions/position-tpsl-modal.tsx:98
 msgid "Take profit removed"
 msgstr "Take profit removed"
 
 #: src/lib/errors/definitions/trigger.ts:48
-msgid "Take profit trigger must be above mark"
-msgstr "Take profit trigger must be above mark"
+#~ msgid "Take profit trigger must be above mark"
+#~ msgstr "Take profit trigger must be above mark"
+
+#: src/lib/errors/definitions/trigger.ts:51
+msgid "Take profit trigger must be above mid"
+msgstr "Take profit trigger must be above mid"
 
 #: src/lib/errors/definitions/trigger.ts:62
-msgid "Take profit trigger must be below mark"
-msgstr "Take profit trigger must be below mark"
+#~ msgid "Take profit trigger must be below mark"
+#~ msgstr "Take profit trigger must be below mark"
+
+#: src/lib/errors/definitions/trigger.ts:66
+msgid "Take profit trigger must be below mid"
+msgstr "Take profit trigger must be below mid"
 
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:42
 msgid "Taking longer than expected"
@@ -2220,7 +2283,7 @@ msgstr "To Perp"
 msgid "To Spot"
 msgstr "To Spot"
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:232
+#: src/components/trade/tradebox/trade-form-fields.tsx:230
 msgid "Toggle size mode"
 msgstr "Toggle size mode"
 
@@ -2249,11 +2312,11 @@ msgstr "Total volume ({baseToken})"
 msgid "Tournament"
 msgstr "Tournament"
 
-#: src/lib/trade/order-types.ts:29
+#: src/lib/trade/order-types.ts:33
 msgid "TP Lmt"
 msgstr "TP Lmt"
 
-#: src/lib/trade/order-types.ts:28
+#: src/lib/trade/order-types.ts:32
 msgid "TP Mkt"
 msgstr "TP Mkt"
 
@@ -2279,13 +2342,21 @@ msgid "TP Price"
 msgstr "TP Price"
 
 #: src/components/trade/mobile/mobile-position-card.tsx:237
-#: src/components/trade/tradebox/trade-form-fields.tsx:301
+#: src/components/trade/tradebox/trade-form-fields.tsx:299
 msgid "TP/SL"
 msgstr "TP/SL"
 
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:50
 msgid "Track on LI.FI Explorer"
 msgstr "Track on LI.FI Explorer"
+
+#: src/components/trade/tradebox/live-order-ticket.tsx:230
+msgid "Tracking"
+msgstr "Tracking"
+
+#: src/components/trade/tradebox/live-order-ticket.tsx:95
+msgid "Tracking ended. Check Open Orders for any remaining order."
+msgstr "Tracking ended. Check Open Orders for any remaining order."
 
 #: src/components/trade/header/top-nav.tsx:53
 msgid "Trade"
@@ -2320,6 +2391,18 @@ msgstr "Trading key still approved until {agentExpiresLabel}. Create a new link 
 msgid "TradingView"
 msgstr "TradingView"
 
+#: src/components/trade/tradebox/live-order-ticket.tsx:190
+msgid "Trail distance"
+msgstr "Trail distance"
+
+#: src/components/trade/tradebox/live-order-ticket.tsx:207
+msgid "Trail unit"
+msgstr "Trail unit"
+
+#: src/lib/trade/order-types.ts:17
+msgid "Trailing Stop"
+msgstr "Trailing Stop"
+
 #: src/components/trade/tradebox/bridge/confirmation-screen.tsx:104
 msgid "Transaction breakdown"
 msgstr "Transaction breakdown"
@@ -2346,12 +2429,12 @@ msgid "Transferring..."
 msgstr "Transferring..."
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:262
-#: src/components/trade/tradebox/advanced-order-dropdown.tsx:86
+#: src/components/trade/tradebox/advanced-order-dropdown.tsx:88
 #: src/components/trade/tradebox/order-toast.tsx:30
 msgid "Trigger"
 msgstr "Trigger"
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:196
+#: src/components/trade/tradebox/trade-form-fields.tsx:194
 msgid "Trigger Price"
 msgstr "Trigger Price"
 
@@ -2364,8 +2447,7 @@ msgstr "Try again"
 msgid "Try Again"
 msgstr "Try Again"
 
-#: src/components/trade/tradebox/trade-header.tsx:66
-#: src/lib/trade/order-types.ts:15
+#: src/lib/trade/order-types.ts:19
 msgid "TWAP"
 msgstr "TWAP"
 
@@ -2437,6 +2519,10 @@ msgstr "Updated"
 msgid "Updated live"
 msgstr "Updated live"
 
+#: src/components/trade/tradebox/live-order-ticket.tsx:225
+msgid "Updates run once per second while this ticket is open. Leaving the ticket stops updates. The last accepted order can still fill."
+msgstr "Updates run once per second while this ticket is open. Leaving the ticket stops updates. The last accepted order can still fill."
+
 #: src/components/trade/mobile/mobile-history-tab.tsx:60
 msgid "Updating…"
 msgstr "Updating…"
@@ -2469,6 +2555,14 @@ msgstr "View on explorer"
 #: src/components/trade/chart/token-selector-content.tsx:23
 msgid "Volume"
 msgstr "Volume"
+
+#: src/components/trade/tradebox/live-order-ticket.tsx:117
+msgid "Waiting for a fresh order book."
+msgstr "Waiting for a fresh order book."
+
+#: src/components/trade/tradebox/live-order-ticket.tsx:230
+msgid "Waiting for exchange confirmation"
+msgstr "Waiting for exchange confirmation"
 
 #: src/components/trade/orderbook/orderbook-panel.tsx:160
 #~ msgid "Waiting for order book..."
@@ -2526,7 +2620,7 @@ msgstr "Your agent expires within 14 days. Renew its API wallet, register the ne
 msgid "Your bridge is still processing. Funds are safe."
 msgstr "Your bridge is still processing. Funds are safe."
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:184
+#: src/components/trade/tradebox/trade-form-fields.tsx:182
 msgid "Your current open position on this market"
 msgstr "Your current open position on this market"
 

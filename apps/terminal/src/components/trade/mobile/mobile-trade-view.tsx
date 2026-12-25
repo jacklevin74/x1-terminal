@@ -25,6 +25,7 @@ import type { MarginMode } from "@/lib/trade/margin-mode";
 import { toNumberOrZero } from "@/lib/trade/numbers";
 import {
 	canUseTpSl as canUseTpSlForOrder,
+	isAdvancedOrderType,
 	isTakerOrderType,
 	usesLimitPrice as usesLimitPriceForOrder,
 } from "@/lib/trade/order-types";
@@ -45,6 +46,7 @@ import { WalletModal } from "../components/wallet-modal";
 import { MarginModeModal } from "../tradebox/margin-mode-modal";
 import { OrderToast } from "../tradebox/order-toast";
 import { TradeHeader } from "../tradebox/trade-header";
+import { TradePanel } from "../tradebox/trade-panel";
 
 const ORDER_TEXT = UI_TEXT.ORDER_ENTRY;
 
@@ -238,14 +240,14 @@ export function MobileTradeView({ className, onClose }: Props) {
 			await handleApprove();
 			return;
 		}
-		if (!validation.canSubmit || isSubmitting) return;
+		if (isAdvancedOrderType(orderType) || !validation.canSubmit || isSubmitting) return;
 		if (!market || !baseToken || typeof market.assetId !== "number") return;
 
 		const succeeded = await submitOrder({
 			market: { assetId: market.assetId, szDecimals: market.szDecimals },
 			baseToken,
 			side,
-			orderType: isMarketExecution ? "market" : "limit",
+			orderType,
 			sizeValue,
 			price,
 			markPx,
@@ -360,6 +362,10 @@ export function MobileTradeView({ className, onClose }: Props) {
 			{mode === "auto" ? (
 				<div className="flex-1 min-h-0 overflow-y-auto bg-surface">
 					<AutoTradePanel />
+				</div>
+			) : isAdvancedOrderType(orderType) ? (
+				<div className="flex-1 min-h-0 overflow-y-auto bg-surface">
+					<TradePanel key={market?.name} />
 				</div>
 			) : (
 				<>
@@ -543,7 +549,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 			)}
 
 			<WalletModal open={walletModalOpen} onOpenChange={setWalletModalOpen} />
-			<OrderToast />
+			{!isAdvancedOrderType(orderType) && <OrderToast />}
 		</div>
 	);
 }
