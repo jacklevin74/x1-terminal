@@ -210,7 +210,7 @@ msgstr ""
 msgid "Auto Trader manages positions in the selected trading account, including markets you also trade manually there."
 msgstr ""
 
-#: src/components/auto-trader/settings-card.tsx:30
+#: src/components/auto-trader/settings-card.tsx:31
 msgid "Auto Trader settings"
 msgstr ""
 
@@ -600,7 +600,7 @@ msgstr ""
 msgid "Cycle orders and fills"
 msgstr ""
 
-#: src/components/auto-trader/settings-card.tsx:49
+#: src/components/auto-trader/settings-card.tsx:50
 msgid "Daily loss stop (%)"
 msgstr ""
 
@@ -1035,7 +1035,7 @@ msgstr ""
 #~ msgid "Leaderboard"
 #~ msgstr "排行榜"
 
-#: src/components/auto-trader/settings-card.tsx:34
+#: src/components/auto-trader/settings-card.tsx:35
 #: src/components/trade/tradebox/leverage-control.tsx:39
 #: src/components/trade/tradebox/leverage-control.tsx:125
 #: src/components/trade/tradebox/margin-mode-modal.tsx:188
@@ -1246,7 +1246,7 @@ msgstr "市场未就绪"
 msgid "markets"
 msgstr "个市场"
 
-#: src/components/auto-trader/settings-card.tsx:159
+#: src/components/auto-trader/settings-card.tsx:160
 #: src/components/trade/chart/token-selector-content.tsx:219
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:79
 msgid "Markets"
@@ -1289,7 +1289,7 @@ msgstr ""
 msgid "Minimum deposit is 5 USDC"
 msgstr ""
 
-#: src/components/auto-trader/settings-card.tsx:63
+#: src/components/auto-trader/settings-card.tsx:64
 msgid "Minimum order (USD)"
 msgstr ""
 

@@ -108,3 +108,21 @@ it("enables explicit removal closing without changing selected assets", async ()
 	expect(toggle.getAttribute("aria-checked")).toBe("true");
 	expect(changed.mock.calls.at(-1)![0]).toMatchObject({ closeRemovedPositions: true, include: ["BTC", "xyz:SAVED"] });
 });
+
+it.each(["Daily loss stop percent", "Minimum Auto Trader order USD"])(
+	"shows a visible focus ring on %s",
+	async (label) => {
+		const { node } = await setup();
+		const input = node.querySelector<HTMLInputElement>(`input[aria-label="${label}"]`)!;
+		const classes = [...input.classList];
+		expect(classes).toEqual(
+			expect.arrayContaining([
+				"focus-visible:bg-control-hover",
+				"focus-visible:ring-1",
+				"focus-visible:ring-inset",
+				"focus-visible:ring-stroke-control-focus",
+			]),
+		);
+		expect(classes.filter((name) => name.startsWith("focus:border"))).toEqual([]);
+	},
+);
