@@ -1,7 +1,6 @@
 import { Button, Tabs, TabsList, TabsTrigger } from "@hypeterminal/ui";
 import {
 	ArrowCounterClockwiseIcon,
-	ArrowLeftIcon,
 	CaretDownIcon,
 	CaretUpIcon,
 	CheckIcon,
@@ -10,9 +9,10 @@ import {
 } from "@phosphor-icons/react";
 import { type ReactNode, useState } from "react";
 import { toast } from "sonner";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
 import type { BasketMember } from "@/lib/auto-trader/types";
 import { cn } from "@/lib/cn";
-import { activePreset, defaultMembers, isDefault, onIds, PRESETS, presetMembers } from "./basket";
+import { activePreset, defaultMembers, isDefault, onIds, PRESETS, type PresetKey, presetMembers } from "./basket";
 import {
 	basketMood,
 	byId,
@@ -182,13 +182,29 @@ function Check({ on, muted }: { on: boolean; muted?: boolean }) {
 	);
 }
 
+function InUseMark() {
+	return (
+		<>
+			<CheckIcon weight="bold" aria-hidden="true" className="size-3" />
+			<span className="sr-only">in use</span>
+		</>
+	);
+}
+
+function detailAction(preview: boolean, on: boolean) {
+	if (preview) return "Preview only";
+	return on ? "Turn off in basket" : "Turn on in basket";
+}
+
 export function BasketEditor({ open, onOpenChange, members, onChange }: Props) {
 	const [view, setView] = useState<"list" | "add">("list");
 	const [focusId, setFocusId] = useState<string | null>(null);
 	const [pushed, setPushed] = useState(false);
+	const [peek, setPeek] = useState<PresetKey | null>(null);
 
 	function show(next: "list" | "add") {
 		setView(next);
+		setPeek(null);
 		setFocusId(null);
 		setPushed(false);
 	}
@@ -217,43 +233,59 @@ export function BasketEditor({ open, onOpenChange, members, onChange }: Props) {
 			</Surface>
 		);
 
-	const ids = onIds(members);
-	const mood = basketMood(ids);
 	const preset = activePreset(members);
-	const rows = members.map((m) => {
+	const peekPreset = PRESETS.find((p) => p.key === peek);
+	const shown = peekPreset ? presetMembers(peekPreset.key) : members;
+	const ids = onIds(shown);
+	const mood = basketMood(ids);
+	const rows = shown.map((m) => {
 		const t = byId.get(m.id) ?? pastedTrader(m.id);
-		return { t, on: m.on, locked: false, note: memberNote(m.on, t.inPool) };
+		const note = peekPreset ? (t.style ?? `${usd(t.equity)} equity`) : memberNote(m.on, t.inPool);
+		return { t, on: m.on, locked: !!peekPreset, note };
 	});
+
+	function close(next: boolean) {
+		if (!next) setPeek(null);
+		onOpenChange(next);
+	}
+
+	function applyPeek() {
+		if (!peekPreset) return;
+		onChange(presetMembers(peekPreset.key));
+		setPeek(null);
+		setFocusId(null);
+		toast.success(peekPreset.done);
+	}
 	const focusRow = rows.find((r) => r.t.id === focusId) ?? rows[0];
 
 	return (
-		<Surface open={open} onOpenChange={onOpenChange} width={EDITOR_WIDTH}>
+		<Surface open={open} onOpenChange={close} width={EDITOR_WIDTH}>
 			<header className="p-4 pr-14">
 				<SurfaceTitle>Edit basket</SurfaceTitle>
 			</header>
 			<div className={cn("flex flex-col", pushed && "@max-3xl:hidden")}>
 				<div className="flex h-9 items-stretch overflow-x-auto border-t border-stroke-weak px-4">
 					<Tabs
-						value={preset}
+						value={peek ?? preset}
 						onValueChange={(v) => {
 							const next = PRESETS.find((p) => p.key === v);
-							if (!next) return;
-							onChange(presetMembers(next.key));
+							setPeek(next && next.key !== preset ? next.key : null);
 							setFocusId(null);
-							toast.success(next.done);
 						}}
 						variant="underline"
 						className="h-full"
 					>
 						<TabsList className="h-full border-b-0">
 							{PRESETS.map((p) => (
-								<TabsTrigger key={p.key} value={p.key} className="h-full px-2 py-0 whitespace-nowrap">
+								<TabsTrigger key={p.key} value={p.key} className="h-full gap-1 px-2 py-0 whitespace-nowrap">
 									{p.label}
+									{p.key === preset && <InUseMark />}
 								</TabsTrigger>
 							))}
 							{preset === "custom" && (
-								<TabsTrigger value="custom" className="h-full px-2 py-0">
+								<TabsTrigger value="custom" className="h-full gap-1 px-2 py-0">
 									Custom
+									<InUseMark />
 								</TabsTrigger>
 							)}
 						</TabsList>
@@ -263,7 +295,7 @@ export function BasketEditor({ open, onOpenChange, members, onChange }: Props) {
 					<span className="flex flex-col justify-center gap-1 px-4 py-3">
 						<span className="text-2xs tracking-micro text-fg-muted uppercase">Counting</span>
 						<span className="text-sm font-medium tabular-nums">
-							{ids.length} of {members.length}
+							{ids.length} of {shown.length}
 						</span>
 					</span>
 					<span className="flex min-w-[220px] flex-1 flex-col justify-center gap-1.5 border-l border-stroke-weak px-4 py-3">
@@ -277,28 +309,37 @@ export function BasketEditor({ open, onOpenChange, members, onChange }: Props) {
 						<MoodBar score={mood.score} />
 					</span>
 					<span className="flex items-center gap-2 border-l border-stroke-weak px-4 py-3 @max-3xl:w-full @max-3xl:border-t @max-3xl:border-l-0">
-						<Button
-							variant="secondary"
-							intent="neutral"
-							size="sm"
-							disabled={isDefault(members)}
-							onClick={() => {
-								onChange(defaultMembers());
-								toast.success("Basket reset to the 37 pool traders.");
-							}}
-						>
-							<ArrowCounterClockwiseIcon className="size-3.5" />
-							Reset
-						</Button>
-						<Button variant="filled" intent="neutral" size="sm" onClick={() => show("add")}>
-							<PlusIcon className="size-3.5" />
-							Add traders
-						</Button>
+						{peekPreset ? (
+							<Button variant="filled" intent="neutral" size="sm" onClick={applyPeek}>
+								Use this basket
+							</Button>
+						) : (
+							<>
+								<Button
+									variant="secondary"
+									intent="neutral"
+									size="sm"
+									disabled={isDefault(members)}
+									onClick={() => {
+										onChange(defaultMembers());
+										toast.success("Basket reset to the 37 pool traders.");
+									}}
+								>
+									<ArrowCounterClockwiseIcon className="size-3.5" />
+									Reset
+								</Button>
+								<Button variant="filled" intent="neutral" size="sm" onClick={() => show("add")}>
+									<PlusIcon className="size-3.5" />
+									Add traders
+								</Button>
+							</>
+						)}
 					</span>
 				</div>
 			</div>
 			<TwoPane
 				pushed={pushed}
+				current={focusRow?.t.name ?? ""}
 				onBack={() => setPushed(false)}
 				listClassName="min-w-0 flex-1"
 				detailClassName="w-[400px] shrink-0"
@@ -310,7 +351,7 @@ export function BasketEditor({ open, onOpenChange, members, onChange }: Props) {
 						onToggle={toggle}
 						onOpen={openRow}
 						footer={
-							!members.length && <p className="py-10 text-center text-xs text-fg-muted">No traders in the basket.</p>
+							!shown.length && <p className="py-10 text-center text-xs text-fg-muted">No traders in the basket.</p>
 						}
 					/>
 				}
@@ -319,7 +360,8 @@ export function BasketEditor({ open, onOpenChange, members, onChange }: Props) {
 						<TraderDetail
 							key={focusRow.t.id}
 							t={focusRow.t}
-							actionLabel={focusRow.on ? "Turn off in basket" : "Turn on in basket"}
+							actionLabel={detailAction(!!peekPreset, focusRow.on)}
+							actionDisabled={!!peekPreset}
 							onAction={() => toggle(focusRow.t.id)}
 						/>
 					)
@@ -380,16 +422,9 @@ function AddTraders({ members, onChange, onBack, focusId, pushed, onOpen, onBack
 
 	return (
 		<>
-			<header className="flex flex-col gap-1 p-4 pr-14">
-				<button
-					type="button"
-					onClick={onBack}
-					className="flex items-center gap-1.5 text-xs text-fg-muted hover:text-fg"
-				>
-					<ArrowLeftIcon className="size-3.5" />
-					Basket
-				</button>
-				<SurfaceTitle>Add traders</SurfaceTitle>
+			<header className="flex min-h-14 flex-col justify-center px-4 pr-14">
+				<Breadcrumb parent="Basket" current="Add traders" onBack={onBack} />
+				<h2 className="sr-only">Add traders</h2>
 			</header>
 			<div className={cn("border-t border-stroke-weak", pushed && "@max-3xl:hidden")}>
 				<label className="flex h-10 items-center gap-2 px-4">
@@ -404,6 +439,7 @@ function AddTraders({ members, onChange, onBack, focusId, pushed, onOpen, onBack
 			</div>
 			<TwoPane
 				pushed={pushed}
+				current={focusRow?.t.name ?? ""}
 				onBack={onBackFromDetail}
 				listClassName="min-w-0 flex-1"
 				detailClassName="w-[400px] shrink-0"
