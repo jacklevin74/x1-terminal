@@ -6,13 +6,36 @@
 @source "../../../packages/ui/src";
 
 @font-face {
-  font-family: "Geist";
-  src: url("/fonts/Geist-SemiBold.woff2") format("woff2");
-  font-weight: 600;
+  font-family: "Aeonik Pro";
+  src: url("/fonts/AeonikPro-Regular.otf") format("opentype");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Aeonik Pro";
+  src: url("/fonts/AeonikPro-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aeonik Pro";
+  src: url("/fonts/AeonikPro-RegularItalic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Regular.woff2") format("woff2");
+  /* One file covers every weight, so the browser does not draw a synthetic bold. */
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 /* ============================================
    HyperTerminal UI — Design Tokens
    Source: Figma variable exports
@@ -29,8 +52,10 @@
   /* ---- Font Families ---- */
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, "SF Mono", monospace;
-  --font-wordmark: "Geist", var(--font-sans);
-  --text-wordmark: 14.5px;
+  --font-wordmark: "Helvetica Neue", var(--font-sans);
+  /* Nav links, uppercase micro labels and main buttons. Not for numbers: its digits are not tabular. */
+  --font-display: "Geist", var(--font-sans);
+  --text-wordmark: 16px;
 
   /* ---- Typography Scale (docs/design-system.md §2) ----
      11/16 → text-2xs  (uppercase micro-labels only, with tracking-micro)
@@ -86,6 +111,7 @@
   --animate-pulse-slow: pulse-slow 2s ease-in-out infinite;
   --animate-blink: blink 1s step-end infinite;
   --animate-countdown: countdown linear forwards;
+  --animate-ring-drain: ring-drain linear forwards;
 
   @keyframes pulse-slow {
     0%, 100% { opacity: 1; }
@@ -101,6 +127,25 @@
   @keyframes countdown {
     from { width: 100%; }
     to { width: 0%; }
+  }
+
+  @keyframes ring-drain {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: var(--ring); }
+  }
+
+  /* Chart line draws in from the left (components/portfolio/portfolio-chart.tsx) */
+  --animate-draw-line: draw-line 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in-late: fade-in-late 700ms linear both;
+
+  @keyframes draw-line {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes fade-in-late {
+    0%, 85% { opacity: 0; }
+    100% { opacity: 1; }
   }
 
   /* ---- Rolling number digits (components/ui/rolling-number.tsx) ---- */
@@ -228,12 +273,22 @@
     --icon-inverse-disabled: #ffffff1f;
 
     /* HyperTerminal Trading Extensions */
+    --chart-up: var(--text-success);
+    --chart-down: var(--text-error);
     --market-up: var(--text-success);
     --market-down: var(--text-error);
     --market-up-flash: color-mix(in oklab, var(--market-up) 55%, var(--text-strong));
     --market-down-flash: color-mix(in oklab, var(--market-down) 55%, var(--text-strong));
+    --market-up-fill: var(--market-up);
+    --market-down-fill: var(--market-down);
+    --market-up-on: var(--bg-base);
+    --market-up-deep: color-mix(in oklab, var(--market-up) 28%, var(--bg-raised));
+    --market-down-on: var(--bg-base);
     --market-neutral: #8A919A;
     --scope-perp: #2563EB;
+    /* X1 brand, from the logo "1" gradient */
+    --x1-blue: #0072FF;
+    --x1-cyan: #00C6FF;
     --scope-spot: #0F766E;
     --scope-builders: #B45309;
     --sel: rgba(37, 99, 235, 0.15);
@@ -247,11 +302,11 @@
     color-scheme: dark;
 
     /* Background */
-    --bg-base: #07070a;
-    --bg-raised: #121217;
-    --bg-overlay: #1b1b22;
+    --bg-base: #0f1216;
+    --bg-raised: #191c21;
+    --bg-overlay: #21242b;
     --bg-sunken: #000000;
-    --bg-alternate: #121217;
+    --bg-alternate: #191c21;
     --bg-band: #ffffff0a;
     --bg-brand: #ececf1;
     --bg-inverse: #ffffff;
@@ -262,9 +317,9 @@
     --text-weak: #ffffff8f;
     --text-brand: #ececf1;
     --text-disabled: #ffffff52;
-    --text-error: #ff5c6c;
+    --text-error: #ef5165;
     --text-warning: #ffc23d;
-    --text-success: #2ee6a6;
+    --text-success: #32a690;
     --text-info: #4cb8ff;
     --text-inverse-strong: #000626e5;
     --text-inverse-weak: #000933a6;
@@ -274,8 +329,8 @@
     --fill-strong: #ffffff;
     --fill-weak: #ffffff0f;
     --fill-weaker: #ffffff08;
-    --fill-control: #22222a;
-    --fill-control-hover: #2c2c36;
+    --fill-control: oklch(0.285 0.012 266);
+    --fill-control-hover: oklch(0.325 0.013 266);
     --fill-hover: #ffffff0f;
     --fill-press: #ffffff1f;
     --fill-selected: #ececf1;
@@ -283,12 +338,12 @@
     --fill-overlay: #00000099;
     --fill-brand-strong: #ececf1;
     --fill-brand-weak: #ececf10f;
-    --fill-error-strong: #ff5c6c;
-    --fill-error-weak: #ff5c6c14;
+    --fill-error-strong: #ef5165;
+    --fill-error-weak: #ef516514;
     --fill-warning-strong: #ffc23d;
     --fill-warning-weak: #ffc23d14;
-    --fill-success-strong: #2ee6a6;
-    --fill-success-weak: #2ee6a614;
+    --fill-success-strong: #32a690;
+    --fill-success-weak: #32a69014;
     --fill-info-strong: #4cb8ff;
     --fill-info-weak: #4cb8ff14;
     --fill-inverse-strong: #07070a;
@@ -309,12 +364,12 @@
     --stroke-disabled: #ffffff1f;
     --stroke-brand-strong: #ececf1cc;
     --stroke-brand-weak: #ececf133;
-    --stroke-error-strong: #ff5c6ccc;
-    --stroke-error-weak: #ff5c6c33;
+    --stroke-error-strong: #ef5165cc;
+    --stroke-error-weak: #ef516533;
     --stroke-warning-strong: #ffc23dcc;
     --stroke-warning-weak: #ffc23d33;
-    --stroke-success-strong: #2ee6a6cc;
-    --stroke-success-weak: #2ee6a633;
+    --stroke-success-strong: #32a690cc;
+    --stroke-success-weak: #32a69033;
     --stroke-info-strong: #4cb8ffcc;
     --stroke-info-weak: #4cb8ff33;
     --stroke-inverse-strong: #000d4d73;
@@ -325,21 +380,31 @@
     --icon-neutral: #ffffff99;
     --icon-brand: #ececf1cc;
     --icon-disabled: #ffffff1f;
-    --icon-error: #ff5c6ccc;
+    --icon-error: #ef5165cc;
     --icon-warning: #ffc23dcc;
-    --icon-success: #2ee6a6cc;
+    --icon-success: #32a690cc;
     --icon-info: #4cb8ffcc;
     --icon-inverse: #000d4d73;
     --icon-inverse-strong: #000626e5;
     --icon-inverse-disabled: #0011661a;
 
-    /* HyperTerminal Trading Extensions (Dark) */
-    --market-up: var(--text-success);
-    --market-down: var(--text-error);
+    /* HyperTerminal Trading Extensions (Dark), TradingView pair */
+    --chart-up: #32a690;
+    --chart-down: #ef5165;
+    --market-up: #32a690;
+    --market-down: #ef5165;
     --market-up-flash: color-mix(in oklab, var(--market-up) 55%, var(--text-strong));
     --market-down-flash: color-mix(in oklab, var(--market-down) 55%, var(--text-strong));
+    --market-up-fill: var(--market-up);
+    --market-down-fill: var(--market-down);
+    --market-up-on: #ffffff;
+    --market-up-deep: color-mix(in oklab, var(--market-up) 28%, var(--bg-raised));
+    --market-down-on: #ffffff;
     --market-neutral: #6B7280;
     --scope-perp: #4F7DFF;
+    /* X1 brand, from the logo "1" gradient */
+    --x1-blue: #0072FF;
+    --x1-cyan: #00C6FF;
     --scope-spot: #2DD4BF;
     --scope-builders: #F59E0B;
     --sel: rgba(79, 125, 255, 0.15);
@@ -439,11 +504,20 @@
   --color-icon-inverse-disabled: var(--icon-inverse-disabled);
 
   /* HyperTerminal Trading Extensions */
+  --color-chart-up: var(--chart-up);
+  --color-chart-down: var(--chart-down);
   --color-market-up: var(--market-up);
+  --color-market-up-fill: var(--market-up-fill);
+  --color-market-down-fill: var(--market-down-fill);
+  --color-market-up-on: var(--market-up-on);
+  --color-market-up-deep: var(--market-up-deep);
+  --color-market-down-on: var(--market-down-on);
   --color-market-down: var(--market-down);
   --color-market-up-flash: var(--market-up-flash);
   --color-market-down-flash: var(--market-down-flash);
   --color-market-neutral: var(--market-neutral);
+  --color-x1-blue: var(--x1-blue);
+  --color-x1-cyan: var(--x1-cyan);
   --color-scope-perp: var(--scope-perp);
   --color-scope-spot: var(--scope-spot);
   --color-scope-builders: var(--scope-builders);
@@ -476,6 +550,14 @@
 @layer base {
   * {
     border-color: var(--stroke-weak);
+  }
+
+  .uppercase.tracking-micro {
+    font-family: var(--font-display);
+  }
+
+  h1 {
+    font-family: var(--font-display);
   }
 
   body {

@@ -9,10 +9,10 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TournamentRouteImport } from './routes/tournament'
 import { Route as SpotRouteImport } from './routes/spot'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PerpRouteImport } from './routes/perp'
-import { Route as NewthemeRouteImport } from './routes/newtheme'
-import { Route as MobileAgentSyncRouteImport } from './routes/mobile-agent-sync'
 import { Route as BuildersPerpRouteImport } from './routes/builders-perp'
 import { Route as AutoTraderRouteImport } from './routes/auto-trader'
 import { Route as Api_keysRouteImport } from './routes/api_keys'
@@ -20,26 +20,27 @@ import { Route as APIRouteImport } from './routes/API'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BuildersPerpIndexRouteImport } from './routes/builders-perp.index'
+import { Route as TournamentAddressRouteImport } from './routes/tournament_.$address'
 import { Route as BuildersPerpDexRouteImport } from './routes/builders-perp.$dex'
 
+const TournamentRoute = TournamentRouteImport.update({
+  id: '/tournament',
+  path: '/tournament',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SpotRoute = SpotRouteImport.update({
   id: '/spot',
   path: '/spot',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PerpRoute = PerpRouteImport.update({
   id: '/perp',
   path: '/perp',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NewthemeRoute = NewthemeRouteImport.update({
-  id: '/newtheme',
-  path: '/newtheme',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MobileAgentSyncRoute = MobileAgentSyncRouteImport.update({
-  id: '/mobile-agent-sync',
-  path: '/mobile-agent-sync',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuildersPerpRoute = BuildersPerpRouteImport.update({
@@ -77,6 +78,11 @@ const BuildersPerpIndexRoute = BuildersPerpIndexRouteImport.update({
   path: '/',
   getParentRoute: () => BuildersPerpRoute,
 } as any)
+const TournamentAddressRoute = TournamentAddressRouteImport.update({
+  id: '/tournament_/$address',
+  path: '/tournament/$address',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BuildersPerpDexRoute = BuildersPerpDexRouteImport.update({
   id: '/$dex',
   path: '/$dex',
@@ -90,11 +96,12 @@ export interface FileRoutesByFullPath {
   '/api_keys': typeof Api_keysRoute
   '/auto-trader': typeof AutoTraderRoute
   '/builders-perp': typeof BuildersPerpRouteWithChildren
-  '/mobile-agent-sync': typeof MobileAgentSyncRoute
-  '/newtheme': typeof NewthemeRoute
   '/perp': typeof PerpRoute
+  '/portfolio': typeof PortfolioRoute
   '/spot': typeof SpotRoute
+  '/tournament': typeof TournamentRoute
   '/builders-perp/$dex': typeof BuildersPerpDexRoute
+  '/tournament/$address': typeof TournamentAddressRoute
   '/builders-perp/': typeof BuildersPerpIndexRoute
 }
 export interface FileRoutesByTo {
@@ -103,11 +110,12 @@ export interface FileRoutesByTo {
   '/API': typeof APIRoute
   '/api_keys': typeof Api_keysRoute
   '/auto-trader': typeof AutoTraderRoute
-  '/mobile-agent-sync': typeof MobileAgentSyncRoute
-  '/newtheme': typeof NewthemeRoute
   '/perp': typeof PerpRoute
+  '/portfolio': typeof PortfolioRoute
   '/spot': typeof SpotRoute
+  '/tournament': typeof TournamentRoute
   '/builders-perp/$dex': typeof BuildersPerpDexRoute
+  '/tournament/$address': typeof TournamentAddressRoute
   '/builders-perp': typeof BuildersPerpIndexRoute
 }
 export interface FileRoutesById {
@@ -118,11 +126,12 @@ export interface FileRoutesById {
   '/api_keys': typeof Api_keysRoute
   '/auto-trader': typeof AutoTraderRoute
   '/builders-perp': typeof BuildersPerpRouteWithChildren
-  '/mobile-agent-sync': typeof MobileAgentSyncRoute
-  '/newtheme': typeof NewthemeRoute
   '/perp': typeof PerpRoute
+  '/portfolio': typeof PortfolioRoute
   '/spot': typeof SpotRoute
+  '/tournament': typeof TournamentRoute
   '/builders-perp/$dex': typeof BuildersPerpDexRoute
+  '/tournament_/$address': typeof TournamentAddressRoute
   '/builders-perp/': typeof BuildersPerpIndexRoute
 }
 export interface FileRouteTypes {
@@ -134,11 +143,12 @@ export interface FileRouteTypes {
     | '/api_keys'
     | '/auto-trader'
     | '/builders-perp'
-    | '/mobile-agent-sync'
-    | '/newtheme'
     | '/perp'
+    | '/portfolio'
     | '/spot'
+    | '/tournament'
     | '/builders-perp/$dex'
+    | '/tournament/$address'
     | '/builders-perp/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -147,11 +157,12 @@ export interface FileRouteTypes {
     | '/API'
     | '/api_keys'
     | '/auto-trader'
-    | '/mobile-agent-sync'
-    | '/newtheme'
     | '/perp'
+    | '/portfolio'
     | '/spot'
+    | '/tournament'
     | '/builders-perp/$dex'
+    | '/tournament/$address'
     | '/builders-perp'
   id:
     | '__root__'
@@ -161,11 +172,12 @@ export interface FileRouteTypes {
     | '/api_keys'
     | '/auto-trader'
     | '/builders-perp'
-    | '/mobile-agent-sync'
-    | '/newtheme'
     | '/perp'
+    | '/portfolio'
     | '/spot'
+    | '/tournament'
     | '/builders-perp/$dex'
+    | '/tournament_/$address'
     | '/builders-perp/'
   fileRoutesById: FileRoutesById
 }
@@ -176,14 +188,22 @@ export interface RootRouteChildren {
   Api_keysRoute: typeof Api_keysRoute
   AutoTraderRoute: typeof AutoTraderRoute
   BuildersPerpRoute: typeof BuildersPerpRouteWithChildren
-  MobileAgentSyncRoute: typeof MobileAgentSyncRoute
-  NewthemeRoute: typeof NewthemeRoute
   PerpRoute: typeof PerpRoute
+  PortfolioRoute: typeof PortfolioRoute
   SpotRoute: typeof SpotRoute
+  TournamentRoute: typeof TournamentRoute
+  TournamentAddressRoute: typeof TournamentAddressRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/tournament': {
+      id: '/tournament'
+      path: '/tournament'
+      fullPath: '/tournament'
+      preLoaderRoute: typeof TournamentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/spot': {
       id: '/spot'
       path: '/spot'
@@ -191,25 +211,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpotRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/perp': {
       id: '/perp'
       path: '/perp'
       fullPath: '/perp'
       preLoaderRoute: typeof PerpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/newtheme': {
-      id: '/newtheme'
-      path: '/newtheme'
-      fullPath: '/newtheme'
-      preLoaderRoute: typeof NewthemeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mobile-agent-sync': {
-      id: '/mobile-agent-sync'
-      path: '/mobile-agent-sync'
-      fullPath: '/mobile-agent-sync'
-      preLoaderRoute: typeof MobileAgentSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/builders-perp': {
@@ -261,6 +274,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuildersPerpIndexRouteImport
       parentRoute: typeof BuildersPerpRoute
     }
+    '/tournament_/$address': {
+      id: '/tournament_/$address'
+      path: '/tournament/$address'
+      fullPath: '/tournament/$address'
+      preLoaderRoute: typeof TournamentAddressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/builders-perp/$dex': {
       id: '/builders-perp/$dex'
       path: '/$dex'
@@ -292,10 +312,11 @@ const rootRouteChildren: RootRouteChildren = {
   Api_keysRoute: Api_keysRoute,
   AutoTraderRoute: AutoTraderRoute,
   BuildersPerpRoute: BuildersPerpRouteWithChildren,
-  MobileAgentSyncRoute: MobileAgentSyncRoute,
-  NewthemeRoute: NewthemeRoute,
   PerpRoute: PerpRoute,
+  PortfolioRoute: PortfolioRoute,
   SpotRoute: SpotRoute,
+  TournamentRoute: TournamentRoute,
+  TournamentAddressRoute: TournamentAddressRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

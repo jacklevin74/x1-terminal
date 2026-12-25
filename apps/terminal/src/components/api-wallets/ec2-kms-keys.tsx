@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { type Address, zeroAddress } from "viem";
 import { useConnection, useWalletClient } from "wagmi";
 import { useCopyToClipboard } from "@/hooks/ui/use-copy-to-clipboard";
+import { cn } from "@/lib/cn";
 import {
 	createEc2Key,
 	EC2_UNAVAILABLE,
@@ -16,10 +17,19 @@ import {
 } from "@/lib/ec2-keys/api";
 import { useExchange, useHyperliquid, useInfo } from "@/lib/hyperliquid";
 import { agentApprovalCurrent } from "@/lib/trade/api-wallets";
+import { ApiSelect } from "./api-select";
+import {
+	apiCard,
+	apiControlButton,
+	apiDangerButton,
+	apiError,
+	apiField,
+	apiLabel,
+	apiMessage,
+	apiPrimaryButton,
+	apiTextAction,
+} from "./api-styles";
 
-const field =
-	"w-full min-w-0 rounded-lg border border-stroke-weak bg-background px-3 py-2.5 text-sm outline-none focus:border-brand disabled:opacity-40";
-const small = "rounded-md border border-stroke-weak px-2 py-1 text-[11px] hover:bg-fill-hover disabled:opacity-40";
 const OP_TITLE: Record<Ec2ManageOp, string> = {
 	rename: "Rename",
 	disable: "Disable",
@@ -206,7 +216,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 					? "text-success"
 					: "text-warning";
 	return (
-		<section aria-label="EC2 KMS keys" className="rounded-xl border border-stroke-weak bg-surface p-4 space-y-3">
+		<section aria-label="EC2 KMS keys" className={apiCard}>
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<h2 className="inline-flex items-center gap-2 text-sm font-medium">
 					<CloudIcon className="size-4" />
@@ -228,7 +238,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 						type="button"
 						disabled={!enabled || keys.isFetching || busy}
 						onClick={() => void keys.refetch()}
-						className="text-xs text-brand disabled:opacity-40"
+						className={apiTextAction}
 					>
 						Refresh KMS
 					</button>
@@ -239,7 +249,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 				needed. Creating a key is billable.
 			</p>
 			<div className="grid items-end gap-3 sm:grid-cols-[minmax(140px,1fr)_auto_auto]">
-				<label className="space-y-1 text-xs text-fg-muted">
+				<label className={apiLabel}>
 					<span>Key name</span>
 					<input
 						aria-label="KMS key name"
@@ -247,30 +257,29 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 						maxLength={16}
 						disabled={busy}
 						onChange={(e) => setName(e.target.value)}
-						className={field}
+						className={apiField}
 					/>
 				</label>
-				<label className="space-y-1 text-xs text-fg-muted">
+				<div className={apiLabel}>
 					<span>Approval duration</span>
-					<select
+					<ApiSelect
 						aria-label="KMS approval duration"
 						value={days}
 						disabled={busy}
 						onChange={(e) => setDays(Number(e.target.value))}
-						className={field}
 					>
 						{[7, 30, 90].map((d) => (
 							<option key={d} value={d}>
 								{d} days
 							</option>
 						))}
-					</select>
-				</label>
+					</ApiSelect>
+				</div>
 				<button
 					type="button"
 					disabled={!ready || !keys.data?.canCreate || !wallet || busy || !/^[-\w ]{1,16}$/.test(name.trim())}
 					onClick={() => mutation.mutate({ action: "create" })}
-					className="rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-fg-inverse disabled:opacity-40"
+					className={apiPrimaryButton}
 				>
 					{busy ? "Confirming…" : "Create KMS key"}
 				</button>
@@ -287,14 +296,14 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 					do not create replacements.
 				</output>
 			)}
-			{!pending && message && <output className="block text-xs text-brand">{message}</output>}
+			{!pending && message && <output className={apiMessage}>{message}</output>}
 			{!pending && error && (
-				<p role="alert" className="text-xs text-error">
+				<p role="alert" className={apiError}>
 					{error}
 				</p>
 			)}
 			{ready && !!keys.data?.agents.length && (
-				<div className="divide-y divide-stroke-weak border-t border-stroke-weak">
+				<div className="divide-y divide-stroke-faint border-t border-stroke-faint">
 					{keys.data.agents.map((key) => {
 						const usable = key.state !== "disabled" && key.state !== "pending_deletion";
 						return (
@@ -311,7 +320,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 										</span>
 									</div>
 									<KmsAddress agent={key.agent} />
-									<p className="text-[10px] text-fg-muted">
+									<p className="text-2xs text-fg-muted">
 										Approval name: {ec2AgentName(key).split(" valid_until ")[0]} · Expires{" "}
 										{new Date(key.validUntil).toLocaleString()}
 									</p>
@@ -328,7 +337,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 											!agentApprovalCurrent(key.validUntil)
 										}
 										onClick={() => mutation.mutate({ action: "approve", key })}
-										className="rounded-lg border border-stroke-weak px-3 py-2 text-xs text-brand disabled:opacity-40"
+										className={apiControlButton}
 									>
 										{approved(key) ? "Authorized" : "Authorize on Hyperliquid"}
 									</button>
@@ -337,7 +346,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 										aria-label={`Rename KMS key ${key.name}`}
 										disabled={busy || !manage}
 										onClick={() => ask("rename", key)}
-										className={`${small} text-brand`}
+										className={apiControlButton}
 									>
 										Rename
 									</button>
@@ -347,7 +356,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 											aria-label={`Enable KMS key ${key.name}`}
 											disabled={busy || !manage}
 											onClick={() => ask("enable", key)}
-											className={`${small} text-brand`}
+											className={apiControlButton}
 										>
 											Enable
 										</button>
@@ -358,7 +367,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 												aria-label={`Disable KMS key ${key.name}`}
 												disabled={busy || !manage}
 												onClick={() => ask("disable", key)}
-												className={`${small} text-warning`}
+												className={apiControlButton}
 											>
 												Disable
 											</button>
@@ -370,7 +379,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 											aria-label={`Cancel deletion of KMS key ${key.name}`}
 											disabled={busy || !manage}
 											onClick={() => ask("cancel-delete", key)}
-											className={`${small} text-brand`}
+											className={apiControlButton}
 										>
 											Cancel deletion
 										</button>
@@ -380,7 +389,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 											aria-label={`Delete KMS key ${key.name}`}
 											disabled={busy || !manage}
 											onClick={() => ask("delete", key)}
-											className={`${small} border-error/30 text-error`}
+											className={cn(apiControlButton, "text-error")}
 										>
 											Delete
 										</button>
@@ -391,7 +400,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 					})}
 				</div>
 			)}
-			<p className="text-[10px] text-fg-muted">
+			<p className="text-2xs text-fg-muted">
 				This connection creates, authorizes and manages keys only. It does not register a bot or enable remote trade
 				signing. Removing an API wallet below revokes Hyperliquid access; deleting a KMS key here does not remove its
 				Hyperliquid approval.
@@ -412,7 +421,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 						<ModalContent className="space-y-3">
 							<p className="break-all font-mono text-xs text-fg-muted">{pending.key.agent}</p>
 							{pending.op === "rename" && (
-								<label className="block space-y-1 text-xs text-fg-muted">
+								<label className={apiLabel}>
 									<span>New name</span>
 									<input
 										aria-label="New KMS key name"
@@ -420,7 +429,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 										maxLength={16}
 										disabled={busy}
 										onChange={(e) => setRename(e.target.value)}
-										className={field}
+										className={apiField}
 									/>
 								</label>
 							)}
@@ -441,7 +450,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 										Schedules permanent deletion of this AWS KMS key in 30 days. Until then you can cancel. After
 										deletion the key and its address can never sign again.
 									</p>
-									<p className="rounded-lg border border-warning/30 bg-warning/5 p-2 text-xs text-warning">
+									<p className="rounded-8 bg-warning-soft p-3 text-xs text-warning">
 										Also remove this key’s Hyperliquid API wallet in the list below. Deleting the KMS key does not
 										revoke the approval on Hyperliquid.
 									</p>
@@ -451,9 +460,9 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 								<p className="text-sm">Keeps the key. It stays disabled until you enable it.</p>
 							)}
 							<p className="text-xs text-fg-muted">Confirm with your owner wallet signature.</p>
-							{message && <output className="block text-xs text-brand">{message}</output>}
+							{message && <output className={apiMessage}>{message}</output>}
 							{error && (
-								<p role="alert" className="text-xs text-error">
+								<p role="alert" className={apiError}>
 									{error}
 								</p>
 							)}
@@ -463,7 +472,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 								type="button"
 								disabled={busy}
 								onClick={() => setPending(null)}
-								className="px-4 py-2 text-sm text-fg-muted"
+								className="h-9 px-4 text-sm text-fg-muted transition-colors hover:text-fg"
 							>
 								Cancel
 							</button>
@@ -475,7 +484,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 										(!/^[-\w ]{1,16}$/.test(rename.trim()) || rename.trim() === pending.key.name))
 								}
 								onClick={() => mutation.mutate({ action: "manage", key: pending.key, op: pending.op })}
-								className={`rounded-lg px-4 py-2 text-sm text-fg-inverse disabled:opacity-40 ${pending.op === "delete" || pending.op === "disable" ? "bg-error" : "bg-brand"}`}
+								className={pending.op === "delete" || pending.op === "disable" ? apiDangerButton : apiPrimaryButton}
 							>
 								{busy ? "Confirm in wallet…" : `Confirm ${OP_TITLE[pending.op].toLowerCase()}`}
 							</button>
@@ -490,11 +499,11 @@ function KmsAddress({ agent }: { agent: Address }) {
 	const { copy, copied } = useCopyToClipboard(1800);
 	return (
 		<div className="flex min-w-0 items-center gap-2 text-xs">
-			<span className="break-all select-all">{agent}</span>
+			<span className="break-all select-all font-mono">{agent}</span>
 			<button
 				type="button"
 				aria-label={`Copy KMS address ${agent}`}
-				className="shrink-0 text-brand"
+				className="shrink-0 text-fg-muted transition-colors hover:text-fg"
 				onClick={() => void copy(agent)}
 			>
 				{copied ? <CheckIcon className="size-3.5 text-success" /> : <CopyIcon className="size-3.5" />}

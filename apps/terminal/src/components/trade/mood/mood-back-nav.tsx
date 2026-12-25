@@ -1,18 +1,5 @@
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 
-export function MoodBackPill({ onBack }: { onBack: () => void }) {
-	return (
-		<button
-			type="button"
-			onClick={onBack}
-			className="flex h-8 items-center gap-1.5 rounded-full bg-control pr-3.5 pl-2.5 text-xs font-medium transition-colors hover:bg-control-hover"
-		>
-			<CaretLeftIcon weight="bold" className="size-3.5" />
-			All markets
-		</button>
-	);
-}
-
 interface StepperProps {
 	index: number;
 	total: number;

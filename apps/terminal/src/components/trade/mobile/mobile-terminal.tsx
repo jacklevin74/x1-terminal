@@ -1,17 +1,11 @@
-import { HL_ALL_DEXS } from "@/config/app";
 import { useAutoManaged } from "@/hooks/use-auto-managed";
-import { useTradingAccount } from "@/hooks/use-trading-account";
 import { cn } from "@/lib/cn";
-import { useSubscription, useUserPositions } from "@/lib/hyperliquid";
-import { toNumber } from "@/lib/trade/numbers";
-import { useGlobalSettingsActions, useMobileActiveTab } from "@/stores/use-global-settings-store";
-import { MobileAccountView } from "./mobile-account-view";
-import { MobileBookView } from "./mobile-book-view";
-import { MobileBottomNav, type MobileTab } from "./mobile-bottom-nav";
-import { MobileChartView } from "./mobile-chart-view";
 import { MobileHeader } from "./mobile-header";
+import { MobileMarketBar } from "./mobile-market-bar";
+import { MobileMarketPanel } from "./mobile-market-panel";
+import { MobileOrderSheet } from "./mobile-order-sheet";
 import { MobilePositionsView } from "./mobile-positions-view";
-import { MobileTradeView } from "./mobile-trade-view";
+import { MobileTradeBar } from "./mobile-trade-bar";
 import { OfflineBanner } from "./offline-banner";
 
 interface Props {
@@ -19,41 +13,21 @@ interface Props {
 }
 
 export function MobileTerminal({ className }: Props) {
-	const activeTab = useMobileActiveTab() as MobileTab;
-	const { setMobileActiveTab } = useGlobalSettingsActions();
-	const { address, isConnected } = useTradingAccount();
-	const { positions } = useUserPositions();
 	const auto = useAutoManaged();
-
-	const { data: ordersEvent } = useSubscription(
-		"openOrders",
-		{ user: address ?? "0x0", dex: HL_ALL_DEXS },
-		{ enabled: isConnected && !!address },
-	);
-
-	const positionsCount = isConnected
-		? positions.reduce((count, entry) => (toNumber(entry.szi) ? count + 1 : count), 0)
-		: 0;
-
-	const ordersCount = isConnected ? (ordersEvent?.orders?.length ?? 0) : 0;
 
 	return (
 		<div className={cn("h-dvh w-full flex flex-col bg-background text-fg font-sans", "overflow-hidden", className)}>
 			<MobileHeader />
 			<OfflineBanner />
-			<main className="flex-1 min-h-0 flex flex-col overflow-hidden">
-				{activeTab === "chart" && <MobileChartView />}
-				{activeTab === "book" && <MobileBookView />}
-				{activeTab === "trade" && <MobileTradeView />}
-				{activeTab === "positions" && <MobilePositionsView />}
-				{activeTab === "account" && <MobileAccountView />}
+			<main className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+				<section className="flex h-[calc(100%-2.5rem)] min-h-80 flex-col">
+					<MobileMarketBar />
+					<MobileMarketPanel className="flex-1" />
+				</section>
+				<MobilePositionsView className="min-h-[60dvh] border-t border-stroke-weak" />
 			</main>
-			<MobileBottomNav
-				activeTab={activeTab}
-				onTabChange={setMobileActiveTab}
-				badges={{ positions: positionsCount + ordersCount }}
-				dots={{ trade: auto.live }}
-			/>
+			<MobileTradeBar autoLive={auto.live} />
+			<MobileOrderSheet />
 		</div>
 	);
 }

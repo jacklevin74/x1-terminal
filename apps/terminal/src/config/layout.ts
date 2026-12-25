@@ -10,7 +10,7 @@ export const PANEL_LAYOUT = {
 		id: "CHART_WITH_POSITIONS",
 		minHeightPx: 660,
 		chart: { minHeightPx: 260 },
-		positions: { minHeightPx: 400, disconnectedMinHeightPx: 180 },
+		positions: { minHeightPx: 240, disconnectedMinHeightPx: 180 },
 	},
 	MARKET: {
 		id: "CHART_WITH_ORDERBOOK",
@@ -28,8 +28,6 @@ export const SIDEBAR_LAYOUT = {
 
 export const TOKEN_SELECTOR_ROW_HEIGHT_PX = 40;
 export const TOKEN_SELECTOR_OVERSCAN = 10;
-
-export const MOBILE_BOTTOM_NAV_HEIGHT_PX = 56;
 
 export const APP_HEADER_HEIGHT_CLASS = "h-12";
 export const APP_FOOTER_HEIGHT_CLASS = "h-6";

@@ -5,7 +5,11 @@ import { APP_BANNER_HEIGHT_CLASS } from "@/config/layout";
 import { cn } from "@/lib/cn";
 import { useGlobalSettingsActions, useIsTestnet } from "@/stores/use-global-settings-store";
 
-export function TestnetBanner() {
+interface Props {
+	inline?: boolean;
+}
+
+export function TestnetBanner({ inline = false }: Props) {
 	const isTestnet = useIsTestnet();
 	const { setNetwork } = useGlobalSettingsActions();
 
@@ -15,7 +19,8 @@ export function TestnetBanner() {
 		<div
 			className={cn(
 				APP_BANNER_HEIGHT_CLASS,
-				"fixed top-0 right-0 left-0 z-50 flex items-center justify-center gap-2 bg-warning px-3 text-xs font-medium text-fg-inverse",
+				"flex items-center justify-center gap-2 bg-warning px-3 text-xs font-medium text-fg-inverse",
+				!inline && "fixed top-0 right-0 left-0 z-50",
 			)}
 		>
 			<WarningIcon className="size-4 shrink-0" weight="fill" />

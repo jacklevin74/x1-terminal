@@ -1,7 +1,8 @@
 import { useOrderbookSubscription } from "@hypeterminal/hl-react";
 import { Dropdown, Tabs, TabsContent, TabsList, TabsTrigger, Tooltip, tooltipUnderlineClass } from "@hypeterminal/ui";
 import { t } from "@lingui/core/macro";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { getBaseQuoteFromPairName, getPercent } from "@/domain/market";
 import { formatNumber, szDecimalsToPriceDecimals } from "@/lib/format";
 import { useSelectedMarketInfo } from "@/lib/hyperliquid";
@@ -16,16 +17,24 @@ import {
 	processLevels,
 	withQuoteTotals,
 } from "@/lib/trade/orderbook";
+import {
+	type BookHover,
+	getBookHoverAnchor,
+	getBookHoverStats,
+	getHoveredLevel,
+	isLevelInHover,
+} from "@/lib/trade/orderbook-hover";
 import { useGlobalSettings, useGlobalSettingsActions } from "@/stores/use-global-settings-store";
+import { OrderbookHoverCard } from "./orderbook-hover-card";
 import { OrderbookRow } from "./orderbook-row";
 import { TradesPanel } from "./trades-panel";
 
 const BOOK_SLOTS = Array.from({ length: 20 }, (_, slot) => `empty-${slot}`);
 
+const TEXT_TAB = "px-0 data-active:bg-transparent";
+
 const HEADER_ROW_CLASS =
 	"grid h-6 shrink-0 grid-cols-3 items-center gap-2 px-3 text-2xs uppercase tracking-micro text-fg-muted";
-const HEADER_TOGGLE_CLASS =
-	"min-w-0 cursor-pointer truncate text-right uppercase tracking-micro transition-colors duration-150 hover:text-fg focus-visible:text-fg focus-visible:outline-none motion-reduce:transition-none";
 
 export function OrderbookPanel() {
 	useRenderCommitTrack("orderbook");
@@ -36,6 +45,8 @@ export function OrderbookPanel() {
 	const { setShowOrderbookInQuote } = useGlobalSettingsActions();
 
 	const [tab, setTab] = useState("book");
+	const [pointer, setHover] = useState<BookHover | null>(null);
+	const bookRef = useRef<HTMLElement>(null);
 
 	const { data: selectedMarket } = useSelectedMarketInfo();
 	const markPx = toNumber(selectedMarket?.markPx);
@@ -78,7 +89,51 @@ export function OrderbookPanel() {
 	const priceDecimals = selectedOption?.decimals ?? szDecimalsToPriceDecimals(szDecimals);
 
 	const displayAsset = showOrderbookInQuote ? quoteToken : baseToken;
-	const toggleAssetDisplay = () => setShowOrderbookInQuote(!showOrderbookInQuote);
+	const unitItems = [baseToken, quoteToken].map((token, i) => ({
+		label: token,
+		active: (i === 1) === showOrderbookInQuote,
+		onSelect: () => setShowOrderbookInQuote(i === 1),
+	}));
+
+	const hover = getHoveredLevel(pointer, asks, bids);
+	const placeCard = useCallback(
+		(card: HTMLDivElement | null) => {
+			if (!card || !pointer) return;
+			const { left, top } = getBookHoverAnchor(
+				pointer,
+				card.getBoundingClientRect(),
+				window.innerWidth,
+				window.innerHeight,
+			);
+			card.style.left = left + "px";
+			card.style.top = top + "px";
+		},
+		[pointer],
+	);
+	useEffect(() => {
+		if (!pointer) return;
+		const clear = () => setHover(null);
+		window.addEventListener("resize", clear);
+		window.addEventListener("scroll", clear, true);
+		return () => {
+			window.removeEventListener("resize", clear);
+			window.removeEventListener("scroll", clear, true);
+		};
+	}, [pointer]);
+	const hoverStats = hover ? getBookHoverStats(hover.side === "ask" ? asks : bids, hover) : null;
+
+	function handleBookHover(target: EventTarget) {
+		const row = target instanceof Element ? target.closest<HTMLElement>("[data-book-price]") : null;
+		if (!row || !bookRef.current || !window.matchMedia("(hover: hover)").matches) return setHover(null);
+		const price = Number(row.dataset.bookPrice);
+		const side = row.dataset.bookSide === "ask" ? "ask" : "bid";
+		const index = (side === "ask" ? asks : bids).findIndex((level) => level.price === price);
+		if (index < 0) return setHover(null);
+		if (pointer?.side === side && pointer.index === index) return;
+		const rect = row.getBoundingClientRect();
+		const panel = bookRef.current.getBoundingClientRect();
+		setHover({ side, index, center: rect.top + rect.height / 2, panelLeft: panel.left, panelRight: panel.right });
+	}
 
 	const groupingItems = priceGroupingOptions.map((option) => ({
 		label: option.label,
@@ -95,9 +150,13 @@ export function OrderbookPanel() {
 
 	return (
 		<Tabs value={tab} onValueChange={setTab} className="flex h-full min-h-0 flex-col overflow-hidden">
-			<TabsList className="shrink-0 px-3">
-				<TabsTrigger value="book">{t`Order Book`}</TabsTrigger>
-				<TabsTrigger value="trades">{t`Trades`}</TabsTrigger>
+			<TabsList className="shrink-0 gap-4 px-3">
+				<TabsTrigger value="book" className={TEXT_TAB}>
+					{t`Order Book`}
+				</TabsTrigger>
+				<TabsTrigger value="trades" className={TEXT_TAB}>
+					{t`Trades`}
+				</TabsTrigger>
 			</TabsList>
 
 			<TabsContent value="book" className="flex min-h-0 flex-1 flex-col pt-0">
@@ -110,6 +169,16 @@ export function OrderbookPanel() {
 						disabled={groupingItems.length === 0}
 						align="start"
 						triggerClassName="-ml-1 text-fg"
+						popupClassName="min-w-28"
+					/>
+					<Dropdown
+						triggerVariant="minimal"
+						triggerAriaLabel={t`Size and total unit`}
+						trigger={<span className="max-w-24 truncate">{displayAsset || "—"}</span>}
+						items={unitItems}
+						disabled={!baseToken}
+						align="center"
+						triggerClassName="text-fg"
 						popupClassName="min-w-28"
 					/>
 					<Tooltip content={t`Live fast top of book with refreshed depth at every size.`} side="bottom">
@@ -129,15 +198,17 @@ export function OrderbookPanel() {
 
 				<div className={HEADER_ROW_CLASS}>
 					<span className="min-w-0 truncate">{t`Price`}</span>
-					<button type="button" className={HEADER_TOGGLE_CLASS} onClick={toggleAssetDisplay}>
-						{t`Size`} ({displayAsset})
-					</button>
-					<button type="button" className={HEADER_TOGGLE_CLASS} onClick={toggleAssetDisplay}>
-						{t`Total`} ({displayAsset})
-					</button>
+					<span className="min-w-0 truncate text-right">{t`Size`}</span>
+					<span className="min-w-0 truncate text-right">{t`Total`}</span>
 				</div>
 
-				<div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+				<section
+					ref={bookRef}
+					aria-label={t`Order book levels`}
+					onMouseMove={(e) => handleBookHover(e.target)}
+					onMouseLeave={() => setHover(null)}
+					className="flex min-h-0 flex-1 flex-col overflow-hidden"
+				>
 					<section
 						className="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto [overflow-anchor:none]"
 						aria-label={t`Ask levels`}
@@ -149,6 +220,7 @@ export function OrderbookPanel() {
 										key={`ask-${level.price}`}
 										level={level}
 										side="ask"
+										inHover={isLevelInHover(hover, "ask", level.price)}
 										maxTotal={maxTotal}
 										priceDecimals={priceDecimals}
 										showInQuote={showOrderbookInQuote}
@@ -187,6 +259,7 @@ export function OrderbookPanel() {
 									key={`bid-${level.price}`}
 									level={level}
 									side="bid"
+									inHover={isLevelInHover(hover, "bid", level.price)}
 									maxTotal={maxTotal}
 									priceDecimals={priceDecimals}
 									showInQuote={showOrderbookInQuote}
@@ -202,7 +275,24 @@ export function OrderbookPanel() {
 							);
 						})}
 					</section>
-				</div>
+				</section>
+				{hover &&
+					hoverStats &&
+					createPortal(
+						<div
+							className="pointer-events-none fixed z-50 w-max max-w-[100vw] max-h-[100vh] overflow-hidden"
+							ref={placeCard}
+						>
+							<OrderbookHoverCard
+								stats={hoverStats}
+								baseToken={baseToken}
+								quoteToken={quoteToken}
+								priceDecimals={priceDecimals}
+								szDecimals={szDecimals}
+							/>
+						</div>,
+						document.body,
+					)}
 			</TabsContent>
 
 			<TabsContent value="trades" className="flex min-h-0 flex-1 flex-col pt-0">

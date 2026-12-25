@@ -174,6 +174,8 @@ Trading approval now persists per account and network on this device. Expired or
 
 ### API wallets and agent trading
 
+For `/api_keys`, see [API key management and the EC2 KMS creation flow](docs/api-keys.md).
+
 Open `/API` (also available in the connected account menu). Enter a unique name
 and an API wallet address, or Generate a new agent key. Save the generated
 `.env.agent` file before authorizing. Keys are generated locally, are not sent to

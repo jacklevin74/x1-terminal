@@ -16,6 +16,8 @@ type ChartColors = {
 	borderFaint: string;
 	green: string;
 	red: string;
+	lineUp: string;
+	lineDown: string;
 	warning: string;
 	accent: string;
 	surface: string;
@@ -78,8 +80,10 @@ export function getChartColors(): ChartColors {
 		textDisabled: getCssVar("--text-disabled"),
 		border: getCssVar("--stroke-weak"),
 		borderFaint: getCssVar("--stroke-faint"),
-		green: getCssVar("--market-up"),
-		red: getCssVar("--market-down"),
+		green: getCssVar("--chart-up"),
+		red: getCssVar("--chart-down"),
+		lineUp: getCssVar("--market-up"),
+		lineDown: getCssVar("--market-down"),
 		warning: getCssVar("--text-warning"),
 		accent: getCssVar("--fill-brand-strong"),
 		surface: getCssVar("--bg-raised"),
@@ -100,15 +104,14 @@ export function buildChartOverrides(): Record<string, string | number | boolean>
 	const green = colorToHex(colors.green);
 	const red = colorToHex(colors.red);
 
-	const gridColor = colorToCss(colors.borderFaint);
 	const crosshairColor = textMuted;
 
 	return {
 		"paneProperties.background": bg,
 		"paneProperties.backgroundType": "solid",
-		"paneProperties.vertGridProperties.color": gridColor,
+		"paneProperties.vertGridProperties.color": "rgba(0, 0, 0, 0)",
 		"paneProperties.vertGridProperties.style": 1,
-		"paneProperties.horzGridProperties.color": gridColor,
+		"paneProperties.horzGridProperties.color": "rgba(0, 0, 0, 0)",
 		"paneProperties.horzGridProperties.style": 1,
 		"paneProperties.crossHairProperties.color": crosshairColor,
 		"paneProperties.crossHairProperties.style": 2,
@@ -170,7 +173,7 @@ export function buildChartOverrides(): Record<string, string | number | boolean>
 		"mainSeriesProperties.baselineStyle.topLineColor": green,
 		"mainSeriesProperties.baselineStyle.bottomLineColor": red,
 
-		"mainSeriesProperties.priceLineColor": textSecondary,
+		"mainSeriesProperties.priceLineColor": "",
 		"mainSeriesProperties.priceLineWidth": 1,
 		"mainSeriesProperties.showPriceLine": true,
 		"mainSeriesProperties.showCountdown": true,

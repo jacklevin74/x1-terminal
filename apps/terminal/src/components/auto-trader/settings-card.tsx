@@ -4,9 +4,9 @@ import { allowedMarkets, EXECUTOR_MARKETS, selectableMarkets } from "@/lib/auto-
 import type { AutoTraderSettings } from "@/lib/auto-trader/types";
 import { HelpTip } from "./help-tip";
 import { AutoTraderMarketLabel } from "./market-label";
-export const autoField =
-	"w-full rounded-lg border border-stroke-weak bg-background px-3 py-2 text-sm text-fg outline-none focus:border-brand";
-export const autoButton = "rounded-lg bg-brand px-4 py-2 text-sm font-medium text-fg-inverse disabled:opacity-40";
+export const autoField = "w-full rounded-8 bg-control px-3 py-2 text-sm text-fg outline-none focus:border-brand";
+export const autoButton =
+	"rounded-8 bg-brand px-4 py-2 text-sm font-semibold text-fg-inverse transition-[filter] hover:brightness-110 disabled:bg-control disabled:text-fg-disabled disabled:hover:brightness-100";
 export function SettingsCard({
 	value,
 	onChange,
@@ -73,7 +73,7 @@ export function SettingsCard({
 					/>
 				</div>
 			</div>
-			<div className="rounded-lg border border-stroke-weak bg-background/40 p-3 space-y-2">
+			<div className="rounded-8 bg-control p-3 space-y-2">
 				<div className="flex items-center justify-between gap-3">
 					<label htmlFor={flowWeightId} className="text-xs font-medium">
 						Signal blend
@@ -83,7 +83,7 @@ export function SettingsCard({
 						type="button"
 						disabled={disabled || flowPct === 40}
 						onClick={() => onChange({ ...value, flowPct: 40 })}
-						className="text-[10px] text-fg-muted hover:text-brand disabled:opacity-40"
+						className="text-2xs text-fg-muted hover:text-brand disabled:opacity-40"
 					>
 						Reset to 60 / 40
 					</button>
@@ -108,21 +108,21 @@ export function SettingsCard({
 					onChange={(e) => onChange({ ...value, flowPct: Number(e.target.value) })}
 					className="w-full accent-success cursor-pointer disabled:cursor-default"
 				/>
-				<div className="flex justify-between text-[10px] text-fg-muted">
+				<div className="flex justify-between text-2xs text-fg-muted">
 					<span>0%, Positions only</span>
 					<span>40%, Default flow weight</span>
 				</div>
-				<p className="text-[10px] text-fg-muted">
+				<p className="text-2xs text-fg-muted">
 					Changes this bot’s score blend. Save settings to apply on the next eligible cycle. The forecast uses the saved
 					blend.
 				</p>
 			</div>
-			<div className="rounded-lg border border-stroke-weak bg-background/40 p-3 space-y-2">
+			<div className="rounded-8 bg-control p-3 space-y-2">
 				<div className="flex items-center justify-between gap-4">
 					<div className="min-w-0">
 						<span className="text-xs font-medium">Close removed positions</span>
 						<HelpTip label="Close removed positions" />
-						<p className="mt-1 text-[10px] text-fg-muted">
+						<p className="mt-1 text-2xs text-fg-muted">
 							Close perpetual positions in markets you remove after enabling this setting. Save to schedule closes for
 							the next eligible cycle.
 						</p>
@@ -143,12 +143,12 @@ export function SettingsCard({
 					</button>
 				</div>
 				{!closeRemovedSupported && (
-					<output className="block text-[10px] text-warning">
+					<output className="block text-2xs text-warning">
 						Requires updated API and executor support. Removed positions currently remain open.
 					</output>
 				)}
 				{!!value.closeMarkets?.length && value.closeRemovedPositions && (
-					<p className="text-[10px] text-fg-muted">
+					<p className="text-2xs text-fg-muted">
 						Saved close intents: {value.closeMarkets.join(", ")}. Reselect a market or turn this off and save to cancel
 						its intent.
 					</p>
@@ -161,10 +161,7 @@ export function SettingsCard({
 				</p>
 				<div className="flex flex-wrap gap-3">
 					{displayMarkets.map((coin) => (
-						<label
-							key={coin}
-							className="inline-flex items-center gap-2 rounded-lg border border-stroke-weak px-3 py-2 text-xs"
-						>
+						<label key={coin} className="inline-flex items-center gap-2 rounded-8 bg-control px-3 py-2 text-xs">
 							<input
 								type="checkbox"
 								title={

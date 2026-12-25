@@ -20,8 +20,8 @@ import {
 } from "@/lib/trade/open-orders";
 import type { Side } from "@/lib/trade/types";
 import { useExchangeScope } from "@/providers/exchange-scope";
-import { useGlobalSettingsActions } from "@/stores/use-global-settings-store";
 import { useMarketActions } from "@/stores/use-market-store";
+import { openMobileOrderSheet } from "@/stores/use-mobile-order-sheet-store";
 import { useOrderEntryActions } from "@/stores/use-order-entry-store";
 import { AssetBadge } from "../components/asset-badge";
 import { EditOrderModal } from "../positions/edit-order-modal";
@@ -38,14 +38,13 @@ export function MobileOrdersTab({ className }: Props) {
 	const { address, isConnected } = useTradingAccount();
 	const { scope } = useExchangeScope();
 	const { setSelectedMarket } = useMarketActions();
-	const { setMobileActiveTab } = useGlobalSettingsActions();
 	const { setSide } = useOrderEntryActions();
 	const markets = useMarkets();
 
 	function handleSelectMarket(name: string, side: Side) {
 		setSelectedMarket(scope, name);
 		setSide(side);
-		setMobileActiveTab("trade");
+		openMobileOrderSheet();
 	}
 
 	const {

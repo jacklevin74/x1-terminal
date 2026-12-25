@@ -2,6 +2,7 @@ import { t } from "@lingui/core/macro";
 import { useEffect, useRef, useState } from "react";
 import { CHART_MIN_HEIGHT_PX } from "@/config/chart";
 import { loadTradingViewScript } from "@/lib/chart/load-tradingview";
+import { mountMarksHeaderButton } from "@/lib/chart/marks-header-button";
 import {
 	buildChartOverrides,
 	generateChartCssUrl,
@@ -12,6 +13,7 @@ import { browserChartTimezone } from "@/lib/chart/timezone";
 import { setChartResolution, useChartIntervalStore } from "@/stores/use-chart-interval-store";
 import { chartMarksLabel, toggleChartMarks, useChartMarksStore } from "@/stores/use-chart-marks-store";
 import type { ActionId, IChartingLibraryWidget, ResolutionString } from "@/types/charting_library";
+import { ChartLineTags } from "./chart-line-tags";
 import {
 	CHART_CUSTOM_FONT_FAMILY,
 	CHART_DISABLED_FEATURES,
@@ -45,7 +47,8 @@ export function TradingViewChart({
 }: Props) {
 	const chartKey = `${symbol}:${interval}:${theme}`;
 	const [readyWidget, setReadyWidget] = useState<{ widget: IChartingLibraryWidget; key: string } | null>(null);
-	useTradingViewLines(readyWidget?.key === chartKey ? readyWidget.widget : null, symbol, positionDex);
+	const activeWidget = readyWidget?.key === chartKey ? readyWidget.widget : null;
+	const lineTags = useTradingViewLines(activeWidget, symbol, positionDex);
 	const hidden = useChartMarksStore((state) => state.hidden);
 	const fills = useExecutionFills();
 	const fillsRef = useRef(fills);
@@ -68,6 +71,7 @@ export function TradingViewChart({
 		if (!containerRef.current) return;
 		let disposed = false;
 		let stopIntervalTracking: (() => void) | undefined;
+		let stopMarksButton: (() => void) | undefined;
 		chartReadyRef.current = false;
 
 		const initWidget = async () => {
@@ -155,6 +159,11 @@ export function TradingViewChart({
 					setReadyWidget({ widget, key: `${symbol}:${interval}:${theme}` });
 				});
 
+				widget.headerReady().then(() => {
+					if (disposed || widgetRef.current !== widget) return;
+					stopMarksButton = mountMarksHeaderButton(widget);
+				});
+
 				if (onSwitchToDefaultRef.current) {
 					widget.headerReady().then(() => {
 						if (disposed || widgetRef.current !== widget) return;
@@ -202,6 +211,7 @@ export function TradingViewChart({
 		return () => {
 			disposed = true;
 			stopIntervalTracking?.();
+			stopMarksButton?.();
 			setReadyWidget(null);
 			if (widgetRef.current) {
 				widgetRef.current.remove();
@@ -218,6 +228,7 @@ export function TradingViewChart({
 	return (
 		<div className="relative w-full h-full" style={{ minHeight: CHART_MIN_HEIGHT_PX }}>
 			<div ref={containerRef} className="w-full h-full" />
+			<ChartLineTags widget={activeWidget} tags={lineTags} />
 		</div>
 	);
 }

@@ -1,23 +1,5 @@
 import { Trans } from "@lingui/react/macro";
-import type { Icon } from "@phosphor-icons/react";
-import { BookOpenIcon, ChartBarIcon, CurrencyCircleDollarIcon, ListIcon, TrendUpIcon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
-
-export type MobileTab = "chart" | "book" | "trade" | "positions" | "account";
-
-export interface MobileNavItem {
-	id: MobileTab;
-	label: string;
-	icon: Icon;
-}
-
-export const MOBILE_NAV_ITEMS: MobileNavItem[] = [
-	{ id: "chart", label: "Chart", icon: ChartBarIcon },
-	{ id: "book", label: "Book", icon: BookOpenIcon },
-	{ id: "trade", label: "Trade", icon: TrendUpIcon },
-	{ id: "positions", label: "Positions", icon: ListIcon },
-	{ id: "account", label: "Account", icon: CurrencyCircleDollarIcon },
-];
 
 export type ScopeNavKey = "all" | "perp" | "spot" | "builders-perp";
 
@@ -60,14 +42,22 @@ export const SCOPE_NAV_ITEMS: readonly ScopeNavItem[] = [
 	},
 ] as const;
 
-export interface StaticNavItem {
-	key: string;
-	label: ReactNode;
-}
+export const TOURNAMENT_PATH = "/tournament";
 
-export const STATIC_NAV_ITEMS: readonly StaticNavItem[] = [
-	{ key: "vaults", label: <Trans>Vaults</Trans> },
-	{ key: "portfolio", label: <Trans>Portfolio</Trans> },
-	{ key: "staking", label: <Trans>Staking</Trans> },
-	{ key: "leaderboard", label: <Trans>Leaderboard</Trans> },
-] as const;
+export const TOURNAMENT_NAV_LABEL = <Trans>Tournament</Trans>;
+
+export const PORTFOLIO_PATH = "/portfolio";
+
+export const PORTFOLIO_NAV_LABEL = <Trans>Portfolio</Trans>;
+
+export type NavSection = "trade" | "tournament" | "portfolio";
+
+const TRADE_ROOTS = ["perp", "spot", "builders-perp"];
+
+export function getNavSection(pathname: string): NavSection | null {
+	const first = pathname.split("/").filter(Boolean)[0];
+	if (first === undefined || TRADE_ROOTS.includes(first)) return "trade";
+	if (`/${first}` === TOURNAMENT_PATH) return "tournament";
+	if (pathname === PORTFOLIO_PATH) return "portfolio";
+	return null;
+}

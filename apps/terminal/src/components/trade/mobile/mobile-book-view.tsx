@@ -1,4 +1,4 @@
-import { Button, Dropdown, type DropdownItem, Tabs, TabsContent, TabsList, TabsTrigger } from "@hypeterminal/ui";
+import { Button, Dropdown, type DropdownItem, Tabs, TabsContent } from "@hypeterminal/ui";
 import { ArrowsClockwiseIcon, ArrowsLeftRightIcon, TrendDownIcon, TrendUpIcon } from "@phosphor-icons/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FALLBACK_VALUE_PLACEHOLDER } from "@/config/app";
@@ -13,7 +13,6 @@ import { useGlobalSettings, useGlobalSettingsActions } from "@/stores/use-global
 import { OrderbookRow } from "../orderbook/orderbook-row";
 import { TradesPanel } from "../orderbook/trades-panel";
 import { useOrderbookRows } from "../orderbook/use-orderbook-rows";
-import { MobileBottomNavSpacer } from "./mobile-bottom-nav";
 
 const ORDERBOOK_TEXT = UI_TEXT.ORDERBOOK;
 const HEADER_TOGGLE_CLASS =
@@ -22,11 +21,11 @@ const HEADER_TOGGLE_CLASS =
 type View = "book" | "trades";
 
 interface MobileBookViewProps {
+	view: View;
 	className?: string;
 }
 
-export function MobileBookView({ className }: MobileBookViewProps) {
-	const [view, setView] = useState<View>("book");
+export function MobileBookView({ view, className }: MobileBookViewProps) {
 	const [visibleRows, rowsRef] = useOrderbookRows();
 	const [selectedOptionKey, setSelectedOptionKey] = useState<string | null>(null);
 	const { showOrderbookInQuote } = useGlobalSettings();
@@ -120,16 +119,7 @@ export function MobileBookView({ className }: MobileBookViewProps) {
 	}
 
 	return (
-		<Tabs
-			value={view}
-			onValueChange={(value) => setView(value as View)}
-			className={cn("flex flex-col h-full min-h-0 bg-surface", className)}
-		>
-			<TabsList className="shrink-0 px-3">
-				<TabsTrigger value="book">{ORDERBOOK_TEXT.BOOK_LABEL}</TabsTrigger>
-				<TabsTrigger value="trades">{ORDERBOOK_TEXT.TRADES_LABEL}</TabsTrigger>
-			</TabsList>
-
+		<Tabs value={view} className={cn("flex flex-col h-full min-h-0 bg-surface", className)}>
 			<TabsContent value="book" className="flex-1 min-h-0 flex flex-col overflow-hidden pt-0">
 				<div className="shrink-0 h-8 px-3 flex items-center justify-between gap-2">
 					<Dropdown
@@ -241,8 +231,6 @@ export function MobileBookView({ className }: MobileBookViewProps) {
 			<TabsContent value="trades" className="flex-1 min-h-0 flex flex-col pt-0">
 				<TradesPanel key={name} priceDecimals={priceDecimals} />
 			</TabsContent>
-
-			<MobileBottomNavSpacer />
 		</Tabs>
 	);
 }

@@ -11,7 +11,7 @@ export interface PnlCardData {
 	/** Present for closed-trade snapshots (history fills); absent for open positions. */
 	trade?: { direction: string; quote: string; size: string; fee: string };
 }
-export { buildPnlCardSvg } from "./pnl-card-horizon";
+export { buildPnlCardSvg } from "./pnl-card-svg";
 
 export async function downloadPnlCard(svg: string, symbol: string): Promise<void> {
 	const image = new Image();

@@ -1,17 +1,31 @@
-import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
+import { Button } from "@hypeterminal/ui";
+import { ArrowUpRightIcon, CheckIcon, CopyIcon, InfoIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { type Address, type Hex, zeroAddress } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { useConnection, useWalletClient } from "wagmi";
 import { AutoTraderPanel } from "@/components/auto-trader/auto-trader-panel";
-import { UserMenu } from "@/components/trade/header/user-menu";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { BUILDER_CONFIGURED, DEFAULT_BUILDER_CONFIG } from "@/config/hyperliquid";
 import { useCopyToClipboard } from "@/hooks/ui/use-copy-to-clipboard";
 import { useTradingAccount } from "@/hooks/use-trading-account";
+import { cn } from "@/lib/cn";
 import { readAgentFromStorage, removeAgentFromStorage, useExchange, useHyperliquid, useInfo } from "@/lib/hyperliquid";
 import { apiWalletBaseName, apiWalletEnv, apiWalletName, validateApiWalletAddress } from "@/lib/trade/api-wallets";
 import { ApiKeyExport } from "./api-key-export";
 import { ApiKeysView } from "./api-keys-view";
+import { ApiSelect } from "./api-select";
+import {
+	apiCard,
+	apiCardTitle,
+	apiError,
+	apiField,
+	apiHeaderLink,
+	apiLabel,
+	apiMessage,
+	apiNote,
+	apiPage,
+} from "./api-styles";
 import { AutoTraderControls } from "./auto-trader-controls";
 import { Ec2KmsKeys } from "./ec2-kms-keys";
 import { SubaccountsSection } from "./subaccounts-section";
@@ -19,9 +33,9 @@ import { SubaccountsSection } from "./subaccounts-section";
 const builderAddress = DEFAULT_BUILDER_CONFIG?.b ?? zeroAddress;
 const builderFee = DEFAULT_BUILDER_CONFIG?.f ?? 50;
 const builderFeeRate = `${Number(builderFee) / 1000}%`;
-const field =
-	"rounded-lg border border-stroke-weak bg-background px-3 py-2.5 text-sm text-fg outline-none focus:border-brand";
-const button = "rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-fg-inverse disabled:opacity-40";
+const SCRIPT_EXAMPLE = `node --env-file=.env.agent apps/terminal/scripts/x1-agent.mjs status
+node --env-file=.env.agent apps/terminal/scripts/x1-agent.mjs order --file examples/api-order.json
+# Add --execute to submit the order`;
 export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: boolean }) {
 	const { address: tradingAddress } = useTradingAccount();
 	const { address, connector } = useConnection();
@@ -236,26 +250,26 @@ export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: bo
 		}
 	}
 	const backup = secret && (
-		<div className="mt-4 space-y-3 rounded-lg border border-stroke-weak bg-background p-3">
-			<p className="text-xs text-warning">
+		<div className="flex flex-col gap-3 rounded-8 bg-control p-3">
+			<p className="text-xs leading-relaxed text-warning">
 				Save this trading key before leaving. Anyone with it can trade this account and cause losses. It cannot be
 				recovered from the terminal.
 			</p>
-			<div className="flex flex-wrap items-center gap-3">
-				<input
-					aria-label="Generated API private key"
-					type="password"
-					value={secret}
-					readOnly
-					autoComplete="off"
-					className={`${field} min-w-0 flex-1 font-mono`}
-				/>
-				<button type="button" className="text-sm text-brand" onClick={() => setExportTarget(agent as Address)}>
-					Export private key
-				</button>
-				<button type="button" className={button} onClick={download}>
+			<input
+				aria-label="Generated API private key"
+				type="password"
+				value={secret}
+				readOnly
+				autoComplete="off"
+				className={cn(apiField, "bg-background font-mono")}
+			/>
+			<div className="flex flex-wrap items-center gap-2">
+				<Button size="sm" onClick={download}>
 					Save .env.agent
-				</button>
+				</Button>
+				<Button variant="ghost" intent="neutral" size="sm" onClick={() => setExportTarget(agent as Address)}>
+					Export private key
+				</Button>
 			</div>
 		</div>
 	);
@@ -310,95 +324,83 @@ export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: bo
 				)}
 			</>
 		);
+	const feeApproved = fee.data !== undefined && fee.data >= Number(builderFee);
+	const canSignFee = !busy && !!address && BUILDER_CONFIGURED;
 	return (
-		<main className="min-h-dvh bg-background p-4 text-fg sm:p-8">
-			<div className="mx-auto max-w-7xl space-y-5">
-				<header className="flex items-center justify-between gap-4">
-					<a href="/" className="text-sm text-brand">
-						← X1 Terminal
-					</a>
-					<div className="flex items-center gap-4">
-						<a href="/api_keys" className="text-sm text-brand">
-							Manage API keys ↗
-						</a>
-						<UserMenu />
-					</div>
-				</header>
-				<div>
-					<h1 className="text-3xl font-semibold">API</h1>
-					<p className="mt-3 max-w-4xl text-sm text-fg-muted">
-						API wallets can trade on behalf of your account without withdrawal permissions. Use your account address for
-						balance, position and order queries.
-					</p>
-					<p className="mt-2 break-all font-mono text-xs text-fg-muted">
-						{env}, Account: {address ?? "Connect your wallet"}
+		<main className={apiPage}>
+			<header className="flex flex-wrap items-end justify-between gap-3 pb-3">
+				<div className="min-w-0">
+					<h1 className="text-lg font-semibold">API</h1>
+					<p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-fg-muted">
+						<span>{env}</span>
+						<span className={cn("break-all", address && "font-mono")}>{address ?? "Connect your wallet"}</span>
 					</p>
 				</div>
-				{/* biome-ignore lint/correctness/useUniqueElementIds: stable URL hash anchor; useId would break the fragment */}
-				<section
-					id="builder-fee-approval"
-					aria-label="Builder fee approval"
-					className="rounded-xl border border-stroke-weak bg-surface p-4"
-				>
-					<div className="flex flex-wrap items-center justify-between gap-3">
-						<div>
-							<h2 className="text-sm font-semibold">X1 trading fee, {builderFeeRate}</h2>
-							<p className="mt-1 text-xs text-fg-muted">
-								{connector?.id === "x1"
-									? "Approve with your X1-derived Hyperliquid account."
-									: "Approve with the account owner's wallet."}{" "}
-								This is separate from API wallet authorization.
-							</p>
+				<div className="flex items-center gap-1">
+					<Popover>
+						<PopoverTrigger className={apiHeaderLink}>
+							<InfoIcon className="size-4" />
+							How it works
+						</PopoverTrigger>
+						<PopoverContent align="end" className="w-80 p-4 text-xs leading-relaxed text-fg-secondary">
+							API wallets can trade on behalf of your account without withdrawal permissions. Use your account address
+							for balance, position and order queries.
+						</PopoverContent>
+					</Popover>
+					<a href="/api_keys" className={apiHeaderLink}>
+						Manage API keys
+						<ArrowUpRightIcon className="size-3.5" />
+					</a>
+				</div>
+			</header>
+			<div className="grid items-start gap-2 lg:grid-cols-[minmax(0,1fr)_380px]">
+				<div className="flex min-w-0 flex-col gap-2 lg:order-2">
+					{/* biome-ignore lint/correctness/useUniqueElementIds: stable URL hash anchor; useId would break the fragment */}
+					<section id="builder-fee-approval" aria-label="Builder fee approval" className={cn(apiCard, "scroll-mt-20")}>
+						<div className="flex flex-wrap items-center justify-between gap-2">
+							<h2 className={apiCardTitle}>X1 trading fee, {builderFeeRate}</h2>
+							<output className={cn("text-xs", feeApproved ? "text-success" : "text-fg-muted")}>
+								{feeStatus(!!address, fee.isError, fee.data)}
+							</output>
 						</div>
-						<output className="text-sm text-brand">
-							{!address
-								? "Wallet not connected"
-								: fee.isError
-									? "Status unavailable"
-									: fee.data === undefined
-										? "Checking approval…"
-										: fee.data >= Number(builderFee)
-											? "Fee approved"
-											: "Fee approval required"}
-						</output>
-					</div>
-					<div className="mt-3 space-y-1 break-all font-mono text-xs text-fg-muted">
-						<p>
-							Account: {address ?? "—"}, {env}
+						<p className={apiNote}>
+							{connector?.id === "x1"
+								? "Approve with your X1-derived Hyperliquid account."
+								: "Approve with the account owner's wallet."}{" "}
+							This is separate from API wallet authorization.
 						</p>
-						<p>Builder: {builderAddress}</p>
-						<p>Current approved cap: {fee.data !== undefined && !fee.isError ? `${Number(fee.data) / 1000}%` : "—"}</p>
-					</div>
-					<div className="mt-4 flex flex-wrap gap-3">
-						<button
-							type="button"
-							className={button}
-							disabled={busy || !address || !BUILDER_CONFIGURED}
-							onClick={() => void updateFeeApproval(true)}
-						>
-							{fee.data !== undefined && fee.data >= Number(builderFee)
-								? `Reapprove ${builderFeeRate} fee`
-								: `Approve ${builderFeeRate} fee`}
-						</button>
-						<button
-							type="button"
-							className="px-3 py-2 text-sm text-brand disabled:opacity-40"
-							disabled={busy || !address || !BUILDER_CONFIGURED}
-							onClick={() => void updateFeeApproval(false)}
-						>
-							Refresh fee status
-						</button>
-					</div>
-					{feeMessage && <output className="block mt-3 text-sm text-brand">{feeMessage}</output>}
-					{feeError && (
-						<p role="alert" className="mt-3 text-sm text-error">
-							{feeError}
-						</p>
-					)}
-				</section>
-				<section aria-label="Authorize API wallet" className="rounded-xl border border-stroke-weak bg-surface p-4">
-					<div className="flex flex-col gap-3 lg:flex-row">
-						<label className="flex flex-1 flex-col gap-1 text-xs text-fg-muted">
+						<dl className="flex flex-col gap-2 text-xs">
+							<FeeRow label="Account" value={`${address ?? "—"}, ${env}`} mono />
+							<FeeRow label="Builder" value={builderAddress} mono />
+							<FeeRow
+								label="Current approved cap"
+								value={fee.data !== undefined && !fee.isError ? `${Number(fee.data) / 1000}%` : "—"}
+							/>
+						</dl>
+						<div className="flex flex-wrap items-center gap-2">
+							<Button size="sm" disabled={!canSignFee} onClick={() => void updateFeeApproval(true)}>
+								{feeApproved ? `Reapprove ${builderFeeRate} fee` : `Approve ${builderFeeRate} fee`}
+							</Button>
+							<Button
+								variant="ghost"
+								intent="neutral"
+								size="sm"
+								disabled={!canSignFee}
+								onClick={() => void updateFeeApproval(false)}
+							>
+								Refresh fee status
+							</Button>
+						</div>
+						{feeMessage && <output className={apiMessage}>{feeMessage}</output>}
+						{feeError && (
+							<p role="alert" className={apiError}>
+								{feeError}
+							</p>
+						)}
+					</section>
+					<section aria-label="Authorize API wallet" className={apiCard}>
+						<h2 className={apiCardTitle}>New API wallet</h2>
+						<label className={apiLabel}>
 							API wallet name
 							<input
 								aria-label="API wallet name"
@@ -406,11 +408,21 @@ export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: bo
 								value={name}
 								disabled={busy}
 								onChange={(e) => setName(e.target.value)}
-								className={field}
+								className={apiField}
 							/>
 						</label>
-						<label className="flex flex-[2] flex-col gap-1 text-xs text-fg-muted">
-							API wallet address
+						<div className={apiLabel}>
+							<div className="flex items-center justify-between gap-2">
+								<span>API wallet address</span>
+								<button
+									type="button"
+									disabled={busy || !address}
+									onClick={generate}
+									className="text-xs text-fg transition-colors hover:text-fg-secondary disabled:cursor-not-allowed disabled:text-fg-disabled"
+								>
+									Generate
+								</button>
+							</div>
 							<input
 								aria-label="API wallet address"
 								value={agent}
@@ -421,275 +433,276 @@ export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: bo
 									setSecret(null);
 									setSaved(false);
 								}}
-								className={`${field} font-mono`}
+								className={cn(apiField, "font-mono")}
 							/>
-						</label>
-						<label className="flex flex-col gap-1 text-xs text-fg-muted">
+						</div>
+						<div className={apiLabel}>
 							Expires in
-							<select
+							<ApiSelect
 								aria-label="API wallet expiry"
 								value={days}
 								disabled={busy}
 								onChange={(e) => setDays(Number(e.target.value))}
-								className={field}
 							>
 								{[7, 30, 90, 180].map((value) => (
 									<option key={value} value={value}>
 										{value} days
 									</option>
 								))}
-							</select>
-						</label>
-						<div className="flex items-end gap-2">
-							<button
-								type="button"
-								disabled={busy || !address}
-								onClick={generate}
-								className="px-3 py-2.5 text-sm text-brand disabled:opacity-40"
-							>
-								Generate
-							</button>
-							<button
-								type="button"
-								className={button}
-								disabled={busy || !address || !agent || !BUILDER_CONFIGURED || (!!secret && !saved)}
-								onClick={() => void authorize()}
-							>
-								{busy ? "Confirm in wallet…" : "Authorize API Wallet"}
-							</button>
+							</ApiSelect>
 						</div>
-					</div>
-					{backup}
-					<p className="mt-3 rounded-lg border border-warning/30 bg-warning/5 p-3 text-xs leading-relaxed">
-						<strong className="text-warning">Do not send funds to API wallet addresses.</strong> Fund the intended
-						Hyperliquid trading account instead. API wallets only sign trades using the selected main account or
-						subaccount’s balance; the signing key needs no separate deposit.
-					</p>
-					<p className="mt-3 text-xs text-fg-muted">
-						Orders sent through the X1 script include a 0.05% builder fee, in addition to exchange fees. Authorization
-						requires your connected wallet.
-					</p>
-					{error && (
-						<p role="alert" className="mt-3 text-sm text-error">
-							{error}
+						{backup}
+						<Button
+							size="md"
+							className="w-full"
+							disabled={busy || !address || !agent || !BUILDER_CONFIGURED || (!!secret && !saved)}
+							onClick={() => void authorize()}
+						>
+							{busy ? "Confirm in wallet…" : "Authorize API Wallet"}
+						</Button>
+						{error && (
+							<p role="alert" className={apiError}>
+								{error}
+							</p>
+						)}
+						{message && <output className={apiMessage}>{message}</output>}
+						<p className={apiNote}>
+							<strong className="font-medium text-fg-secondary">Do not send funds to API wallet addresses.</strong> Fund
+							the intended Hyperliquid trading account instead. API wallets only sign trades using the selected main
+							account or subaccount’s balance; the signing key needs no separate deposit.
 						</p>
-					)}
-					{message && <output className="block mt-3 text-sm text-brand">{message}</output>}
-				</section>
-				{/* biome-ignore lint/correctness/useUniqueElementIds: stable URL hash anchor for /API#api-wallets links */}
-				<section id="api-wallets" aria-label="API wallets" className="space-y-4 scroll-mt-4">
-					<div className="flex flex-wrap items-start justify-between gap-3">
-						<div>
-							<div className="flex items-center gap-2">
-								<h2 className="text-lg font-semibold">API wallets</h2>
-								<span className="rounded-full border border-stroke-weak px-2 py-0.5 text-xs text-fg-muted">
-									{agents.data?.length ?? 0}
-								</span>
+						<p className={apiNote}>
+							Orders sent through the X1 script include a 0.05% builder fee, in addition to exchange fees. Authorization
+							requires your connected wallet.
+						</p>
+					</section>
+				</div>
+				<div className="flex min-w-0 flex-col gap-2 lg:order-1">
+					{/* biome-ignore lint/correctness/useUniqueElementIds: stable URL hash anchor for /API#api-wallets links */}
+					<section id="api-wallets" aria-label="API wallets" className="flex scroll-mt-20 flex-col gap-2">
+						<div className={apiCard}>
+							<div className="flex flex-wrap items-center justify-between gap-3">
+								<div className="flex items-center gap-2">
+									<h2 className={apiCardTitle}>API wallets</h2>
+									<span className="text-xs tabular-nums text-fg-muted">{agents.data?.length ?? 0}</span>
+								</div>
+								<Button
+									variant="ghost"
+									intent="neutral"
+									size="xs"
+									disabled={busy || !address}
+									onClick={() => void agents.refetch()}
+								>
+									Refresh wallets
+								</Button>
 							</div>
-							<p className="mt-1 text-xs text-fg-muted">
+							<p className={apiNote}>
 								Trading access for your owner account. These addresses are for signing, not deposits. Builder fee
 								approval is shared across its API wallets.
 							</p>
+							{!agents.data?.length && (
+								<p className="py-6 text-center text-sm text-fg-secondary">
+									{walletsEmptyText(!!address, agents.isError, agents.isLoading)}
+								</p>
+							)}
 						</div>
-						<button
-							type="button"
-							disabled={busy || !address}
-							className="rounded-lg border border-stroke-weak px-3 py-2 text-xs text-brand hover:bg-fill-hover disabled:opacity-40"
-							onClick={() => void agents.refetch()}
-						>
-							Refresh wallets
-						</button>
-					</div>
-					<div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-						{agents.data?.map((row) => {
-							const label = apiWalletBaseName(row.name) || "Unnamed";
-							const expired = row.validUntil <= Date.now();
-							const local = hasLocalKey(row.address);
-							const feedback = removeFeedback?.address === row.address ? removeFeedback : null;
-							return (
-								<article
-									key={row.address}
-									data-api-wallet={row.address}
-									className="min-w-0 rounded-xl border border-stroke-weak bg-surface p-3"
-								>
-									<header className="flex items-center justify-between gap-2">
-										<div className="flex min-w-0 items-center gap-2">
-											<h3 className="truncate text-sm font-semibold" title={label}>
-												{label}
-											</h3>
-											<span
-												role="img"
-												title={expired ? "Expired" : "Authorized"}
-												aria-label={expired ? "Expired" : "Authorized"}
-												className={`size-1.5 shrink-0 rounded-full ${expired ? "bg-warning" : "bg-success"}`}
-											/>
-										</div>
-										<button
-											type="button"
-											disabled={busy}
-											aria-label={`Remove API wallet ${label}`}
-											className="shrink-0 rounded-md border border-error/30 px-2 py-1 text-[11px] font-medium text-error hover:bg-error/10 disabled:opacity-40"
-											onClick={() => {
-												setPendingRemove(row.address);
-												setRemoveFeedback(null);
-											}}
-										>
-											Remove
-										</button>
-									</header>
-									<ApiWalletAddress address={row.address} name={label} />
-									<div className="mt-1 flex flex-wrap items-center gap-x-2 text-[11px] text-fg-muted">
-										<span>{env}</span>
-										<span data-wallet-owner title={address}>
-											Owner {address ? `${address.slice(0, 6)}…${address.slice(-4)}` : "—"}
-										</span>
-									</div>
-									<div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
-										<span
-											title={new Date(row.validUntil).toLocaleString()}
-											className={expired ? "text-warning" : "text-fg-muted"}
-										>
-											{expired ? "Expired" : "Expires"}{" "}
-											{new Date(row.validUntil).toLocaleDateString(undefined, {
-												month: "short",
-												day: "numeric",
-												year: "2-digit",
-											})}
-										</span>
-										<span>
-											{fee.isError || fee.data === undefined
-												? "Fee not verified"
-												: fee.data >= Number(builderFee)
-													? `${builderFeeRate} approved`
-													: "Fee approval required"}
-										</span>
-									</div>
-									<div className="mt-2 flex flex-wrap items-start gap-1.5 border-t border-stroke-weak pt-2">
-										<button
-											type="button"
-											disabled={busy || !local}
-											title={
-												local
-													? "Export API private key"
-													: apiWalletBaseName(row.name) === "X1 AutoTrader"
-														? "Auto Trader keys are sealed for execution. Renew the key in Auto Trader instead."
-														: "Private key is unavailable on this device. Use your original backup."
-											}
-											className="rounded-md border border-stroke-weak px-2 py-1 text-[11px] text-brand hover:bg-fill-hover disabled:opacity-40"
-											onClick={() => setExportTarget(row.address)}
-										>
-											Export key
-										</button>
-										<button
-											type="button"
-											disabled={busy || !address || !BUILDER_CONFIGURED}
-											title="Signed by the owner; applies to all agents of this account"
-											aria-label={`Approve account fee for ${label}`}
-											className="rounded-md border border-stroke-weak px-2 py-1 text-[11px] text-brand hover:bg-fill-hover disabled:opacity-40"
-											onClick={() => void updateFeeApproval(true)}
-										>
-											{fee.data !== undefined && fee.data >= Number(builderFee) ? "Reapprove fee" : "Approve fee"}
-										</button>
-										{address && (
-											<AutoTraderControls
-												key={`${address}:${env}:${tradingAddress}:${row.address}`}
-												owner={address}
-												account={tradingAddress ?? address}
-												agent={row.address}
-												validUntil={row.validUntil}
-												resolveKey={() => localKey(row.address)}
-											/>
-										)}
-									</div>
-									{pendingRemove === row.address && (
-										<fieldset
-											aria-label={`Confirm removal of ${label}`}
-											className="mt-4 min-w-0 space-y-3 rounded-lg border border-error/30 bg-error/5 p-3"
-										>
-											<p className="text-xs leading-relaxed">
-												Revoke {label}'s trading access? Existing positions and submitted orders remain. Confirm with
-												the owner wallet.
-											</p>
-											<div className="flex flex-wrap gap-3">
-												<button
-													type="button"
-													disabled={busy}
-													className="rounded-lg bg-error px-3 py-2 text-xs font-medium text-fg-inverse disabled:opacity-40"
-													onClick={() => void authorize(row)}
-												>
-													{busy ? "Confirm in wallet…" : "Confirm removal"}
-												</button>
-												<button
-													type="button"
-													disabled={busy}
-													className="px-3 py-2 text-xs text-fg-muted"
-													onClick={() => {
-														setPendingRemove(null);
-														setRemoveFeedback(null);
-													}}
-												>
-													Cancel
-												</button>
+						<div className="grid gap-2 md:grid-cols-2">
+							{agents.data?.map((row) => {
+								const label = apiWalletBaseName(row.name) || "Unnamed";
+								const expired = row.validUntil <= Date.now();
+								const local = hasLocalKey(row.address);
+								const feedback = removeFeedback?.address === row.address ? removeFeedback : null;
+								return (
+									<article key={row.address} data-api-wallet={row.address} className={cn(apiCard, "gap-2")}>
+										<header className="flex items-center justify-between gap-2">
+											<div className="flex min-w-0 items-center gap-2">
+												<h3 className="truncate text-sm font-medium" title={label}>
+													{label}
+												</h3>
+												<span
+													role="img"
+													title={expired ? "Expired" : "Authorized"}
+													aria-label={expired ? "Expired" : "Authorized"}
+													className={cn("size-1.5 shrink-0 rounded-full", expired ? "bg-warning" : "bg-success")}
+												/>
 											</div>
-										</fieldset>
-									)}
-									{feedback?.error && (
-										<p role="alert" className="mt-3 text-xs text-error">
-											{feedback.error}
-										</p>
-									)}
-									{feedback?.message && <output className="block mt-3 text-xs text-brand">{feedback.message}</output>}
-								</article>
-							);
-						})}
-					</div>
-					{!agents.data?.length && (
-						<p className="rounded-xl border border-stroke-weak bg-surface px-4 py-5 text-sm text-fg-muted">
-							{!address
-								? "Connect a wallet to manage API access."
-								: agents.isError
-									? "Could not load API wallets."
-									: agents.isLoading
-										? "Loading API wallets…"
-										: "No API wallets authorized."}
+											<Button
+												variant="ghost"
+												intent="error"
+												size="xs"
+												disabled={busy}
+												aria-label={`Remove API wallet ${label}`}
+												onClick={() => {
+													setPendingRemove(row.address);
+													setRemoveFeedback(null);
+												}}
+											>
+												Remove
+											</Button>
+										</header>
+										<ApiWalletAddress address={row.address} name={label} />
+										<div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg-muted">
+											<span>{env}</span>
+											<span data-wallet-owner title={address}>
+												Owner {address ? `${address.slice(0, 6)}…${address.slice(-4)}` : "—"}
+											</span>
+											<span title={new Date(row.validUntil).toLocaleString()} className={cn(expired && "text-warning")}>
+												{expired ? "Expired" : "Expires"}{" "}
+												{new Date(row.validUntil).toLocaleDateString(undefined, {
+													month: "short",
+													day: "numeric",
+													year: "2-digit",
+												})}
+											</span>
+											<span>{walletFeeStatus(fee.isError, fee.data)}</span>
+										</div>
+										<div className="flex flex-wrap items-start gap-2 pt-1">
+											<Button
+												variant="secondary"
+												intent="neutral"
+												size="xs"
+												disabled={busy || !local}
+												title={exportTitle(local, row.name)}
+												onClick={() => setExportTarget(row.address)}
+											>
+												Export key
+											</Button>
+											<Button
+												variant="secondary"
+												intent="neutral"
+												size="xs"
+												disabled={!canSignFee}
+												title="Signed by the owner; applies to all agents of this account"
+												aria-label={`Approve account fee for ${label}`}
+												onClick={() => void updateFeeApproval(true)}
+											>
+												{feeApproved ? "Reapprove fee" : "Approve fee"}
+											</Button>
+											{address && (
+												<AutoTraderControls
+													key={`${address}:${env}:${tradingAddress}:${row.address}`}
+													owner={address}
+													account={tradingAddress ?? address}
+													agent={row.address}
+													validUntil={row.validUntil}
+													resolveKey={() => localKey(row.address)}
+												/>
+											)}
+										</div>
+										{pendingRemove === row.address && (
+											<fieldset
+												aria-label={`Confirm removal of ${label}`}
+												className="mt-1 flex min-w-0 flex-col gap-3 rounded-8 bg-error-soft p-3"
+											>
+												<p className="text-xs leading-relaxed">
+													Revoke {label}'s trading access? Existing positions and submitted orders remain. Confirm with
+													the owner wallet.
+												</p>
+												<div className="flex flex-wrap gap-2">
+													<Button intent="error" size="xs" disabled={busy} onClick={() => void authorize(row)}>
+														{busy ? "Confirm in wallet…" : "Confirm removal"}
+													</Button>
+													<Button
+														variant="ghost"
+														intent="neutral"
+														size="xs"
+														disabled={busy}
+														onClick={() => {
+															setPendingRemove(null);
+															setRemoveFeedback(null);
+														}}
+													>
+														Cancel
+													</Button>
+												</div>
+											</fieldset>
+										)}
+										{feedback?.error && (
+											<p role="alert" className={apiError}>
+												{feedback.error}
+											</p>
+										)}
+										{feedback?.message && <output className={apiMessage}>{feedback.message}</output>}
+									</article>
+								);
+							})}
+						</div>
+						<p className={cn(apiNote, "px-4 py-1")}>
+							Key export is available only for keys held on this device. Hyperliquid cannot recover private keys.
 						</p>
-					)}
-				</section>
-				<p className="text-xs text-fg-muted">
-					Key export is available only for keys held on this device. Hyperliquid cannot recover private keys.
-				</p>
-				<SubaccountsSection key={`subaccounts:${address ?? "none"}:${env}`} />
-				<AutoTraderPanel />
-				<section className="space-y-2 text-sm">
-					<h2 className="font-medium">Trade from a script</h2>
-					<p className="text-fg-muted">
-						Save the generated file in your project folder. Check access, then preview an order before executing it.
-					</p>
-					<pre className="overflow-x-auto rounded-lg bg-surface p-4 text-xs">{`node --env-file=.env.agent apps/terminal/scripts/x1-agent.mjs status\nnode --env-file=.env.agent apps/terminal/scripts/x1-agent.mjs order --file examples/api-order.json\n# Add --execute to submit the order`}</pre>
-				</section>
-				{exportTarget && address && (
-					<ApiKeyExport
-						key={`${address}:${env}:${exportTarget}`}
-						owner={address}
-						agent={exportTarget}
-						network={env}
-						resolveKey={() => localKey(exportTarget)}
-						onClose={() => setExportTarget(null)}
-						onSaved={() => {
-							if (exportTarget.toLowerCase() === agent.toLowerCase()) setSaved(true);
-						}}
-					/>
-				)}
+					</section>
+					<SubaccountsSection key={`subaccounts:${address ?? "none"}:${env}`} />
+					<section className={apiCard}>
+						<h2 className={apiCardTitle}>Trade from a script</h2>
+						<p className={apiNote}>
+							Save the generated file in your project folder. Check access, then preview an order before executing it.
+						</p>
+						<pre className="overflow-x-auto rounded-8 bg-control p-3 font-mono text-xs leading-relaxed text-fg-secondary">
+							{SCRIPT_EXAMPLE}
+						</pre>
+					</section>
+				</div>
 			</div>
+			<AutoTraderPanel />
+			{exportTarget && address && (
+				<ApiKeyExport
+					key={`${address}:${env}:${exportTarget}`}
+					owner={address}
+					agent={exportTarget}
+					network={env}
+					resolveKey={() => localKey(exportTarget)}
+					onClose={() => setExportTarget(null)}
+					onSaved={() => {
+						if (exportTarget.toLowerCase() === agent.toLowerCase()) setSaved(true);
+					}}
+				/>
+			)}
 		</main>
+	);
+}
+
+function feeStatus(connected: boolean, failed: boolean, cap: number | undefined) {
+	if (!connected) return "Wallet not connected";
+	if (failed) return "Status unavailable";
+	if (cap === undefined) return "Checking approval…";
+	if (cap >= Number(builderFee)) return "Fee approved";
+	return "Fee approval required";
+}
+
+function walletFeeStatus(failed: boolean, cap: number | undefined) {
+	if (failed || cap === undefined) return "Fee not verified";
+	if (cap >= Number(builderFee)) return `${builderFeeRate} approved`;
+	return "Fee approval required";
+}
+
+function exportTitle(local: boolean, name: string) {
+	if (local) return "Export API private key";
+	if (apiWalletBaseName(name) === "X1 AutoTrader")
+		return "Auto Trader keys are sealed for execution. Renew the key in Auto Trader instead.";
+	return "Private key is unavailable on this device. Use your original backup.";
+}
+
+function walletsEmptyText(connected: boolean, failed: boolean, loading: boolean) {
+	if (!connected) return "Connect a wallet to manage API access.";
+	if (failed) return "Could not load API wallets.";
+	if (loading) return "Loading API wallets…";
+	return "No API wallets authorized.";
+}
+
+function FeeRow({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
+	return (
+		<div className={cn("flex gap-x-4 gap-y-1", mono ? "flex-col" : "justify-between")}>
+			<dt className="shrink-0 text-fg-muted">{label}</dt>
+			<dd className={cn("min-w-0 break-all text-fg-secondary", mono && "font-mono")}>{value}</dd>
+		</div>
 	);
 }
 
 function ApiWalletAddress({ address, name }: { address: Address; name: string }) {
 	const { copy, copied } = useCopyToClipboard(1800);
 	return (
-		<div className="mt-1 flex min-w-0 items-center gap-1">
-			<span title={address} className="min-w-0 truncate select-all font-mono text-[11px] leading-5">
+		<div className="flex min-w-0 items-center gap-1">
+			<span title={address} className="min-w-0 truncate select-all font-mono text-xs text-fg-secondary">
 				{address}
 			</span>
 			<button
@@ -697,7 +710,7 @@ function ApiWalletAddress({ address, name }: { address: Address; name: string })
 				aria-label={copied ? `Copied API wallet address for ${name}` : `Copy API wallet address for ${name}`}
 				title={copied ? "Copied" : "Copy API wallet address"}
 				onClick={() => void copy(address)}
-				className="inline-flex size-5 shrink-0 items-center justify-center rounded text-fg-muted hover:bg-fill-hover hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
+				className="inline-flex size-6 shrink-0 items-center justify-center rounded-4 text-fg-muted transition-colors hover:bg-control hover:text-fg focus-visible:outline-2 focus-visible:outline-stroke-focus"
 			>
 				{copied ? (
 					<CheckIcon aria-hidden="true" className="size-3.5 text-success" />

@@ -2,10 +2,22 @@ import { Modal, ModalContent, ModalFooter, ModalHeader, ModalPopup, ModalTitle }
 import { CaretDownIcon, CaretUpIcon, CheckIcon, CopyIcon } from "@phosphor-icons/react";
 import { type ReactNode, useState } from "react";
 import type { Address } from "viem";
-import { useNewtheme } from "@/components/newtheme/use-newtheme";
-import { UserMenu } from "@/components/trade/header/user-menu";
 import { useCopyToClipboard } from "@/hooks/ui/use-copy-to-clipboard";
+import { cn } from "@/lib/cn";
 import { agentApprovalCurrent, apiWalletBaseName } from "@/lib/trade/api-wallets";
+import { Breadcrumb } from "../ui/breadcrumb";
+import { ApiSelect } from "./api-select";
+import {
+	apiCard,
+	apiDangerButton,
+	apiError,
+	apiField,
+	apiMessage,
+	apiNote,
+	apiPage,
+	apiPrimaryButton,
+	apiTextAction,
+} from "./api-styles";
 
 type Agent = { name: string; address: Address; validUntil?: number | null };
 interface Props {
@@ -34,11 +46,13 @@ interface Props {
 	backup: ReactNode;
 	remoteKeys?: ReactNode;
 }
-const input =
-	"min-w-0 w-full rounded-lg border border-stroke-weak bg-transparent px-3 py-3 text-sm text-fg outline-none placeholder:text-fg-muted focus:border-brand disabled:opacity-40";
-const action = "rounded-lg bg-brand px-5 py-3 text-sm font-medium text-fg-inverse hover:opacity-90 disabled:opacity-40";
+function emptyText(connected: boolean, failed: boolean, loading: boolean) {
+	if (!connected) return "Connect a wallet to manage API access.";
+	if (failed) return "Could not load API wallets. Refresh to retry.";
+	if (loading) return "Loading API wallets…";
+	return "No API wallets authorized.";
+}
 export function ApiKeysView(props: Props) {
-	useNewtheme();
 	const [ascending, setAscending] = useState(true);
 	const agents = [...(props.agents ?? [])].sort(
 		(a, b) =>
@@ -51,34 +65,19 @@ export function ApiKeysView(props: Props) {
 	const removing = agents.find((a) => a.address === props.pendingRemove);
 	const removalFeedback = props.feedback?.address === removing?.address ? props.feedback : null;
 	return (
-		<main className="relative isolate min-h-dvh overflow-hidden bg-background text-fg">
-			<div className="relative mx-auto max-w-[1800px] space-y-5 px-4 pb-16 pt-5 sm:px-8 lg:px-12">
-				<header className="flex flex-wrap items-center justify-between gap-3">
-					<a href="/newtheme" className="text-xs text-fg-muted hover:text-fg">
-						← X1 Terminal
-					</a>
-					<div className="flex items-center gap-4">
-						<a href="/API#auto-trader" className="text-xs text-fg-muted hover:text-fg">
-							Auto Trader ↗
-						</a>
-						<UserMenu />
-					</div>
+		<main className={apiPage}>
+			<div className="flex flex-col gap-2">
+				<header className="pb-3">
+					<Breadcrumb parent="API" current="API keys" to="/API" />
+					<h1 className="mt-2 text-lg font-semibold">API keys</h1>
+					<p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-fg-muted">
+						<span>{props.network}</span>
+						<span className={cn("break-all select-all", props.owner && "font-mono")}>
+							{props.owner ?? "Connect your wallet to manage API access"}
+						</span>
+					</p>
 				</header>
-				<section className="pb-3">
-					<h1 className="text-4xl font-medium tracking-tight sm:text-5xl">API</h1>
-					<p className="mt-4 max-w-4xl text-sm leading-relaxed sm:text-base">
-						API wallets (also known as agent wallets) can perform actions on behalf of an account without having
-						withdrawal permissions. Use the account’s public address for info requests.
-					</p>
-					<p className="mt-3 break-all text-xs text-fg-muted">
-						{props.network} · Connected owner:{" "}
-						<span className="select-all">{props.owner ?? "Connect your wallet to manage API access"}</span>
-					</p>
-				</section>
-				<section
-					aria-label="Authorize API wallet"
-					className="rounded-xl border border-stroke-weak bg-surface p-3 sm:p-4"
-				>
+				<section aria-label="Authorize API wallet" className={apiCard}>
 					<div className="grid items-end gap-3 lg:grid-cols-[minmax(160px,1fr)_minmax(220px,1.5fr)_auto_auto]">
 						<label className="block">
 							<span className="sr-only">API wallet name</span>
@@ -89,7 +88,7 @@ export function ApiKeysView(props: Props) {
 								maxLength={16}
 								onChange={(e) => props.onName(e.target.value)}
 								disabled={props.busy}
-								className={input}
+								className={apiField}
 							/>
 						</label>
 						<div className="relative">
@@ -101,54 +100,58 @@ export function ApiKeysView(props: Props) {
 									onChange={(e) => props.onAgent(e.target.value)}
 									disabled={props.busy}
 									placeholder="Address of API wallet, e.g. 0x123…"
-									className={`${input} pr-24`}
+									className={cn(apiField, "pr-24")}
 								/>
 							</label>
 							<button
 								type="button"
 								onClick={props.onGenerate}
 								disabled={props.busy || !props.owner}
-								className="absolute inset-y-0 right-3 text-sm text-brand hover:text-fg disabled:opacity-40"
+								className={cn(apiTextAction, "absolute inset-y-0 right-3")}
 							>
 								Generate
 							</button>
 						</div>
-						<label className="block">
+						<div className="block">
 							<span className="sr-only">API wallet expiry</span>
-							<select
+							<ApiSelect
 								aria-label="API wallet expiry"
 								value={props.days}
 								disabled={props.busy}
 								onChange={(e) => props.onDays(Number(e.target.value))}
-								className={`${input} bg-surface`}
 							>
 								{[7, 30, 90, 180].map((days) => (
 									<option key={days} value={days}>
 										{days} days
 									</option>
 								))}
-							</select>
-						</label>
-						<button type="button" disabled={!props.canAuthorize} onClick={props.onAuthorize} className={action}>
+							</ApiSelect>
+						</div>
+						<button
+							type="button"
+							disabled={!props.canAuthorize}
+							onClick={props.onAuthorize}
+							className={apiPrimaryButton}
+						>
 							{props.busy ? "Confirm in wallet…" : "Authorize API Wallet"}
 						</button>
 					</div>
 					{props.backup}
-					<p className="mt-3 text-xs text-fg-muted">
+					<p className={apiNote}>
 						Do not fund API wallet addresses. Fund your trading account. Generated keys must be backed up before
 						authorization.
 					</p>
 					{props.error && (
-						<p role="alert" className="mt-3 text-sm text-error">
+						<p role="alert" className={apiError}>
 							{props.error}
 						</p>
 					)}
-					{props.message && <output className="block mt-3 text-sm text-brand">{props.message}</output>}
+					{props.message && <output className={apiMessage}>{props.message}</output>}
 				</section>
 				{props.remoteKeys}
-				<section aria-label="API wallets" className="rounded-xl border border-stroke-weak bg-surface px-4 py-3 sm:px-5">
+				<section aria-label="API wallets" className={apiCard}>
 					<div className="overflow-x-auto">
-						<table className="w-full min-w-[780px] table-fixed text-left text-sm">
+						<table className="w-full min-w-[780px] table-fixed text-left text-xs">
 							<colgroup>
 								<col className="w-[22%]" />
 								<col className="w-[49%]" />
@@ -156,12 +159,12 @@ export function ApiKeysView(props: Props) {
 								<col className="w-[8%]" />
 							</colgroup>
 							<thead>
-								<tr className="text-fg-muted">
+								<tr className="text-2xs uppercase tracking-micro text-fg-muted">
 									<th className="py-2 pr-4 font-normal" aria-sort={ascending ? "ascending" : "descending"}>
 										<button
 											type="button"
 											onClick={() => setAscending((v) => !v)}
-											className="inline-flex items-center gap-2"
+											className="inline-flex items-center gap-2 uppercase"
 										>
 											API Wallet Name{" "}
 											{ascending ? (
@@ -181,7 +184,7 @@ export function ApiKeysView(props: Props) {
 									const label = apiWalletBaseName(agent.name) || "Unnamed",
 										expired = !agentApprovalCurrent(agent.validUntil);
 									return (
-										<tr key={agent.address} data-api-wallet={agent.address}>
+										<tr key={agent.address} data-api-wallet={agent.address} className="border-t border-stroke-faint">
 											<td className="truncate py-2 pr-4" title={label}>
 												{label}
 											</td>
@@ -189,13 +192,13 @@ export function ApiKeysView(props: Props) {
 												<KeyAddress address={agent.address} name={label} />
 											</td>
 											<td
-												className={`py-2 pr-4 whitespace-nowrap text-xs ${expired ? "text-warning" : ""}`}
+												className={cn("whitespace-nowrap py-2 pr-4", expired && "text-warning")}
 												title={
 													agent.validUntil == null ? "Does not expire" : new Date(agent.validUntil).toLocaleString()
 												}
 											>
 												{agent.validUntil == null ? "Does not expire" : new Date(agent.validUntil).toLocaleString()}
-												{expired && " · Expired"}
+												{expired && " (Expired)"}
 											</td>
 											<td className="sticky right-0 z-10 bg-surface py-2 pl-2">
 												<button
@@ -203,7 +206,7 @@ export function ApiKeysView(props: Props) {
 													aria-label={`Remove API wallet ${label}`}
 													onClick={() => props.onRequestRemove(agent.address)}
 													disabled={props.busy}
-													className="text-error hover:text-error disabled:opacity-40"
+													className="text-error transition-colors hover:brightness-125 disabled:cursor-not-allowed disabled:text-fg-disabled"
 												>
 													Remove
 												</button>
@@ -211,28 +214,20 @@ export function ApiKeysView(props: Props) {
 										</tr>
 									);
 								})}
-								{!agents.length && (
-									<tr>
-										<td colSpan={4} className="py-6 text-center text-fg-muted">
-											{!props.owner
-												? "Connect a wallet to manage API access."
-												: props.failed
-													? "Could not load API wallets. Refresh to retry."
-													: props.loading
-														? "Loading API wallets…"
-														: "No API wallets authorized."}
-										</td>
-									</tr>
-								)}
 							</tbody>
 						</table>
 					</div>
-					<div className="mt-2 flex justify-end">
+					{!agents.length && (
+						<p className="py-4 text-center text-xs text-fg-muted">
+							{emptyText(!!props.owner, props.failed, props.loading)}
+						</p>
+					)}
+					<div className="flex justify-end">
 						<button
 							type="button"
 							disabled={props.busy || !props.owner}
 							onClick={props.onRefresh}
-							className="py-1 text-xs text-brand disabled:opacity-40"
+							className={apiTextAction}
 						>
 							Refresh wallets
 						</button>
@@ -251,25 +246,23 @@ export function ApiKeysView(props: Props) {
 							</ModalHeader>
 							<ModalContent className="space-y-3">
 								<p className="break-all font-mono text-xs text-fg-muted">{removing.address}</p>
-								<p className="text-sm">
+								<p className="text-xs leading-relaxed text-fg-secondary">
 									Revoke this key’s trading access with the connected owner wallet. Existing positions and submitted
 									orders remain.
 								</p>
 								{removalFeedback?.error && (
-									<p role="alert" className="text-sm text-error">
+									<p role="alert" className={apiError}>
 										{removalFeedback.error}
 									</p>
 								)}
-								{removalFeedback?.message && (
-									<output className="block text-sm text-brand">{removalFeedback.message}</output>
-								)}
+								{removalFeedback?.message && <output className={apiMessage}>{removalFeedback.message}</output>}
 							</ModalContent>
 							<ModalFooter>
 								<button
 									type="button"
 									disabled={props.busy}
 									onClick={() => props.onRequestRemove(null)}
-									className="px-4 py-2 text-sm text-fg-muted"
+									className="h-9 px-4 text-sm text-fg-muted transition-colors hover:text-fg"
 								>
 									Cancel
 								</button>
@@ -277,7 +270,7 @@ export function ApiKeysView(props: Props) {
 									type="button"
 									disabled={props.busy}
 									onClick={() => props.onRemove(removing)}
-									className="rounded-lg bg-error px-4 py-2 text-sm text-fg-inverse disabled:opacity-40"
+									className={apiDangerButton}
 								>
 									{props.busy ? "Confirm in wallet…" : "Confirm removal"}
 								</button>
@@ -293,14 +286,14 @@ function KeyAddress({ address, name }: { address: Address; name: string }) {
 	const { copy, copied } = useCopyToClipboard(1800);
 	return (
 		<div className="flex min-w-0 items-center gap-2">
-			<span className="truncate select-all" title={address}>
+			<span className="truncate select-all font-mono" title={address}>
 				{address}
 			</span>
 			<button
 				type="button"
 				aria-label={`Copy API wallet address for ${name}`}
 				onClick={() => void copy(address)}
-				className="shrink-0 text-fg-muted hover:text-brand"
+				className="shrink-0 text-fg-muted transition-colors hover:text-fg"
 			>
 				{copied ? <CheckIcon className="size-3.5 text-success" /> : <CopyIcon className="size-3.5" />}
 			</button>
