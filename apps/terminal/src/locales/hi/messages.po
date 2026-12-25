@@ -174,7 +174,7 @@ msgstr ""
 msgid "Approve trading"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:157
+#: src/components/trade/orderbook/orderbook-panel.tsx:214
 msgid "Ask levels"
 msgstr ""
 
@@ -224,6 +224,10 @@ msgstr "उपलब्ध"
 msgid "Avg Price"
 msgstr "औसत मूल्य"
 
+#: src/components/trade/orderbook/orderbook-hover-card.tsx:15
+msgid "Avg. price"
+msgstr ""
+
 #: src/components/trade/tradebox/bridge/bridge-error-screen.tsx:30
 msgid "Back"
 msgstr ""
@@ -236,7 +240,7 @@ msgstr ""
 msgid "Balance available to trade"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:195
+#: src/components/trade/orderbook/orderbook-panel.tsx:253
 msgid "Bid levels"
 msgstr ""
 
@@ -1056,7 +1060,7 @@ msgstr "लिक्विडेशन प्राइस"
 msgid "Liquidated"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:133
+#: src/components/trade/orderbook/orderbook-panel.tsx:184
 msgid "Live fast top of book with refreshed depth at every size."
 msgstr ""
 
@@ -1420,17 +1424,21 @@ msgstr "खुले ऑर्डर"
 msgid "ORACLE"
 msgstr "ऑरेकल"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:104
+#: src/components/trade/orderbook/orderbook-panel.tsx:155
 msgid "Order Book"
 msgstr "ऑर्डर बुक"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:137
+#: src/components/trade/orderbook/orderbook-panel.tsx:188
 msgid "Order book depth per side"
 msgstr ""
 
 #: src/components/trade/components/global-settings-modal.tsx:134
 #: src/components/trade/components/global-settings-modal.tsx:139
 msgid "Order book in quote asset"
+msgstr ""
+
+#: src/components/trade/orderbook/orderbook-panel.tsx:207
+msgid "Order book levels"
 msgstr ""
 
 #: src/hooks/trade/use-order-submit.ts:163
@@ -1603,7 +1611,7 @@ msgstr ""
 #: src/components/trade/chart/token-selector-content.tsx:17
 #: src/components/trade/mobile/mobile-history-tab.tsx:110
 #: src/components/trade/mobile/mobile-orders-tab.tsx:251
-#: src/components/trade/orderbook/orderbook-panel.tsx:149
+#: src/components/trade/orderbook/orderbook-panel.tsx:200
 #: src/components/trade/orderbook/trades-panel.tsx:104
 #: src/components/trade/positions/history-tab.tsx:78
 #: src/components/trade/positions/position-limit-close-modal.tsx:140
@@ -1627,7 +1635,7 @@ msgstr ""
 msgid "Price below {tpPriceInput}"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:115
+#: src/components/trade/orderbook/orderbook-panel.tsx:166
 msgid "Price grouping"
 msgstr ""
 
@@ -1898,7 +1906,7 @@ msgstr "साइनर तैयार नहीं"
 #: src/components/trade/mobile/mobile-orders-tab.tsx:255
 #: src/components/trade/mobile/mobile-position-card.tsx:166
 #: src/components/trade/mobile/mobile-twap-tab.tsx:116
-#: src/components/trade/orderbook/orderbook-panel.tsx:150
+#: src/components/trade/orderbook/orderbook-panel.tsx:201
 #: src/components/trade/orderbook/trades-panel.tsx:110
 #: src/components/trade/positions/history-tab.tsx:79
 #: src/components/trade/positions/position-limit-close-modal.tsx:123
@@ -1909,7 +1917,7 @@ msgstr "साइनर तैयार नहीं"
 msgid "Size"
 msgstr "आकार"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:125
+#: src/components/trade/orderbook/orderbook-panel.tsx:176
 msgid "Size and total unit"
 msgstr ""
 
@@ -1996,7 +2004,7 @@ msgstr "स्पॉट"
 msgid "Spot Account"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:187
+#: src/components/trade/orderbook/orderbook-panel.tsx:245
 msgid "Spread"
 msgstr "स्प्रेड"
 
@@ -2060,6 +2068,10 @@ msgstr ""
 
 #: src/components/trade/tradebox/bridge/success-screen.tsx:57
 msgid "Successful"
+msgstr ""
+
+#: src/components/trade/orderbook/orderbook-hover-card.tsx:16
+msgid "Sum ({quoteToken})"
 msgstr ""
 
 #: src/components/trade/components/spot-swap-modal.tsx:338
@@ -2217,7 +2229,7 @@ msgid "TOKEN"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:149
-#: src/components/trade/orderbook/orderbook-panel.tsx:151
+#: src/components/trade/orderbook/orderbook-panel.tsx:202
 msgid "Total"
 msgstr "कुल"
 
@@ -2227,6 +2239,10 @@ msgstr ""
 
 #: src/components/trade/tradebox/bridge/success-screen.tsx:62
 msgid "Total time"
+msgstr ""
+
+#: src/components/trade/orderbook/orderbook-hover-card.tsx:17
+msgid "Total volume ({baseToken})"
 msgstr ""
 
 #: src/config/nav.tsx:47
@@ -2283,7 +2299,7 @@ msgstr "ट्रेड इतिहास"
 msgid "Trade Value"
 msgstr "Trade Value"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:107
+#: src/components/trade/orderbook/orderbook-panel.tsx:158
 msgid "Trades"
 msgstr "ट्रेड्स"
 
