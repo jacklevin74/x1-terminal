@@ -609,7 +609,7 @@ msgid "Daily loss stop reached. Opens and adds are blocked; the executor can onl
 msgstr ""
 
 #: src/components/trade/chart/chart-source-toggle.tsx:46
-#: src/components/trade/chart/tradingview-chart.tsx:186
+#: src/components/trade/chart/tradingview-chart.tsx:181
 msgid "Default"
 msgstr ""
 
@@ -829,7 +829,7 @@ msgstr ""
 msgid "Failed to load balances."
 msgstr "Échec du chargement des soldes."
 
-#: src/components/trade/chart/kline-chart.tsx:328
+#: src/components/trade/chart/kline-chart.tsx:332
 msgid "Failed to load chart."
 msgstr ""
 
@@ -1085,7 +1085,7 @@ msgid "Live fast top of book with refreshed depth at every size."
 msgstr ""
 
 #: src/components/trade/chart/chart-panel.tsx:65
-#: src/components/trade/chart/kline-chart.tsx:327
+#: src/components/trade/chart/kline-chart.tsx:331
 #: src/components/ui/spinner.tsx:9
 msgid "Loading"
 msgstr "Chargement"
@@ -2387,7 +2387,7 @@ msgid "Trading key still approved until {agentExpiresLabel}. Create a new link t
 msgstr ""
 
 #: src/components/trade/chart/chart-source-toggle.tsx:59
-#: src/components/trade/chart/tradingview-chart.tsx:176
+#: src/components/trade/chart/tradingview-chart.tsx:171
 msgid "TradingView"
 msgstr ""
 
@@ -2483,7 +2483,7 @@ msgstr ""
 msgid "Unknown error"
 msgstr ""
 
-#: src/components/trade/chart/datafeed.ts:258
+#: src/components/trade/chart/datafeed.ts:221
 msgid "Unknown symbol: {symbolName}"
 msgstr "Symbole inconnu : {symbolName}"
 
@@ -2501,7 +2501,7 @@ msgid "Unsaved settings. Save before enabling. Changes to an active trader apply
 msgstr ""
 
 #. placeholder {0}: String(resolution)
-#: src/components/trade/chart/datafeed.ts:298
+#: src/components/trade/chart/datafeed.ts:261
 msgid "Unsupported resolution: {0}"
 msgstr "Résolution non prise en charge : {0}"
 

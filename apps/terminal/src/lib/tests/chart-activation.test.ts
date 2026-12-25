@@ -53,3 +53,29 @@ it("does not reload when the resize handle takes focus from the chart iframe", (
 		frame.remove();
 	}
 });
+
+it("refreshes after switching away while the chart iframe has focus", () => {
+	vi.useFakeTimers();
+	const frame = document.createElement("iframe");
+	document.body.append(frame);
+	const visible = vi.spyOn(document, "visibilityState", "get").mockReturnValue("visible");
+	vi.spyOn(document, "hasFocus").mockReturnValue(true);
+	const active = vi.spyOn(document, "activeElement", "get").mockReturnValue(frame);
+	const refresh = vi.fn();
+	const stop = onChartActivation(refresh);
+	try {
+		window.dispatchEvent(new Event("blur"));
+		visible.mockReturnValue("hidden");
+		document.dispatchEvent(new Event("visibilitychange"));
+		visible.mockReturnValue("visible");
+		document.dispatchEvent(new Event("visibilitychange"));
+		expect(refresh).toHaveBeenCalledTimes(1);
+		vi.advanceTimersByTime(1500);
+		active.mockReturnValue(document.body);
+		window.dispatchEvent(new Event("focus"));
+		expect(refresh).toHaveBeenCalledTimes(2);
+	} finally {
+		stop();
+		frame.remove();
+	}
+});
