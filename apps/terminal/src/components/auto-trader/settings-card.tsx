@@ -4,7 +4,8 @@ import { allowedMarkets, EXECUTOR_MARKETS, selectableMarkets } from "@/lib/auto-
 import type { AutoTraderSettings } from "@/lib/auto-trader/types";
 import { HelpTip } from "./help-tip";
 import { AutoTraderMarketLabel } from "./market-label";
-export const autoField = "w-full rounded-8 bg-control px-3 py-2 text-sm text-fg outline-none focus:border-brand";
+export const autoField =
+	"w-full rounded-8 bg-control px-3 py-2 text-sm text-fg outline-none focus-visible:bg-control-hover focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-stroke-control-focus";
 export const autoButton =
 	"rounded-8 bg-brand px-4 py-2 text-sm font-semibold text-fg-inverse transition-[filter] hover:brightness-110 disabled:bg-control disabled:text-fg-disabled disabled:hover:brightness-100";
 export function SettingsCard({
