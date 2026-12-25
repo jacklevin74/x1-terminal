@@ -13,6 +13,8 @@ The proxy reads EC2_KEYS_URL and EC2_KEYS_PROXY_SECRET on the server. It checks 
 
 ## HTTP contract
 
+See the [EC2 keys API reference](ec2-keys-api.md) for request and response examples, signing fields, limits and error recovery.
+
 The [client](../apps/terminal/src/lib/ec2-keys/api.ts) uses `/api/ec2-keys?op=<operation>&owner=<connected-wallet-address>`. The owner is a 0x-prefixed address. Use JSON for POST requests.
 
 | Method | Operation | Purpose |
