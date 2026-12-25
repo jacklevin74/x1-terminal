@@ -91,7 +91,7 @@ msgstr "Account changed. Review the send again."
 msgid "Account Leverage"
 msgstr "Account Leverage"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:398
+#: src/components/auto-trader/auto-trader-panel.tsx:425
 msgid "Account readiness"
 msgstr "Account readiness"
 
@@ -162,7 +162,7 @@ msgstr "Any portion that is not immediately filled will be canceled."
 msgid "Applies to the entire position."
 msgstr "Applies to the entire position."
 
-#: src/components/auto-trader/auto-trader-panel.tsx:481
+#: src/components/auto-trader/auto-trader-panel.tsx:508
 msgid "Approve 0.05% fee"
 msgstr "Approve 0.05% fee"
 
@@ -190,13 +190,21 @@ msgstr "Assets"
 msgid "at"
 msgstr "at"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:53
+#: src/components/auto-trader/auto-trader-panel.tsx:67
 msgid "Auto Trader"
 msgstr "Auto Trader"
+
+#: src/components/auto-trader/auto-trader-panel.tsx:83
+msgid "Auto Trader follows the Mood signal with a trading-only API wallet. You control leverage, markets, minimum order size and the daily loss stop."
+msgstr "Auto Trader follows the Mood signal with a trading-only API wallet. You control leverage, markets, minimum order size and the daily loss stop."
 
 #: src/components/trade/mobile/mobile-trade-bar.tsx:36
 msgid "Auto trader is live"
 msgstr "Auto trader is live"
+
+#: src/components/auto-trader/auto-trader-panel.tsx:96
+msgid "Auto Trader manages positions in the selected trading account, including markets you also trade manually there."
+msgstr "Auto Trader manages positions in the selected trading account, including markets you also trade manually there."
 
 #: src/components/auto-trader/settings-card.tsx:30
 msgid "Auto Trader settings"
@@ -271,7 +279,7 @@ msgstr "Buy / Long"
 msgid "Buying"
 msgstr "Buying"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:820
+#: src/components/auto-trader/auto-trader-panel.tsx:842
 #: src/components/trade/mobile/mobile-orders-tab.tsx:313
 #: src/components/trade/mobile/mobile-position-card.tsx:200
 #: src/components/trade/mobile/mobile-twap-tab.tsx:110
@@ -327,7 +335,7 @@ msgstr "Choose a deposit route"
 msgid "Close"
 msgstr "Close"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:727
+#: src/components/auto-trader/auto-trader-panel.tsx:754
 msgid "Close & pause"
 msgstr "Close & pause"
 
@@ -358,7 +366,7 @@ msgstr "Closed PNL"
 msgid "Closing..."
 msgstr "Closing..."
 
-#: src/components/auto-trader/auto-trader-panel.tsx:833
+#: src/components/auto-trader/auto-trader-panel.tsx:855
 #: src/components/trade/positions/position-tpsl-modal.tsx:244
 #: src/components/trade/tradebox/bridge/confirmation-screen.tsx:49
 #: src/components/trade/tradebox/bridge/confirmation-screen.tsx:148
@@ -384,10 +392,15 @@ msgstr "Confirm send"
 msgid "Confirm transaction in your wallet"
 msgstr "Confirm transaction in your wallet"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:78
-msgid "Connect Rabby, X1 Wallet or Phantom above to configure Auto Trader."
-msgstr "Connect Rabby, X1 Wallet or Phantom above to configure Auto Trader."
+#: src/components/auto-trader/auto-trader-gate.tsx:30
+msgid "Connect a wallet to configure Auto Trader."
+msgstr "Connect a wallet to configure Auto Trader."
 
+#: src/components/auto-trader/auto-trader-panel.tsx:78
+#~ msgid "Connect Rabby, X1 Wallet or Phantom above to configure Auto Trader."
+#~ msgstr "Connect Rabby, X1 Wallet or Phantom above to configure Auto Trader."
+
+#: src/components/auto-trader/auto-trader-gate.tsx:33
 #: src/components/trade/mobile/mobile-account-view.tsx:67
 #: src/components/trade/mobile/mobile-account-view.tsx:73
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:174
@@ -533,7 +546,7 @@ msgstr "Created"
 msgid "Creating link..."
 msgstr "Creating link..."
 
-#: src/components/auto-trader/auto-trader-panel.tsx:670
+#: src/components/auto-trader/auto-trader-panel.tsx:697
 msgid "Creating the dedicated API wallet does not start trading. Register, review your saved settings, then explicitly enable. Renewal replaces the previous Auto Trader key and registration pauses execution."
 msgstr "Creating the dedicated API wallet does not start trading. Register, review your saved settings, then explicitly enable. Renewal replaces the previous Auto Trader key and registration pauses execution."
 
@@ -770,7 +783,7 @@ msgstr "Executor status"
 msgid "Explorer"
 msgstr "Explorer"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:485
+#: src/components/auto-trader/auto-trader-panel.tsx:512
 msgid "Fail-safe guards block trading on stale signals, expired agents, missing approvals or low equity. The daily loss stop blocks increases in exposure; it cannot guarantee a loss limit."
 msgstr "Fail-safe guards block trading on stale signals, expired agents, missing approvals or low equity. The daily loss stop blocks increases in exposure; it cannot guarantee a loss limit."
 
@@ -875,8 +888,8 @@ msgid "Flip transfer direction"
 msgstr "Flip transfer direction"
 
 #: src/components/auto-trader/auto-trader-panel.tsx:56
-msgid "Follow the Mood Ring signal with a trading-only API wallet. You control leverage, markets, minimum order size and the daily loss stop. Loss controls do not guarantee a maximum loss. No returns are promised."
-msgstr "Follow the Mood Ring signal with a trading-only API wallet. You control leverage, markets, minimum order size and the daily loss stop. Loss controls do not guarantee a maximum loss. No returns are promised."
+#~ msgid "Follow the Mood Ring signal with a trading-only API wallet. You control leverage, markets, minimum order size and the daily loss stop. Loss controls do not guarantee a maximum loss. No returns are promised."
+#~ msgstr "Follow the Mood Ring signal with a trading-only API wallet. You control leverage, markets, minimum order size and the daily loss stop. Loss controls do not guarantee a maximum loss. No returns are promised."
 
 #: src/components/trade/tradebox/twap-order-summary.tsx:37
 msgid "Frequency"
@@ -948,6 +961,10 @@ msgstr "HIP-3"
 #: src/components/trade/tradebox/trade-form-twap.tsx:51
 msgid "Hour(s)"
 msgstr "Hour(s)"
+
+#: src/components/auto-trader/auto-trader-panel.tsx:76
+msgid "How it works"
+msgstr "How it works"
 
 #. placeholder {0}: ctx.baseToken
 #. placeholder {0}: ctx.quoteToken
@@ -1049,7 +1066,7 @@ msgstr "Live fast top of book with refreshed depth at every size."
 msgid "Loading"
 msgstr "Loading"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:760
+#: src/components/auto-trader/auto-trader-panel.tsx:785
 msgid "Loading Auto Trader status…"
 msgstr "Loading Auto Trader status…"
 
@@ -1111,6 +1128,10 @@ msgstr "long position"
 #~ msgid "Long position"
 #~ msgstr "Long position"
 
+#: src/components/auto-trader/auto-trader-panel.tsx:70
+msgid "Loss controls do not guarantee a maximum loss. No returns are promised."
+msgstr "Loss controls do not guarantee a maximum loss. No returns are promised."
+
 #: src/components/trade/tradebox/bridge/asset-selection-screen.tsx:45
 msgid "Low balance"
 msgstr "Low balance"
@@ -1127,7 +1148,7 @@ msgstr "Mainnet"
 msgid "Maintenance Margin"
 msgstr "Maintenance Margin"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:743
+#: src/components/auto-trader/auto-trader-panel.tsx:770
 msgid "Manage / revoke API wallets"
 msgstr "Manage / revoke API wallets"
 
@@ -1640,11 +1661,11 @@ msgstr "Reduce Only"
 msgid "Reducible"
 msgstr "Reducible"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:461
+#: src/components/auto-trader/auto-trader-panel.tsx:488
 msgid "Refresh checks"
 msgstr "Refresh checks"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:606
+#: src/components/auto-trader/auto-trader-panel.tsx:633
 msgid "Register Auto Trader"
 msgstr "Register Auto Trader"
 
@@ -1661,11 +1682,11 @@ msgstr "Remove {0} from favorites"
 #~ msgid "Remove {displayName} from favorites"
 #~ msgstr "Remove {displayName} from favorites"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:738
+#: src/components/auto-trader/auto-trader-panel.tsx:765
 msgid "Remove Auto Trader"
 msgstr "Remove Auto Trader"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:617
+#: src/components/auto-trader/auto-trader-panel.tsx:644
 msgid "Renew API wallet"
 msgstr "Renew API wallet"
 
@@ -1681,7 +1702,7 @@ msgstr "Reset"
 msgid "Reset phone access"
 msgstr "Reset phone access"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:644
+#: src/components/auto-trader/auto-trader-panel.tsx:671
 msgid "Reset to saved"
 msgstr "Reset to saved"
 
@@ -1735,7 +1756,7 @@ msgstr "Running Time ({TWAP_MINUTES_MIN}m - {0}h)"
 msgid "Runtime"
 msgstr "Runtime"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:630
+#: src/components/auto-trader/auto-trader-panel.tsx:657
 msgid "Save settings"
 msgstr "Save settings"
 
@@ -2080,6 +2101,7 @@ msgstr "Switch to {displayName} market, short position"
 msgid "Switch to Arbitrum"
 msgstr "Switch to Arbitrum"
 
+#: src/components/auto-trader/auto-trader-gate.tsx:22
 #: src/components/trade/testnet-banner.tsx:24
 msgid "Switch to Mainnet"
 msgstr "Switch to Mainnet"
@@ -2126,9 +2148,13 @@ msgstr "Taking longer than expected"
 msgid "Testnet"
 msgstr "Testnet"
 
+#: src/components/auto-trader/auto-trader-gate.tsx:19
+msgid "The hosted Auto Trader service supports Mainnet only."
+msgstr "The hosted Auto Trader service supports Mainnet only."
+
 #: src/components/auto-trader/auto-trader-panel.tsx:72
-msgid "The hosted Auto Trader service supports Mainnet only. Switch the terminal to Mainnet to configure it."
-msgstr "The hosted Auto Trader service supports Mainnet only. Switch the terminal to Mainnet to configure it."
+#~ msgid "The hosted Auto Trader service supports Mainnet only. Switch the terminal to Mainnet to configure it."
+#~ msgstr "The hosted Auto Trader service supports Mainnet only. Switch the terminal to Mainnet to configure it."
 
 #: src/components/pages/not-found-page.tsx:15
 #~ msgid "The page you are looking for does not exist."
@@ -2138,7 +2164,7 @@ msgstr "The hosted Auto Trader service supports Mainnet only. Switch the termina
 msgid "This page does not exist or it moved."
 msgstr "This page does not exist or it moved."
 
-#: src/components/auto-trader/auto-trader-panel.tsx:650
+#: src/components/auto-trader/auto-trader-panel.tsx:677
 msgid "This setup key exists only in this page's memory. Register it before leaving. It is encrypted for the service; it is not saved to browser storage."
 msgstr "This setup key exists only in this page's memory. Register it before leaving. It is encrypted for the service; it is not saved to browser storage."
 
@@ -2363,7 +2389,7 @@ msgstr "Unrealized P&L"
 msgid "Unrealized PNL"
 msgstr "Unrealized PNL"
 
-#: src/components/auto-trader/auto-trader-panel.tsx:664
+#: src/components/auto-trader/auto-trader-panel.tsx:691
 msgid "Unsaved settings. Save before enabling. Changes to an active trader apply on its next cycle."
 msgstr "Unsaved settings. Save before enabling. Changes to an active trader apply on its next cycle."
 
@@ -2479,9 +2505,13 @@ msgstr "Your bridge is still processing. Funds are safe."
 msgid "Your current open position on this market"
 msgstr "Your current open position on this market"
 
+#: src/components/auto-trader/auto-trader-panel.tsx:89
+msgid "Your funds stay in your Hyperliquid account. A separate agent can trade but cannot withdraw. Its key is sealed in your browser and stored encrypted by the existing execution service. Your owner key stays in your wallet."
+msgstr "Your funds stay in your Hyperliquid account. A separate agent can trade but cannot withdraw. Its key is sealed in your browser and stored encrypted by the existing execution service. Your owner key stays in your wallet."
+
 #: src/components/auto-trader/auto-trader-panel.tsx:63
-msgid "Your funds stay in your Hyperliquid account. A separate agent can trade but cannot withdraw. Its key is sealed in your browser and stored encrypted by the existing execution service. Your owner key stays in your wallet. Auto Trader manages positions in the selected trading account, including markets you also trade manually there."
-msgstr "Your funds stay in your Hyperliquid account. A separate agent can trade but cannot withdraw. Its key is sealed in your browser and stored encrypted by the existing execution service. Your owner key stays in your wallet. Auto Trader manages positions in the selected trading account, including markets you also trade manually there."
+#~ msgid "Your funds stay in your Hyperliquid account. A separate agent can trade but cannot withdraw. Its key is sealed in your browser and stored encrypted by the existing execution service. Your owner key stays in your wallet. Auto Trader manages positions in the selected trading account, including markets you also trade manually there."
+#~ msgstr "Your funds stay in your Hyperliquid account. A separate agent can trade but cannot withdraw. Its key is sealed in your browser and stored encrypted by the existing execution service. Your owner key stays in your wallet. Auto Trader manages positions in the selected trading account, including markets you also trade manually there."
 
 #: src/components/trade/tradebox/bridge/success-screen.tsx:47
 msgid "Your funds were successfully deposited."

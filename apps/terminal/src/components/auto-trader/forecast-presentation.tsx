@@ -4,7 +4,7 @@ export function ScoreChange({ score, previous }: { score: number | null; previou
 		<span className="inline-flex items-center gap-2">
 			<span>{score ?? "—"}</span>
 			<span
-				className={`text-[10px] ${delta === null || delta === 0 ? "text-fg-muted" : delta > 0 ? "text-success" : "text-error"}`}
+				className={`text-2xs ${delta === null || delta === 0 ? "text-fg-muted" : delta > 0 ? "text-success" : "text-error"}`}
 				title={
 					previous == null
 						? "Previous signal score is unavailable until the next update."
@@ -24,7 +24,7 @@ export function ForecastAction({ label }: { label: string }) {
 		<span title={label} className="inline-flex min-w-0 max-w-full flex-nowrap items-center gap-2">
 			{side && (
 				<span
-					className={`inline-flex shrink-0 items-center rounded px-1.5 py-0.5 text-[10px] font-semibold ${side === "BUY" ? "bg-success-soft text-success" : side === "SELL" ? "bg-error-soft text-error" : "bg-warning-soft text-warning"}`}
+					className={`inline-flex shrink-0 items-center rounded px-1.5 py-0.5 text-2xs font-semibold ${side === "BUY" ? "bg-success-soft text-success" : side === "SELL" ? "bg-error-soft text-error" : "bg-warning-soft text-warning"}`}
 				>
 					{skipped ? "SKIP " : ""}
 					{side === "BUY" ? "↑ " : side === "SELL" ? "↓ " : "● "}
