@@ -508,7 +508,7 @@ export function PrizeBanner({
 		>
 			<BannerPattern kind={pattern} className={cn("-z-10", patternClass)} />
 			<div className="flex flex-col gap-2">
-				<span className="text-sm text-fg-inverse-muted">Round 1 prize pool</span>
+				<span className="text-sm text-fg-inverse-muted">Example prize pool</span>
 				<span className="flex items-baseline gap-2 text-3xl leading-none font-semibold tracking-tight tabular-nums">
 					{usd(tier.pot)}
 				</span>
