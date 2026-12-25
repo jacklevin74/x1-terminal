@@ -174,7 +174,7 @@ msgstr ""
 msgid "Approve trading"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:149
+#: src/components/trade/orderbook/orderbook-panel.tsx:157
 msgid "Ask levels"
 msgstr ""
 
@@ -236,7 +236,7 @@ msgstr ""
 msgid "Balance available to trade"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:187
+#: src/components/trade/orderbook/orderbook-panel.tsx:195
 msgid "Bid levels"
 msgstr ""
 
@@ -431,7 +431,7 @@ msgid "Connect your wallet to bridge funds"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:101
-#: src/components/trade/positions/balances-tab.tsx:238
+#: src/components/trade/positions/balances-tab.tsx:237
 msgid "Connect your wallet to view balances."
 msgstr "Connectez votre portefeuille pour voir les soldes."
 
@@ -473,8 +473,8 @@ msgid "Connect your wallet to withdraw funds"
 msgstr ""
 
 #: src/components/trade/footer/footer-bar.tsx:17
-msgid "Connected"
-msgstr "Connecté"
+#~ msgid "Connected"
+#~ msgstr "Connecté"
 
 #: src/components/trade/footer/footer-bar.tsx:19
 msgid "Connecting"
@@ -645,8 +645,8 @@ msgid "Disconnect wallet"
 msgstr ""
 
 #: src/components/trade/footer/footer-bar.tsx:21
-msgid "Disconnected"
-msgstr ""
+#~ msgid "Disconnected"
+#~ msgstr ""
 
 #: src/components/trade/mobile/offline-banner.tsx:87
 #: src/components/trade/tradebox/order-toast.tsx:137
@@ -809,7 +809,7 @@ msgid "Failed to load balances"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:109
-#: src/components/trade/positions/balances-tab.tsx:240
+#: src/components/trade/positions/balances-tab.tsx:239
 msgid "Failed to load balances."
 msgstr "Échec du chargement des soldes."
 
@@ -1056,7 +1056,7 @@ msgstr "Prix liq."
 msgid "Liquidated"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:121
+#: src/components/trade/orderbook/orderbook-panel.tsx:133
 msgid "Live fast top of book with refreshed depth at every size."
 msgstr ""
 
@@ -1074,7 +1074,7 @@ msgstr ""
 msgid "Loading balances across all chains..."
 msgstr ""
 
-#: src/components/trade/positions/balances-tab.tsx:239
+#: src/components/trade/positions/balances-tab.tsx:238
 msgid "Loading balances..."
 msgstr "Chargement des soldes..."
 
@@ -1334,7 +1334,7 @@ msgid "No balances found"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:117
-#: src/components/trade/positions/balances-tab.tsx:242
+#: src/components/trade/positions/balances-tab.tsx:241
 msgid "No balances found. Deposit funds to start trading."
 msgstr "Aucun solde trouvé. Déposez des fonds pour commencer à trader."
 
@@ -1391,8 +1391,13 @@ msgstr ""
 msgid "Number of Orders"
 msgstr ""
 
+#: src/components/trade/footer/footer-bar.tsx:21
 #: src/components/trade/footer/footer-bar.tsx:23
 msgid "Offline"
+msgstr ""
+
+#: src/components/trade/footer/footer-bar.tsx:17
+msgid "Online"
 msgstr ""
 
 #: src/components/trade/chart/token-selector-columns.ts:70
@@ -1415,11 +1420,11 @@ msgstr "Ordres ouverts"
 msgid "ORACLE"
 msgstr "ORACLE"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:102
+#: src/components/trade/orderbook/orderbook-panel.tsx:104
 msgid "Order Book"
 msgstr "Carnet d'ordres"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:125
+#: src/components/trade/orderbook/orderbook-panel.tsx:137
 msgid "Order book depth per side"
 msgstr ""
 
@@ -1598,7 +1603,7 @@ msgstr ""
 #: src/components/trade/chart/token-selector-content.tsx:17
 #: src/components/trade/mobile/mobile-history-tab.tsx:110
 #: src/components/trade/mobile/mobile-orders-tab.tsx:251
-#: src/components/trade/orderbook/orderbook-panel.tsx:137
+#: src/components/trade/orderbook/orderbook-panel.tsx:149
 #: src/components/trade/orderbook/trades-panel.tsx:104
 #: src/components/trade/positions/history-tab.tsx:78
 #: src/components/trade/positions/position-limit-close-modal.tsx:140
@@ -1622,7 +1627,7 @@ msgstr ""
 msgid "Price below {tpPriceInput}"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:113
+#: src/components/trade/orderbook/orderbook-panel.tsx:115
 msgid "Price grouping"
 msgstr ""
 
@@ -1893,7 +1898,7 @@ msgstr "Signataire non prêt"
 #: src/components/trade/mobile/mobile-orders-tab.tsx:255
 #: src/components/trade/mobile/mobile-position-card.tsx:166
 #: src/components/trade/mobile/mobile-twap-tab.tsx:116
-#: src/components/trade/orderbook/orderbook-panel.tsx:139
+#: src/components/trade/orderbook/orderbook-panel.tsx:150
 #: src/components/trade/orderbook/trades-panel.tsx:110
 #: src/components/trade/positions/history-tab.tsx:79
 #: src/components/trade/positions/position-limit-close-modal.tsx:123
@@ -1903,6 +1908,10 @@ msgstr "Signataire non prêt"
 #: src/components/trade/tradebox/trade-form-fields.tsx:225
 msgid "Size"
 msgstr "Taille"
+
+#: src/components/trade/orderbook/orderbook-panel.tsx:125
+msgid "Size and total unit"
+msgstr ""
 
 #: src/components/trade/positions/position-limit-close-modal.tsx:159
 msgid "Size exceeds position"
@@ -1987,7 +1996,7 @@ msgstr "Spot"
 msgid "Spot Account"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:179
+#: src/components/trade/orderbook/orderbook-panel.tsx:187
 msgid "Spread"
 msgstr "Écart"
 
@@ -2208,7 +2217,7 @@ msgid "TOKEN"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:149
-#: src/components/trade/orderbook/orderbook-panel.tsx:142
+#: src/components/trade/orderbook/orderbook-panel.tsx:151
 msgid "Total"
 msgstr "Total"
 
@@ -2274,7 +2283,7 @@ msgstr "Historique des transactions"
 msgid "Trade Value"
 msgstr "Trade Value"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:105
+#: src/components/trade/orderbook/orderbook-panel.tsx:107
 msgid "Trades"
 msgstr "Transactions"
 

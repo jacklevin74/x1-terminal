@@ -26,8 +26,6 @@ const TEXT_TAB = "px-0 data-active:bg-transparent";
 
 const HEADER_ROW_CLASS =
 	"grid h-6 shrink-0 grid-cols-3 items-center gap-2 px-3 text-2xs uppercase tracking-micro text-fg-muted";
-const HEADER_TOGGLE_CLASS =
-	"min-w-0 cursor-pointer truncate text-right uppercase tracking-micro transition-colors duration-150 hover:text-fg focus-visible:text-fg focus-visible:outline-none motion-reduce:transition-none";
 
 export function OrderbookPanel() {
 	useRenderCommitTrack("orderbook");
@@ -80,7 +78,11 @@ export function OrderbookPanel() {
 	const priceDecimals = selectedOption?.decimals ?? szDecimalsToPriceDecimals(szDecimals);
 
 	const displayAsset = showOrderbookInQuote ? quoteToken : baseToken;
-	const toggleAssetDisplay = () => setShowOrderbookInQuote(!showOrderbookInQuote);
+	const unitItems = [baseToken, quoteToken].map((token, i) => ({
+		label: token,
+		active: (i === 1) === showOrderbookInQuote,
+		onSelect: () => setShowOrderbookInQuote(i === 1),
+	}));
 
 	const groupingItems = priceGroupingOptions.map((option) => ({
 		label: option.label,
@@ -118,6 +120,16 @@ export function OrderbookPanel() {
 						triggerClassName="-ml-1 text-fg"
 						popupClassName="min-w-28"
 					/>
+					<Dropdown
+						triggerVariant="minimal"
+						triggerAriaLabel={t`Size and total unit`}
+						trigger={<span className="max-w-24 truncate">{displayAsset || "—"}</span>}
+						items={unitItems}
+						disabled={!baseToken}
+						align="center"
+						triggerClassName="text-fg"
+						popupClassName="min-w-28"
+					/>
 					<Tooltip content={t`Live fast top of book with refreshed depth at every size.`} side="bottom">
 						<span className="inline-flex">
 							<Dropdown
@@ -135,12 +147,8 @@ export function OrderbookPanel() {
 
 				<div className={HEADER_ROW_CLASS}>
 					<span className="min-w-0 truncate">{t`Price`}</span>
-					<button type="button" className={HEADER_TOGGLE_CLASS} onClick={toggleAssetDisplay}>
-						{t`Size`} ({displayAsset})
-					</button>
-					<button type="button" className={HEADER_TOGGLE_CLASS} onClick={toggleAssetDisplay}>
-						{t`Total`} ({displayAsset})
-					</button>
+					<span className="min-w-0 truncate text-right">{t`Size`}</span>
+					<span className="min-w-0 truncate text-right">{t`Total`}</span>
 				</div>
 
 				<div className="flex min-h-0 flex-1 flex-col overflow-hidden">

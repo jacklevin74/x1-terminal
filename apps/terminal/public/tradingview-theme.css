@@ -119,3 +119,18 @@ body,
 .layout__area--top button[role="radio"][data-value][aria-checked="true"] * {
  color: var(--tv-fg) !important;
 }
+
+/* Header scroll fades: a real fade to the toolbar colour, so cut-off controls read as scrollable */
+.layout__area--top [class*="fadeLeft-"],
+.layout__area--top [class*="fadeRight-"] {
+	width: 28px !important;
+	pointer-events: none !important;
+}
+
+.layout__area--top [class*="fadeRight-"] {
+	background: linear-gradient(to right, transparent, var(--tv-bg)) !important;
+}
+
+.layout__area--top [class*="fadeLeft-"] {
+	background: linear-gradient(to left, transparent, var(--tv-bg)) !important;
+}
