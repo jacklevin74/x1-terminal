@@ -30,3 +30,26 @@ it("ignores hidden events, combines focus and visibility, and removes every list
 	document.dispatchEvent(new Event("visibilitychange"));
 	expect(refresh).toHaveBeenCalledTimes(3);
 });
+
+it("does not reload when the resize handle takes focus from the chart iframe", () => {
+	const frame = document.createElement("iframe");
+	document.body.append(frame);
+	const focus = vi.spyOn(document, "hasFocus").mockReturnValue(true);
+	const active = vi.spyOn(document, "activeElement", "get").mockReturnValue(frame);
+	const refresh = vi.fn();
+	const stop = onChartActivation(refresh);
+	try {
+		window.dispatchEvent(new Event("blur"));
+		active.mockReturnValue(document.body);
+		window.dispatchEvent(new Event("focus"));
+		expect(refresh).not.toHaveBeenCalled();
+		focus.mockReturnValue(false);
+		window.dispatchEvent(new Event("blur"));
+		focus.mockReturnValue(true);
+		window.dispatchEvent(new Event("focus"));
+		expect(refresh).toHaveBeenCalledTimes(1);
+	} finally {
+		stop();
+		frame.remove();
+	}
+});

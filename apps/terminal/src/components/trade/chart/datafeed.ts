@@ -326,7 +326,10 @@ export function createDatafeed(
 
 				const key = cacheKey(symbolInfo, resolution);
 				const lastBar = bars[bars.length - 1];
-				store.getState().setLastBar(key, lastBar);
+				// Widening the viewport requests older history. Moving the live cursor
+				// backwards here makes the next tick look like a gap and resets the chart.
+				const current = store.getState().getLastBar(key);
+				if (!current || lastBar.time > current.time) store.getState().setLastBar(key, lastBar);
 
 				onResult(bars, { noData: false });
 			})().catch((error) => {

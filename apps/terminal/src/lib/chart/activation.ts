@@ -7,12 +7,27 @@ export function onChartActivation(refresh: () => void): () => void {
 		lastActivation = Date.now();
 		refresh();
 	};
-	window.addEventListener("focus", activate);
+	// Entering TradingView blurs the parent window even though the page
+	// still has focus. Returning to a divider must not reset chart data.
+	let insideFrame = false;
+	const onBlur = () => {
+		insideFrame = document.activeElement instanceof HTMLIFrameElement && document.hasFocus();
+	};
+	const onFocus = () => {
+		if (insideFrame) {
+			insideFrame = false;
+			return;
+		}
+		activate();
+	};
+	window.addEventListener("blur", onBlur);
+	window.addEventListener("focus", onFocus);
 	window.addEventListener("online", activate);
 	window.addEventListener("pageshow", activate);
 	document.addEventListener("visibilitychange", activate);
 	return () => {
-		window.removeEventListener("focus", activate);
+		window.removeEventListener("blur", onBlur);
+		window.removeEventListener("focus", onFocus);
 		window.removeEventListener("online", activate);
 		window.removeEventListener("pageshow", activate);
 		document.removeEventListener("visibilitychange", activate);

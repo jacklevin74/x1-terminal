@@ -144,3 +144,20 @@ it("refreshes TradingView on activation within the same candle and detaches on u
 	await vi.advanceTimersByTimeAsync(1);
 	expect(resetWidget).toHaveBeenCalledTimes(2);
 });
+
+it("returns older candles when the chart widens without rolling back the live cursor", async () => {
+	const { getCandleStore } = await import("@/lib/chart/store");
+	const { getInfoClient } = await import("@/lib/hyperliquid");
+	const state = makeStore({ cachedBar: LIVE_BAR }).getState();
+	vi.mocked(getCandleStore).mockReturnValue({ getState: () => state } as unknown as ReturnType<typeof getCandleStore>);
+	vi.mocked(getInfoClient).mockReturnValue({
+		candleSnapshot: async () => [{ t: 60000, o: "100", h: "101", l: "98", c: "99", v: "10" }],
+	} as unknown as ReturnType<typeof getInfoClient>);
+	const { createDatafeed } = await import("@/components/trade/chart/datafeed");
+	const feed = createDatafeed();
+	const bars = await new Promise<Bar[]>((resolve, reject) =>
+		feed.getBars(SYMBOL_INFO, RESOLUTION, { from: 0, to: 120, countBack: 2, firstDataRequest: false }, resolve, reject),
+	);
+	expect(bars.map((bar) => bar.time)).toEqual([60000]);
+	expect(state.setLastBar).not.toHaveBeenCalled();
+});

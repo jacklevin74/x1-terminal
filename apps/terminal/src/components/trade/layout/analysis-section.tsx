@@ -103,9 +103,14 @@ export function AnalysisSection({ onDesiredHeightChange }: AnalysisSectionProps)
 	}
 
 	function handlePointerDown(event: ReactPointerEvent<HTMLDivElement>) {
-		if (event.button !== 0) return;
+		if (event.button !== 0 || !event.isPrimary) return;
 
 		event.preventDefault();
+		cleanupDragRef.current?.();
+		// Keep receiving moves and the release when dragging over the chart iframe.
+		const handle = event.currentTarget;
+		const pointerId = event.pointerId;
+		handle.setPointerCapture(pointerId);
 
 		const startY = event.clientY;
 		const startChartHeight = chartHeightPx;
@@ -116,6 +121,8 @@ export function AnalysisSection({ onDesiredHeightChange }: AnalysisSectionProps)
 		Object.assign(document.body.style, { userSelect: "none" });
 
 		function cleanup() {
+			handle.removeEventListener("lostpointercapture", handlePointerUp);
+			if (handle.hasPointerCapture(pointerId)) handle.releasePointerCapture(pointerId);
 			Object.assign(document.documentElement.style, { cursor: previousCursor });
 			Object.assign(document.body.style, { userSelect: previousUserSelect });
 			window.removeEventListener("pointermove", handlePointerMove);
@@ -125,14 +132,16 @@ export function AnalysisSection({ onDesiredHeightChange }: AnalysisSectionProps)
 		}
 
 		function handlePointerMove(moveEvent: PointerEvent) {
+			if (moveEvent.pointerId !== pointerId) return;
 			resizeChartTo(startChartHeight + moveEvent.clientY - startY);
 		}
 
-		function handlePointerUp() {
+		function handlePointerUp(upEvent: PointerEvent) {
+			if (upEvent.pointerId !== pointerId) return;
 			cleanup();
 		}
 
-		cleanupDragRef.current?.();
+		handle.addEventListener("lostpointercapture", handlePointerUp);
 		cleanupDragRef.current = cleanup;
 		window.addEventListener("pointermove", handlePointerMove);
 		window.addEventListener("pointerup", handlePointerUp);
@@ -170,7 +179,7 @@ export function AnalysisSection({ onDesiredHeightChange }: AnalysisSectionProps)
 				tabIndex={0}
 				onPointerDown={handlePointerDown}
 				onKeyDown={handleKeyDown}
-				className="group relative z-10 flex h-1 w-full shrink-0 cursor-row-resize items-center justify-center rounded-full bg-transparent outline-none transition-colors duration-150 after:absolute after:left-0 after:top-1/2 after:h-2 after:w-full after:-translate-y-1/2 hover:bg-control-hover active:bg-control-hover focus-visible:bg-brand"
+				className="group relative z-10 flex h-1 w-full shrink-0 cursor-row-resize touch-none items-center justify-center rounded-full bg-transparent outline-none transition-colors duration-150 after:absolute after:left-0 after:top-1/2 after:h-2 after:w-full after:-translate-y-1/2 hover:bg-control-hover active:bg-control-hover focus-visible:bg-brand"
 			>
 				<div className="z-10 hidden h-0.5 w-6 shrink-0 rounded-full bg-fg-muted group-hover:block group-active:block" />
 			</div>
