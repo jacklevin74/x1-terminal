@@ -403,7 +403,7 @@ msgstr ""
 #: src/components/auto-trader/auto-trader-gate.tsx:33
 #: src/components/trade/mobile/mobile-account-view.tsx:67
 #: src/components/trade/mobile/mobile-account-view.tsx:73
-#: src/components/trade/mobile/mobile-nav-drawer.tsx:174
+#: src/components/trade/mobile/mobile-nav-drawer.tsx:176
 #: src/components/trade/mobile/mobile-positions-view.tsx:143
 #: src/components/trade/positions/connect-placeholder.tsx:18
 #: src/lib/trade/use-button-content.ts:49
@@ -597,8 +597,8 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
-#: src/components/trade/header/top-nav.tsx:78
-#: src/components/trade/mobile/mobile-nav-drawer.tsx:163
+#: src/components/trade/header/top-nav.tsx:83
+#: src/components/trade/mobile/mobile-nav-drawer.tsx:165
 #: src/components/trade/tradebox/account-panel.tsx:121
 #: src/components/trade/tradebox/account-panel.tsx:124
 #: src/components/trade/tradebox/deposit-modal.tsx:99
@@ -1224,7 +1224,7 @@ msgstr "أسواق"
 
 #: src/components/auto-trader/settings-card.tsx:159
 #: src/components/trade/chart/token-selector-content.tsx:219
-#: src/components/trade/mobile/mobile-nav-drawer.tsx:77
+#: src/components/trade/mobile/mobile-nav-drawer.tsx:79
 msgid "Markets"
 msgstr ""
 
@@ -1548,7 +1548,7 @@ msgstr ""
 msgid "Plans run about every five minutes. Active does not guarantee live trading: execution also requires the operator's live gate. Paused and dry-run plans send no orders."
 msgstr ""
 
-#: src/components/trade/mobile/mobile-nav-drawer.tsx:105
+#: src/components/trade/mobile/mobile-nav-drawer.tsx:107
 msgid "Platform"
 msgstr ""
 
@@ -1852,8 +1852,8 @@ msgid "Set to {p}%"
 msgstr ""
 
 #: src/components/trade/components/global-settings-modal.tsx:83
-#: src/components/trade/header/top-nav.tsx:97
-#: src/components/trade/mobile/mobile-nav-drawer.tsx:145
+#: src/components/trade/header/top-nav.tsx:102
+#: src/components/trade/mobile/mobile-nav-drawer.tsx:147
 msgid "Settings"
 msgstr "الإعدادات"
 
@@ -2102,7 +2102,7 @@ msgid "Switch to Arbitrum"
 msgstr "التبديل إلى Arbitrum"
 
 #: src/components/auto-trader/auto-trader-gate.tsx:22
-#: src/components/trade/testnet-banner.tsx:24
+#: src/components/trade/testnet-banner.tsx:29
 msgid "Switch to Mainnet"
 msgstr ""
 
@@ -2262,7 +2262,7 @@ msgstr "TP/SL"
 msgid "Track on LI.FI Explorer"
 msgstr ""
 
-#: src/components/trade/header/top-nav.tsx:48
+#: src/components/trade/header/top-nav.tsx:53
 msgid "Trade"
 msgstr ""
 
@@ -2473,7 +2473,7 @@ msgstr "سحب"
 msgid "Yes"
 msgstr ""
 
-#: src/components/trade/testnet-banner.tsx:22
+#: src/components/trade/testnet-banner.tsx:27
 msgid "You are on Testnet"
 msgstr ""
 

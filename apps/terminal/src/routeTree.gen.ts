@@ -13,8 +13,6 @@ import { Route as TournamentRouteImport } from './routes/tournament'
 import { Route as SpotRouteImport } from './routes/spot'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PerpRouteImport } from './routes/perp'
-import { Route as NewthemeRouteImport } from './routes/newtheme'
-import { Route as MobileAgentSyncRouteImport } from './routes/mobile-agent-sync'
 import { Route as BuildersPerpRouteImport } from './routes/builders-perp'
 import { Route as AutoTraderRouteImport } from './routes/auto-trader'
 import { Route as Api_keysRouteImport } from './routes/api_keys'
@@ -43,16 +41,6 @@ const PortfolioRoute = PortfolioRouteImport.update({
 const PerpRoute = PerpRouteImport.update({
   id: '/perp',
   path: '/perp',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NewthemeRoute = NewthemeRouteImport.update({
-  id: '/newtheme',
-  path: '/newtheme',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MobileAgentSyncRoute = MobileAgentSyncRouteImport.update({
-  id: '/mobile-agent-sync',
-  path: '/mobile-agent-sync',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuildersPerpRoute = BuildersPerpRouteImport.update({
@@ -108,8 +96,6 @@ export interface FileRoutesByFullPath {
   '/api_keys': typeof Api_keysRoute
   '/auto-trader': typeof AutoTraderRoute
   '/builders-perp': typeof BuildersPerpRouteWithChildren
-  '/mobile-agent-sync': typeof MobileAgentSyncRoute
-  '/newtheme': typeof NewthemeRoute
   '/perp': typeof PerpRoute
   '/portfolio': typeof PortfolioRoute
   '/spot': typeof SpotRoute
@@ -124,8 +110,6 @@ export interface FileRoutesByTo {
   '/API': typeof APIRoute
   '/api_keys': typeof Api_keysRoute
   '/auto-trader': typeof AutoTraderRoute
-  '/mobile-agent-sync': typeof MobileAgentSyncRoute
-  '/newtheme': typeof NewthemeRoute
   '/perp': typeof PerpRoute
   '/portfolio': typeof PortfolioRoute
   '/spot': typeof SpotRoute
@@ -142,8 +126,6 @@ export interface FileRoutesById {
   '/api_keys': typeof Api_keysRoute
   '/auto-trader': typeof AutoTraderRoute
   '/builders-perp': typeof BuildersPerpRouteWithChildren
-  '/mobile-agent-sync': typeof MobileAgentSyncRoute
-  '/newtheme': typeof NewthemeRoute
   '/perp': typeof PerpRoute
   '/portfolio': typeof PortfolioRoute
   '/spot': typeof SpotRoute
@@ -161,8 +143,6 @@ export interface FileRouteTypes {
     | '/api_keys'
     | '/auto-trader'
     | '/builders-perp'
-    | '/mobile-agent-sync'
-    | '/newtheme'
     | '/perp'
     | '/portfolio'
     | '/spot'
@@ -177,8 +157,6 @@ export interface FileRouteTypes {
     | '/API'
     | '/api_keys'
     | '/auto-trader'
-    | '/mobile-agent-sync'
-    | '/newtheme'
     | '/perp'
     | '/portfolio'
     | '/spot'
@@ -194,8 +172,6 @@ export interface FileRouteTypes {
     | '/api_keys'
     | '/auto-trader'
     | '/builders-perp'
-    | '/mobile-agent-sync'
-    | '/newtheme'
     | '/perp'
     | '/portfolio'
     | '/spot'
@@ -212,8 +188,6 @@ export interface RootRouteChildren {
   Api_keysRoute: typeof Api_keysRoute
   AutoTraderRoute: typeof AutoTraderRoute
   BuildersPerpRoute: typeof BuildersPerpRouteWithChildren
-  MobileAgentSyncRoute: typeof MobileAgentSyncRoute
-  NewthemeRoute: typeof NewthemeRoute
   PerpRoute: typeof PerpRoute
   PortfolioRoute: typeof PortfolioRoute
   SpotRoute: typeof SpotRoute
@@ -249,20 +223,6 @@ declare module '@tanstack/react-router' {
       path: '/perp'
       fullPath: '/perp'
       preLoaderRoute: typeof PerpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/newtheme': {
-      id: '/newtheme'
-      path: '/newtheme'
-      fullPath: '/newtheme'
-      preLoaderRoute: typeof NewthemeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mobile-agent-sync': {
-      id: '/mobile-agent-sync'
-      path: '/mobile-agent-sync'
-      fullPath: '/mobile-agent-sync'
-      preLoaderRoute: typeof MobileAgentSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/builders-perp': {
@@ -352,8 +312,6 @@ const rootRouteChildren: RootRouteChildren = {
   Api_keysRoute: Api_keysRoute,
   AutoTraderRoute: AutoTraderRoute,
   BuildersPerpRoute: BuildersPerpRouteWithChildren,
-  MobileAgentSyncRoute: MobileAgentSyncRoute,
-  NewthemeRoute: NewthemeRoute,
   PerpRoute: PerpRoute,
   PortfolioRoute: PortfolioRoute,
   SpotRoute: SpotRoute,

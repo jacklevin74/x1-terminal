@@ -16,6 +16,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { useState } from "react";
 import { useConnection } from "wagmi";
 import {
+	getNavSection,
 	PORTFOLIO_NAV_LABEL,
 	PORTFOLIO_PATH,
 	SCOPE_NAV_ITEMS,
@@ -46,8 +47,9 @@ export function MobileNavDrawer() {
 	const [walletOpen, setWalletOpen] = useState(false);
 	const { scope } = useExchangeScope();
 	const pathname = useLocation().pathname;
-	const onTournament = pathname === TOURNAMENT_PATH;
-	const onPortfolio = pathname === PORTFOLIO_PATH;
+	const section = getNavSection(pathname);
+	const onTournament = section === "tournament";
+	const onPortfolio = section === "portfolio";
 	const { isConnected } = useConnection();
 	const { open: openDepositModal } = useDepositModalActions();
 	const { open: openSettingsDialog } = useSettingsDialogActions();
@@ -77,7 +79,7 @@ export function MobileNavDrawer() {
 								<Trans>Markets</Trans>
 							</p>
 							{SCOPE_NAV_ITEMS.map((item) => {
-								const isActive = !onTournament && !onPortfolio && scope === item.scope;
+								const isActive = section === "trade" && scope === item.scope;
 								return (
 									<Link
 										key={item.scope}

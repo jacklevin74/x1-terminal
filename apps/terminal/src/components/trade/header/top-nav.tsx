@@ -6,12 +6,17 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { Suspense } from "react";
 import { useConnection } from "wagmi";
 import { APP_BAR_BUTTON_HEIGHT_CLASS, APP_HEADER_HEIGHT_CLASS } from "@/config/layout";
-import { PORTFOLIO_NAV_LABEL, PORTFOLIO_PATH, TOURNAMENT_NAV_LABEL, TOURNAMENT_PATH } from "@/config/nav";
+import {
+	getNavSection,
+	PORTFOLIO_NAV_LABEL,
+	PORTFOLIO_PATH,
+	TOURNAMENT_NAV_LABEL,
+	TOURNAMENT_PATH,
+} from "@/config/nav";
 import { cn } from "@/lib/cn";
 import { createLazyComponent } from "@/lib/lazy";
 import { useDepositModalActions, useSettingsDialogActions } from "@/stores/use-global-modal-store";
 import { useIsTestnet } from "@/stores/use-global-settings-store";
-import { useTerminalBrand } from "./terminal-brand";
 import X1TerminalLogo from "./x1-terminal-logo";
 
 const UserMenu = createLazyComponent(() => import("./user-menu"), "UserMenu");
@@ -19,15 +24,15 @@ const UserMenu = createLazyComponent(() => import("./user-menu"), "UserMenu");
 const NAV_LINK_CLASS = "flex h-7 items-center text-xs font-medium transition-colors duration-150";
 
 export function TopNav() {
-	const brand = useTerminalBrand();
 	const { open: openDepositModal } = useDepositModalActions();
 	const { open: openSettingsDialog } = useSettingsDialogActions();
 	const { isConnected } = useConnection();
 	const isTestnet = useIsTestnet();
 	const pathname = useLocation().pathname;
-	const onTournament = pathname === TOURNAMENT_PATH;
-	const onPortfolio = pathname === PORTFOLIO_PATH;
-	const onTrade = !onTournament && !onPortfolio;
+	const section = getNavSection(pathname);
+	const onTournament = section === "tournament";
+	const onPortfolio = section === "portfolio";
+	const onTrade = section === "trade";
 
 	return (
 		<header
@@ -38,10 +43,10 @@ export function TopNav() {
 			)}
 		>
 			<div className="flex min-w-0 items-center gap-6">
-				{brand ?? <X1TerminalLogo />}
+				<X1TerminalLogo />
 				<nav className="hidden items-center gap-7 lg:flex">
 					<Link
-						to={brand ? "/newtheme" : "/"}
+						to="/"
 						aria-current={onTrade ? "page" : undefined}
 						className={cn(NAV_LINK_CLASS, onTrade ? "text-fg" : "text-fg-muted hover:text-fg")}
 					>
