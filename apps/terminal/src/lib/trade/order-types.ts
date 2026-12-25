@@ -8,9 +8,13 @@ export function getAdvancedOrderTypeLabel(orderType: AdvancedOrderType): string 
 		case "stopLimit":
 			return t`Stop Limit`;
 		case "takeProfitMarket":
-			return t`Take Profit Market`;
+			return t`Take Market`;
 		case "takeProfitLimit":
-			return t`Take Profit Limit`;
+			return t`Take Limit`;
+		case "chase":
+			return t`Chase`;
+		case "trailingStop":
+			return t`Trailing Stop`;
 		case "twap":
 			return t`TWAP`;
 		case "scale":
@@ -72,7 +76,11 @@ export function canUseTpSl(orderType: OrderType): boolean {
 
 export function isTakerOrderType(orderType: OrderType): boolean {
 	return (
-		orderType === "market" || orderType === "stopMarket" || orderType === "takeProfitMarket" || orderType === "twap"
+		orderType === "market" ||
+		orderType === "stopMarket" ||
+		orderType === "takeProfitMarket" ||
+		orderType === "twap" ||
+		orderType === "trailingStop"
 	);
 }
 
