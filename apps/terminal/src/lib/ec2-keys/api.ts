@@ -1,12 +1,16 @@
 import { type Address, type Hex, isAddress, keccak256, toBytes } from "viem";
 import {
+	buildReadMessage,
 	buildRegistrationMessage,
 	type Ec2Registration,
+	type Ec2RegistrationState,
 	isSignerKeyArn,
 	parseRegistration,
-	type RegistrationAction,
+	parseRegistrationState,
 	type RegistrationBinding,
+	type RegistrationChange,
 	type RegistrationLimits,
+	type RegistrationMessage,
 	registrationTypedData,
 	type SignRegistration,
 } from "./registration";
@@ -30,8 +34,10 @@ export interface Ec2Key {
 	validUntil: number;
 	state: Ec2KeyState;
 	deletionDate?: number;
+	/** Present only in a response the owner signed for, like the binding and limits in `registration`. */
 	kmsKeyArn?: string;
-	registration?: Ec2Registration | null;
+	/** Absent when this key cannot be registered. */
+	registration?: Ec2Registration | Ec2RegistrationState | null;
 }
 export interface Ec2KeysStatus {
 	version: 1;
@@ -45,7 +51,11 @@ export interface Ec2KeysStatus {
 	createdAgentId?: string;
 	updatedAgentId?: string;
 }
-export type Ec2Action = "create" | Ec2ManageOp;
+export interface Ec2Session {
+	token: string;
+	expiresAt: number;
+}
+export type Ec2Action = "create" | "session" | Ec2ManageOp;
 export type Ec2ManageOp = "rename" | "disable" | "enable" | "delete" | "cancel-delete";
 export type Ec2CreationSignature = {
 	account: Address;
@@ -136,16 +146,22 @@ export function parseEc2Keys(value: unknown, owner: Address): Ec2KeysStatus {
 			createdAt,
 			validUntil,
 			...(state === "pending_deletion" && deletionDate !== undefined ? { deletionDate } : {}),
-			...(register && isSignerKeyArn(key.kmsKeyArn)
-				? { kmsKeyArn: key.kmsKeyArn, registration: parseRegistration(key.registration) }
-				: {}),
+			...(register ? parseRegistrationFields(key) : {}),
 		})),
 		...(data.createdAgentId ? { createdAgentId: data.createdAgentId } : {}),
 		...(data.updatedAgentId ? { updatedAgentId: data.updatedAgentId } : {}),
 	};
 }
-export async function getEc2Keys(owner: Address, signal?: AbortSignal, fetcher = fetch) {
-	return parseEc2Keys(await request("status", owner, { signal }, fetcher), owner);
+function parseRegistrationFields({ kmsKeyArn, registration }: Pick<Ec2Key, "kmsKeyArn" | "registration">) {
+	if (isSignerKeyArn(kmsKeyArn)) return { kmsKeyArn, registration: parseRegistration(registration) };
+	return registration === undefined || kmsKeyArn !== undefined
+		? {}
+		: { registration: parseRegistrationState(registration) };
+}
+/** Without a current session the service returns the public fields only, so polling needs no signature. */
+export async function getEc2Keys(owner: Address, session?: Ec2Session | null, signal?: AbortSignal, fetcher = fetch) {
+	const headers: HeadersInit = session ? { "x-auth": JSON.stringify({ session: session.token }) } : {};
+	return parseEc2Keys(await request("status", owner, { signal, headers }, fetcher), owner);
 }
 type Signer = {
 	owner: Address;
@@ -154,7 +170,11 @@ type Signer = {
 	fetcher?: typeof fetch;
 };
 /** Fetches a single-use nonce, has the owner sign the exact body, and posts it. Never retries a POST. */
-async function signedPost(action: Ec2Action, raw: string, { owner, sign, assertOwner, fetcher = fetch }: Signer) {
+async function signedPost(
+	action: Ec2Action,
+	raw: string,
+	{ owner, sign, assertOwner, fetcher = fetch }: Signer,
+): Promise<unknown> {
 	const nonce = await request("nonce", owner, {}, fetcher);
 	assertOwner();
 	if (
@@ -179,24 +199,35 @@ async function signedPost(action: Ec2Action, raw: string, { owner, sign, assertO
 			},
 		});
 	assertOwner();
-	const result = parseEc2Keys(
-		await request(
-			action,
-			owner,
-			{
-				method: "POST",
-				headers: {
-					"content-type": "application/json",
-					"x-auth": JSON.stringify({ nonce: nonce.nonce, timestamp, signature }),
-				},
-				body: raw,
-			},
-			fetcher,
-		),
+	const result = await request(
+		action,
 		owner,
+		{
+			method: "POST",
+			headers: {
+				"content-type": "application/json",
+				"x-auth": JSON.stringify({ nonce: nonce.nonce, timestamp, signature }),
+			},
+			body: raw,
+		},
+		fetcher,
 	);
 	assertOwner();
 	return result;
+}
+/** One owner signature opens a short-lived, read-only session. Keep the token in memory only. */
+export async function openEc2Session({ owner, ...signer }: Signer) {
+	signer.assertOwner();
+	const value = await signedPost("session", JSON.stringify({ owner: owner.toLowerCase() }), { owner, ...signer });
+	const status = parseEc2Keys(value, owner),
+		{ session } = value as { session?: Ec2Session };
+	if (
+		typeof session?.token !== "string" ||
+		!/^[a-f0-9]{64}$/.test(session.token) ||
+		!Number.isFinite(session.expiresAt)
+	)
+		throw Error("EC2 key service returned an invalid session.");
+	return { status, session: { token: session.token, expiresAt: session.expiresAt } };
 }
 export async function createEc2Key({
 	owner,
@@ -207,10 +238,10 @@ export async function createEc2Key({
 	signer.assertOwner();
 	if (!isAddress(owner) || !NAME.test(name) || name !== name.trim() || ![7, 30, 90].includes(days))
 		throw Error("Choose a key name and a supported expiry.");
-	const result = await signedPost("create", JSON.stringify({ owner: owner.toLowerCase(), name, days }), {
+	const result = parseEc2Keys(
+		await signedPost("create", JSON.stringify({ owner: owner.toLowerCase(), name, days }), { owner, ...signer }),
 		owner,
-		...signer,
-	});
+	);
 	if (!result.agents.some((k) => k.id === result.createdAgentId))
 		throw Error("KMS key creation was not confirmed. Refresh before retrying.");
 	return result;
@@ -236,7 +267,7 @@ export async function manageEc2Key({
 			: op === "delete" && days !== undefined
 				? { days, id, owner: owner.toLowerCase() }
 				: { id, owner: owner.toLowerCase() };
-	const result = await signedPost(op, JSON.stringify(body), { owner, ...signer });
+	const result = parseEc2Keys(await signedPost(op, JSON.stringify(body), { owner, ...signer }), owner);
 	if (result.updatedAgentId !== id) throw Error("The key change was not confirmed. Refresh before retrying.");
 	const key = result.agents.find((k) => k.id === id);
 	const expected: Partial<Record<Ec2ManageOp, Ec2KeyState>> = {
@@ -253,32 +284,14 @@ export async function manageEc2Key({
 		throw Error("The key change was not confirmed. Refresh before retrying.");
 	return result;
 }
-/**
- * Owner-signed registration with the signer. The service relays the signed message to a Lambda that verifies it, so
- * nothing between this browser and the Lambda can change a field. Never retries a POST.
- */
-export async function registerEc2Key({
-	action,
-	owner,
-	key,
-	binding,
-	limits,
-	sign,
-	assertOwner,
-	fetcher = fetch,
-}: {
-	action: RegistrationAction;
-	owner: Address;
-	key: Pick<Ec2Key, "id" | "agent" | "kmsKeyArn">;
-	binding: RegistrationBinding;
-	limits: RegistrationLimits;
-	sign: SignRegistration;
-	assertOwner: () => void;
-	fetcher?: typeof fetch;
-}) {
-	assertOwner();
-	const message = buildRegistrationMessage({ action, owner, key, binding, limits }),
-		signature = await sign(registrationTypedData(message));
+async function relay(
+	owner: Address,
+	message: RegistrationMessage,
+	sign: SignRegistration,
+	assertOwner: () => void,
+	fetcher: typeof fetch,
+) {
+	const signature = await sign(registrationTypedData(message));
 	assertOwner();
 	const result = parseEc2Keys(
 		await request(
@@ -294,14 +307,60 @@ export async function registerEc2Key({
 		owner,
 	);
 	assertOwner();
-	const saved = result.agents.find((k) => k.id === key.id)?.registration;
-	if (
-		result.updatedAgentId !== key.id ||
-		!saved?.registered ||
-		(action === "enable" && !saved.enabled) ||
-		((action === "disable" || action === "register") && saved.enabled)
-	)
-		throw Error("The registration change was not confirmed. Refresh before retrying.");
+	const saved = result.agents.find((k) => k.id === message.accountId);
+	if (result.updatedAgentId !== message.accountId || saved?.registration === undefined)
+		throw Error("The signer's answer was not confirmed. Refresh before retrying.");
+	return { result, registration: saved.registration };
+}
+/** Owner-signed read of the signer's live record, which an administrator may have changed. Never retries a POST. */
+export async function readEc2Registration({
+	owner,
+	id,
+	sign,
+	assertOwner,
+	fetcher = fetch,
+}: {
+	owner: Address;
+	id: string;
+	sign: SignRegistration;
+	assertOwner: () => void;
+	fetcher?: typeof fetch;
+}) {
+	assertOwner();
+	return (await relay(owner, buildReadMessage(owner, id), sign, assertOwner, fetcher)).result;
+}
+/**
+ * Owner-signed registration with the signer. The service relays the signed message to a Lambda that verifies it, so
+ * nothing between this browser and the Lambda can change a field. Never retries a POST.
+ */
+export async function registerEc2Key({
+	action,
+	owner,
+	key,
+	binding,
+	limits,
+	sign,
+	assertOwner,
+	fetcher = fetch,
+}: {
+	action: RegistrationChange;
+	owner: Address;
+	key: Pick<Ec2Key, "id" | "agent" | "kmsKeyArn">;
+	binding: RegistrationBinding;
+	limits: RegistrationLimits;
+	sign: SignRegistration;
+	assertOwner: () => void;
+	fetcher?: typeof fetch;
+}) {
+	assertOwner();
+	const message = buildRegistrationMessage({ action, owner, key, binding, limits }),
+		{ result, registration } = await relay(owner, message, sign, assertOwner, fetcher);
+	// A disable the signer has no record for ends with no registration: nothing is left enabled.
+	const confirmed =
+		action === "disable"
+			? !registration?.enabled
+			: !!registration?.registered && (action === "update" || registration.enabled === (action === "enable"));
+	if (!confirmed) throw Error("The registration change was not confirmed. Refresh before retrying.");
 	return result;
 }
 export function ec2AgentName(key: Pick<Ec2Key, "agent" | "validUntil">) {

@@ -1,6 +1,7 @@
 import { InvokeCommand, LambdaClient } from "@aws-sdk/client-lambda";
 import { ethers } from "ethers";
 import { REGION, SIGNER_ACCOUNT } from "./kms.js";
+import { CAPS, checkReadReply } from "./signer-record.js";
 
 /**
  * Owner-signed registration with hl-api-keys-registrar in the signer account. Wire contract: x1-labs/hl-ws
@@ -26,8 +27,7 @@ export const REGISTRATION_TYPES = {
 		{ name: "timestamp", type: "uint64" },
 	],
 };
-export const REGISTRATION_ACTIONS = ["register", "update", "enable", "disable"];
-export const CAPS = ["maxGrossLev", "maxOrderUsd", "maxLeverageSetting", "maxOrdersPerMin"];
+export const REGISTRATION_ACTIONS = ["register", "update", "enable", "disable", "read"];
 const FRESH_MS = 300_000;
 const FIELDS = REGISTRATION_TYPES.ApiKeyRegistration.map((f) => f.name)
 	.sort()
@@ -106,6 +106,7 @@ export function registrationAdapter({ functionArn, credentials, client }) {
 			if (out.FunctionError) throw Error("Registrar failed");
 			const result = JSON.parse(Buffer.from(out.Payload ?? []).toString("utf8"));
 			if (result?.ok === true) {
+				if (message.action === "read") return checkReadReply(result, message);
 				if (
 					result.action !== message.action ||
 					result.accountId !== message.accountId ||
@@ -129,6 +130,9 @@ const signedValues = (m) => ({
 	...Object.fromEntries(CAPS.map((name) => [name, m[name]])),
 	dexes: m.dexes,
 });
+/** True when the signer may accept this key: enabled, or an enable or disable with an unknown outcome. */
+export const mayBeEnabled = (registration) =>
+	!!registration && (registration.enabled || registration.unconfirmed.includes("enabled"));
 /** True when a repeated register asks for exactly what the unconfirmed one did. */
 export const sameRegistration = (stored, message) => {
 	const wanted = signedValues(message);
@@ -152,13 +156,19 @@ export function confirmedRegistration(previous, message, result, now) {
 		registered: true,
 		enabled: result.enabled,
 		unconfirmed: message.action === "register" ? [] : pending.filter((p) => p !== "register" && p !== confirmed),
+		signedAt: message.timestamp,
 		updatedAt: now,
 	};
 }
 export function unconfirmedRegistration(previous, message, now) {
 	if (message.action === "register" && !previous?.registered)
 		return { ...signedValues(message), registered: false, enabled: false, unconfirmed: ["register"], updatedAt: now };
-	if (!previous?.registered) return previous;
+	if (!previous?.registered) {
+		// Not known here, yet the signer may hold it and have enabled it: assume so until a read or change confirms.
+		if (message.action !== "enable") return previous;
+		const unconfirmed = ["register", "limits", "enabled"];
+		return { ...signedValues(message), registered: true, enabled: false, unconfirmed, updatedAt: now };
+	}
 	const what = message.action === "update" ? "limits" : "enabled";
 	return { ...previous, unconfirmed: [...new Set([...previous.unconfirmed, what])] };
 }

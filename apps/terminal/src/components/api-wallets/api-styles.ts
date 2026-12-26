@@ -13,6 +13,7 @@ export const apiTextAction =
 	"text-xs text-fg-secondary transition-colors hover:text-fg disabled:cursor-not-allowed disabled:text-fg-disabled";
 export const apiControlButton =
 	"h-7 rounded-8 bg-control px-2.5 text-xs text-fg transition-colors hover:bg-control-hover disabled:cursor-not-allowed disabled:text-fg-disabled";
+export const apiWarningButton = "bg-warning-soft font-medium text-warning hover:bg-warning-soft hover:brightness-110";
 export const apiPrimaryButton =
 	"h-9 rounded-8 bg-fill px-4 text-sm font-medium text-fg-inverse transition-colors hover:brightness-95 disabled:cursor-not-allowed disabled:bg-fill-disabled disabled:text-fg-disabled max-md:h-10";
 export const apiDangerButton =

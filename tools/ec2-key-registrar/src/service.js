@@ -6,6 +6,7 @@ import { createRateLimiter } from "./rate-limit.js";
 import {
 	confirmedRegistration,
 	isFresh,
+	mayBeEnabled,
 	parseRegistration,
 	RegistrarUnavailable,
 	registrable,
@@ -13,6 +14,8 @@ import {
 	sameRegistration,
 	unconfirmedRegistration,
 } from "./registration.js";
+import { createSessions } from "./sessions.js";
+import { publicReason, recordMatches, registrationFromRecord } from "./signer-record.js";
 
 export const DOMAIN = { name: "X1Ec2KeyCreation", version: "1" };
 export const TYPES = {
@@ -84,6 +87,8 @@ export function createService({
 	audit = () => {},
 	createLimit = createRateLimiter({ limit: 5, windowMs: 3600_000, now }),
 	manageLimit = createRateLimiter({ limit: 30, windowMs: 3600_000, now }),
+	readLimit = createRateLimiter({ limit: 30, windowMs: 3600_000, now }),
+	sessions = createSessions({ now }),
 }) {
 	const db = new DatabaseSync(file);
 	migrate(db);
@@ -96,6 +101,12 @@ export function createService({
 			: r.kms_state === "pending_deletion"
 				? "pending_deletion"
 				: "awaiting_approval";
+	const registrationPublic = (r) => {
+		const registration = registrationOf(r);
+		if (!registration) return null;
+		const { registered, enabled, unconfirmed } = registration;
+		return { registered, enabled, unconfirmed };
+	};
 	const rowPublic = (r) => ({
 		id: r.id,
 		name: r.name,
@@ -104,7 +115,12 @@ export function createService({
 		validUntil: r.created + r.days * 86400000,
 		state: publicState(r),
 		...(r.kms_state === "pending_deletion" && r.deletion_date ? { deletionDate: r.deletion_date } : {}),
-		// The owner signs the key's ARN, so the page needs it. Only keys the signer can use are registrable.
+		// Only keys the signer can use are registrable.
+		...(registrar && registrable(r.arn) ? { registration: registrationPublic(r) } : {}),
+	});
+	/** Adds the key ARN (the owner signs it), trading account and limits. Only for a request the owner signed. */
+	const rowPrivate = (r) => ({
+		...rowPublic(r),
 		...(registrar && registrable(r.arn) ? { kmsKeyArn: r.arn, registration: registrationOf(r) } : {}),
 	});
 	const active = (rows) => rows.filter((r) => r.kms_state !== "pending_deletion" && r.state !== "rejected");
@@ -113,8 +129,7 @@ export function createService({
 			audit({ ts: new Date(now()).toISOString(), ...entry });
 		} catch {}
 	};
-	function status(owner) {
-		owner = address(owner);
+	function view(owner, row) {
 		const rows = db.prepare("SELECT * FROM requests WHERE owner=? ORDER BY created ASC").all(owner),
 			total = active(db.prepare("SELECT kms_state,state FROM requests").all()).length;
 		return {
@@ -128,8 +143,18 @@ export function createService({
 				!rows.some((r) => ["uncertain", "creating_inflight"].includes(r.state)),
 			pending: rows.filter((r) => !r.agent && r.state !== "rejected").length,
 			capabilities,
-			agents: rows.filter((r) => r.state === "ready" && r.agent).map(rowPublic),
+			agents: rows.filter((r) => r.state === "ready" && r.agent).map(row),
 		};
+	}
+	const ownerView = (owner) => view(owner, rowPrivate);
+	/** Anyone may read the public view. A missing, expired or foreign session gets it too, so polling never breaks. */
+	function status(owner, header) {
+		owner = address(owner);
+		let token;
+		try {
+			token = JSON.parse(header ?? "{}")?.session;
+		} catch {}
+		return view(owner, sessions.allows(owner, token) ? rowPrivate : rowPublic);
 	}
 	function nonce(owner) {
 		owner = address(owner);
@@ -190,6 +215,19 @@ export function createService({
 			.prepare("UPDATE nonces SET used=1 WHERE nonce=? AND owner=? AND used=0 AND created>? RETURNING nonce")
 			.get(nonce, owner, now() - 300000);
 
+	/** One owner signature opens a short-lived, read-only session for the private status fields. */
+	function session(owner, raw, header) {
+		owner = address(owner);
+		const { body, auth, signer } = authorize("session", owner, raw, header, ["owner"], () => true);
+		if (!body) fail(400, "Invalid session request.");
+		if (signer !== owner) fail(403, "Only the connected owner can read these details.");
+		if (!consumeNonce(auth.nonce, owner)) fail(401, "Nonce expired or already used.");
+		const opened = readLimit(owner) && sessions.open(owner);
+		if (!opened) fail(429, "Too many sessions. Try again later.");
+		record({ owner, op: "session", id: null, agent: null, result: "ok" });
+		return { ...ownerView(owner), session: opened };
+	}
+
 	async function create(owner, raw, header) {
 		owner = address(owner);
 		const { body, auth, signer } = authorize(
@@ -214,13 +252,13 @@ export function createService({
 			if (!retry && !consumeNonce(auth.nonce, owner)) fail(401, "Nonce expired or already used.");
 			if (row?.state === "rejected" && !retry) {
 				// AWS definitively refused the earlier attempt, so no key exists: this owner-signed request may try again.
-				if (!status(owner).canCreate) fail(429, "Key creation quota reached.");
+				if (!view(owner, rowPublic).canCreate) fail(429, "Key creation quota reached.");
 				if (!createLimit(owner)) fail(429, "Too many key creation requests. Try again later.");
 				db.prepare("UPDATE requests SET state='creating',nonce=?,updated=? WHERE id=?").run(auth.nonce, now(), row.id);
 				row = db.prepare("SELECT * FROM requests WHERE id=?").get(row.id);
 			}
 			if (!row) {
-				if (!status(owner).canCreate) fail(429, "Key creation quota reached.");
+				if (!view(owner, rowPublic).canCreate) fail(429, "Key creation quota reached.");
 				if (!createLimit(owner)) fail(429, "Too many key creation requests. Try again later.");
 				const id = randomUUID();
 				db.prepare(
@@ -233,7 +271,7 @@ export function createService({
 			db.exec("ROLLBACK");
 			throw error;
 		}
-		if (row.agent) return { ...status(owner), createdAgentId: row.id };
+		if (row.agent) return { ...ownerView(owner), createdAgentId: row.id };
 		// Persist intent before CreateKey, and never issue it again after an uncertain result.
 		const claim = db
 			.prepare("UPDATE requests SET state='creating_inflight' WHERE id=? AND state='creating' RETURNING id")
@@ -282,7 +320,7 @@ export function createService({
 			const agent = publicAddress(pub.spki);
 			db.prepare("UPDATE requests SET agent=?,state='ready',updated=? WHERE id=?").run(agent, now(), row.id);
 			record({ owner, op: "create", id: row.id, agent, result: "ok" });
-			return { ...status(owner), createdAgentId: row.id };
+			return { ...ownerView(owner), createdAgentId: row.id };
 		} catch {
 			fail(
 				503,
@@ -320,6 +358,9 @@ export function createService({
 		if (!row) fail(404, "Key not found.");
 		if (row.owner !== owner || signer !== row.owner) fail(403, "Only the key owner can change this key.");
 		if (!consumeNonce(auth.nonce, owner)) fail(401, "Nonce expired or already used.");
+		// Signer first: KMS must never be disabled while the signer record is, or may be, enabled.
+		if (["disable", "delete"].includes(op) && mayBeEnabled(registrationOf(row)))
+			fail(409, "Disable this key at the signer first. The KMS key was not changed.");
 		if (!manageLimit(owner)) fail(429, "Too many key changes. Try again later.");
 		if (inflight.has(row.id)) fail(409, "Another change to this key is in progress.");
 		inflight.add(row.id);
@@ -357,7 +398,7 @@ export function createService({
 				);
 			}
 			done("ok");
-			return { ...status(owner), updatedAgentId: row.id };
+			return { ...ownerView(owner), updatedAgentId: row.id };
 		} catch (error) {
 			if (error instanceof RequestError) {
 				done(`rejected:${error.status}`);
@@ -395,14 +436,16 @@ export function createService({
 		if (!row) fail(404, "Key not found.");
 		if (row.owner !== owner) fail(403, "Only the key owner can register this key.");
 		if (!registrable(row.arn)) fail(409, "This key was not created in the signer account and cannot be registered.");
-		if (message.kmsKeyArn !== row.arn || message.agent.toLowerCase() !== row.agent.toLowerCase())
+		const reading = action === "read";
+		if (!reading && (message.kmsKeyArn !== row.arn || message.agent.toLowerCase() !== row.agent.toLowerCase()))
 			fail(400, "The signed key does not match this record.");
 		if (["register", "enable"].includes(action) && row.kms_state !== "enabled") fail(409, "Enable the KMS key first.");
 		const previous = registrationOf(row);
 		if (action === "register" && previous?.registered) fail(409, "This key is already registered.");
 		if (action === "register" && previous && !sameRegistration(previous, message))
 			fail(409, "An earlier registration was not confirmed. Repeat it with the same account and limits.");
-		if (!manageLimit(owner)) fail(429, "Too many key changes. Try again later.");
+		// Reads have their own limit, so they cannot use up the changes an owner needs to stop a key.
+		if (!(reading ? readLimit : manageLimit)(owner)) fail(429, "Too many key changes. Try again later.");
 		if (inflight.has(row.id)) fail(409, "Another change to this key is in progress.");
 		inflight.add(row.id);
 		const done = (result) => record({ owner, op: `registration:${action}`, id: row.id, agent: row.agent, result });
@@ -412,16 +455,29 @@ export function createService({
 				.run(value ? JSON.stringify(value) : null, now(), row.id);
 		try {
 			let result;
+			// Persist the intent first: if this process stops during the call, the key still counts as possibly enabled.
+			if (action === "enable") store(unconfirmedRegistration(previous, message, now()));
 			try {
 				result = await registrar.invoke(signed);
 			} catch (error) {
 				if (error instanceof RegistrarUnavailable) {
+					if (action === "enable") store(previous);
 					done("registrar_unavailable");
 					fail(503, "The signer registrar is unavailable. Nothing was changed.");
+				}
+				if (reading) {
+					done("unanswered");
+					fail(502, "The signer registrar did not answer. Nothing was changed. Sign again to retry.");
 				}
 				store(unconfirmedRegistration(previous, message, now()));
 				done("unconfirmed");
 				fail(502, "The signer registrar did not confirm the change. Refresh, then sign it again.");
+			}
+			// The signer holds no record this owner controls, so there is nothing left to disable.
+			if (!result.ok && ["read", "disable"].includes(action) && result.reason === "no such account for this owner") {
+				store(null);
+				done("not_registered");
+				return { ...ownerView(owner), updatedAgentId: row.id };
 			}
 			// Most likely the first, unconfirmed register was applied, with the same values. The id could also belong to
 			// another record, so this stays unconfirmed until the Lambda accepts an enable, disable or update.
@@ -429,17 +485,26 @@ export function createService({
 				!result.ok && action === "register" && previous && result.reason === "accountId already registered";
 			if (repeated) result = { ok: true, enabled: false };
 			if (!result.ok) {
+				if (action === "enable") store(previous);
 				done("refused");
-				const reason = result.reason.slice(0, 160);
-				fail(409, `The signer registrar refused: ${/arn:/.test(reason) ? "invalid request" : reason}.`);
+				fail(409, `The signer registrar refused: ${publicReason(result.reason)}.`);
+			}
+			if (reading) {
+				if (!recordMatches(result.record, row.arn, row.agent)) {
+					done("mismatch");
+					fail(409, "The signer's record does not match this key. An operator must correct it.");
+				}
+				store(registrationFromRecord(result.record, now()));
+				done("ok");
+				return { ...ownerView(owner), updatedAgentId: row.id };
 			}
 			const confirmed = confirmedRegistration(previous, message, result, now());
 			store(repeated ? { ...confirmed, unconfirmed: ["register"] } : confirmed);
 			done(repeated ? "already_registered" : "ok");
-			return { ...status(owner), updatedAgentId: row.id };
+			return { ...ownerView(owner), updatedAgentId: row.id };
 		} finally {
 			inflight.delete(row.id);
 		}
 	}
-	return { capabilities, status, nonce, create, manage, registration, close: () => db.close() };
+	return { capabilities, status, session, nonce, create, manage, registration, close: () => db.close() };
 }

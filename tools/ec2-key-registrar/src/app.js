@@ -5,7 +5,7 @@ export const PRODUCTION_ORIGINS = ["https://x1-terminal-20261029.vercel.app"];
 export const PREVIEW_ORIGIN = /^https:\/\/x1-terminal-20261029-[a-z0-9-]{1,80}-jacklevin74s-projects\.vercel\.app$/;
 export const DEV_ORIGINS = ["http://localhost:4173", "http://127.0.0.1:4173"];
 const MAX_BODY = 4096;
-const POST_OPS = new Set(["create", "registration", ...MANAGEMENT_OPS]);
+const POST_OPS = new Set(["session", "create", "registration", ...MANAGEMENT_OPS]);
 
 const reply = (res, status, data) => {
 	res.writeHead(status, {
@@ -95,12 +95,13 @@ export function createApp({
 				throw new RequestError(405, "Operation is not supported.");
 			if (tier === "preview" && op !== "status" && !allowPreviewMutations)
 				throw new RequestError(403, "Preview deployments can only read key status.");
-			if (op === "status") return reply(res, 200, service.status(owner));
+			if (op === "status") return reply(res, 200, service.status(owner, header(req, "x-auth")));
 			if (op === "nonce") return reply(res, 200, service.nonce(owner));
 			if (header(req, "content-type")?.split(";")[0].trim() !== "application/json")
 				throw new RequestError(415, "A JSON body is required.");
 			const raw = body.toString("utf8"),
 				auth = header(req, "x-auth");
+			if (op === "session") return reply(res, 200, service.session(owner, raw, auth));
 			if (op === "registration") return reply(res, 200, await service.registration(owner, raw));
 			return reply(
 				res,

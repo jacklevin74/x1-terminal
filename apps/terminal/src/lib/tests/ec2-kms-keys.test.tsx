@@ -10,6 +10,9 @@ const state = vi.hoisted(() => ({
 	create: vi.fn(),
 	manage: vi.fn(),
 	register: vi.fn(),
+	open: vi.fn(),
+	read: vi.fn(),
+	polls: [] as any[],
 	switchChain: vi.fn(),
 	chainId: 42161,
 	canRegister: false,
@@ -54,12 +57,15 @@ vi.mock("@/lib/hyperliquid", () => ({
 }));
 vi.mock("@/lib/ec2-keys/api", () => ({
 	EC2_UNAVAILABLE: "EC2 key service unavailable.",
-	getEc2Keys: async () => {
+	getEc2Keys: async (_owner: string, session: any) => {
+		state.polls.push(session);
 		if (state.offline) throw Error("offline");
 		return status();
 	},
 	createEc2Key: (...args: any[]) => state.create(...args),
 	manageEc2Key: (...args: any[]) => state.manage(...args),
+	openEc2Session: (...args: any[]) => state.open(...args),
+	readEc2Registration: (...args: any[]) => state.read(...args),
 	registerEc2Key: (...args: any[]) => state.register(...args),
 	ec2AgentName: (k: any) => `X1K${k.agent.slice(2, 14)} valid_until ${k.validUntil}`,
 }));
@@ -70,6 +76,7 @@ let cleanup: (() => Promise<void>) | undefined;
 afterEach(async () => {
 	await cleanup?.();
 	state.offline = false;
+	state.polls = [];
 	state.rows = [];
 	state.approved = [];
 	state.subaccounts = [];
@@ -239,45 +246,109 @@ it("registers only after Hyperliquid approval, on Arbitrum, with the limits the 
 	expect(state.register.mock.calls[1][0].action).toBe("enable");
 	expect(node.textContent).toContain("Signing enabled");
 });
-it("disables the KMS key first, then the signer record", async () => {
+const disabledRecord = { ...registration, enabled: false };
+async function mountEnabled(row: any = { ...signerKey, registration }) {
 	state.canRegister = true;
-	state.rows = [{ ...signerKey, registration }];
+	state.rows = [row];
 	state.approved = [approval];
-	const { node } = await mount();
+	return mount();
+}
+it("disables the signer record first, then the KMS key", async () => {
+	const { node } = await mountEnabled();
 	await act(async () => labelled("Disable KMS key X1 KMS").click());
-	expect(document.body.textContent).toContain("Confirm twice");
-	state.manage.mockImplementationOnce(reply({ ...signerKey, state: "disabled", registration }));
-	state.register.mockImplementationOnce(
-		reply({ ...signerKey, state: "disabled", registration: { ...registration, enabled: false } }),
-	);
+	expect(document.body.textContent).toContain("Confirm 2 times");
+	state.register.mockImplementationOnce(reply({ ...signerKey, registration: disabledRecord }));
+	state.manage.mockImplementationOnce(reply({ ...signerKey, state: "disabled", registration: disabledRecord }));
 	await act(async () => button(document.body, "Confirm disable").click());
-	expect(state.manage.mock.invocationCallOrder[0]).toBeLessThan(state.register.mock.invocationCallOrder[0]);
+	expect(state.register.mock.invocationCallOrder[0]).toBeLessThan(state.manage.mock.invocationCallOrder[0]);
 	expect(state.register.mock.calls[0][0].action).toBe("disable");
-	expect(node.textContent).toContain("Signing disabled at the signer");
+	expect(state.manage.mock.calls[0][0].op).toBe("disable");
+	expect(state.open).not.toHaveBeenCalled();
+	expect(node.textContent).toContain("KMS key disabled");
 	expect(button(node, "Finish disabling")).toBeUndefined();
 });
-it("shows a half-finished disable and lets the owner finish it", async () => {
-	state.canRegister = true;
-	state.rows = [{ ...signerKey, registration }];
-	state.approved = [approval];
-	const { node } = await mount();
-	await act(async () => labelled("Disable KMS key X1 KMS").click());
-	state.manage.mockImplementationOnce(reply({ ...signerKey, state: "disabled", registration }));
+it.each(["disable", "delete"] as const)("never touches KMS when the signer part of %s is abandoned", async (op) => {
+	const { node } = await mountEnabled();
+	await act(async () => labelled(`${op === "disable" ? "Disable" : "Delete"} KMS key X1 KMS`).click());
 	state.register.mockRejectedValueOnce(Error("User rejected the request."));
-	await act(async () => button(document.body, "Confirm disable").click());
-	expect(node.querySelector("[role=alert]")?.textContent).toContain("KMS key disabled.");
-	expect(node.querySelector("[role=alert]")?.textContent).toContain("User rejected the request.");
+	await act(async () => button(document.body, `Confirm ${op}`).click());
+	expect(state.manage).not.toHaveBeenCalled();
+	expect(document.body.querySelector("[role=alert]")?.textContent).toContain("The KMS key was not changed");
+	expect(node.textContent).toContain("Signer: Signing enabled");
+});
+it("an abandoned KMS signature leaves the signer disabled and can be finished with one signature", async () => {
+	const { node } = await mountEnabled();
+	await act(async () => labelled("Delete KMS key X1 KMS").click());
+	state.register.mockImplementationOnce(reply({ ...signerKey, registration: disabledRecord }));
+	state.manage.mockRejectedValueOnce(Error("User rejected the request."));
+	await act(async () => button(document.body, "Confirm delete").click());
+	expect(document.body.querySelector("[role=alert]")?.textContent).toMatch(
+		/Signing disabled at the signer.*User rejected.*Finish deleting/,
+	);
+	await act(async () => button(document.body, "Cancel").click());
+	expect(node.textContent).toContain("signing disabled — KMS key still enabled");
+	expect(button(node, "Finish deleting").classList).toContain("text-warning");
+	await act(async () => button(node, "Finish deleting").click());
+	expect(document.body.textContent).toContain("Confirm with your owner wallet signature");
+	state.manage.mockImplementationOnce(reply({ ...signerKey, state: "pending_deletion", registration: disabledRecord }));
+	await act(async () => button(document.body, "Confirm delete").click());
+	expect(state.register).toHaveBeenCalledOnce();
+	expect(state.manage).toHaveBeenCalledTimes(2);
+	expect(button(node, "Finish deleting")).toBeUndefined();
+});
+it("still lets the owner finish a disable left half done by the earlier KMS-first order", async () => {
+	const { node } = await mountEnabled({ ...signerKey, state: "disabled", registration });
 	expect(node.textContent).toContain("Still enabled — finish disabling");
 	expect(node.querySelector("[data-kms-registration]")?.classList).toContain("text-warning");
-	expect(button(node, "Finish disabling").classList).toContain("text-warning");
 	expect(button(node, "Finish disabling").classList).toContain("bg-warning-soft");
-	state.register.mockImplementationOnce(
-		reply({ ...signerKey, state: "disabled", registration: { ...registration, enabled: false } }),
-	);
+	state.register.mockImplementationOnce(reply({ ...signerKey, state: "disabled", registration: disabledRecord }));
 	await act(async () => button(node, "Finish disabling").click());
-	expect(state.register.mock.calls[1][0].action).toBe("disable");
+	expect(state.register.mock.calls[0][0].action).toBe("disable");
+	expect(state.manage).not.toHaveBeenCalled();
 	expect(node.textContent).toContain("Registered, signing disabled");
-	expect(node.querySelector("[data-kms-registration]")?.classList).not.toContain("text-warning");
+});
+const locked = { ...key, registration: { registered: true, enabled: true, unconfirmed: [] } };
+const session = { token: "ab".repeat(32), expiresAt: Date.now() + 900000 };
+it("polls without a signature, signs once for the details, then reuses the session", async () => {
+	const { node } = await mountEnabled(locked);
+	expect(node.textContent).toContain("Signer: Signing enabled");
+	expect(state.open).not.toHaveBeenCalled();
+	expect(state.polls).toEqual([null]);
+	state.open.mockImplementationOnce(async () => {
+		state.rows = [{ ...signerKey, registration }];
+		return { status: status(), session };
+	});
+	const limits = labelled("Signer limits for KMS key X1 KMS");
+	await act(async () => limits.click());
+	expect(document.body.querySelector<HTMLInputElement>('input[aria-label="Max order (USD)"]')?.value).toBe("100");
+	await act(async () => button(document.body, "Cancel").click());
+	await act(async () => button(node, "Refresh KMS").click());
+	expect(state.polls.at(-1)).toEqual(session);
+	await act(async () => labelled("Signer limits for KMS key X1 KMS").click());
+	expect(state.open).toHaveBeenCalledOnce();
+});
+it("changes nothing when the owner refuses to open a session", async () => {
+	await mountEnabled(locked);
+	await act(async () => labelled("Disable KMS key X1 KMS").click());
+	expect(document.body.textContent).toContain("Confirm 3 times");
+	state.open.mockRejectedValueOnce(Error("User rejected the request."));
+	await act(async () => button(document.body, "Confirm disable").click());
+	expect(document.body.querySelector("[role=alert]")?.textContent).toContain("User rejected");
+	expect(state.register).not.toHaveBeenCalled();
+	expect(state.manage).not.toHaveBeenCalled();
+});
+it("refreshes the live signer state and shows what an administrator changed", async () => {
+	state.chainId = 1;
+	const { node } = await mountEnabled(locked);
+	state.read.mockImplementationOnce(
+		reply({ ...signerKey, registration: { ...disabledRecord, signedAt: 9999999999999, problem: null } }),
+	);
+	await act(async () => labelled("Refresh signer state of KMS key X1 KMS").click());
+	expect(state.switchChain).toHaveBeenCalledWith({ chainId: 42161 });
+	expect(state.read).toHaveBeenCalledWith(expect.objectContaining({ owner, id: key.id }));
+	expect(state.open).not.toHaveBeenCalled();
+	expect(node.textContent).toContain("Signer state refreshed: Registered, signing disabled");
+	expect(node.textContent).toContain("Locked by an administrator");
 });
 it("refuses to enable a binding that is not one of the owner's subaccounts", async () => {
 	const vault = `0x${"ef".repeat(20)}`;
