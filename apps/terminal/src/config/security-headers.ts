@@ -8,6 +8,14 @@ function autoTraderOrigin() {
 		return "https://wxnt-sale-sim.vercel.app";
 	}
 }
+
+// vercel.json serves this policy as a static string, so it must not repeat sources.
+function uniqueSources(sources: string[]) {
+	return [...new Set(sources)].join(" ");
+}
+
+// script-src keeps 'unsafe-inline': the TradingView charting library boots its blob: iframe
+// with inline <script> blocks, and that document inherits this policy.
 export const cspDirectives: Record<string, string> = {
 	"default-src": "'self'",
 	"base-uri": "'self'",
@@ -18,7 +26,7 @@ export const cspDirectives: Record<string, string> = {
 	"font-src": "'self' data:",
 	"style-src": "'self' blob: 'unsafe-inline'",
 	"script-src": "'self' blob: 'unsafe-inline'",
-	"connect-src": [
+	"connect-src": uniqueSources([
 		"'self'",
 		"https://app.hyperliquid.xyz",
 		"https://wxnt-sale-sim.vercel.app",
@@ -27,6 +35,8 @@ export const cspDirectives: Record<string, string> = {
 		"https://api.hyperunit.xyz",
 		"https://api.mainnet-beta.solana.com",
 		"https://solana-rpc.publicnode.com",
+		// @solana/web3.js confirmTransaction subscribes over the RPC's WebSocket endpoint.
+		"wss://solana-rpc.publicnode.com",
 		"https://api.hyperliquid-testnet.xyz",
 		"wss://api.hyperliquid.xyz",
 		"wss://api.hyperliquid-testnet.xyz",
@@ -38,9 +48,11 @@ export const cspDirectives: Record<string, string> = {
 		"https://api.web3modal.org",
 		"https://pulse.walletconnect.org",
 		"https://ethereum-rpc.publicnode.com",
+		// wagmi's default Arbitrum transport: USDC balance and receipt polling for deposits.
+		"https://arb1.arbitrum.io",
 		"https://li.quest",
 		"https://gas.api.infura.io",
-	].join(" "),
+	]),
 	"worker-src": "'self' blob:",
 	"frame-src":
 		"'self' blob: https://verify.walletconnect.com https://verify.walletconnect.org https://secure.walletconnect.com",
