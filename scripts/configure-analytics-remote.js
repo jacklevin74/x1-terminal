@@ -6,7 +6,7 @@ try {
  if(!value)throw new Error("Usage: npm run analytics:remote-setup -- https://your-project.vercel.app");
  const url=new URL(value);if(url.protocol!=="https:" || url.username || url.password)throw new Error("Use your production HTTPS URL without credentials.");
  const secret=process.env.ANALYTICS_PUBLISH_TOKEN || randomBytes(32).toString("hex");if(secret.length<32)throw new Error("Publish token must contain at least 32 characters.");
- let text="";try{text=await readFile(".env","utf8");}catch{}
+ let text="";try{text=await readFile(".env","utf8");}catch(error){if(error.code!=="ENOENT")throw new Error(`Cannot read the existing .env (${error.code || "read failed"}); it was left unchanged.`);}
  for(const [name,val] of [["ANALYTICS_REMOTE_URL",url.origin],["ANALYTICS_PUBLISH_TOKEN",secret]])text=text.split(/\r?\n/).filter(line=>!line.startsWith(name+"=")).join("\n").trimEnd()+`\n${name}=${val}\n`;
  await writeFile(".env",text,{mode:0o600});
  const child=spawnSync("npx",["--yes","vercel@65.8.0","env","add","ANALYTICS_PUBLISH_TOKEN","--environment","production","--sensitive","--force","--project",process.env.VERCEL_PROJECT_ID || "x1-terminal-20261029","--yes"],{input:secret,stdio:["pipe","inherit","inherit"],shell:process.platform==="win32"});
