@@ -1,16 +1,19 @@
 import { hashTypedData, verifyTypedData, zeroAddress } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { expect, it, vi } from "vitest";
-import { type Ec2Key, parseEc2Keys, registerEc2Key } from "@/lib/ec2-keys/api";
+import { type Ec2Key, parseEc2Keys, readEc2Registration, registerEc2Key } from "@/lib/ec2-keys/api";
 import {
+	buildReadMessage,
 	buildRegistrationMessage,
+	confirmationText,
 	type Ec2Registration,
 	isValidCap,
 	NO_LIMITS,
 	type RegistrationMessage,
-	registrationFollowUp,
 	registrationStep,
 	registrationTypedData,
+	registrationWarning,
+	signerChange,
 } from "@/lib/ec2-keys/registration";
 
 const account = privateKeyToAccount(`0x${"11".repeat(32)}`),
@@ -29,7 +32,8 @@ const key: Ec2Key = {
 	registration: null,
 };
 const main = { vault: null, mainAccount: owner };
-const registration: Ec2Registration = { ...NO_LIMITS, ...main, registered: true, enabled: false, unconfirmed: [] };
+const state = { registered: true, enabled: false, unconfirmed: [] };
+const registration: Ec2Registration = { ...NO_LIMITS, ...main, ...state, signedAt: null, problem: null };
 const status = (over: Partial<Ec2Key> = {}, register = true) => ({
 	version: 1,
 	supported: true,
@@ -149,7 +153,7 @@ it("parses registration only when the service supports it, and refuses malformed
 it("derives the next signature from the KMS and registration state", () => {
 	const at = (state: Ec2Key["state"], r: Partial<Ec2Registration> | null) =>
 		registrationStep({ ...key, state, registration: r && { ...registration, ...r } });
-	expect(registrationStep({ ...key, kmsKeyArn: undefined })).toBeNull();
+	expect(registrationStep({ ...key, registration: undefined })).toBeNull();
 	expect(at("awaiting_approval", null)).toBe("register");
 	expect(at("disabled", null)).toBeNull();
 	expect(at("awaiting_approval", { registered: false, unconfirmed: ["register"] })).toBe("retry-register");
@@ -160,9 +164,66 @@ it("derives the next signature from the KMS and registration state", () => {
 	expect(at("disabled", { enabled: true })).toBe("disable");
 	expect(at("pending_deletion", { unconfirmed: ["enabled"] })).toBe("disable");
 	const enabled = { ...key, registration: { ...registration, enabled: true } };
-	expect(registrationFollowUp("delete", enabled)).toBe("disable");
-	expect(registrationFollowUp("rename", enabled)).toBeNull();
-	expect(registrationFollowUp("cancel-delete", enabled)).toBeNull();
-	expect(registrationFollowUp("disable", { ...key, registration })).toBeNull();
-	expect(registrationFollowUp("enable", { ...key, registration })).toBe("enable");
+	expect(signerChange("disable", enabled)).toBe("disable");
+	expect(signerChange("delete", enabled)).toBe("disable");
+	expect(signerChange("rename", enabled)).toBeNull();
+	expect(signerChange("cancel-delete", enabled)).toBeNull();
+	expect(signerChange("disable", { ...key, registration })).toBeNull();
+	expect(signerChange("disable", { ...key, registration: { ...registration, unconfirmed: ["enabled"] } })).toBe(
+		"disable",
+	);
+	expect(signerChange("enable", { ...key, registration })).toBe("enable");
+	expect(confirmationText("delete", enabled)).toMatch(/2 times.*disable signing at the signer, then for the KMS key/);
+	expect(confirmationText("enable", { ...enabled, kmsKeyArn: undefined })).toMatch(
+		/3 times.*read the signer details, then for the KMS key, then to enable/,
+	);
+	expect(confirmationText("rename", enabled)).toContain("your owner wallet signature");
+});
+it("accepts the public registration state without details and drops details that came without a key ARN", () => {
+	const publicKey = parseEc2Keys(status({ kmsKeyArn: undefined, registration: state as any }), owner).agents[0];
+	expect(publicKey.registration).toEqual(state);
+	expect(publicKey).not.toHaveProperty("kmsKeyArn");
+	expect(parseEc2Keys(status({ kmsKeyArn: undefined, registration }), owner).agents[0].registration).toEqual(state);
+	expect(registrationWarning(publicKey)).toBeNull();
+	expect(registrationWarning({ ...key, registration: { ...registration, problem: "invalid maxOrderUsd" } })).toContain(
+		"invalid maxOrderUsd",
+	);
+	expect(registrationWarning({ ...key, registration: { ...registration, signedAt: 9999999999999 } })).toContain(
+		"Locked by an administrator",
+	);
+	expect(registrationWarning({ ...key, registration: { ...registration, signedAt: Date.now() } })).toBeNull();
+});
+it("signs a read that names only the owner and record, and returns the live state", async () => {
+	const message = buildReadMessage(owner, key.id, 5);
+	expect({ ...message, nonce: "" }).toEqual({
+		...NO_LIMITS,
+		action: "read",
+		owner: owner.toLowerCase(),
+		accountId: key.id,
+		kmsKeyArn: "",
+		agent: zeroAddress,
+		vault: zeroAddress,
+		mainAccount: zeroAddress,
+		nonce: "",
+		timestamp: 5,
+	});
+	const vector = registrationTypedData({
+		...message,
+		nonce: "fedcba9876543210fedcba9876543210",
+		timestamp: 1798243200000,
+	});
+	expect(hashTypedData(vector)).toBe("0x845314729579c172cad398e67475c6522d67c55dcf99f0d10596aa392c54aeb7");
+	expect(await account.signTypedData(vector)).toBe(
+		"0x61660a5fa14bb1b1f8e001446e342c1859f67e280c13448e115635ca53908a8e1a5890f102c6ed97e9d7972f3668c52b6c0da2b75d9f44fcf119d8b2dd886ee41c",
+	);
+	const live = { ...registration, enabled: true, maxOrderUsd: "50" },
+		sign = vi.fn((data: any) => account.signTypedData(data)),
+		reply = (over: object) => vi.fn(async () => new Response(JSON.stringify({ ...status(), ...over }))) as typeof fetch;
+	const args = { owner, id: key.id, sign, assertOwner: () => {} };
+	const result = await readEc2Registration({ ...args, fetcher: reply(status({ registration: live })) });
+	expect(result.agents[0].registration).toEqual(live);
+	expect(sign.mock.calls[0][0].message.action).toBe("read");
+	await expect(readEc2Registration({ ...args, fetcher: reply({ updatedAgentId: undefined }) })).rejects.toThrow(
+		"not confirmed",
+	);
 });

@@ -19,12 +19,13 @@ The [client](../apps/terminal/src/lib/ec2-keys/api.ts) uses `/api/ec2-keys?op=<o
 
 | Method | Operation | Purpose |
 | --- | --- | --- |
-| GET | status | Read public agents, region, capabilities, pending operations and creation eligibility |
+| GET | status | Read public agents, region, capabilities, pending operations and creation eligibility. With a read session, also signer details |
+| POST | session | Open a 15-minute read session with one owner signature |
 | GET | nonce | Obtain a single-use nonce valid for five minutes and the typed signing schema |
 | POST | create | Submit `{owner,name,days}` with 7, 30 or 90 days of agent validity |
 | POST | rename, disable, enable | Manage an owner-scoped record by opaque ID |
 | POST | delete, cancel-delete | Schedule KMS deletion with a 7–30 day window or cancel it |
-| POST | registration | Relay an owner-signed registration to the signer |
+| POST | registration | Relay an owner-signed registration or read to the signer |
 
 ## Creation and approval
 
@@ -32,7 +33,7 @@ The [client](../apps/terminal/src/lib/ec2-keys/api.ts) uses `/api/ec2-keys?op=<o
 2. The registrar validates the owner, nonce, limits and request state. The [KMS adapter](../tools/ec2-key-registrar/src/kms.js) uses temporary role credentials to call [CreateKey](https://docs.aws.amazon.com/kms/latest/APIReference/API_CreateKey.html) with ECC_SECG_P256K1, SIGN_VERIFY and MultiRegion set to false. KMS generates the key pair.
 3. The registrar calls [GetPublicKey](https://docs.aws.amazon.com/kms/latest/APIReference/API_GetPublicKey.html), validates the public key and derives the Ethereum agent address. The client matches createdAgentId to the returned agent. If creation times out, refresh status before trying again to avoid duplicate charges.
 4. **Authorize on Hyperliquid** requires separate owner confirmation. The browser submits approveAgent through the Hyperliquid exchange API and checks extraAgents through the info API. The registrar advertises sign=false. Creating a key neither starts a bot nor grants trading authorization.
-5. If the registrar advertises register=true, **Register with signer** and then **Enable signing** each ask for an owner signature (X1ApiKeysRegistration version 1, on Arbitrum). The EC2 service relays it unchanged to a Lambda in the signer account, which verifies it. See [Register with the signer](ec2-keys-api.md#register-with-the-signer).
+5. If the registrar advertises register=true, **Register with signer** and then **Enable signing** each ask for an owner signature (X1ApiKeysRegistration version 1, on Arbitrum). The EC2 service relays it unchanged to a Lambda in the signer account, which verifies it. **Disable** and **Delete** ask for the signer signature first and the KMS signature second. **Refresh signer** reads the live signer record. See [Register with the signer](ec2-keys-api.md#register-with-the-signer).
 
 Agent expiry does not delete the KMS key. Remove the agent on Hyperliquid separately when retiring a key. See the [registrar operations guide](../tools/ec2-key-registrar/README.md) for lifecycle and recovery procedures.
 

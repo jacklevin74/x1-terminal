@@ -61,11 +61,12 @@ Rate limits: 30 requests/min per client, 120 failed-auth requests/min per peer,
 
 | op | Method | Effect |
 |---|---|---|
-| `status` | GET | Public metadata: `awaiting_approval`, `disabled`, `pending_deletion` (+`deletionDate`). The page shows "Authorized on Hyperliquid" from Hyperliquid's own `extraAgents`. |
+| `status` | GET | Public metadata. Key ARN, trading account and limits only with a session in `X-Auth`. States: `awaiting_approval`, `disabled`, `pending_deletion` (+`deletionDate`). The page shows "Authorized on Hyperliquid" from Hyperliquid's own `extraAgents`. |
 | `nonce` | GET | Single-use, 5-minute nonce. |
+| `session` | POST | `{owner}`. One owner signature opens a 15-minute read session for the private `status` fields. It authorizes no change. |
 | `create` | POST | `{owner,name,days}`. Idempotent: the same owner, nonce and body returns the original result; an uncertain `CreateKey` is never retried. A definite AWS refusal (e.g. validation) frees the owner to try again. |
 | `rename` | POST | `{id,name,owner}`. Display name only. |
-| `disable` / `enable` | POST | `{id,owner}` → `DisableKey` / `EnableKey`. |
+| `disable` / `enable` | POST | `{id,owner}` → `DisableKey` / `EnableKey`. `disable` and `delete` answer 409 while the signer record is or may be enabled. |
 | `delete` | POST | `{id,owner[,days]}` → `ScheduleKeyDeletion` (default 30, 7–30). The page tells the owner to also remove the Hyperliquid API wallet. |
 | `cancel-delete` | POST | `{id,owner}` → `CancelKeyDeletion`. KMS leaves the key disabled. |
 | `registration` | POST | `{message,signature}` → `lambda:InvokeFunction` on `hl-api-keys-registrar`. Carries its own `X1ApiKeysRegistration/1` signature instead of `X-Auth`. 405 when not configured. |
@@ -75,7 +76,11 @@ Every other POST carries the `X1Ec2KeyCreation/1` EIP-712 envelope with `action`
 equal the record's owner. Each create and change is appended to
 `/var/lib/x1-ec2-keys/audit.jsonl` (`ts, owner, op, id, agent, result`). No credentials or signatures
 appear in responses or logs, and no ARNs in logs. The one ARN in a response is `kmsKeyArn` of a registrable key,
-because the owner signs it.
+because the owner signs it, and only the owner gets it.
+
+Sessions (`src/sessions.js`) are kept in memory as SHA-256 hashes, so a restart ends them and the page asks for a new
+signature. The token travels in `X-Auth`, the only header for this that the CloudFront origin request policy already
+forwards. Like all contents it is readable on the plain HTTP hop from CloudFront to EC2, for its 15 minutes.
 
 ## Signer account (698936856402)
 
@@ -105,28 +110,45 @@ signature, ownership, key and freshness (±5 min) only to refuse bad requests ea
 once, without a retry. The Lambda verifies everything again and enforces the single-use nonce, so a compromised EC2 can
 withhold a request but not alter one. EC2 has no DynamoDB access.
 
-A key signs only if both its KMS key and its controller record are enabled. **The KMS change always runs first**, as its
-own owner-signed request, then the registration change:
+A key signs only if both its KMS key and its controller record are enabled. The record is always the one that is disabled
+first and enabled last:
 
-- *Disable* and *delete*: KMS stops the key at once. The signer caches a record for up to 20 s, so the record second.
-- *Enable*: while the record is disabled, KMS alone enables nothing. The record, which EC2 cannot change without the
-  owner, is the last gate.
+- *Disable* and *delete*: **the signer record first, then KMS**, each with its own owner signature. The service refuses the
+  KMS step with 409 while the record is enabled or an enable or disable is unconfirmed.
+- *Enable*: KMS first, then the record. The record, which EC2 cannot change without the owner, is the last gate.
 
-If the second signature is refused or fails, the key cannot sign for now: one of the two is still disabled. After an
-abandoned *disable* or *delete*, that is only the KMS key. The record stays enabled until **Finish disabling** completes,
-so re-enabling the KMS key alone would let the key sign again. The page marks this state as a warning. After an abandoned
-*enable* the record is still disabled, and the page offers **Enable signing**. `cancel-delete` leaves both disabled.
+An abandoned second signature therefore always leaves the record disabled. The signer caches a record for up to 20 s, so
+after the first step of a disable the key may still sign for that long, until KMS is disabled too.
 
-The registrar has no read operation, so this service stores the last state it confirmed (`registration` column). If an
-outcome is unknown (timeout, `registrar error`) it is marked `unconfirmed` and the owner signs again. An unconfirmed
-`register` can only be repeated with the same account and limits, because the first one may have been applied. If the Lambda then
-answers `accountId already registered`, the record stays `unconfirmed` until it accepts an enable, disable or update. Changes an
-administrator makes to the table directly are not visible here.
+| Left unfinished | State | The page offers |
+|---|---|---|
+| *Disable* or *delete*, first signature | Nothing changed | **Disable** or **Delete** again |
+| *Disable* or *delete*, second signature | Record disabled, KMS enabled: cannot sign | **Finish disabling** or **Finish deleting**, one signature. After a reload, **Disable** or **Delete** does the same |
+| *Enable*, second signature | KMS enabled, record disabled: cannot sign | **Enable signing** |
+| Disabled before this order was introduced | KMS disabled, record still enabled: enabling KMS alone would let it sign | A warning and **Finish disabling**, which disables the record |
+
+`cancel-delete` leaves both disabled.
+
+**If the registrar is unavailable, the page cannot disable the KMS key of an enabled record.** For a stop that does not
+depend on it, remove the API wallet on Hyperliquid (same page), or have an administrator run `aws kms disable-key`.
+The same applies if `X1_REGISTRATION_FUNCTION_ARN` is removed while records are enabled.
+
+This service stores the last state it confirmed (`registration` column). An intent to enable is stored before the Lambda is
+called. If an outcome is unknown (timeout, `registrar error`) it is marked `unconfirmed` and the owner signs again. An
+unconfirmed `register` can only be repeated with the same account and limits, because the first one may have been applied. If
+the Lambda then answers `accountId already registered`, the record stays `unconfirmed` until it accepts an enable, disable or
+update, or a read returns it.
+
+**Refresh signer** sends the owner-signed `read` action (`src/signer-record.js`) and replaces the stored state with the live
+record. Until then, changes an administrator makes to the table directly are not visible here, so an administrator who enables
+a record by hand should ask the owner to refresh. The Lambda must be deployed with `read`; an older one answers
+`unknown action`, and nothing changes.
 
 ### Cutover (not executed; each step needs the owner's go)
 
 1. Deploy the hl-ws stack in 698936856402 with `EnableRegistrationCaller=false`.
-2. Merge and deploy this page to Vercel **before** changing EC2: an older page rejects `capabilities.register: true`.
+2. Merge and deploy this page to Vercel **before** changing EC2: an older page rejects `capabilities.register: true`, disables
+   KMS first (now refused) and cannot open a session. This page also works with the older EC2 service.
 3. In 938952892987, replace the inline policy `assume-x1-ec2-key-registrar` of `copybot-kms-shadow-signer` with
    `deploy/instance-assume-policy.signer-account.json`. It must keep the old lifecycle role.
 4. On EC2, back up `/etc/x1-ec2-keys/env`, write `deploy/signer-account.env.example` there, install the new code with
@@ -202,4 +224,4 @@ Offline only: fake KMS adapter and throwaway keys. They cover the proxy HMAC
 (missing/bad/stale/replayed), method and op checks, body caps, origin tiers, rate limits,
 owner signatures, nonces, idempotent create, ownership (403), AWS refusals, audit records,
 the startup identity check, database migration, the signer-account key policy and target, and the registration relay
-(including the EIP-712 test vector from `API_KEYS_SIGNER.md`).
+(including sessions, the disable order, `read`, and the EIP-712 test vectors from `API_KEYS_SIGNER.md`).

@@ -11,22 +11,29 @@ import {
 	createEc2Key,
 	EC2_UNAVAILABLE,
 	type Ec2Key,
+	type Ec2KeysStatus,
 	type Ec2ManageOp,
+	type Ec2Session,
 	ec2AgentName,
 	getEc2Keys,
 	manageEc2Key,
+	openEc2Session,
+	readEc2Registration,
 	registerEc2Key,
 } from "@/lib/ec2-keys/api";
 import {
+	confirmationText,
+	hasDetails,
 	limitsOf,
 	NO_LIMITS,
-	type RegistrationAction,
 	type RegistrationBinding,
+	type RegistrationChange,
 	type RegistrationLimits,
 	type RegistrationStep,
-	registrationFollowUp,
 	registrationLabel,
 	registrationStep,
+	registrationWarning,
+	signerChange,
 } from "@/lib/ec2-keys/registration";
 import { useExchange, useHyperliquid, useInfo } from "@/lib/hyperliquid";
 import { agentApprovalCurrent } from "@/lib/trade/api-wallets";
@@ -41,6 +48,7 @@ import {
 	apiMessage,
 	apiPrimaryButton,
 	apiTextAction,
+	apiWarningButton,
 } from "./api-styles";
 import { KmsRegistrationModal } from "./kms-registration-modal";
 
@@ -58,13 +66,13 @@ const OP_DONE: Record<Ec2ManageOp, string> = {
 	delete: "KMS key deletion scheduled. Remove its Hyperliquid API wallet below as well.",
 	"cancel-delete": "Deletion cancelled. The key stays disabled until you enable it.",
 };
-const REGISTRATION_PROMPT: Record<RegistrationAction, string> = {
+const REGISTRATION_PROMPT: Record<RegistrationChange, string> = {
 	register: "Confirm the signer registration in your owner wallet. The key stays disabled until you enable signing.",
 	update: "Confirm the new signer limits in your owner wallet.",
 	enable: "Confirm enabling this key at the signer in your owner wallet.",
 	disable: "Confirm disabling this key at the signer in your owner wallet.",
 };
-const REGISTRATION_DONE: Record<RegistrationAction, string> = {
+const REGISTRATION_DONE: Record<RegistrationChange, string> = {
 	register: "Key registered with the signer, disabled. Enable signing when you are ready.",
 	update: "Signer limits updated.",
 	enable: "Signing enabled within the registered limits.",
@@ -76,13 +84,18 @@ const STEP_LABEL: Record<RegistrationStep, string> = {
 	enable: "Enable signing",
 	disable: "Finish disabling",
 };
+const FINISH_LABEL = { disable: "Finish disabling", delete: "Finish deleting" } as const;
 type Pending = { op: Ec2ManageOp; key: Ec2Key };
-type Registration = { action: RegistrationAction; binding: RegistrationBinding; limits: RegistrationLimits };
+type Unfinished = { op: "disable" | "delete"; id: string };
+type SignedValues = { binding: RegistrationBinding; limits: RegistrationLimits };
 type Change =
 	| { action: "create" }
 	| { action: "approve"; key: Ec2Key }
 	| { action: "manage"; key: Ec2Key; op: Ec2ManageOp }
-	| { action: "register"; key: Ec2Key; registration: Registration };
+	| { action: "details"; key: Ec2Key }
+	| { action: "read"; key: Ec2Key }
+	| { action: "register"; key: Ec2Key; change: RegistrationChange; values?: SignedValues };
+const reasonOf = (e: unknown) => (e instanceof Error ? e.message : "not confirmed.");
 export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 	const { address: owner, chainId } = useConnection(),
 		{ mutateAsync: switchChain } = useSwitchChain(),
@@ -92,20 +105,24 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 	const identity = useRef({ owner, env });
 	identity.current = { owner, env };
 	const alive = useRef(true),
-		lock = useRef(false);
+		lock = useRef(false),
+		session = useRef<Ec2Session | null>(null);
 	const [name, setName] = useState("X1 KMS"),
 		[days, setDays] = useState(30),
 		[error, setError] = useState<string | null>(null),
 		[message, setMessage] = useState<string | null>(null);
 	const [pending, setPending] = useState<Pending | null>(null),
 		[rename, setRename] = useState(""),
-		[registering, setRegistering] = useState<Ec2Key | null>(null);
+		[registering, setRegistering] = useState<Ec2Key | null>(null),
+		[unfinished, setUnfinished] = useState<Unfinished | null>(null);
 	useEffect(() => {
 		alive.current = true;
+		session.current = null;
 		setError(null);
 		setMessage(null);
 		setPending(null);
 		setRegistering(null);
+		setUnfinished(null);
 		return () => {
 			alive.current = false;
 		};
@@ -114,7 +131,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 		queryKey = ["ec2-kms-keys", env, owner];
 	const keys = useQuery({
 		queryKey,
-		queryFn: ({ signal }) => getEc2Keys(owner!, signal),
+		queryFn: ({ signal }) => getEc2Keys(owner!, session.current, signal),
 		enabled,
 		retry: false,
 		refetchInterval: 15000,
@@ -137,8 +154,43 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 		approvals.data?.some(
 			(a) => a.address.toLowerCase() === key.agent.toLowerCase() && agentApprovalCurrent(a.validUntil),
 		);
-	async function changeRegistration(key: Ec2Key, { action, binding, limits }: Registration, check: () => void) {
+	function currentKey({ id, agent }: Ec2Key) {
+		const key = client.getQueryData<Ec2KeysStatus>(queryKey)?.agents.find((a) => a.id === id && a.agent === agent);
+		if (!key) throw Error("Select a key belonging to this owner.");
+		return key;
+	}
+	async function save(status: Ec2KeysStatus) {
+		await client.cancelQueries({ queryKey });
+		client.setQueryData(queryKey, status);
+	}
+	async function withDetails(key: Ec2Key, check: () => void) {
 		if (!owner || !wallet) throw Error("Connect the owner wallet first.");
+		const current = currentKey(key);
+		if (current.kmsKeyArn) return current;
+		setMessage(
+			"Confirm in your owner wallet to read this key’s signer details. This lasts 15 minutes and changes nothing.",
+		);
+		const opened = await openEc2Session({ owner, assertOwner: check, sign: (args) => wallet.signTypedData(args) });
+		session.current = opened.session;
+		await save(opened.status);
+		check();
+		const unlocked = currentKey(key);
+		if (!unlocked.kmsKeyArn) throw Error("The signer details of this key are not available.");
+		return unlocked;
+	}
+	async function ensureArbitrum(check: () => void) {
+		if (chainId === ARBITRUM_CHAIN_ID) return;
+		setMessage("Switch your wallet to Arbitrum to sign. Nothing is sent on chain.");
+		await switchChain({ chainId: ARBITRUM_CHAIN_ID });
+		check();
+	}
+	async function changeRegistration(key: Ec2Key, action: RegistrationChange, check: () => void, values?: SignedValues) {
+		if (!owner || !wallet) throw Error("Connect the owner wallet first.");
+		const stored = hasDetails(key.registration) ? key.registration : null;
+		const signed =
+			values ?? (stored && { binding: stored, limits: action === "register" ? limitsOf(stored) : NO_LIMITS });
+		if (!signed) throw Error("This key is not registered with the signer.");
+		const { binding, limits } = signed;
 		if (action === "register" || action === "enable") {
 			const current = await approvals.refetch();
 			check();
@@ -159,11 +211,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 					throw Error("The trading account is not one of your subaccounts.");
 			}
 		}
-		if (chainId !== ARBITRUM_CHAIN_ID) {
-			setMessage("Switch your wallet to Arbitrum to sign. Nothing is sent on chain.");
-			await switchChain({ chainId: ARBITRUM_CHAIN_ID });
-			check();
-		}
+		await ensureArbitrum(check);
 		setMessage(REGISTRATION_PROMPT[action]);
 		const status = await registerEc2Key({
 			action,
@@ -175,7 +223,39 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 			sign: (args) => wallet.signTypedData(args),
 		});
 		check();
-		client.setQueryData(queryKey, status);
+		await save(status);
+	}
+	async function changeKms(key: Ec2Key, op: Ec2ManageOp, check: () => void) {
+		if (!owner || !wallet) throw Error("Connect the owner wallet first.");
+		setMessage(`Confirm “${OP_TITLE[op]}” in your owner wallet.`);
+		const status = await manageEc2Key({
+			op,
+			owner,
+			id: key.id,
+			...(op === "rename" ? { name: rename.trim() } : {}),
+			assertOwner: check,
+			sign: (args) => wallet.signTypedData(args),
+		});
+		check();
+		await save(status);
+	}
+	async function stopKey(key: Ec2Key, op: Unfinished["op"], check: () => void) {
+		const current = await withDetails(key, check);
+		try {
+			await changeRegistration(current, "disable", check);
+		} catch (e) {
+			check();
+			throw Error(`Signing was not disabled: ${reasonOf(e)} The KMS key was not changed.`);
+		}
+		setUnfinished({ op, id: key.id });
+		try {
+			await changeKms(key, op, check);
+		} catch (e) {
+			check();
+			throw Error(
+				`${REGISTRATION_DONE.disable} The KMS key was not changed: ${reasonOf(e)} Use “${FINISH_LABEL[op]}” to try again.`,
+			);
+		}
 	}
 	const mutation = useMutation({
 		retry: false,
@@ -207,43 +287,52 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 						sign: (args) => wallet.signTypedData(args),
 					});
 					check();
-					client.setQueryData(queryKey, status);
+					await save(status);
 					setMessage("KMS key created on EC2. Authorize its public address on Hyperliquid below.");
-				} else if (action === "register") {
-					const { key, registration } = change;
-					if (!keys.data.agents.some((a) => a.id === key.id && a.agent === key.agent && a.kmsKeyArn === key.kmsKeyArn))
-						throw Error("Select a key belonging to this owner.");
-					await changeRegistration(key, registration, check);
-					setRegistering(null);
-					setMessage(REGISTRATION_DONE[registration.action]);
-				} else if (action === "manage") {
-					const { key, op } = change;
-					if (!keys.data.agents.some((a) => a.id === key.id && a.agent === key.agent))
-						throw Error("Select a key belonging to this owner.");
-					setMessage(`Confirm “${OP_TITLE[op]}” in your owner wallet.`);
-					const status = await manageEc2Key({
-						op,
+				} else if (action === "details") {
+					setRegistering(await withDetails(change.key, check));
+					setMessage(null);
+				} else if (action === "read") {
+					currentKey(change.key);
+					await ensureArbitrum(check);
+					setMessage("Confirm in your owner wallet to read this key’s live signer state. This changes nothing.");
+					const status = await readEc2Registration({
 						owner,
-						id: key.id,
-						...(op === "rename" ? { name: rename.trim() } : {}),
+						id: change.key.id,
 						assertOwner: check,
 						sign: (args) => wallet.signTypedData(args),
 					});
 					check();
-					client.setQueryData(queryKey, status);
+					await save(status);
+					setMessage(`Signer state refreshed: ${registrationLabel(currentKey(change.key))}.`);
+				} else if (action === "register") {
+					const key = await withDetails(change.key, check);
+					await changeRegistration(key, change.change, check, change.values);
+					setRegistering(null);
+					setUnfinished(null);
+					setMessage(REGISTRATION_DONE[change.change]);
+				} else if (action === "manage") {
+					const { op } = change;
+					let key = currentKey(change.key);
+					const signer = signerChange(op, key);
+					if (signer === "disable" && (op === "disable" || op === "delete")) await stopKey(key, op, check);
+					else {
+						if (signer) key = await withDetails(key, check);
+						await changeKms(key, op, check);
+					}
 					setPending(null);
-					setMessage(OP_DONE[op]);
-					const followUp = registrationFollowUp(op, key);
-					if (followUp && key.registration) {
+					if (op !== "rename") setUnfinished(null);
+					setMessage(signer === "disable" ? `${OP_DONE[op]} ${REGISTRATION_DONE.disable}` : OP_DONE[op]);
+					if (signer === "enable") {
 						try {
-							await changeRegistration(key, { action: followUp, binding: key.registration, limits: NO_LIMITS }, check);
+							await changeRegistration(key, "enable", check);
 						} catch (e) {
 							check();
 							throw Error(
-								`${OP_DONE[op]} The signer registration was not updated: ${e instanceof Error ? e.message : "not confirmed."} Use “${STEP_LABEL[followUp]}” to try again.`,
+								`${OP_DONE[op]} The signer registration was not updated: ${reasonOf(e)} Use “${STEP_LABEL.enable}” to try again.`,
 							);
 						}
-						setMessage(`${OP_DONE[op]} ${REGISTRATION_DONE[followUp]}`);
+						setMessage(`${OP_DONE[op]} ${REGISTRATION_DONE.enable}`);
 					}
 				} else {
 					const { key } = change;
@@ -284,7 +373,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 				if (alive.current && identity.current.owner === startOwner && identity.current.env === startEnv) {
 					setMessage(null);
 					setError(e instanceof Error ? e.message : "Key action could not be confirmed.");
-					if (action === "register" || action === "manage") void keys.refetch();
+					if (action !== "create" && action !== "approve") void keys.refetch();
 				}
 				throw e;
 			} finally {
@@ -301,20 +390,17 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 		setRename(key.name);
 		setPending({ op, key });
 	};
-	const register = (key: Ec2Key, step: RegistrationStep) => {
-		const { registration } = key;
+	const openRegistration = (key: Ec2Key) => {
 		setError(null);
 		setMessage(null);
-		if (!registration || step === "register") return setRegistering(key);
-		mutation.mutate({
-			action: "register",
-			key,
-			registration: {
-				action: step === "retry-register" ? "register" : step,
-				binding: registration,
-				limits: limitsOf(registration),
-			},
-		});
+		if (key.kmsKeyArn) return setRegistering(key);
+		mutation.mutate({ action: "details", key });
+	};
+	const register = (key: Ec2Key, step: RegistrationStep) => {
+		if (step === "register") return openRegistration(key);
+		setError(null);
+		setMessage(null);
+		mutation.mutate({ action: "register", key, change: step === "retry-register" ? "register" : step });
 	};
 	const stateLabel = (key: Ec2Key) =>
 		key.state === "pending_deletion"
@@ -423,7 +509,9 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 				<div className="divide-y divide-stroke-faint border-t border-stroke-faint">
 					{keys.data.agents.map((key) => {
 						const usable = key.state !== "disabled" && key.state !== "pending_deletion";
-						const step = registrationStep(key);
+						const step = registrationStep(key),
+							warning = registrationWarning(key),
+							finish = unfinished?.id === key.id && usable && !signerChange(unfinished.op, key) ? unfinished.op : null;
 						return (
 							<div
 								key={key.id}
@@ -442,14 +530,16 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 										Approval name: {ec2AgentName(key).split(" valid_until ")[0]} · Expires{" "}
 										{new Date(key.validUntil).toLocaleString()}
 									</p>
-									{key.kmsKeyArn && (
+									{key.registration !== undefined && (
 										<p
 											data-kms-registration
 											className={step === "disable" ? "text-xs font-medium text-warning" : "text-2xs text-fg-muted"}
 										>
 											Signer: {registrationLabel(key)}
+											{finish && " — KMS key still enabled"}
 										</p>
 									)}
+									{warning && <p className="text-xs text-warning">{warning}</p>}
 								</div>
 								<div className="flex flex-wrap items-center gap-1.5">
 									<button
@@ -467,16 +557,22 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 									>
 										{approved(key) ? "Authorized" : "Authorize on Hyperliquid"}
 									</button>
+									{finish && (
+										<button
+											type="button"
+											disabled={busy || !manage}
+											onClick={() => ask(finish, key)}
+											className={cn(apiControlButton, apiWarningButton)}
+										>
+											{FINISH_LABEL[finish]}
+										</button>
+									)}
 									{step && (
 										<button
 											type="button"
 											disabled={busy || !wallet || (step !== "disable" && !approved(key))}
 											onClick={() => register(key, step)}
-											className={cn(
-												apiControlButton,
-												step === "disable" &&
-													"bg-warning-soft font-medium text-warning hover:bg-warning-soft hover:brightness-110",
-											)}
+											className={cn(apiControlButton, step === "disable" && apiWarningButton)}
 										>
 											{STEP_LABEL[step]}
 										</button>
@@ -486,14 +582,25 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 											type="button"
 											aria-label={`Signer limits for KMS key ${key.name}`}
 											disabled={busy || !wallet}
-											onClick={() => {
-												setError(null);
-												setMessage(null);
-												setRegistering(key);
-											}}
+											onClick={() => openRegistration(key)}
 											className={apiControlButton}
 										>
 											Limits
+										</button>
+									)}
+									{key.registration !== undefined && (
+										<button
+											type="button"
+											aria-label={`Refresh signer state of KMS key ${key.name}`}
+											disabled={busy || !wallet}
+											onClick={() => {
+												setError(null);
+												setMessage(null);
+												mutation.mutate({ action: "read", key });
+											}}
+											className={apiControlButton}
+										>
+											Refresh signer
 										</button>
 									)}
 									<button
@@ -617,9 +724,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 								<p className="text-sm">Keeps the key. It stays disabled until you enable it.</p>
 							)}
 							<p className="text-xs text-fg-muted">
-								{registrationFollowUp(pending.op, pending.key)
-									? "Confirm twice in your owner wallet: first for the KMS key, then for the signer."
-									: "Confirm with your owner wallet signature."}
+								{confirmationText(pending.op, keys.data?.agents.find((a) => a.id === pending.key.id) ?? pending.key)}
 							</p>
 							{message && <output className={apiMessage}>{message}</output>}
 							{error && (
@@ -666,7 +771,8 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 						mutation.mutate({
 							action: "register",
 							key: registering,
-							registration: { action: registering.registration?.registered ? "update" : "register", binding, limits },
+							change: registering.registration?.registered ? "update" : "register",
+							values: { binding, limits },
 						})
 					}
 				/>

@@ -2,7 +2,7 @@
 
 The [API Keys page](api-keys.md) uses this endpoint to list, create and manage AWS KMS agent keys. The Vercel proxy forwards requests to the EC2 registrar in us-east-2. The registrar calls KMS. No Lambda is involved in creating or managing keys. Registration with the signer is relayed to the `hl-api-keys-registrar` Lambda in the signer account.
 
-Creating a key can incur charges. The API returns public metadata only. It cannot export private keys, sign trading actions or authorize an agent on Hyperliquid. The owner approves the public agent address separately through Hyperliquid.
+Creating a key can incur charges. Without an owner signature the API returns public metadata only. It cannot export private keys, sign trading actions or authorize an agent on Hyperliquid. The owner approves the public agent address separately through Hyperliquid.
 
 ## Read status
 
@@ -40,8 +40,23 @@ Example HTTP 200 response with an illustrative agent record
 - Use the opaque `id` for management operations. Use the public `agent` address for Hyperliquid.
 - `canCreate` reflects quotas and unresolved creation attempts. Rate limits still apply. `pending` counts unresolved records without a public address.
 - The registrar reports `awaiting_approval` for an enabled key, `disabled` for a disabled key and `pending_deletion` for scheduled deletion. Check Hyperliquid's `extraAgents` for actual trading approval.
-- `capabilities.register` is `true` when registration is configured. Keys created in the signer account then also carry `kmsKeyArn` and `registration` (`null` before the first request). See [Register with the signer](#register-with-the-signer).
+- `capabilities.register` is `true` when registration is configured. Keys created in the signer account then also carry `registration`: `null` before the first request, otherwise `{registered, enabled, unconfirmed}`. The remaining fields need a [read session](#read-the-private-fields). See [Register with the signer](#register-with-the-signer).
 - Timestamps are Unix milliseconds. `validUntil` is the requested agent expiry. It does not delete the KMS key. A scheduled deletion may include `deletionDate`.
+
+## Read the private fields
+
+Anyone who knows an owner address can call status, so it leaves out these fields of each registrable key:
+
+- `kmsKeyArn`
+- in `registration`: `vault`, `mainAccount`, `maxGrossLev`, `maxOrderUsd`, `maxLeverageSetting`, `maxOrdersPerMin`, `dexes`, `signedAt` and `problem`
+
+To read them, the owner opens a session with one signature:
+
+1. Send `op=session` with body `{"owner":"0x…"}`, authorized like any [mutation](#authorize-a-mutation) with `action` set to `session`.
+2. The response is the full status plus `"session":{"token":"<64 hex characters>","expiresAt":<ms>}`.
+3. Send `X-Auth: {"session":"<token>"}` with `op=status` until `expiresAt`, 15 minutes later. Polling needs no further signature.
+
+A missing, expired or unknown token, or one of another owner, is not an error: the response is the public status. Only a session of the same owner adds the private fields. A session authorizes no change. The service keeps a hash of the token in memory, so a restart ends all sessions. Keep the token out of storage, URLs and logs; the page holds it in memory only. Responses to owner-signed POSTs contain the private fields without a session. An owner can open 30 sessions or reads per hour. Previews cannot open one.
 
 ## Request contract
 
@@ -49,15 +64,16 @@ Use `/api/ec2-keys?op=<operation>&owner=<address>` for every request. Supply onl
 
 | Method | op | Exact JSON body fields | Result |
 | --- | --- | --- | --- |
-| GET | status | None | Current owner status |
+| GET | status | None | Current owner status. Private fields only with a session in `X-Auth` |
 | GET | nonce | None | Single-use nonce and EIP-712 schema |
+| POST | session | owner | Full status and a 15-minute read session |
 | POST | create | owner, name, days | Create or retrieve the matching key |
 | POST | rename | owner, id, name | Change the registrar label |
-| POST | disable | owner, id | Disable an enabled key |
+| POST | disable | owner, id | Disable an enabled key. 409 while the signer record is or may be enabled |
 | POST | enable | owner, id | Enable a disabled key |
-| POST | delete | owner, id, optional days | Schedule deletion in 7–30 days, default 30 |
+| POST | delete | owner, id, optional days | Schedule deletion in 7–30 days, default 30. 409 as for disable |
 | POST | cancel-delete | owner, id | Cancel scheduled deletion and leave the key disabled |
-| POST | registration | message, signature | Register, update, enable or disable the key at the signer |
+| POST | registration | message, signature | Register, update, enable, disable or read the key at the signer |
 
 POST requests require `Content-Type: application/json` and a body of at most 4,096 bytes. All except registration require an `X-Auth` header. The body owner must match the query owner. Extra body fields are rejected. Names allow 1–16 ASCII letters, digits, spaces, underscores or hyphens, without leading or trailing spaces. For create, days must be the number 7, 30 or 90.
 
@@ -106,22 +122,40 @@ The [TypeScript client](../apps/terminal/src/lib/ec2-keys/api.ts) implements sig
 
 | Field | Value |
 | --- | --- |
-| action | `register` (creates the record, disabled), `update` (replaces all limits), `enable` or `disable` |
-| accountId, kmsKeyArn, agent | The key's `id`, `kmsKeyArn` and `agent` from status |
+| action | `register` (creates the record, disabled), `update` (replaces all limits), `enable`, `disable` or `read` |
+| accountId, kmsKeyArn, agent | The key's `id`, `kmsKeyArn` and `agent` from status with a session |
 | vault, mainAccount | Exactly one is non-zero: a subaccount, or the owner itself. Fixed after `register` |
 | maxGrossLev, maxOrderUsd, maxLeverageSetting, maxOrdersPerMin | Plain decimals. `""` means the ceiling: 5, 2500, 5, 120. Always `""` for enable and disable |
 | dexes | Subset of `""` (main) and `"xyz"`. `[]` means both. Always `[]` for enable and disable |
 | nonce, timestamp | 32 random lowercase hex characters, single use, and the current time in milliseconds, ±5 minutes. Both are generated by the client |
 
-Success returns the status object with `updatedAgentId`. The key's `registration` holds `registered`, `enabled`, `vault`, `mainAccount`, the limits and `unconfirmed`, a list of `register`, `limits` or `enabled` for changes whose outcome is unknown. It is the last state this service confirmed, not a live read.
+Success returns the status object with `updatedAgentId`. The key's `registration` holds `registered`, `enabled`, `vault`, `mainAccount`, the limits and `unconfirmed`, a list of `register`, `limits` or `enabled` for changes whose outcome is unknown. It is the last state this service confirmed. Use `read` to refresh it.
 
-Authorize the agent on Hyperliquid before registering. Register and enable require an enabled KMS key. To stop a key, send the KMS `disable` first and the registration `disable` second; to start it, KMS `enable` first and the registration `enable` second. Neither order lets the key sign early.
+Authorize the agent on Hyperliquid before registering. Register and enable require an enabled KMS key.
+
+**To stop a key, disable the signer record first and the KMS key second:** send the registration `disable`, wait for its success, then send the KMS `disable` or `delete`. The service enforces this. While the record is enabled, or an enable or disable is `unconfirmed`, the KMS operation answers 409 and changes nothing. If the second signature is abandoned, the signer record is already disabled and the key cannot sign once the signer's cached record expires, within 20 seconds.
+
+**To start a key, enable KMS first and the signer record second.** The key signs only after the second step.
+
+In both orders an abandoned second signature leaves the signer record disabled.
+
+### Read the live record
+
+`action: "read"` returns the signer's current record, including changes an administrator made directly. It uses the same domain, type and `op=registration` request. Set `owner`, `accountId`, `nonce` and `timestamp` as usual. Leave every other field empty: zero addresses, `""` and `[]`. No session or KMS key ARN is needed, and the KMS key may be in any state.
+
+The service replaces its stored `registration` with the answer, clears `unconfirmed` and returns the full status. Each read needs a wallet signature, so do not poll it.
+
+- `enabled`, the trading account and the limits are the live values. A limit above the ceiling is shown as the ceiling.
+- `signedAt` is the time of the last owner-signed change. Far in the future means an administrator stopped the key, and the signer refuses signed changes.
+- `problem` says why the signer refuses the record even when enabled, or is `null`.
+- If the signer has no record for this owner, `registration` becomes `null`. A `disable` with that answer also succeeds, because nothing is left to disable.
+- If the record names another KMS key or agent, the answer is 409 and nothing is stored.
 
 | HTTP | Meaning for registration |
 | --- | --- |
 | 405 | Registration is not configured. |
 | 409 | The signer refused (the reason is included), or the key's state does not allow it. Sign again after fixing the cause; the nonce may be spent. |
-| 502 | The outcome is unknown. Refresh, then sign the same change again. Repeat a register with the same account and limits. |
+| 502 | The outcome is unknown. Refresh, then sign the same change again. Repeat a register with the same account and limits. For a read, nothing changed. |
 | 503 | The Lambda was not invoked. Nothing changed. |
 
 ## Errors and recovery
@@ -140,7 +174,7 @@ Errors normally contain a JSON object such as `{"error":"Key not found."}`. Chec
 
 **Do not automatically retry a POST.** The registrar deduplicates creation by normalized owner and the exact request body. Even changing whitespace or property order changes that identity. After a timeout, check status. If the service reports an uncertain creation, wait for operator reconciliation. If it explicitly reports that the key exists but the address is unavailable, refresh and resubmit the identical body with fresh authorization. Never create a replacement while the original outcome is unknown.
 
-Default limits are 30 requests per client per minute, five creates and 30 management changes per owner per hour, three active keys per owner and 30 across the service. Disabled keys count toward quota. Keys pending deletion do not. Canceling deletion requires an available owner slot.
+Default limits are 30 requests per client per minute, five creates and 30 management changes per owner per hour, 30 sessions or reads per owner per hour, three active keys per owner and 30 across the service. Disabled keys count toward quota. Keys pending deletion do not. Canceling deletion requires an available owner slot.
 
 ## Implementation
 

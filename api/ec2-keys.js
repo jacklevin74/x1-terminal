@@ -4,7 +4,7 @@ import {createHash,createHmac} from "node:crypto";
 // It signs each request with EC2_KEYS_PROXY_SECRET so the EC2 endpoint can refuse everything else.
 // Production and Preview must use different secrets: the EC2 service grants previews read-only status.
 const GET_OPS = new Set(["status", "nonce"]);
-const POST_OPS = new Set(["create", "rename", "disable", "enable", "delete", "cancel-delete", "registration"]);
+const POST_OPS = new Set(["session", "create", "rename", "disable", "enable", "delete", "cancel-delete", "registration"]);
 const MAX_BODY = 4096;
 const TIMEOUT_MS = 20000;
 const UNAVAILABLE = "EC2 key service unavailable.";
@@ -84,11 +84,10 @@ export function createHandler({ env = process.env, fetcher = globalThis.fetch, n
    };
    const ip = clientIp(req, env);
    if (ip) headers["X-Forwarded-For"] = ip;
-   if (req.method === "POST") {
-    headers["Content-Type"] = "application/json";
-    const auth = first(req.headers["x-auth"]);
-    if (typeof auth === "string" && auth.length <= 1024) headers["X-Auth"] = auth;
-   }
+   // On status this carries the owner's read session; CloudFront forwards no other custom header.
+   const auth = first(req.headers["x-auth"]);
+   if (typeof auth === "string" && auth.length <= 1024) headers["X-Auth"] = auth;
+   if (req.method === "POST") headers["Content-Type"] = "application/json";
    let upstream;
    try {
     upstream = await fetcher(`${base}${pathAndQuery}`, {

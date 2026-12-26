@@ -6,6 +6,7 @@ import {
 	CAP_CEILINGS,
 	CAP_NAMES,
 	type CapName,
+	hasDetails,
 	isValidCap,
 	limitsOf,
 	NO_LIMITS,
@@ -35,7 +36,7 @@ interface Props {
 }
 
 export function KmsRegistrationModal({ kmsKey, owner, subaccounts, busy, message, error, onClose, onSubmit }: Props) {
-	const registration = kmsKey.registration?.registered ? kmsKey.registration : null;
+	const registration = hasDetails(kmsKey.registration) && kmsKey.registration.registered ? kmsKey.registration : null;
 	const [vault, setVault] = useState<string>(registration?.vault ?? "");
 	const [limits, setLimits] = useState<RegistrationLimits>(registration ? limitsOf(registration) : NO_LIMITS);
 	const valid = CAP_NAMES.every((name) => isValidCap(name, limits[name]));

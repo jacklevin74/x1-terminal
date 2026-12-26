@@ -36,16 +36,21 @@ export type CapName = keyof typeof CAP_CEILINGS;
 export const CAP_NAMES = Object.keys(CAP_CEILINGS) as CapName[];
 export const DEXES = ["", "xyz"] as const;
 export type RegistrationDex = (typeof DEXES)[number];
-export type RegistrationAction = "register" | "update" | "enable" | "disable";
+export type RegistrationAction = "register" | "update" | "enable" | "disable" | "read";
+export type RegistrationChange = Exclude<RegistrationAction, "read">;
 /** An empty cap or dex list means "not set": the signer's ceiling applies. */
 export type RegistrationLimits = Record<CapName, string> & { dexes: RegistrationDex[] };
 export type RegistrationBinding = { vault: Address | null; mainAccount: Address | null };
-export type Ec2Registration = RegistrationBinding &
-	RegistrationLimits & {
-		registered: boolean;
-		enabled: boolean;
-		unconfirmed: ("register" | "limits" | "enabled")[];
-	};
+/** Readable by anyone who knows the owner's address. */
+export type Ec2RegistrationState = {
+	registered: boolean;
+	enabled: boolean;
+	unconfirmed: ("register" | "limits" | "enabled")[];
+};
+/** Returned only to a request the owner signed, or within their read session. */
+export type Ec2Registration = Ec2RegistrationState &
+	RegistrationBinding &
+	RegistrationLimits & { signedAt: number | null; problem: string | null };
 export type RegistrationMessage = Record<CapName, string> & {
 	action: RegistrationAction;
 	owner: Address;
@@ -74,6 +79,7 @@ export const NO_LIMITS: RegistrationLimits = {
 	maxOrdersPerMin: "",
 	dexes: [],
 };
+const CLOCK_SKEW_MS = 5 * 60_000;
 const DECIMAL = /^(0|[1-9][0-9]{0,8})(\.[0-9]{1,6})?$/,
 	KEY_ARN = /^arn:aws:kms:us-east-2:698936856402:key\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
@@ -87,32 +93,49 @@ export function limitsOf(registration: Ec2Registration): RegistrationLimits {
 }
 const isBoundAddress = (value: unknown) => value === null || (typeof value === "string" && isAddress(value));
 
-/** Returns the public registration state, or throws when the service sent something else. */
-export function parseRegistration(value: unknown): Ec2Registration | null {
+const invalidRegistration = () => Error("EC2 key service returned an invalid registration.");
+
+/** Returns the registration state anyone may read, or throws when the service sent something else. */
+export function parseRegistrationState(value: unknown): Ec2RegistrationState | null {
 	if (value === undefined || value === null) return null;
-	const r = value as Ec2Registration;
+	const r = value as Ec2RegistrationState;
 	if (
 		typeof r.registered !== "boolean" ||
 		typeof r.enabled !== "boolean" ||
+		!Array.isArray(r.unconfirmed) ||
+		r.unconfirmed.some((u) => !["register", "limits", "enabled"].includes(u))
+	)
+		throw invalidRegistration();
+	return { registered: r.registered, enabled: r.enabled, unconfirmed: r.unconfirmed };
+}
+/** Returns the full registration of an owner-signed response. */
+export function parseRegistration(value: unknown): Ec2Registration | null {
+	const state = parseRegistrationState(value);
+	if (!state) return null;
+	const r = value as Ec2Registration;
+	if (
 		!isBoundAddress(r.vault) ||
 		!isBoundAddress(r.mainAccount) ||
 		!r.vault === !r.mainAccount ||
 		CAP_NAMES.some((name) => typeof r[name] !== "string" || !(r[name] === "" || DECIMAL.test(r[name]))) ||
 		!Array.isArray(r.dexes) ||
-		r.dexes.some((d) => !DEXES.includes(d)) ||
-		!Array.isArray(r.unconfirmed) ||
-		r.unconfirmed.some((u) => !["register", "limits", "enabled"].includes(u))
+		r.dexes.some((d) => !DEXES.includes(d))
 	)
-		throw Error("EC2 key service returned an invalid registration.");
+		throw invalidRegistration();
 	return {
 		...limitsOf(r),
-		registered: r.registered,
-		enabled: r.enabled,
+		...state,
 		vault: r.vault,
 		mainAccount: r.mainAccount,
-		unconfirmed: r.unconfirmed,
+		signedAt: Number.isFinite(r.signedAt) ? r.signedAt : null,
+		problem: typeof r.problem === "string" ? r.problem.slice(0, 160) : null,
 	};
 }
+export function hasDetails(registration: Ec2RegistrationState | null | undefined): registration is Ec2Registration {
+	return !!registration && "dexes" in registration;
+}
+
+const newNonce = () => bytesToHex(crypto.getRandomValues(new Uint8Array(16))).slice(2);
 
 /** Builds the exact message the owner signs. The nonce and timestamp are created here, in the browser. */
 export function buildRegistrationMessage({
@@ -123,7 +146,7 @@ export function buildRegistrationMessage({
 	limits,
 	now = Date.now(),
 }: {
-	action: RegistrationAction;
+	action: RegistrationChange;
 	owner: Address;
 	key: { id: string; agent: Address; kmsKeyArn?: string };
 	binding: RegistrationBinding;
@@ -150,7 +173,23 @@ export function buildRegistrationMessage({
 		maxLeverageSetting: caps.maxLeverageSetting,
 		maxOrdersPerMin: caps.maxOrdersPerMin,
 		dexes: [...dexes],
-		nonce: bytesToHex(crypto.getRandomValues(new Uint8Array(16))).slice(2),
+		nonce: newNonce(),
+		timestamp: now,
+	};
+}
+/** A read names the record by owner and id only. The signer refuses it when any other field is set. */
+export function buildReadMessage(owner: Address, accountId: string, now = Date.now()): RegistrationMessage {
+	return {
+		action: "read",
+		owner: owner.toLowerCase() as Address,
+		accountId,
+		kmsKeyArn: "",
+		agent: zeroAddress,
+		vault: zeroAddress,
+		mainAccount: zeroAddress,
+		...NO_LIMITS,
+		dexes: [],
+		nonce: newNonce(),
 		timestamp: now,
 	};
 }
@@ -164,15 +203,15 @@ export function registrationTypedData(message: RegistrationMessage): Registratio
 	};
 }
 
-type RegistrationKey = Pick<Ec2Key, "state" | "kmsKeyArn" | "registration">;
+type RegistrationKey = Pick<Ec2Key, "state" | "registration">;
 export type RegistrationStep = "register" | "retry-register" | "enable" | "disable";
 const isUsable = (key: RegistrationKey) => key.state !== "disabled" && key.state !== "pending_deletion";
-const mayBeEnabled = (r: Ec2Registration) => r.enabled || r.unconfirmed.includes("enabled");
+const mayBeEnabled = (r: Ec2RegistrationState) => r.enabled || r.unconfirmed.includes("enabled");
 
 /** The signature the owner still has to give so that the signer matches the KMS key, or null when they agree. */
 export function registrationStep(key: RegistrationKey): RegistrationStep | null {
-	if (!key.kmsKeyArn) return null;
 	const { registration } = key;
+	if (registration === undefined) return null;
 	if (!registration?.registered) {
 		if (!isUsable(key)) return null;
 		return registration ? "retry-register" : "register";
@@ -180,12 +219,25 @@ export function registrationStep(key: RegistrationKey): RegistrationStep | null 
 	if (!isUsable(key)) return mayBeEnabled(registration) ? "disable" : null;
 	return registration.enabled && !registration.unconfirmed.includes("enabled") ? null : "enable";
 }
-/** The registration change that belongs to a KMS change. The KMS change always runs first. */
-export function registrationFollowUp(op: Ec2ManageOp, key: RegistrationKey): "enable" | "disable" | null {
+/**
+ * The signer change that belongs to a KMS change. A disable runs before the KMS change and an enable after it, so an
+ * abandoned second signature always leaves the signer record disabled.
+ */
+export function signerChange(op: Ec2ManageOp, key: RegistrationKey): "enable" | "disable" | null {
 	const { registration } = key;
-	if (!key.kmsKeyArn || !registration?.registered) return null;
+	if (!registration?.registered) return null;
 	if (op === "disable" || op === "delete") return mayBeEnabled(registration) ? "disable" : null;
 	return op === "enable" ? "enable" : null;
+}
+/** Tells the owner how many wallet confirmations a KMS change needs, and in which order. */
+export function confirmationText(op: Ec2ManageOp, key: RegistrationKey & Pick<Ec2Key, "kmsKeyArn">) {
+	const change = signerChange(op, key);
+	if (!change) return "Confirm with your owner wallet signature.";
+	const steps = ["for the KMS key"];
+	if (change === "disable") steps.unshift("to disable signing at the signer");
+	if (change === "enable") steps.push("to enable signing at the signer");
+	if (!key.kmsKeyArn) steps.unshift("to read the signer details");
+	return `Confirm ${steps.length} times in your owner wallet: ${steps.join(", then ")}.`;
 }
 export function registrationLabel(key: RegistrationKey) {
 	const { registration } = key;
@@ -193,4 +245,12 @@ export function registrationLabel(key: RegistrationKey) {
 	if (registration.unconfirmed.length) return "Not confirmed — sign again";
 	if (registration.enabled) return isUsable(key) ? "Signing enabled" : "Still enabled — finish disabling";
 	return "Registered, signing disabled";
+}
+/** What an administrator changed at the signer, as far as the owner needs to act on it. */
+export function registrationWarning({ registration }: RegistrationKey, now = Date.now()) {
+	if (!hasDetails(registration)) return null;
+	if (registration.problem) return `The signer refuses this record: ${registration.problem}`;
+	if (registration.signedAt && registration.signedAt > now + CLOCK_SKEW_MS)
+		return "Locked by an administrator. The signer refuses signed changes.";
+	return null;
 }

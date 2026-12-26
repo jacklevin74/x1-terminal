@@ -6,6 +6,7 @@ import {
 	EC2_KEYS_TYPES,
 	getEc2Keys,
 	manageEc2Key,
+	openEc2Session,
 	parseEc2Keys,
 } from "@/lib/ec2-keys/api";
 
@@ -207,9 +208,33 @@ it("refuses unconfirmed management results and invalid inputs without retrying",
 });
 it("reports the EC2 service as unavailable without mentioning SSH", async () => {
 	const down = vi.fn(async () => new Response("<html>bad gateway</html>", { status: 502 })) as typeof fetch;
-	await expect(getEc2Keys(owner, undefined, down)).rejects.toThrow("EC2 key service unavailable.");
+	await expect(getEc2Keys(owner, null, undefined, down)).rejects.toThrow("EC2 key service unavailable.");
 	const leaky = vi.fn(
 		async () => new Response(JSON.stringify({ error: "arn:aws:kms:us-east-2:1:key/x denied" }), { status: 403 }),
 	) as typeof fetch;
-	await expect(getEc2Keys(owner, undefined, leaky)).rejects.toThrow("EC2 key service unavailable.");
+	await expect(getEc2Keys(owner, null, undefined, leaky)).rejects.toThrow("EC2 key service unavailable.");
+});
+it("opens a read session with one owner signature and sends it only in the status header", async () => {
+	const token = "ab".repeat(32),
+		sign = vi.fn().mockResolvedValue(`0x${"11".repeat(65)}`),
+		opened = { ...status, createdAgentId: undefined, session: { token, expiresAt: 5, extra: 1 } };
+	const fetcher = vi.fn(
+		async (_url: unknown, init?: RequestInit) =>
+			new Response(JSON.stringify(init?.method === "POST" ? opened : nonceReply)),
+	);
+	const args = { owner, sign, assertOwner: () => {} };
+	const result = await openEc2Session({ ...args, fetcher: fetcher as typeof fetch });
+	expect(result.session).toEqual({ token, expiresAt: 5 });
+	expect(result.status).not.toHaveProperty("session");
+	expect(sign).toHaveBeenCalledOnce();
+	expect(sign.mock.calls[0][0].message).toMatchObject({ action: "session", target: owner });
+	const read = vi.fn(async (_url: unknown, _init?: RequestInit) => new Response(JSON.stringify(status)));
+	await getEc2Keys(owner, result.session, undefined, read as typeof fetch);
+	expect(String(read.mock.calls[0][0])).not.toContain(token);
+	expect(read.mock.calls[0][1]?.headers).toEqual({ "x-auth": JSON.stringify({ session: token }) });
+	const bad = vi.fn(
+		async (_url: unknown, init?: RequestInit) =>
+			new Response(JSON.stringify(init?.method === "POST" ? { ...opened, session: { token: "x" } } : nonceReply)),
+	);
+	await expect(openEc2Session({ ...args, fetcher: bad as typeof fetch })).rejects.toThrow("invalid session");
 });

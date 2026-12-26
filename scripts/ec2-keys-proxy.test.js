@@ -87,3 +87,11 @@ test("registration is a POST-only operation relayed byte for byte",async t=>{
  assert.equal((await p.call(path,{...JSON_POST,body})).status,200);
  assert.equal(p.seen[0].init.body.toString(),body);assert.match(p.seen[0].url,/op=registration&/);
 });
+test("status carries the owner's read session only in x-auth, within its size limit",async t=>{
+ const p=await proxy(t),session='{"session":"abc"}';
+ await p.call(STATUS,{headers:{"x-auth":session}});assert.equal(p.seen[0].init.headers["X-Auth"],session);assert.equal(p.seen[0].init.headers["Content-Type"],undefined);
+ await p.call(STATUS);assert.equal(p.seen[1].init.headers["X-Auth"],undefined);
+ await p.call(STATUS,{headers:{"x-auth":"x".repeat(1025)}});assert.equal(p.seen[2].init.headers["X-Auth"],undefined);
+ const path=`/api/ec2-keys?op=session&owner=${OWNER}`;
+ assert.equal((await p.call(path)).status,405);assert.equal((await p.call(path,JSON_POST)).status,200);
+});
