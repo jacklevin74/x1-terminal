@@ -129,9 +129,14 @@ after the first step of a disable the key may still sign for that long, until KM
 
 `cancel-delete` leaves both disabled.
 
-**If the registrar is unavailable, the page cannot disable the KMS key of an enabled record.** For a stop that does not
-depend on it, remove the API wallet on Hyperliquid (same page), or have an administrator run `aws kms disable-key`.
-The same applies if `X1_REGISTRATION_FUNCTION_ARN` is removed while records are enabled.
+**Until the signer confirms the disable, the page cannot disable or delete the KMS key of an enabled record: this service
+answers 409.** This applies when the registrar is unavailable, and also whenever the signer refuses the disable or does not
+confirm it (timeout, `registrar error`). The one exception is the refusal `no such account for this owner`: no record is left
+to disable, so the KMS step is allowed. The block also applies if `X1_REGISTRATION_FUNCTION_ARN` is removed while records are
+enabled.
+
+The owner's stop that does not depend on EC2 or the registrar is to revoke the API wallet on Hyperliquid (same page). An
+administrator can also run `aws kms disable-key`.
 
 This service stores the last state it confirmed (`registration` column). An intent to enable is stored before the Lambda is
 called. If an outcome is unknown (timeout, `registrar error`) it is marked `unconfirmed` and the owner signs again. An
