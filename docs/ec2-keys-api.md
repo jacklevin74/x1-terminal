@@ -1,8 +1,8 @@
 # /api/ec2-keys API reference
 
-The [API Keys page](api-keys.md) uses this endpoint to list, create and manage AWS KMS agent keys. The Vercel proxy forwards requests to the EC2 registrar in us-east-2. The registrar calls KMS. There is no Lambda handler in this request path.
+The [API Keys page](api-keys.md) uses this endpoint to list, create and manage AWS KMS agent keys. The Vercel proxy forwards requests to the EC2 registrar in us-east-2. The registrar calls KMS. No Lambda is involved in creating or managing keys. Registration with the signer is relayed to the `hl-api-keys-registrar` Lambda in the signer account.
 
-Creating a key can incur charges. The API returns public metadata only. It cannot export private keys, sign trading actions, register a bot or authorize an agent on Hyperliquid. The owner approves the public agent address separately through Hyperliquid.
+Creating a key can incur charges. The API returns public metadata only. It cannot export private keys, sign trading actions or authorize an agent on Hyperliquid. The owner approves the public agent address separately through Hyperliquid.
 
 ## Read status
 
@@ -40,6 +40,7 @@ Example HTTP 200 response with an illustrative agent record
 - Use the opaque `id` for management operations. Use the public `agent` address for Hyperliquid.
 - `canCreate` reflects quotas and unresolved creation attempts. Rate limits still apply. `pending` counts unresolved records without a public address.
 - The registrar reports `awaiting_approval` for an enabled key, `disabled` for a disabled key and `pending_deletion` for scheduled deletion. Check Hyperliquid's `extraAgents` for actual trading approval.
+- `capabilities.register` is `true` when registration is configured. Keys created in the signer account then also carry `kmsKeyArn` and `registration` (`null` before the first request). See [Register with the signer](#register-with-the-signer).
 - Timestamps are Unix milliseconds. `validUntil` is the requested agent expiry. It does not delete the KMS key. A scheduled deletion may include `deletionDate`.
 
 ## Request contract
@@ -56,8 +57,9 @@ Use `/api/ec2-keys?op=<operation>&owner=<address>` for every request. Supply onl
 | POST | enable | owner, id | Enable a disabled key |
 | POST | delete | owner, id, optional days | Schedule deletion in 7–30 days, default 30 |
 | POST | cancel-delete | owner, id | Cancel scheduled deletion and leave the key disabled |
+| POST | registration | message, signature | Register, update, enable or disable the key at the signer |
 
-POST requests require `Content-Type: application/json`, a body of at most 4,096 bytes and an `X-Auth` header. The body owner must match the query owner. Extra body fields are rejected. Names allow 1–16 ASCII letters, digits, spaces, underscores or hyphens, without leading or trailing spaces. For create, days must be the number 7, 30 or 90.
+POST requests require `Content-Type: application/json` and a body of at most 4,096 bytes. All except registration require an `X-Auth` header. The body owner must match the query owner. Extra body fields are rejected. Names allow 1–16 ASCII letters, digits, spaces, underscores or hyphens, without leading or trailing spaces. For create, days must be the number 7, 30 or 90.
 
 Successful POSTs return HTTP 200 and the updated status object. Create adds `createdAgentId`. Other mutations add `updatedAgentId`. Match the returned ID to an entry in `agents`. Deleting or disabling a key does not revoke its Hyperliquid approval.
 
@@ -93,6 +95,34 @@ Example create body
 ```
 
 The [TypeScript client](../apps/terminal/src/lib/ec2-keys/api.ts) implements signing, response validation and owner checks.
+
+## Register with the signer
+
+`op=registration` relays an owner-signed message to `hl-api-keys-registrar` in account 698936856402. It needs no `X-Auth` and no `op=nonce`: the signature covers every field and the Lambda verifies it. The contract is "Owner-signed registration" in `x1-labs/hl-ws` `signer/API_KEYS_SIGNER.md`; the [client module](../apps/terminal/src/lib/ec2-keys/registration.ts) implements it.
+
+- Domain: `{"name":"X1ApiKeysRegistration","version":"1","chainId":42161}`. The wallet must be on Arbitrum One to sign. Nothing is sent on chain.
+- Primary type: `ApiKeyRegistration(string action,address owner,string accountId,string kmsKeyArn,address agent,address vault,address mainAccount,string maxGrossLev,string maxOrderUsd,string maxLeverageSetting,string maxOrdersPerMin,string[] dexes,string nonce,uint64 timestamp)`
+- Body: exactly `{"message":{…all 14 fields…},"signature":"0x…"}`, with `timestamp` as a JSON number.
+
+| Field | Value |
+| --- | --- |
+| action | `register` (creates the record, disabled), `update` (replaces all limits), `enable` or `disable` |
+| accountId, kmsKeyArn, agent | The key's `id`, `kmsKeyArn` and `agent` from status |
+| vault, mainAccount | Exactly one is non-zero: a subaccount, or the owner itself. Fixed after `register` |
+| maxGrossLev, maxOrderUsd, maxLeverageSetting, maxOrdersPerMin | Plain decimals. `""` means the ceiling: 5, 2500, 5, 120. Always `""` for enable and disable |
+| dexes | Subset of `""` (main) and `"xyz"`. `[]` means both. Always `[]` for enable and disable |
+| nonce, timestamp | 32 random lowercase hex characters, single use, and the current time in milliseconds, ±5 minutes. Both are generated by the client |
+
+Success returns the status object with `updatedAgentId`. The key's `registration` holds `registered`, `enabled`, `vault`, `mainAccount`, the limits and `unconfirmed`, a list of `register`, `limits` or `enabled` for changes whose outcome is unknown. It is the last state this service confirmed, not a live read.
+
+Authorize the agent on Hyperliquid before registering. Register and enable require an enabled KMS key. To stop a key, send the KMS `disable` first and the registration `disable` second; to start it, KMS `enable` first and the registration `enable` second. Neither order lets the key sign early.
+
+| HTTP | Meaning for registration |
+| --- | --- |
+| 405 | Registration is not configured. |
+| 409 | The signer refused (the reason is included), or the key's state does not allow it. Sign again after fixing the cause; the nonce may be spent. |
+| 502 | The outcome is unknown. Refresh, then sign the same change again. Repeat a register with the same account and limits. |
+| 503 | The Lambda was not invoked. Nothing changed. |
 
 ## Errors and recovery
 

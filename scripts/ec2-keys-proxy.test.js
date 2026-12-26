@@ -81,3 +81,9 @@ test("failures are logged without secrets, signatures or request bodies",async t
  for(const line of [...down.logs,...slow.logs,...logs])for(const secret of [SECRET,"private-body-marker","private-auth-marker"])assert.ok(!line.includes(secret));
  const ok=await proxy(t);await ok.call(STATUS);assert.deepEqual(ok.logs,[]);
 });
+test("registration is a POST-only operation relayed byte for byte",async t=>{
+ const p=await proxy(t),path=`/api/ec2-keys?op=registration&owner=${OWNER}`,body='{"message": {"action":"register"},"signature":"0x11"}';
+ assert.equal((await p.call(path)).status,405);assert.equal(p.seen.length,0);
+ assert.equal((await p.call(path,{...JSON_POST,body})).status,200);
+ assert.equal(p.seen[0].init.body.toString(),body);assert.match(p.seen[0].url,/op=registration&/);
+});

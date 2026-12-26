@@ -18,11 +18,14 @@ if [ "${1:-}" = "rollback" ]; then
   exit 0
 fi
 
-(cd "$S" && node scripts/check-identity.mjs)   # must print two 'pass' lines; otherwise stop here
+# Checks the roles in the installed env file, or this instance's own account when there is none yet.
+# Every line must say 'pass'; otherwise stop here.
+sudo sh -c 'set -a; [ ! -f /etc/x1-ec2-keys/env ] || . /etc/x1-ec2-keys/env; cd "$1" && node scripts/check-identity.mjs' sh "$S"
 
 ACCOUNT_ID=$(TOKEN=$(curl -s -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 60'); curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/dynamic/instance-identity/document | sed -n 's/.*"accountId" *: *"\([0-9]*\)".*/\1/p')
 sudo install -d -m 0700 -o root -g root /etc/x1-ec2-keys
-printf 'X1_REGISTRAR_ROLE_ARN=arn:aws:iam::%s:role/x1-ec2-key-registrar\nX1_LIFECYCLE_ROLE_ARN=arn:aws:iam::%s:role/x1-ec2-key-lifecycle\n' "$ACCOUNT_ID" "$ACCOUNT_ID" | sudo tee /etc/x1-ec2-keys/env >/dev/null
+# An existing env file is kept: it may point at the signer account (deploy/signer-account.env.example).
+sudo test -s /etc/x1-ec2-keys/env || printf 'X1_REGISTRAR_ROLE_ARN=arn:aws:iam::%s:role/x1-ec2-key-registrar\nX1_LIFECYCLE_ROLE_ARN=arn:aws:iam::%s:role/x1-ec2-key-lifecycle\n' "$ACCOUNT_ID" "$ACCOUNT_ID" | sudo tee /etc/x1-ec2-keys/env >/dev/null
 for name in proxy.secret proxy-preview.secret; do
   sudo test -s /etc/x1-ec2-keys/$name || openssl rand -hex 32 | sudo tee /etc/x1-ec2-keys/$name >/dev/null
   sudo chown x1-ec2-keys:x1-ec2-keys /etc/x1-ec2-keys/$name; sudo chmod 0600 /etc/x1-ec2-keys/$name

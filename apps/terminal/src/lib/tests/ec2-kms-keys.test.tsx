@@ -9,6 +9,11 @@ const state = vi.hoisted(() => ({
 	offline: false,
 	create: vi.fn(),
 	manage: vi.fn(),
+	register: vi.fn(),
+	switchChain: vi.fn(),
+	chainId: 42161,
+	canRegister: false,
+	subaccounts: [] as any[],
 	approve: vi.fn(),
 	sign: vi.fn(),
 	approved: [] as any[],
@@ -31,17 +36,21 @@ const status = () => ({
 	owner,
 	canCreate: true,
 	pending: 0,
-	capabilities: { create: true, manage: true, sign: false, register: false },
+	capabilities: { create: true, manage: true, sign: false, register: state.canRegister },
 	agents: state.rows,
 });
 vi.mock("wagmi", () => ({
-	useConnection: () => ({ address: owner }),
+	useConnection: () => ({ address: owner, chainId: state.chainId }),
+	useSwitchChain: () => ({ mutateAsync: state.switchChain }),
 	useWalletClient: () => ({ data: { signTypedData: state.sign } }),
 }));
 vi.mock("@/lib/hyperliquid", () => ({
 	useHyperliquid: () => ({ env: "Mainnet" }),
 	useExchange: () => ({ mutateAsync: state.approve }),
-	useInfo: () => ({ data: state.approved, isError: false, refetch: async () => ({ data: state.approved }) }),
+	useInfo: (method: string) => {
+		const read = () => (method === "subAccounts" ? state.subaccounts : state.approved);
+		return { data: read(), isError: false, refetch: async () => ({ data: read() }) };
+	},
 }));
 vi.mock("@/lib/ec2-keys/api", () => ({
 	EC2_UNAVAILABLE: "EC2 key service unavailable.",
@@ -51,6 +60,7 @@ vi.mock("@/lib/ec2-keys/api", () => ({
 	},
 	createEc2Key: (...args: any[]) => state.create(...args),
 	manageEc2Key: (...args: any[]) => state.manage(...args),
+	registerEc2Key: (...args: any[]) => state.register(...args),
 	ec2AgentName: (k: any) => `X1K${k.agent.slice(2, 14)} valid_until ${k.validUntil}`,
 }));
 
@@ -62,6 +72,9 @@ afterEach(async () => {
 	state.offline = false;
 	state.rows = [];
 	state.approved = [];
+	state.subaccounts = [];
+	state.canRegister = false;
+	state.chainId = 42161;
 	vi.clearAllMocks();
 });
 async function mount() {
@@ -155,4 +168,125 @@ it("disabled keys offer Enable, block Hyperliquid authorization, and a cancelled
 	expect(state.manage).not.toHaveBeenCalled();
 	await act(async () => labelled("Rename KMS key X1 KMS").click());
 	expect(button(document.body, "Confirm rename").disabled).toBe(true);
+});
+
+const signerKey = {
+	...key,
+	kmsKeyArn: "arn:aws:kms:us-east-2:698936856402:key/11111111-2222-3333-4444-555555555555",
+	registration: null as any,
+};
+const registration = {
+	registered: true,
+	enabled: true,
+	vault: null,
+	mainAccount: owner,
+	maxGrossLev: "",
+	maxOrderUsd: "100",
+	maxLeverageSetting: "",
+	maxOrdersPerMin: "",
+	dexes: [],
+	unconfirmed: [],
+};
+const approval = { address: agent, name: "X1K", validUntil: key.validUntil };
+const reply = (row: any) => async () => {
+	state.rows = [row];
+	return { ...status(), updatedAgentId: key.id };
+};
+function setInput(label: string, value: string) {
+	const input = document.body.querySelector<HTMLInputElement>(`input[aria-label="${label}"]`)!;
+	Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, value);
+	input.dispatchEvent(new Event("input", { bubbles: true }));
+}
+it("offers no registration when the service does not support it", async () => {
+	state.rows = [key];
+	state.approved = [approval];
+	const { node } = await mount();
+	expect(node.querySelector("[data-kms-registration]")).toBeNull();
+	expect(button(node, "Register with signer")).toBeUndefined();
+});
+it("registers only after Hyperliquid approval, on Arbitrum, with the limits the owner entered", async () => {
+	state.canRegister = true;
+	state.rows = [signerKey];
+	const first = await mount();
+	expect(first.node.textContent).toContain("Signer: Not registered");
+	expect(button(first.node, "Register with signer").disabled).toBe(true);
+	await cleanup?.();
+	state.approved = [approval];
+	state.chainId = 1;
+	const { node } = await mount();
+	await act(async () => button(node, "Register with signer").click());
+	expect(state.register).not.toHaveBeenCalled();
+	await act(async () => setInput("Max order (USD)", "9999"));
+	expect(button(document.body, "Sign registration").disabled).toBe(true);
+	await act(async () => setInput("Max order (USD)", "100"));
+	state.register.mockImplementationOnce(reply({ ...signerKey, registration: { ...registration, enabled: false } }));
+	await act(async () => button(document.body, "Sign registration").click());
+	expect(state.switchChain).toHaveBeenCalledWith({ chainId: 42161 });
+	expect(state.switchChain.mock.invocationCallOrder[0]).toBeLessThan(state.register.mock.invocationCallOrder[0]);
+	expect(state.register).toHaveBeenCalledWith(
+		expect.objectContaining({
+			action: "register",
+			owner,
+			binding: { vault: null, mainAccount: owner },
+			limits: expect.objectContaining({ maxOrderUsd: "100", maxGrossLev: "", dexes: [] }),
+		}),
+	);
+	expect(node.textContent).toContain("Registered, signing disabled");
+	expect(node.querySelector("[data-kms-registration]")?.classList).not.toContain("text-warning");
+	expect(button(node, "Enable signing").classList).not.toContain("text-warning");
+	state.register.mockImplementationOnce(reply({ ...signerKey, registration }));
+	await act(async () => button(node, "Enable signing").click());
+	expect(state.register.mock.calls[1][0].action).toBe("enable");
+	expect(node.textContent).toContain("Signing enabled");
+});
+it("disables the KMS key first, then the signer record", async () => {
+	state.canRegister = true;
+	state.rows = [{ ...signerKey, registration }];
+	state.approved = [approval];
+	const { node } = await mount();
+	await act(async () => labelled("Disable KMS key X1 KMS").click());
+	expect(document.body.textContent).toContain("Confirm twice");
+	state.manage.mockImplementationOnce(reply({ ...signerKey, state: "disabled", registration }));
+	state.register.mockImplementationOnce(
+		reply({ ...signerKey, state: "disabled", registration: { ...registration, enabled: false } }),
+	);
+	await act(async () => button(document.body, "Confirm disable").click());
+	expect(state.manage.mock.invocationCallOrder[0]).toBeLessThan(state.register.mock.invocationCallOrder[0]);
+	expect(state.register.mock.calls[0][0].action).toBe("disable");
+	expect(node.textContent).toContain("Signing disabled at the signer");
+	expect(button(node, "Finish disabling")).toBeUndefined();
+});
+it("shows a half-finished disable and lets the owner finish it", async () => {
+	state.canRegister = true;
+	state.rows = [{ ...signerKey, registration }];
+	state.approved = [approval];
+	const { node } = await mount();
+	await act(async () => labelled("Disable KMS key X1 KMS").click());
+	state.manage.mockImplementationOnce(reply({ ...signerKey, state: "disabled", registration }));
+	state.register.mockRejectedValueOnce(Error("User rejected the request."));
+	await act(async () => button(document.body, "Confirm disable").click());
+	expect(node.querySelector("[role=alert]")?.textContent).toContain("KMS key disabled.");
+	expect(node.querySelector("[role=alert]")?.textContent).toContain("User rejected the request.");
+	expect(node.textContent).toContain("Still enabled — finish disabling");
+	expect(node.querySelector("[data-kms-registration]")?.classList).toContain("text-warning");
+	expect(button(node, "Finish disabling").classList).toContain("text-warning");
+	expect(button(node, "Finish disabling").classList).toContain("bg-warning-soft");
+	state.register.mockImplementationOnce(
+		reply({ ...signerKey, state: "disabled", registration: { ...registration, enabled: false } }),
+	);
+	await act(async () => button(node, "Finish disabling").click());
+	expect(state.register.mock.calls[1][0].action).toBe("disable");
+	expect(node.textContent).toContain("Registered, signing disabled");
+	expect(node.querySelector("[data-kms-registration]")?.classList).not.toContain("text-warning");
+});
+it("refuses to enable a binding that is not one of the owner's subaccounts", async () => {
+	const vault = `0x${"ef".repeat(20)}`;
+	state.canRegister = true;
+	state.approved = [approval];
+	state.subaccounts = [{ name: "Other", subAccountUser: vault, master: agent }];
+	state.rows = [{ ...signerKey, registration: { ...registration, enabled: false, vault, mainAccount: null } }];
+	const { node } = await mount();
+	await act(async () => button(node, "Enable signing").click());
+	expect(state.register).not.toHaveBeenCalled();
+	expect(node.textContent).toContain("not one of your subaccounts");
 });

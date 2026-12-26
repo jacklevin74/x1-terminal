@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import { createApp } from "./app.js";
 import { kmsAdapter } from "./kms.js";
 import { createProxyVerifier, loadProxyKeys } from "./proxy-auth.js";
+import { registrationAdapter } from "./registration.js";
 import { createService } from "./service.js";
 
 process.umask(0o077);
@@ -10,6 +11,8 @@ const env = process.env;
 const kms = kmsAdapter({
 	registrarRoleArn: env.X1_REGISTRAR_ROLE_ARN,
 	lifecycleRoleArn: env.X1_LIFECYCLE_ROLE_ARN,
+	signerRoleArn: env.X1_SIGNER_ROLE_ARN,
+	legacyLifecycleRoleArn: env.X1_LEGACY_LIFECYCLE_ROLE_ARN,
 	env: env.X1_KEYS_ENV ?? "prod",
 });
 await kms.verifyIdentity(); // Confirms both assumed roles via STS without creating, changing or signing a key.
@@ -28,7 +31,10 @@ const audit = (entry) =>
 		}) + "\n",
 		{ flag: "a", mode: 0o600 },
 	);
-const service = createService({ file: env.X1_KEYS_DB ?? "/var/lib/x1-ec2-keys/keys.sqlite", kms, audit });
+const registrar = env.X1_REGISTRATION_FUNCTION_ARN
+	? registrationAdapter({ functionArn: env.X1_REGISTRATION_FUNCTION_ARN, credentials: kms.registrarCredentials })
+	: null;
+const service = createService({ file: env.X1_KEYS_DB ?? "/var/lib/x1-ec2-keys/keys.sqlite", kms, registrar, audit });
 const verify = createProxyVerifier({ keys: loadProxyKeys() });
 const extraOrigins = (env.X1_EXTRA_ORIGINS ?? "")
 	.split(",")
@@ -48,7 +54,7 @@ server.requestTimeout = 15000;
 server.headersTimeout = 10000;
 server.listen(Number(env.X1_PORT ?? 8790), "127.0.0.1", () =>
 	console.log(
-		"EC2 key service ready on loopback; owner-signed create and lifecycle only; no signing or exchange routes.",
+		"EC2 key service ready on loopback; owner-signed create, lifecycle and registration relay only; no signing or exchange routes.",
 	),
 );
 process.on("SIGTERM", () =>

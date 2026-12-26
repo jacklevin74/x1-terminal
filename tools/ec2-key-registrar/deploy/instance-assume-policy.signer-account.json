@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "sts:AssumeRole",
+      "Resource": [
+        "arn:aws:iam::698936856402:role/x1-ec2-key-registrar",
+        "arn:aws:iam::698936856402:role/x1-ec2-key-lifecycle",
+        "arn:aws:iam::938952892987:role/x1-ec2-key-lifecycle"
+      ]
+    }
+  ]
+}

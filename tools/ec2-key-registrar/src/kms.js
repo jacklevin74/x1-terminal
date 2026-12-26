@@ -12,7 +12,10 @@ import { fromInstanceMetadata, fromTemporaryCredentials } from "@aws-sdk/credent
 
 export const REGION = "us-east-2";
 export const SESSION_NAME = "x1-ec2-keys";
-const ROLE = /^arn:aws:iam::(\d{12}):role\/(x1-ec2-key-registrar|x1-ec2-key-lifecycle)$/;
+/** The account that owns hl-api-keys-signer. Keys created there must carry the signer's key policy. */
+export const SIGNER_ACCOUNT = "698936856402";
+const ROLE = /^arn:aws:iam::(\d{12}):role\/(x1-ec2-key-registrar|x1-ec2-key-lifecycle|hl-api-keys-signer)$/;
+const KEY_ARN = /^arn:aws:kms:us-east-2:(\d{12}):key\/[a-f0-9-]{36}$/;
 
 export class KmsDenied extends Error {}
 export class KmsState extends Error {}
@@ -42,6 +45,48 @@ export function checkIdentity(identity, role) {
 		throw Error(`KMS identity check failed for ${role.name}`);
 	return true;
 }
+const signerStatements = (signerRoleArn) => [
+	{
+		Sid: "SignerMaySign",
+		Effect: "Allow",
+		Principal: { AWS: signerRoleArn },
+		Action: ["kms:Sign", "kms:GetPublicKey", "kms:DescribeKey"],
+		Resource: "*",
+	},
+	{
+		Sid: "OnlyTheSignerMaySign",
+		Effect: "Deny",
+		Principal: "*",
+		Action: "kms:Sign",
+		Resource: "*",
+		Condition: { ArnNotEquals: { "aws:PrincipalArn": signerRoleArn } },
+	},
+];
+/**
+ * Resolves the role ARNs into one consistent target. Throws rather than create keys nobody can sign with:
+ * the signer account requires a signer role, and every role except the legacy one must be in the same account.
+ * legacyLifecycle keeps keys created earlier in another account manageable after the target account changes.
+ */
+export function kmsTarget({ registrarRoleArn, lifecycleRoleArn, signerRoleArn, legacyLifecycleRoleArn }) {
+	const registrar = parseRole(registrarRoleArn, "x1-ec2-key-registrar"),
+		lifecycle = parseRole(lifecycleRoleArn, "x1-ec2-key-lifecycle"),
+		signer = signerRoleArn ? parseRole(signerRoleArn, "hl-api-keys-signer") : null,
+		legacyLifecycle = legacyLifecycleRoleArn ? parseRole(legacyLifecycleRoleArn, "x1-ec2-key-lifecycle") : null;
+	if (registrar.account !== lifecycle.account || (signer && signer.account !== registrar.account))
+		throw Error("Roles must be in one account");
+	if (registrar.account === SIGNER_ACCOUNT && !signer)
+		throw Error("X1_SIGNER_ROLE_ARN is required when keys are created in the signer account");
+	if (legacyLifecycle?.account === lifecycle.account)
+		throw Error("The legacy lifecycle role must be in another account");
+	return { registrar, lifecycle, signer, legacyLifecycle };
+}
+/** The lifecycle role that manages this key, chosen by the key's own account. */
+export function lifecycleRoleFor(target, arn) {
+	const account = KEY_ARN.exec(arn ?? "")?.[1];
+	const role = [target.lifecycle, target.legacyLifecycle].find((r) => r && r.account === account);
+	if (!role) throw new KmsDenied("No lifecycle role is configured for this key's account.");
+	return role;
+}
 /**
  * Key policy set at CreateKey time, so the registrar never needs kms:PutKeyPolicy.
  * Statement 1 keeps the account (IAM administrators) in control, so the key can always be recovered.
@@ -49,8 +94,10 @@ export function checkIdentity(identity, role) {
  * CreateKey therefore sets BypassPolicyLockoutSafetyCheck, which the registrar's IAM policy allows only on CreateKey.
  * Statement 2 is the only grant the lifecycle role has: its IAM policy contains no KMS Allow,
  * so tagging some other key can never bring it into the lifecycle role's reach.
+ * With signerRoleArn the document equals "Required key policy" in x1-labs/hl-ws signer/API_KEYS_SIGNER.md: that role
+ * may sign, and kms:Sign is denied to every other principal, including the account's administrators.
  */
-export function keyPolicy(account, lifecycleRoleArn) {
+export function keyPolicy(account, lifecycleRoleArn, signerRoleArn) {
 	return JSON.stringify({
 		Version: "2012-10-17",
 		Id: "x1-terminal-ec2-api-key",
@@ -62,6 +109,7 @@ export function keyPolicy(account, lifecycleRoleArn) {
 				Action: "kms:*",
 				Resource: "*",
 			},
+			...(signerRoleArn ? signerStatements(signerRoleArn) : []),
 			{
 				Sid: "LifecycleOnly",
 				Effect: "Allow",
@@ -102,10 +150,15 @@ const mapError = (error) => {
 	return error;
 };
 
-export function kmsAdapter({ registrarRoleArn, lifecycleRoleArn, env = "prod" }) {
-	const registrar = parseRole(registrarRoleArn, "x1-ec2-key-registrar"),
-		lifecycle = parseRole(lifecycleRoleArn, "x1-ec2-key-lifecycle");
-	if (registrar.account !== lifecycle.account) throw Error("Roles must be in one account");
+export function kmsAdapter({
+	registrarRoleArn,
+	lifecycleRoleArn,
+	signerRoleArn,
+	legacyLifecycleRoleArn,
+	env = "prod",
+}) {
+	const target = kmsTarget({ registrarRoleArn, lifecycleRoleArn, signerRoleArn, legacyLifecycleRoleArn });
+	const { registrar, lifecycle, signer, legacyLifecycle } = target;
 	if (!["prod", "dev"].includes(env)) throw Error("Key env must be prod or dev");
 	if (process.env.AWS_ACCESS_KEY_ID || process.env.AWS_SECRET_ACCESS_KEY)
 		throw Error("Static credentials are not permitted");
@@ -116,10 +169,16 @@ export function kmsAdapter({ registrarRoleArn, lifecycleRoleArn, env = "prod" })
 			params: { RoleArn: role.arn, RoleSessionName: SESSION_NAME, DurationSeconds: 3600 },
 			clientConfig: { region: REGION },
 		});
-	const registrarCredentials = assume(registrar),
-		lifecycleCredentials = assume(lifecycle);
+	const registrarCredentials = assume(registrar);
+	const lifecycles = [lifecycle, legacyLifecycle].filter(Boolean).map((role) => {
+		const credentials = assume(role);
+		return { role, credentials, kms: new KMSClient({ region: REGION, maxAttempts: 1, credentials }) };
+	});
+	const lifecycleKms = (arn) => {
+		const role = lifecycleRoleFor(target, arn);
+		return lifecycles.find((l) => l.role === role).kms;
+	};
 	const registrarKms = new KMSClient({ region: REGION, maxAttempts: 1, credentials: registrarCredentials });
-	const lifecycleKms = new KMSClient({ region: REGION, maxAttempts: 1, credentials: lifecycleCredentials });
 	const send = async (client, command) => {
 		try {
 			return await client.send(command);
@@ -128,10 +187,11 @@ export function kmsAdapter({ registrarRoleArn, lifecycleRoleArn, env = "prod" })
 		}
 	};
 	return {
+		registrarCredentials,
 		async verifyIdentity() {
 			for (const [role, credentials] of [
 				[registrar, registrarCredentials],
-				[lifecycle, lifecycleCredentials],
+				...lifecycles.map((l) => [l.role, l.credentials]),
 			]) {
 				const sts = new STSClient({ region: REGION, maxAttempts: 1, credentials });
 				checkIdentity(await sts.send(new GetCallerIdentityCommand({})), role);
@@ -147,7 +207,7 @@ export function kmsAdapter({ registrarRoleArn, lifecycleRoleArn, env = "prod" })
 						MultiRegion: false,
 						BypassPolicyLockoutSafetyCheck: true,
 						Description: "X1 Terminal EC2 managed API key",
-						Policy: keyPolicy(registrar.account, lifecycle.arn),
+						Policy: keyPolicy(registrar.account, lifecycle.arn, signer?.arn),
 						Tags: keyTags({ env, owner, id, request }),
 					}),
 				);
@@ -163,17 +223,20 @@ export function kmsAdapter({ registrarRoleArn, lifecycleRoleArn, env = "prod" })
 			return { spki: out.PublicKey, spec: out.KeySpec, usage: out.KeyUsage };
 		},
 		async disable(arn) {
-			await send(lifecycleKms, new DisableKeyCommand({ KeyId: arn }));
+			await send(lifecycleKms(arn), new DisableKeyCommand({ KeyId: arn }));
 		},
 		async enable(arn) {
-			await send(lifecycleKms, new EnableKeyCommand({ KeyId: arn }));
+			await send(lifecycleKms(arn), new EnableKeyCommand({ KeyId: arn }));
 		},
 		async scheduleDeletion(arn, days) {
-			const out = await send(lifecycleKms, new ScheduleKeyDeletionCommand({ KeyId: arn, PendingWindowInDays: days }));
+			const out = await send(
+				lifecycleKms(arn),
+				new ScheduleKeyDeletionCommand({ KeyId: arn, PendingWindowInDays: days }),
+			);
 			return { deletionDate: out.DeletionDate ? new Date(out.DeletionDate).getTime() : null };
 		},
 		async cancelDeletion(arn) {
-			await send(lifecycleKms, new CancelKeyDeletionCommand({ KeyId: arn }));
+			await send(lifecycleKms(arn), new CancelKeyDeletionCommand({ KeyId: arn }));
 		},
 	};
 }

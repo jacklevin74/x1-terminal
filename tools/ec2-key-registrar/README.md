@@ -2,9 +2,10 @@
 
 `/api_keys` lets a connected owner wallet create and manage non-exportable
 `ECC_SECG_P256K1` / `SIGN_VERIFY` AWS KMS keys through a service on EC2 (`us-east-2`).
-The service never signs, approves on Hyperliquid, registers bots or trades
-(`capabilities: {sign:false, register:false}`). Hyperliquid approval stays in the
-browser, through `approveAgent` signed by the owner.
+The service never signs, approves on Hyperliquid or trades (`capabilities.sign` is always `false`).
+Hyperliquid approval stays in the browser, through `approveAgent` signed by the owner. With
+`X1_REGISTRATION_FUNCTION_ARN` set (`capabilities.register: true`) it also relays the owner's signed
+registration to the signer account; see [Signer account](#signer-account-698936856402).
 
 ## Architecture
 
@@ -67,16 +68,84 @@ Rate limits: 30 requests/min per client, 120 failed-auth requests/min per peer,
 | `disable` / `enable` | POST | `{id,owner}` → `DisableKey` / `EnableKey`. |
 | `delete` | POST | `{id,owner[,days]}` → `ScheduleKeyDeletion` (default 30, 7–30). The page tells the owner to also remove the Hyperliquid API wallet. |
 | `cancel-delete` | POST | `{id,owner}` → `CancelKeyDeletion`. KMS leaves the key disabled. |
+| `registration` | POST | `{message,signature}` → `lambda:InvokeFunction` on `hl-api-keys-registrar`. Carries its own `X1ApiKeysRegistration/1` signature instead of `X-Auth`. 405 when not configured. |
 
-Every POST carries the `X1Ec2KeyCreation/1` EIP-712 envelope with `action` = op name,
+Every other POST carries the `X1Ec2KeyCreation/1` EIP-712 envelope with `action` = op name,
 `target` = owner, the nonce, a timestamp (±120 s) and `keccak256(body)`; the signer must
 equal the record's owner. Each create and change is appended to
-`/var/lib/x1-ec2-keys/audit.jsonl` (`ts, owner, op, id, agent, result`). No ARNs,
-credentials or signatures appear in responses or logs.
+`/var/lib/x1-ec2-keys/audit.jsonl` (`ts, owner, op, id, agent, result`). No credentials or signatures
+appear in responses or logs, and no ARNs in logs. The one ARN in a response is `kmsKeyArn` of a registrable key,
+because the owner signs it.
+
+## Signer account (698936856402)
+
+Keys can be created in the signer account, where `hl-api-keys-signer` may sign with them. Its Lambdas, tables and roles
+belong to `x1-labs/hl-ws` (`signer/infra/api-keys-signer.yaml`); its contract is `signer/API_KEYS_SIGNER.md` there.
+
+### Settings (`/etc/x1-ec2-keys/env`)
+
+| Variable | Meaning | Unset |
+|---|---|---|
+| `X1_REGISTRAR_ROLE_ARN`, `X1_LIFECYCLE_ROLE_ARN` | Roles to assume. Their account is where keys are created | Service does not start (as before) |
+| `X1_SIGNER_ROLE_ARN` | `role/hl-api-keys-signer` in the same account. Adds `SignerMaySign` and `OnlyTheSignerMaySign` to the key policy | Key policy as before: nobody is granted `kms:Sign`. In 698936856402 the service refuses to start |
+| `X1_LEGACY_LIFECYCLE_ROLE_ARN` | Lifecycle role of the previous account. A key is managed by the role in its own account | Disable, enable and delete of keys in another account answer 403 |
+| `X1_REGISTRATION_FUNCTION_ARN` | `hl-api-keys-registrar` in 698936856402, invoked with the registrar role | No registration: `capabilities.register` is `false` and the page does not offer it |
+
+There is no built-in default account: a deployment that changes nothing keeps creating keys in 938952892987 with the
+same key policy.
+
+### Registration and ordering
+
+1. Create the key, then authorize its address on Hyperliquid.
+2. **Register with signer**: the owner signs the trading account and limits. The record starts disabled.
+3. **Enable signing**: a second signature.
+
+The browser creates the nonce and timestamp and the owner signs them with every other field. This service checks the
+signature, ownership, key and freshness (±5 min) only to refuse bad requests early, then forwards `{message, signature}`
+once, without a retry. The Lambda verifies everything again and enforces the single-use nonce, so a compromised EC2 can
+withhold a request but not alter one. EC2 has no DynamoDB access.
+
+A key signs only if both its KMS key and its controller record are enabled. **The KMS change always runs first**, as its
+own owner-signed request, then the registration change:
+
+- *Disable* and *delete*: KMS stops the key at once. The signer caches a record for up to 20 s, so the record second.
+- *Enable*: while the record is disabled, KMS alone enables nothing. The record, which EC2 cannot change without the
+  owner, is the last gate.
+
+If the second signature is refused or fails, the key cannot sign for now: one of the two is still disabled. After an
+abandoned *disable* or *delete*, that is only the KMS key. The record stays enabled until **Finish disabling** completes,
+so re-enabling the KMS key alone would let the key sign again. The page marks this state as a warning. After an abandoned
+*enable* the record is still disabled, and the page offers **Enable signing**. `cancel-delete` leaves both disabled.
+
+The registrar has no read operation, so this service stores the last state it confirmed (`registration` column). If an
+outcome is unknown (timeout, `registrar error`) it is marked `unconfirmed` and the owner signs again. An unconfirmed
+`register` can only be repeated with the same account and limits, because the first one may have been applied. If the Lambda then
+answers `accountId already registered`, the record stays `unconfirmed` until it accepts an enable, disable or update. Changes an
+administrator makes to the table directly are not visible here.
+
+### Cutover (not executed; each step needs the owner's go)
+
+1. Deploy the hl-ws stack in 698936856402 with `EnableRegistrationCaller=false`.
+2. Merge and deploy this page to Vercel **before** changing EC2: an older page rejects `capabilities.register: true`.
+3. In 938952892987, replace the inline policy `assume-x1-ec2-key-registrar` of `copybot-kms-shadow-signer` with
+   `deploy/instance-assume-policy.signer-account.json`. It must keep the old lifecycle role.
+4. On EC2, back up `/etc/x1-ec2-keys/env`, write `deploy/signer-account.env.example` there, install the new code with
+   `npm ci` (new dependency: `@aws-sdk/client-lambda`), and run `scripts/check-identity.mjs` with those variables: three
+   `pass` lines. `gates/3-ec2-cutover.sh` keeps an existing env file and runs this check.
+5. Restart `x1-ec2-keys`. Startup verifies all assumed roles. Until step 6, registration requests answer 503 and change
+   nothing.
+6. Once the page and EC2 have moved, update the hl-ws stack with `EnableRegistrationCaller=true`.
+
+Rollback: restore the env file and restart. Keys created in 698936856402 stay there. To keep managing them from
+the page after a rollback, point `X1_LEGACY_LIFECYCLE_ROLE_ARN` at the lifecycle role in 698936856402.
+
+Existing keys in 938952892987 cannot move or be registered. They stay listed and manageable, and count toward the quota
+of 3 until deleted. To replace one: create and register a new key, authorize it, then remove the old API wallet.
 
 ## AWS permissions (templates in `deploy/`, `ACCOUNT_ID` filled in by the gate scripts)
 
-- **Instance role** `copybot-kms-shadow-signer`: unchanged. It may assume the two roles below.
+- **Instance role** `copybot-kms-shadow-signer`: unchanged. It may assume the two roles below; for the signer account use `instance-assume-policy.signer-account.json`.
+  The registrar and lifecycle policies in this directory are for 938952892987. Those for 698936856402 are in the hl-ws stack.
 - **`x1-ec2-key-registrar`** (`registrar-policy.json`): `CreateKey` only for tagged,
   single-Region secp256k1 `SIGN_VERIFY` keys with `env=prod`; `TagResource` only with those tags;
   `GetPublicKey`/`DescribeKey` only on its tagged keys. Explicit Deny on Sign, Decrypt, grants,
@@ -132,4 +201,5 @@ npm test --prefix tools/ec2-key-registrar
 Offline only: fake KMS adapter and throwaway keys. They cover the proxy HMAC
 (missing/bad/stale/replayed), method and op checks, body caps, origin tiers, rate limits,
 owner signatures, nonces, idempotent create, ownership (403), AWS refusals, audit records,
-the startup identity check and database migration.
+the startup identity check, database migration, the signer-account key policy and target, and the registration relay
+(including the EIP-712 test vector from `API_KEYS_SIGNER.md`).

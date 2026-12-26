@@ -3,6 +3,16 @@ import { DatabaseSync } from "node:sqlite";
 import { ethers } from "ethers";
 import { KmsDenied, KmsRejected, KmsState } from "./kms.js";
 import { createRateLimiter } from "./rate-limit.js";
+import {
+	confirmedRegistration,
+	isFresh,
+	parseRegistration,
+	RegistrarUnavailable,
+	registrable,
+	registrationSigner,
+	sameRegistration,
+	unconfirmedRegistration,
+} from "./registration.js";
 
 export const DOMAIN = { name: "X1Ec2KeyCreation", version: "1" };
 export const TYPES = {
@@ -54,17 +64,20 @@ function migrate(db) {
 		["kms_state", "TEXT NOT NULL DEFAULT 'enabled'"],
 		["deletion_date", "INTEGER"],
 		["updated", "INTEGER"],
+		["registration", "TEXT"],
 	])
 		if (!columns.has(name)) db.exec(`ALTER TABLE requests ADD COLUMN ${name} ${type}`);
 }
 
 /**
  * Owner-authorized KMS key service. Every mutation needs a fresh EIP-712 signature from the
- * record's owner over the exact request body. The service never signs, approves or registers.
+ * record's owner over the exact request body. The service never signs or approves. With a registrar it relays the
+ * owner's signed registration to hl-api-keys-registrar, which verifies it independently.
  */
 export function createService({
 	file,
 	kms,
+	registrar = null,
 	now = Date.now,
 	maxOwner = 3,
 	maxTotal = 30,
@@ -75,6 +88,8 @@ export function createService({
 	const db = new DatabaseSync(file);
 	migrate(db);
 	const inflight = new Set();
+	const capabilities = { create: true, manage: true, sign: false, register: !!registrar };
+	const registrationOf = (r) => (r.registration ? JSON.parse(r.registration) : null);
 	const publicState = (r) =>
 		r.kms_state === "disabled"
 			? "disabled"
@@ -89,6 +104,8 @@ export function createService({
 		validUntil: r.created + r.days * 86400000,
 		state: publicState(r),
 		...(r.kms_state === "pending_deletion" && r.deletion_date ? { deletionDate: r.deletion_date } : {}),
+		// The owner signs the key's ARN, so the page needs it. Only keys the signer can use are registrable.
+		...(registrar && registrable(r.arn) ? { kmsKeyArn: r.arn, registration: registrationOf(r) } : {}),
 	});
 	const active = (rows) => rows.filter((r) => r.kms_state !== "pending_deletion" && r.state !== "rejected");
 	const record = (entry) => {
@@ -110,7 +127,7 @@ export function createService({
 				total < maxTotal &&
 				!rows.some((r) => ["uncertain", "creating_inflight"].includes(r.state)),
 			pending: rows.filter((r) => !r.agent && r.state !== "rejected").length,
-			capabilities: { create: true, manage: true, sign: false, register: false },
+			capabilities,
 			agents: rows.filter((r) => r.state === "ready" && r.agent).map(rowPublic),
 		};
 	}
@@ -360,5 +377,69 @@ export function createService({
 			inflight.delete(row.id);
 		}
 	}
-	return { status, nonce, create, manage, close: () => db.close() };
+
+	/**
+	 * Relays an owner-signed registration. The signature is checked here only to refuse bad requests early and to scope
+	 * them to the owner's record: the Lambda verifies it again, along with the single-use nonce.
+	 */
+	async function registration(owner, raw) {
+		owner = address(owner);
+		if (!registrar) fail(405, "Signer registration is not available.");
+		const signed = parseRegistration(raw);
+		if (!signed || signed.message.owner.toLowerCase() !== owner) fail(400, "Invalid registration request.");
+		const { message } = signed,
+			{ action } = message;
+		if (!isFresh(message, now())) fail(401, "Expired registration signature. Sign again.");
+		if (registrationSigner(signed) !== owner) fail(403, "Only the key owner can register this key.");
+		const row = db.prepare("SELECT * FROM requests WHERE id=? AND state='ready'").get(message.accountId);
+		if (!row) fail(404, "Key not found.");
+		if (row.owner !== owner) fail(403, "Only the key owner can register this key.");
+		if (!registrable(row.arn)) fail(409, "This key was not created in the signer account and cannot be registered.");
+		if (message.kmsKeyArn !== row.arn || message.agent.toLowerCase() !== row.agent.toLowerCase())
+			fail(400, "The signed key does not match this record.");
+		if (["register", "enable"].includes(action) && row.kms_state !== "enabled") fail(409, "Enable the KMS key first.");
+		const previous = registrationOf(row);
+		if (action === "register" && previous?.registered) fail(409, "This key is already registered.");
+		if (action === "register" && previous && !sameRegistration(previous, message))
+			fail(409, "An earlier registration was not confirmed. Repeat it with the same account and limits.");
+		if (!manageLimit(owner)) fail(429, "Too many key changes. Try again later.");
+		if (inflight.has(row.id)) fail(409, "Another change to this key is in progress.");
+		inflight.add(row.id);
+		const done = (result) => record({ owner, op: `registration:${action}`, id: row.id, agent: row.agent, result });
+		const store = (value) =>
+			db
+				.prepare("UPDATE requests SET registration=?,updated=? WHERE id=?")
+				.run(value ? JSON.stringify(value) : null, now(), row.id);
+		try {
+			let result;
+			try {
+				result = await registrar.invoke(signed);
+			} catch (error) {
+				if (error instanceof RegistrarUnavailable) {
+					done("registrar_unavailable");
+					fail(503, "The signer registrar is unavailable. Nothing was changed.");
+				}
+				store(unconfirmedRegistration(previous, message, now()));
+				done("unconfirmed");
+				fail(502, "The signer registrar did not confirm the change. Refresh, then sign it again.");
+			}
+			// Most likely the first, unconfirmed register was applied, with the same values. The id could also belong to
+			// another record, so this stays unconfirmed until the Lambda accepts an enable, disable or update.
+			const repeated =
+				!result.ok && action === "register" && previous && result.reason === "accountId already registered";
+			if (repeated) result = { ok: true, enabled: false };
+			if (!result.ok) {
+				done("refused");
+				const reason = result.reason.slice(0, 160);
+				fail(409, `The signer registrar refused: ${/arn:/.test(reason) ? "invalid request" : reason}.`);
+			}
+			const confirmed = confirmedRegistration(previous, message, result, now());
+			store(repeated ? { ...confirmed, unconfirmed: ["register"] } : confirmed);
+			done(repeated ? "already_registered" : "ok");
+			return { ...status(owner), updatedAgentId: row.id };
+		} finally {
+			inflight.delete(row.id);
+		}
+	}
+	return { capabilities, status, nonce, create, manage, registration, close: () => db.close() };
 }
