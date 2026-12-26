@@ -109,10 +109,13 @@ A key signs only if both its KMS key and its controller record are enabled. **Th
 own owner-signed request, then the registration change:
 
 - *Disable* and *delete*: KMS stops the key at once. The signer caches a record for up to 20 s, so the record second.
-- *Enable*: KMS alone enables nothing. The record, which EC2 cannot change without the owner, is the last gate.
+- *Enable*: while the record is disabled, KMS alone enables nothing. The record, which EC2 cannot change without the
+  owner, is the last gate.
 
-If the second signature is refused or fails, the key cannot sign either way. The page shows the difference and offers
-**Finish disabling** or **Enable signing**. `cancel-delete` leaves both disabled.
+If the second signature is refused or fails, the key cannot sign for now: one of the two is still disabled. After an
+abandoned *disable* or *delete*, that is only the KMS key. The record stays enabled until **Finish disabling** completes,
+so re-enabling the KMS key alone would let the key sign again. The page marks this state as a warning. After an abandoned
+*enable* the record is still disabled, and the page offers **Enable signing**. `cancel-delete` leaves both disabled.
 
 The registrar has no read operation, so this service stores the last state it confirmed (`registration` column). If an
 outcome is unknown (timeout, `registrar error`) it is marked `unconfirmed` and the owner signs again. An unconfirmed
@@ -122,14 +125,16 @@ administrator makes to the table directly are not visible here.
 
 ### Cutover (not executed; each step needs the owner's go)
 
-1. Deploy the hl-ws stack in 698936856402 with `EnableRegistrationCaller=true`.
+1. Deploy the hl-ws stack in 698936856402 with `EnableRegistrationCaller=false`.
 2. Merge and deploy this page to Vercel **before** changing EC2: an older page rejects `capabilities.register: true`.
 3. In 938952892987, replace the inline policy `assume-x1-ec2-key-registrar` of `copybot-kms-shadow-signer` with
    `deploy/instance-assume-policy.signer-account.json`. It must keep the old lifecycle role.
 4. On EC2, back up `/etc/x1-ec2-keys/env`, write `deploy/signer-account.env.example` there, install the new code with
    `npm ci` (new dependency: `@aws-sdk/client-lambda`), and run `scripts/check-identity.mjs` with those variables: three
    `pass` lines. `gates/3-ec2-cutover.sh` keeps an existing env file and runs this check.
-5. Restart `x1-ec2-keys`. Startup verifies all assumed roles.
+5. Restart `x1-ec2-keys`. Startup verifies all assumed roles. Until step 6, registration requests answer 503 and change
+   nothing.
+6. Once the page and EC2 have moved, update the hl-ws stack with `EnableRegistrationCaller=true`.
 
 Rollback: restore the env file and restart. Keys created in 698936856402 stay there. To keep managing them from
 the page after a rollback, point `X1_LEGACY_LIFECYCLE_ROLE_ARN` at the lifecycle role in 698936856402.

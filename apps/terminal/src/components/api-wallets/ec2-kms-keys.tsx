@@ -443,7 +443,10 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 										{new Date(key.validUntil).toLocaleString()}
 									</p>
 									{key.kmsKeyArn && (
-										<p data-kms-registration className="text-2xs text-fg-muted">
+										<p
+											data-kms-registration
+											className={step === "disable" ? "text-xs font-medium text-warning" : "text-2xs text-fg-muted"}
+										>
 											Signer: {registrationLabel(key)}
 										</p>
 									)}
@@ -469,7 +472,11 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 											type="button"
 											disabled={busy || !wallet || (step !== "disable" && !approved(key))}
 											onClick={() => register(key, step)}
-											className={apiControlButton}
+											className={cn(
+												apiControlButton,
+												step === "disable" &&
+													"bg-warning-soft font-medium text-warning hover:bg-warning-soft hover:brightness-110",
+											)}
 										>
 											{STEP_LABEL[step]}
 										</button>

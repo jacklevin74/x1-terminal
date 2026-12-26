@@ -232,6 +232,8 @@ it("registers only after Hyperliquid approval, on Arbitrum, with the limits the 
 		}),
 	);
 	expect(node.textContent).toContain("Registered, signing disabled");
+	expect(node.querySelector("[data-kms-registration]")?.classList).not.toContain("text-warning");
+	expect(button(node, "Enable signing").classList).not.toContain("text-warning");
 	state.register.mockImplementationOnce(reply({ ...signerKey, registration }));
 	await act(async () => button(node, "Enable signing").click());
 	expect(state.register.mock.calls[1][0].action).toBe("enable");
@@ -266,12 +268,16 @@ it("shows a half-finished disable and lets the owner finish it", async () => {
 	expect(node.querySelector("[role=alert]")?.textContent).toContain("KMS key disabled.");
 	expect(node.querySelector("[role=alert]")?.textContent).toContain("User rejected the request.");
 	expect(node.textContent).toContain("Still enabled — finish disabling");
+	expect(node.querySelector("[data-kms-registration]")?.classList).toContain("text-warning");
+	expect(button(node, "Finish disabling").classList).toContain("text-warning");
+	expect(button(node, "Finish disabling").classList).toContain("bg-warning-soft");
 	state.register.mockImplementationOnce(
 		reply({ ...signerKey, state: "disabled", registration: { ...registration, enabled: false } }),
 	);
 	await act(async () => button(node, "Finish disabling").click());
 	expect(state.register.mock.calls[1][0].action).toBe("disable");
 	expect(node.textContent).toContain("Registered, signing disabled");
+	expect(node.querySelector("[data-kms-registration]")?.classList).not.toContain("text-warning");
 });
 it("refuses to enable a binding that is not one of the owner's subaccounts", async () => {
 	const vault = `0x${"ef".repeat(20)}`;
