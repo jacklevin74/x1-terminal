@@ -2,6 +2,14 @@ const configuredApi = import.meta.env.VITE_COPYBOT_API;
 // The hosted service has no CORS support. Use our fixed same-origin proxy.
 export const AUTO_TRADER_API =
 	!configuredApi || configuredApi === "https://wxnt-sale-sim.vercel.app/api/copybot" ? "/api/copybot" : configuredApi;
+// Optional pin: comma-separated base64 X25519 keys the agent key may be sealed to.
+// Unset or blank keeps the service-supplied key (no pin).
+export const parseServerPubKeys = (value: string | undefined) =>
+	(value ?? "")
+		.split(",")
+		.map((key) => key.trim())
+		.filter(Boolean);
+export const AUTO_TRADER_SERVER_PUBKEYS = parseServerPubKeys(import.meta.env.VITE_AUTO_TRADER_SERVER_PUBKEYS);
 export const AUTO_TRADER_SIGNAL = "/api/auto-trader-signal?view=sent";
 export const AUTO_TRADER_BUILDER = "0x95e1642b6c06e06e6ad9412a90e908dcb09f6c1a";
 export const AUTO_TRADER_DEADBAND = 15;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { autoTraderPhase, managesMarket, withoutMarket } from "@/lib/auto-trader/phase";
+import { autoTraderPhase, managesMarket, sameMarket, withoutMarket } from "@/lib/auto-trader/phase";
 import type { AutoTraderSettings, AutoTraderStatus } from "@/lib/auto-trader/types";
 
 const settings: AutoTraderSettings = { leverage: 3, killPct: 0.1, include: null, exclude: [], minOrderUsd: 10 };
@@ -23,6 +23,18 @@ describe("market ownership", () => {
 		expect(managesMarket(settings, universe, "BTC")).toBe(true);
 		expect(managesMarket(settings, universe, "xyz:GOLD")).toBe(true);
 		expect(managesMarket({ ...settings, include: ["ETH"] }, universe, "BTC")).toBe(false);
+	});
+	it("keeps legacy bare names matching but never conflates two different dexes", () => {
+		expect(sameMarket("xyz:GOLD", "xyz:GOLD")).toBe(true);
+		expect(sameMarket("GOOGL", "xyz:GOOGL")).toBe(true);
+		expect(sameMarket("xyz:GOOGL", "GOOGL")).toBe(true);
+		expect(sameMarket("xyz:NVDA", "flx:NVDA")).toBe(false);
+		const xyzOnly = { ...settings, include: ["xyz:NVDA", "ETH"] };
+		expect(managesMarket(xyzOnly, ["ETH", "xyz:NVDA"], "xyz:NVDA")).toBe(true);
+		expect(managesMarket(xyzOnly, ["ETH", "xyz:NVDA"], "flx:NVDA")).toBe(false);
+		expect(withoutMarket(xyzOnly, ["ETH", "xyz:NVDA"], "flx:NVDA").include).toContain("xyz:NVDA");
+		// A legacy bare include that the signal feed no longer lists still owns its builder market.
+		expect(managesMarket({ ...settings, include: ["GOOGL"] }, ["BTC"], "xyz:GOOGL")).toBe(true);
 	});
 	it("removes one market and keeps the rest", () => {
 		const include = withoutMarket(settings, universe, "BTC").include;
