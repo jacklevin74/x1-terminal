@@ -14,22 +14,25 @@ export function onChartActivation(refresh: () => void): () => void {
 		insideFrame = document.activeElement instanceof HTMLIFrameElement && document.hasFocus();
 	};
 	const onFocus = () => {
-		if (insideFrame) {
-			insideFrame = false;
-			return;
-		}
+		const returningFromFrame = insideFrame && !(document.activeElement instanceof HTMLIFrameElement);
+		insideFrame = false;
+		if (returningFromFrame) return;
+		activate();
+	};
+	const onVisibilityChange = () => {
+		insideFrame = false;
 		activate();
 	};
 	window.addEventListener("blur", onBlur);
 	window.addEventListener("focus", onFocus);
 	window.addEventListener("online", activate);
 	window.addEventListener("pageshow", activate);
-	document.addEventListener("visibilitychange", activate);
+	document.addEventListener("visibilitychange", onVisibilityChange);
 	return () => {
 		window.removeEventListener("blur", onBlur);
 		window.removeEventListener("focus", onFocus);
 		window.removeEventListener("online", activate);
 		window.removeEventListener("pageshow", activate);
-		document.removeEventListener("visibilitychange", activate);
+		document.removeEventListener("visibilitychange", onVisibilityChange);
 	};
 }

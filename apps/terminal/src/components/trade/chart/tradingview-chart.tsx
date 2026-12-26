@@ -103,12 +103,7 @@ export function TradingViewChart({
 				const widget = new window.TradingView.widget({
 					container: containerRef.current,
 					library_path: CHART_LIBRARY_PATH,
-					datafeed: createDatafeed(
-						() => fillsRef.current,
-						() => {
-							if (chartReadyRef.current) widgetRef.current?.activeChart().resetData();
-						},
-					),
+					datafeed: createDatafeed(() => fillsRef.current),
 					symbol: symbol,
 					interval: (interval ?? useChartIntervalStore.getState().resolution) as ResolutionString,
 					locale: CHART_LOCALE,

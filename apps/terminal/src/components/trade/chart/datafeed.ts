@@ -144,11 +144,6 @@ function candleIntervalMs(interval: CandleInterval): number {
 	return Number.parseInt(interval, 10) * (CANDLE_UNIT_MS[interval.slice(-1)] ?? 0);
 }
 
-interface ResyncListener {
-	barMs: number;
-	onResetCacheNeeded: () => void;
-}
-
 const configuration: DatafeedConfiguration = {
 	exchanges: [{ value: EXCHANGE, name: EXCHANGE, desc: EXCHANGE }],
 	supported_resolutions: SUPPORTED_RESOLUTIONS,
@@ -157,54 +152,22 @@ const configuration: DatafeedConfiguration = {
 	supports_timescale_marks: false,
 };
 
-/**
- * The shared candle store pauses market streams while the tab is hidden and
- * keeps only the latest bar per stream, and a websocket reconnect resumes with
- * the current bar only. Both leave a hole in the series, so the feed asks the
- * chart to refetch history (`onBarsReset` must call `chart.resetData()`) when
- * the page becomes active or a live bar skips past the last one.
- */
-export function createDatafeed(
-	getFills: () => readonly ExecutionFill[] = () => [],
-	onBarsReset?: () => void,
-): IBasicDataFeed {
+export function createDatafeed(getFills: () => readonly ExecutionFill[] = () => []): IBasicDataFeed {
 	const store = getCandleStore();
 	const listenerToStream = new Map<string, string>();
-	const resyncListeners = new Map<string, ResyncListener>();
-	const pendingResets = new Set<string>();
-	const resetBarTimes = new Map<string, number>();
-	let resetScheduled = false;
+	const refreshers = new Map<string, () => void>();
 	let detachVisibility: (() => void) | undefined;
-
-	function scheduleReset(listenerGuid: string) {
-		pendingResets.add(listenerGuid);
-		if (resetScheduled) return;
-		resetScheduled = true;
-		setTimeout(() => {
-			resetScheduled = false;
-			let didReset = false;
-			for (const guid of pendingResets) {
-				const listener = resyncListeners.get(guid);
-				if (!listener) continue;
-				listener.onResetCacheNeeded();
-				didReset = true;
-			}
-			pendingResets.clear();
-			if (didReset) onBarsReset?.();
-		}, 0);
-	}
 
 	function attachVisibility() {
 		if (detachVisibility) return;
 		detachVisibility = onChartActivation(() => {
-			for (const guid of resyncListeners.keys()) scheduleReset(guid);
+			for (const refresh of refreshers.values()) refresh();
 		});
 	}
 
 	function releaseResyncListener(listenerGuid: string) {
-		resyncListeners.delete(listenerGuid);
-		pendingResets.delete(listenerGuid);
-		if (resyncListeners.size > 0) return;
+		refreshers.delete(listenerGuid);
+		if (refreshers.size > 0) return;
 		detachVisibility?.();
 		detachVisibility = undefined;
 	}
@@ -308,6 +271,8 @@ export function createDatafeed(
 					return;
 				}
 
+				const key = cacheKey(symbolInfo, resolution);
+				const beforeRequest = store.getState().getLastBar(key);
 				const candles = await withRetry(() =>
 					getInfoClient().candleSnapshot({
 						coin,
@@ -324,12 +289,17 @@ export function createDatafeed(
 					return;
 				}
 
-				const key = cacheKey(symbolInfo, resolution);
 				const lastBar = bars[bars.length - 1];
 				// Widening the viewport requests older history. Moving the live cursor
-				// backwards here makes the next tick look like a gap and resets the chart.
+				// backwards here makes the next tick look like a gap.
 				const current = store.getState().getLastBar(key);
-				if (!current || lastBar.time > current.time) store.getState().setLastBar(key, lastBar);
+				// An equal timestamp is a new snapshot of the same candle. Prefer a
+				// cache update received during the fetch over the delayed snapshot.
+				if (current && current.time === lastBar.time && current !== beforeRequest) {
+					bars[bars.length - 1] = { ...current };
+				} else if (!current || lastBar.time >= current.time) {
+					store.getState().setLastBar(key, { ...lastBar });
+				}
 
 				onResult(bars, { noData: false });
 			})().catch((error) => {
@@ -342,7 +312,6 @@ export function createDatafeed(
 			resolution: ResolutionString,
 			onTick: SubscribeBarsCallback,
 			listenerGuid: string,
-			onResetCacheNeededCallback: () => void,
 		) => {
 			const interval = resolutionToInterval(resolution);
 			if (!interval) return;
@@ -358,31 +327,58 @@ export function createDatafeed(
 
 			listenerToStream.set(listenerGuid, key);
 
-			const resyncListener: ResyncListener = {
-				barMs: candleIntervalMs(interval),
-				onResetCacheNeeded: onResetCacheNeededCallback,
-			};
-			resyncListeners.set(listenerGuid, resyncListener);
-			attachVisibility();
-
-			const wrappedOnTick = (bar: Bar) => {
-				const previous = store.getState().getLastBar(symbolCacheKey);
+			// TradingView accepts only the current candle and newer timestamps.
+			// Hold live ticks during gap repair so older candles can be appended first.
+			const barMs = candleIntervalMs(interval);
+			let latest = store.getState().getLastBar(symbolCacheKey);
+			const pending = new Map<number, Bar>();
+			let refreshing = false;
+			const active = () => refreshers.get(listenerGuid) === refresh;
+			function publish(bar: Bar) {
+				if (!active() || (latest && bar.time < latest.time) || isSameBar(latest, bar)) return;
+				latest = bar;
 				store.getState().setLastBar(symbolCacheKey, bar);
-				onTick(bar);
-				const skippedBars = previous !== undefined && bar.time - previous.time > resyncListener.barMs * GAP_BAR_FACTOR;
-				if (skippedBars && resetBarTimes.get(symbolCacheKey) !== bar.time) {
-					resetBarTimes.set(symbolCacheKey, bar.time);
-					scheduleReset(listenerGuid);
+				onTick({ ...bar });
+			}
+
+			const refresh = async () => {
+				if (!latest || refreshing || !active() || document.visibilityState === "hidden") return;
+				const startTime = latest.time;
+				const endTime = Date.now();
+				if (endTime <= startTime) return;
+				refreshing = true;
+				try {
+					const candles = await withRetry(() => getInfoClient().candleSnapshot({ coin, interval, startTime, endTime }));
+					if (!active()) return;
+					for (const bar of filterAndSortBars(candles.map(candleSnapshotToBar), startTime, endTime)) {
+						if (!pending.has(bar.time)) pending.set(bar.time, bar);
+					}
+				} catch {
+					// Keep the existing series visible and resume live updates after a failed fetch.
+				} finally {
+					refreshing = false;
+					const ordered = [...pending.values()].sort((a, b) => a.time - b.time);
+					pending.clear();
+					if (active()) for (const bar of ordered) publish(bar);
 				}
 			};
-
-			store.getState().subscribe(key, coin, interval, listenerGuid, wrappedOnTick, onResetCacheNeededCallback);
-
-			const cached = store.getState().getLastBar(symbolCacheKey);
-			const streamLastBar = store.getState().streams[key]?.lastBar;
-			if (cached && !isSameBar(cached, streamLastBar)) {
-				onTick(cached);
-			}
+			refreshers.set(listenerGuid, refresh);
+			attachVisibility();
+			if (latest) onTick({ ...latest });
+			let subscribing = true;
+			const wrappedOnTick = (bar: Bar) => {
+				// A synchronous stream replay can predate the freshly loaded snapshot.
+				if (subscribing && latest && bar.time <= latest.time) return;
+				if (latest && document.visibilityState === "hidden") {
+					pending.set(bar.time, bar);
+					return;
+				}
+				if (!refreshing && latest && bar.time - latest.time > barMs * GAP_BAR_FACTOR) void refresh();
+				if (refreshing) pending.set(bar.time, bar);
+				else publish(bar);
+			};
+			store.getState().subscribe(key, coin, interval, listenerGuid, wrappedOnTick, refresh);
+			subscribing = false;
 		},
 
 		unsubscribeBars: (listenerGuid: string) => {

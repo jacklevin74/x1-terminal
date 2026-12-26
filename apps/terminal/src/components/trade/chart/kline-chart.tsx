@@ -92,7 +92,9 @@ function createLiveCandleFeed(
 	function flush() {
 		const pending = buffer;
 		buffer = [];
-		for (const kline of pending) chart.updateData(kline);
+		for (const kline of pending) {
+			if (kline.timestamp >= (chart.getDataList().at(-1)?.timestamp ?? 0)) chart.updateData(kline);
+		}
 	}
 
 	function backfill(from: number) {
@@ -101,10 +103,11 @@ function createLiveCandleFeed(
 		fetchCandlesWithRetry({ coin, interval: interval.candleInterval, startTime: from, endTime: Date.now() }, isActive)
 			.then((candles) => {
 				const fetched = candlesToKLineData(candles);
-				const first = fetched[0];
-				if (!first || !isActive()) return;
-				const kept = chart.getDataList().filter((kline) => kline.timestamp < first.timestamp);
-				chart.applyNewData([...kept, ...fetched], true);
+				if (!isActive()) return;
+				// Keep the viewport and existing data intact. Live ticks take precedence.
+				const byTime = new Map(fetched.map((bar) => [bar.timestamp, bar]));
+				for (const bar of buffer) byTime.set(bar.timestamp, bar);
+				buffer = [...byTime.values()].sort((a, b) => a.timestamp - b.timestamp);
 			})
 			.catch((err) => {
 				logRecoverableCandleFetchFailure("backfill", err);
@@ -139,15 +142,16 @@ function createLiveCandleFeed(
 		}
 		if (hiddenAt === null) return;
 		hiddenAt = null;
-		chart.resize();
-		if (isBackfilling) return;
-		flush();
+		if (!isBackfilling && buffer.length) {
+			const last = chart.getDataList().at(-1);
+			if (last) backfill(last.timestamp);
+			else flush();
+		}
 	}
 
 	document.addEventListener("visibilitychange", handleVisibilityChange);
 	const stopActivation = onChartActivation(() => {
 		if (!isActive() || isBackfilling) return;
-		chart.resize();
 		const last = chart.getDataList().at(-1);
 		if (last) backfill(last.timestamp);
 	});
