@@ -49,6 +49,20 @@ it("rejects invalid, dust and oversize reduce-only amendments", () => {
 		buildOrderAmendment({ ...order, reduceOnly: true }, { ...options, input: "1", positionSize: "2" }).params.order!.r,
 	).toBe(true);
 });
+it("emits plain decimal strings for sizes below big.js exponent threshold", () => {
+	const amended = buildOrderAmendment(
+		{ ...order, limitPx: "500000000" },
+		{ ...options, szDecimals: 8, input: "0.000000059" },
+	);
+	expect(amended.params.order?.s).toBe("0.00000005");
+	expect(amended.amount).toBe("0.00000005");
+	expect(amended.value).toBe("25");
+});
+it("keeps the $10 minimum for reduce-only amendments, matching order entry", () => {
+	expect(() =>
+		buildOrderAmendment({ ...order, reduceOnly: true }, { ...options, input: "0.05", positionSize: "2" }),
+	).toThrow("Minimum order value");
+});
 it("does not silently convert trigger, attached TP/SL, market or unknown-TIF orders", () => {
 	expect(canAmendRestingOrder({ ...order, isTrigger: true })).toBe(false);
 	expect(canAmendRestingOrder({ ...order, tif: null })).toBe(false);

@@ -1,5 +1,10 @@
-import { type Numeric, toBig, toSafeBig } from "./numbers";
+import { type Big, type Numeric, toBig, toSafeBig } from "./numbers";
 import type { Side } from "./types";
+
+function toPositivePriceString(price: Big, decimals: number): string | null {
+	const rounded = price.round(decimals);
+	return rounded.gt(0) ? rounded.toFixed(decimals) : null;
+}
 
 export function calculateTpPrice(
 	referencePrice: Numeric,
@@ -13,7 +18,7 @@ export function calculateTpPrice(
 
 	const percentValue = ref.times(pct).div(100);
 	const price = side === "buy" ? ref.plus(percentValue) : ref.minus(percentValue);
-	return price.toFixed(decimals);
+	return toPositivePriceString(price, decimals);
 }
 
 export function calculateSlPrice(
@@ -28,7 +33,7 @@ export function calculateSlPrice(
 
 	const percentValue = ref.times(pct).div(100);
 	const price = side === "buy" ? ref.minus(percentValue) : ref.plus(percentValue);
-	return price.toFixed(decimals);
+	return toPositivePriceString(price, decimals);
 }
 
 export function calculatePercentFromPrice(

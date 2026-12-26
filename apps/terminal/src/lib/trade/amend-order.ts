@@ -80,8 +80,8 @@ export function buildOrderAmendment(
 	)
 		throw new Error("Amount exceeds the position available to reduce.");
 	return {
-		amount: amount.toString(),
-		value: value.toString(),
+		amount: amount.toFixed(),
+		value: value.toFixed(),
 		price: price.toFixed(),
 		params: {
 			oid: order.oid,
@@ -89,7 +89,7 @@ export function buildOrderAmendment(
 				a: options.assetId,
 				b: order.side === "B",
 				p: price.toFixed(),
-				s: amount.toString(),
+				s: amount.toFixed(),
 				r: order.reduceOnly,
 				t: order.isTrigger
 					? {

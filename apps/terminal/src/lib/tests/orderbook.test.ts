@@ -76,6 +76,43 @@ describe("aggregateLevels", () => {
 		expect(aggregated[1]).toEqual({ price: 100, size: 5, total: 6 });
 	});
 
+	it("buckets prices that sit exactly on a fractional tick without float drift", () => {
+		const levels = [
+			{ price: 0.7, size: 1, total: 1 },
+			{ price: 0.3, size: 2, total: 3 },
+			{ price: 0.29, size: 4, total: 7 },
+		];
+
+		expect(aggregateLevels(levels, 0.1, "bid")).toEqual([
+			{ price: 0.7, size: 1, total: 1 },
+			{ price: 0.3, size: 2, total: 3 },
+			{ price: 0.2, size: 4, total: 7 },
+		]);
+		expect(aggregateLevels([...levels].reverse(), 0.1, "ask")).toEqual([
+			{ price: 0.3, size: 6, total: 6 },
+			{ price: 0.7, size: 1, total: 7 },
+		]);
+	});
+
+	it("merges levels into one bucket per tick with clean prices", () => {
+		const levels = Array.from({ length: 200 }, (_, i) => ({ price: (11000 + i) / 10000, size: 1, total: i + 1 }));
+		const aggregated = aggregateLevels(levels, 0.002, "ask");
+
+		expect(new Set(aggregated.map((level) => level.price)).size).toBe(aggregated.length);
+		expect(aggregated).toHaveLength(11);
+		expect(aggregated[0]).toEqual({ price: 1.1, size: 1, total: 1 });
+		expect(aggregated[1]).toEqual({ price: 1.102, size: 20, total: 21 });
+		expect(aggregated.at(-1)).toEqual({ price: 1.12, size: 19, total: 200 });
+		for (const level of aggregated) expect(level.price).toBe(Number(level.price.toFixed(3)));
+	});
+
+	it("rounds asks up and bids down between ticks", () => {
+		const levels = [{ price: 100.5, size: 1, total: 1 }];
+		expect(aggregateLevels(levels, 1, "ask")[0].price).toBe(101);
+		expect(aggregateLevels(levels, 1, "bid")[0].price).toBe(100);
+		expect(aggregateLevels([{ price: 95123.4, size: 1, total: 1 }], 50, "bid")[0].price).toBe(95100);
+	});
+
 	it("returns original levels when tickSize is 0", () => {
 		const levels = [{ price: 100, size: 1, total: 1 }];
 		expect(aggregateLevels(levels, 0, "bid")).toEqual(levels);
