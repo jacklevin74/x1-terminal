@@ -423,16 +423,19 @@ export function createService({
 				done("unconfirmed");
 				fail(502, "The signer registrar did not confirm the change. Refresh, then sign it again.");
 			}
-			// The first, unconfirmed register was applied; a repeat must carry the same values, so they are the record's.
-			if (!result.ok && action === "register" && previous && result.reason === "accountId already registered")
-				result = { ok: true, enabled: false };
+			// Most likely the first, unconfirmed register was applied, with the same values. The id could also belong to
+			// another record, so this stays unconfirmed until the Lambda accepts an enable, disable or update.
+			const repeated =
+				!result.ok && action === "register" && previous && result.reason === "accountId already registered";
+			if (repeated) result = { ok: true, enabled: false };
 			if (!result.ok) {
 				done("refused");
 				const reason = result.reason.slice(0, 160);
 				fail(409, `The signer registrar refused: ${/arn:/.test(reason) ? "invalid request" : reason}.`);
 			}
-			store(confirmedRegistration(previous, message, result, now()));
-			done("ok");
+			const confirmed = confirmedRegistration(previous, message, result, now());
+			store(repeated ? { ...confirmed, unconfirmed: ["register"] } : confirmed);
+			done(repeated ? "already_registered" : "ok");
 			return { ...status(owner), updatedAgentId: row.id };
 		} finally {
 			inflight.delete(row.id);

@@ -154,6 +154,7 @@ it("derives the next signature from the KMS and registration state", () => {
 	expect(at("disabled", null)).toBeNull();
 	expect(at("awaiting_approval", { registered: false, unconfirmed: ["register"] })).toBe("retry-register");
 	expect(at("awaiting_approval", {})).toBe("enable");
+	expect(at("awaiting_approval", { unconfirmed: ["register"] })).toBe("enable");
 	expect(at("awaiting_approval", { enabled: true })).toBeNull();
 	expect(at("awaiting_approval", { enabled: true, unconfirmed: ["enabled"] })).toBe("enable");
 	expect(at("disabled", { enabled: true })).toBe("disable");

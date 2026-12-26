@@ -116,7 +116,8 @@ If the second signature is refused or fails, the key cannot sign either way. The
 
 The registrar has no read operation, so this service stores the last state it confirmed (`registration` column). If an
 outcome is unknown (timeout, `registrar error`) it is marked `unconfirmed` and the owner signs again. An unconfirmed
-`register` can only be repeated with the same account and limits, because the first one may have been applied. Changes an
+`register` can only be repeated with the same account and limits, because the first one may have been applied. If the Lambda then
+answers `accountId already registered`, the record stays `unconfirmed` until it accepts an enable, disable or update. Changes an
 administrator makes to the table directly are not visible here.
 
 ### Cutover (not executed; each step needs the owner's go)

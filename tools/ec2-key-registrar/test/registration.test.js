@@ -140,12 +140,16 @@ test('a refusal changes nothing and hides ARNs; an unavailable registrar is repo
  assert.equal(f.agent().registration,null);
 });
 test('an unconfirmed register is recovered only by repeating the same values',async t=>{
- const f=await fixture(t,{invoke:(s,n)=>{if(n===1)throw Error('timeout');return {ok:false,reason:'accountId already registered'};}});
+ const f=await fixture(t,{invoke:(s,n)=>{if(n===1)throw Error('timeout');if(n===2)return {ok:false,reason:'accountId already registered'};if(n===3)return {ok:false,reason:'no such account for this owner'};return {ok:true,action:s.message.action,accountId:s.message.accountId,enabled:true};}});
  await assert.rejects(async()=>f.send(await f.sign('register',{maxOrderUsd:'100'})),status(502));
  assert.equal(f.agent().registration.registered,false);assert.deepEqual(f.agent().registration.unconfirmed,['register']);
  await assert.rejects(async()=>f.send(await f.sign('register',{maxOrderUsd:'200'})),e=>e.status===409&&/Repeat it/.test(e.message));
  await f.send(await f.sign('register',{maxOrderUsd:'100'}));
- assert.equal(f.agent().registration.registered,true);assert.equal(f.agent().registration.enabled,false);assert.equal(f.agent().registration.maxOrderUsd,'100');assert.deepEqual(f.agent().registration.unconfirmed,[]);
+ assert.equal(f.agent().registration.registered,true);assert.equal(f.agent().registration.enabled,false);assert.equal(f.agent().registration.maxOrderUsd,'100');
+ // "already registered" may mean another record, so only an accepted change to the record confirms it.
+ assert.deepEqual(f.agent().registration.unconfirmed,['register']);assert.equal(f.audit.at(-1).result,'already_registered');
+ await assert.rejects(async()=>f.send(await f.sign('enable')),e=>e.status===409&&/no such account/.test(e.message));assert.deepEqual(f.agent().registration.unconfirmed,['register']);
+ await f.send(await f.sign('enable'));assert.equal(f.agent().registration.enabled,true);assert.deepEqual(f.agent().registration.unconfirmed,[]);
 });
 test('an unconfirmed disable stays flagged until a later enable or disable is confirmed',async t=>{
  const f=await fixture(t,{invoke:({message:m},n)=>{if(n===3)throw Error('timeout');return {ok:true,action:m.action,accountId:m.accountId,enabled:m.action==='enable',limits:LIMITS};}});
