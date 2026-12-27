@@ -1,6 +1,6 @@
 import { Dropdown, Tabs, TabsList, TabsTrigger } from "@hypeterminal/ui";
 import { t } from "@lingui/core/macro";
-import { CaretDownIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, InfoIcon } from "@phosphor-icons/react";
 import { ADVANCED_ORDER_TYPES, type OrderType, SPOT_ALLOWED_TYPES } from "@/config/trade";
 import type { SideLabels } from "@/config/ui-text";
 import { cn } from "@/lib/cn";
@@ -49,8 +49,8 @@ export function TradeHeader({
 }: Props) {
 	const tabsOrderType = getTabsOrderType(orderType);
 	const isAdvanced = tabsOrderType === "advanced";
-	const moreLabel = getAdvancedOrderLabel(orderType, t`More`);
-	const shortMoreLabel = getShortAdvancedOrderLabel(orderType, t`More`);
+	const moreLabel = getAdvancedOrderLabel(orderType, t`Pro`);
+	const shortMoreLabel = getShortAdvancedOrderLabel(orderType, t`Pro`);
 
 	const isSpot = marketKind === "spot";
 	const advancedItems = ADVANCED_ORDER_TYPES.filter((type) => !isSpot || SPOT_ALLOWED_TYPES.includes(type)).map(
@@ -108,6 +108,18 @@ export function TradeHeader({
 						</>
 					}
 					items={advancedItems}
+					popupClassName="max-h-[var(--available-height)] min-w-34 [&>[role=menuitem]:not([data-highlighted])]:text-fg-muted"
+					groups={[
+						{
+							items: [
+								{
+									label: t`Learn More`,
+									detail: <InfoIcon size={16} aria-hidden="true" className="text-fg" />,
+									onSelect: () => window.open(`/learn/orders?type=${orderType}`, "_blank", "noopener,noreferrer"),
+								},
+							],
+						},
+					]}
 					align="start"
 					triggerVariant="minimal"
 					triggerAriaLabel={t`Order type`}

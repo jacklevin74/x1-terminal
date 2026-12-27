@@ -21,6 +21,7 @@ import { Route as SplatRouteImport } from './routes/$'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BuildersPerpIndexRouteImport } from './routes/builders-perp.index'
 import { Route as TournamentAddressRouteImport } from './routes/tournament_.$address'
+import { Route as LearnOrdersRouteImport } from './routes/learn.orders'
 import { Route as BuildersPerpDexRouteImport } from './routes/builders-perp.$dex'
 
 const TournamentRoute = TournamentRouteImport.update({
@@ -83,6 +84,11 @@ const TournamentAddressRoute = TournamentAddressRouteImport.update({
   path: '/tournament/$address',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnOrdersRoute = LearnOrdersRouteImport.update({
+  id: '/learn/orders',
+  path: '/learn/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BuildersPerpDexRoute = BuildersPerpDexRouteImport.update({
   id: '/$dex',
   path: '/$dex',
@@ -101,6 +107,7 @@ export interface FileRoutesByFullPath {
   '/spot': typeof SpotRoute
   '/tournament': typeof TournamentRoute
   '/builders-perp/$dex': typeof BuildersPerpDexRoute
+  '/learn/orders': typeof LearnOrdersRoute
   '/tournament/$address': typeof TournamentAddressRoute
   '/builders-perp/': typeof BuildersPerpIndexRoute
 }
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/spot': typeof SpotRoute
   '/tournament': typeof TournamentRoute
   '/builders-perp/$dex': typeof BuildersPerpDexRoute
+  '/learn/orders': typeof LearnOrdersRoute
   '/tournament/$address': typeof TournamentAddressRoute
   '/builders-perp': typeof BuildersPerpIndexRoute
 }
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/spot': typeof SpotRoute
   '/tournament': typeof TournamentRoute
   '/builders-perp/$dex': typeof BuildersPerpDexRoute
+  '/learn/orders': typeof LearnOrdersRoute
   '/tournament_/$address': typeof TournamentAddressRoute
   '/builders-perp/': typeof BuildersPerpIndexRoute
 }
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/spot'
     | '/tournament'
     | '/builders-perp/$dex'
+    | '/learn/orders'
     | '/tournament/$address'
     | '/builders-perp/'
   fileRoutesByTo: FileRoutesByTo
@@ -162,6 +172,7 @@ export interface FileRouteTypes {
     | '/spot'
     | '/tournament'
     | '/builders-perp/$dex'
+    | '/learn/orders'
     | '/tournament/$address'
     | '/builders-perp'
   id:
@@ -177,6 +188,7 @@ export interface FileRouteTypes {
     | '/spot'
     | '/tournament'
     | '/builders-perp/$dex'
+    | '/learn/orders'
     | '/tournament_/$address'
     | '/builders-perp/'
   fileRoutesById: FileRoutesById
@@ -192,6 +204,7 @@ export interface RootRouteChildren {
   PortfolioRoute: typeof PortfolioRoute
   SpotRoute: typeof SpotRoute
   TournamentRoute: typeof TournamentRoute
+  LearnOrdersRoute: typeof LearnOrdersRoute
   TournamentAddressRoute: typeof TournamentAddressRoute
 }
 
@@ -281,6 +294,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TournamentAddressRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/orders': {
+      id: '/learn/orders'
+      path: '/learn/orders'
+      fullPath: '/learn/orders'
+      preLoaderRoute: typeof LearnOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/builders-perp/$dex': {
       id: '/builders-perp/$dex'
       path: '/$dex'
@@ -316,6 +336,7 @@ const rootRouteChildren: RootRouteChildren = {
   PortfolioRoute: PortfolioRoute,
   SpotRoute: SpotRoute,
   TournamentRoute: TournamentRoute,
+  LearnOrdersRoute: LearnOrdersRoute,
   TournamentAddressRoute: TournamentAddressRoute,
 }
 export const routeTree = rootRouteImport

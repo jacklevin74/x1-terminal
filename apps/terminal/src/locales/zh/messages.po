@@ -74,6 +74,30 @@ msgstr ""
 msgid "7 days"
 msgstr ""
 
+#: src/components/pages/order-guide.tsx:63
+msgid "A fast reversal can outrun an update. Only the last trigger confirmed by the exchange is active, and the fill price can differ from it."
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:13
+msgid "A market order takes the best prices available immediately. A buy starts at the lowest ask and a sell starts at the highest bid."
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:37
+msgid "A sell stop activates when the mark price falls to your trigger. A buy stop activates when it rises to your trigger. At that point, a limit order sets the worst price you will accept."
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:43
+msgid "A sell stop sends a market order when the mark price falls to your trigger. A buy stop sends one when the mark rises to your trigger."
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:49
+msgid "A sell Take Limit submits a limit order when the mark price rises to your target. A buy Take Limit submits one when the mark falls to your target."
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:55
+msgid "A sell Take Market sends a market order when the mark price rises to your target. A buy Take Market sends one when the mark falls to your target."
+msgstr ""
+
 #: src/components/trade/tradebox/live-order-ticket.tsx:224
 msgid "A stop market order follows favorable mark price moves."
 msgstr ""
@@ -333,12 +357,20 @@ msgstr ""
 msgid "Chase"
 msgstr ""
 
+#: src/components/pages/order-guide.tsx:25
+msgid "Chase moves a Post Only limit order with the best bid or ask. It tries to improve the price by one tick when there is room between them. Set a maximum buy price or a minimum sell price."
+msgstr ""
+
 #: src/components/trade/tradebox/live-order-ticket.tsx:100
 msgid "Check Open Orders before trying again."
 msgstr ""
 
 #: src/components/trade/tradebox/deposit/wrong-network-screen.tsx:28
 msgid "Choose a deposit route"
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:61
+msgid "Choose a fixed distance or percentage. A sell stop follows the highest mark price observed and only moves up. A buy stop follows the lowest mark and only moves down. A reversal to the confirmed trigger sends a market order."
 msgstr ""
 
 #: src/components/trade/mobile/mobile-position-card.tsx:241
@@ -682,6 +714,10 @@ msgstr ""
 msgid "Done"
 msgstr ""
 
+#: src/components/pages/order-guide.tsx:33
+msgid "Each level fills independently. If only the $100 order fills, you hold 1 unit and the other orders can still fill later."
+msgstr ""
+
 #: src/components/trade/tradebox/margin-mode-modal.tsx:87
 msgid "Each position uses only its allocated margin. If the margin ratio reaches 100%, the position is liquidated. Margin can be added or removed individually."
 msgstr ""
@@ -772,6 +808,10 @@ msgstr ""
 #: src/components/trade/tradebox/bridge/confirmation-screen.tsx:70
 #: src/components/trade/tradebox/deposit/deposit-form.tsx:70
 msgid "Estimated time"
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:121
+msgid "Example"
 msgstr ""
 
 #: src/lib/errors/stacks/perp-order.ts:74
@@ -907,6 +947,10 @@ msgstr ""
 #~ msgid "Follow the Mood Ring signal with a trading-only API wallet. You control leverage, markets, minimum order size and the daily loss stop. Loss controls do not guarantee a maximum loss. No returns are promised."
 #~ msgstr ""
 
+#: src/components/pages/order-guide.tsx:68
+msgid "For a 6-unit order over 30 minutes, the schedule targets about 60 trades of 0.1 units each with Randomize off."
+msgstr ""
+
 #: src/components/trade/tradebox/twap-order-summary.tsx:37
 msgid "Frequency"
 msgstr ""
@@ -950,6 +994,10 @@ msgstr "前往交易终端"
 msgid "GTC (Good Til Cancel)"
 msgstr ""
 
+#: src/components/pages/order-guide.tsx:21
+msgid "GTC keeps the unfilled quantity open until filled or canceled. IOC cancels whatever cannot fill immediately. Post Only cancels an order that would match immediately."
+msgstr ""
+
 #: src/components/trade/tradebox/trade-form-twap.tsx:57
 msgid "H"
 msgstr ""
@@ -980,6 +1028,18 @@ msgstr ""
 
 #: src/components/auto-trader/auto-trader-panel.tsx:76
 msgid "How it works"
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:144
+msgid "Hyperliquid order reference"
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:39
+msgid "If the best bid drops straight to $92, the order cannot sell there. Your position can remain open even after the stop triggers."
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:128
+msgid "If you only want to close part or all of a position, select Reduce Only. This prevents the order from opening a position in the opposite direction."
 msgstr ""
 
 #: src/components/trade/tradebox/live-order-ticket.tsx:233
@@ -1027,6 +1087,10 @@ msgstr "逐仓"
 msgid "Isolated margin"
 msgstr ""
 
+#: src/components/pages/order-guide.tsx:134
+msgid "Keep the original ticket open and connected. X1 updates this order in your browser. Leaving the ticket or choosing “Stop updating and keep order” stops tracking. The last confirmed order can still fill. Check Open Orders to cancel it."
+msgstr ""
+
 #: src/components/trade/mobile/mobile-history-tab.tsx:59
 msgid "Last 24 hours"
 msgstr ""
@@ -1035,6 +1099,10 @@ msgstr ""
 #~ msgid "Leaderboard"
 #~ msgstr "排行榜"
 
+#: src/components/trade/tradebox/trade-header.tsx:116
+msgid "Learn More"
+msgstr ""
+
 #: src/components/auto-trader/settings-card.tsx:34
 #: src/components/trade/tradebox/leverage-control.tsx:39
 #: src/components/trade/tradebox/leverage-control.tsx:125
@@ -1042,6 +1110,7 @@ msgstr ""
 msgid "Leverage"
 msgstr ""
 
+#: src/components/pages/order-guide.tsx:76
 #: src/components/trade/positions/position-row-actions.tsx:20
 #: src/components/trade/positions/position-row-actions.tsx:38
 #: src/components/trade/tradebox/trade-header.tsx:89
@@ -1206,7 +1275,7 @@ msgstr ""
 msgid "Margin mode"
 msgstr ""
 
-#: src/components/trade/tradebox/trade-header.tsx:120
+#: src/components/trade/tradebox/trade-header.tsx:132
 msgid "Margin mode and leverage"
 msgstr ""
 
@@ -1224,6 +1293,7 @@ msgstr "标记价"
 msgid "Mark Price"
 msgstr ""
 
+#: src/components/pages/order-guide.tsx:75
 #: src/components/trade/chart/token-selector-columns.ts:51
 #: src/components/trade/chart/token-selector-content.tsx:168
 #: src/components/trade/mobile/mobile-orders-tab.tsx:252
@@ -1312,8 +1382,8 @@ msgstr ""
 
 #: src/components/trade/tradebox/trade-header.tsx:52
 #: src/components/trade/tradebox/trade-header.tsx:53
-msgid "More"
-msgstr "更多"
+#~ msgid "More"
+#~ msgstr "更多"
 
 #: src/components/trade/tradebox/bridge/success-screen.tsx:101
 msgid "More details"
@@ -1487,8 +1557,13 @@ msgstr ""
 msgid "Order submitted"
 msgstr ""
 
-#: src/components/trade/tradebox/trade-header.tsx:113
+#: src/components/trade/tradebox/trade-header.tsx:125
 msgid "Order type"
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:93
+#: src/components/pages/order-guide.tsx:97
+msgid "Order types"
 msgstr ""
 
 #: src/components/trade/tradebox/order-summary.tsx:56
@@ -1538,6 +1613,10 @@ msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:214
 msgid "Perpetuals"
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:116
+msgid "Perpetuals only"
 msgstr ""
 
 #: src/components/trade/positions/send-modal.tsx:196
@@ -1675,6 +1754,11 @@ msgstr ""
 
 #: src/components/trade/orderbook/orderbook-panel.tsx:166
 msgid "Price grouping"
+msgstr ""
+
+#: src/components/trade/tradebox/trade-header.tsx:52
+#: src/components/trade/tradebox/trade-header.tsx:53
+msgid "Pro"
 msgstr ""
 
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:86
@@ -1897,6 +1981,10 @@ msgstr ""
 msgid "Set"
 msgstr ""
 
+#: src/components/pages/order-guide.tsx:19
+msgid "Set the most you will pay to buy or the least you will accept to sell. The order can fill immediately if a matching price is already available."
+msgstr ""
+
 #: src/components/trade/tradebox/price-input-with-percent.tsx:60
 msgid "Set to {p}%"
 msgstr ""
@@ -2027,6 +2115,10 @@ msgstr "已按 {0} 排序"
 msgid "Source"
 msgstr ""
 
+#: src/components/pages/order-guide.tsx:31
+msgid "Split a total size across 2 to 20 limit orders. X1 spaces the prices evenly between your start and end prices and divides the size equally, subject to rounding."
+msgstr ""
+
 #: src/components/trade/chart/token-selector-content.tsx:98
 #: src/components/trade/chart/token-selector-row.tsx:107
 #: src/components/trade/mobile/mobile-balances-tab.tsx:222
@@ -2039,6 +2131,10 @@ msgstr "现货"
 #: src/components/trade/positions/send-modal.tsx:197
 #: src/components/trade/positions/send-modal.tsx:297
 msgid "Spot Account"
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:116
+msgid "Spot and perpetuals"
 msgstr ""
 
 #: src/components/trade/orderbook/orderbook-panel.tsx:245
@@ -2232,6 +2328,10 @@ msgstr ""
 msgid "Testnet"
 msgstr ""
 
+#: src/components/pages/order-guide.tsx:57
+msgid "The execution price can differ from your target. A partial fill leaves some of the position open."
+msgstr ""
+
 #: src/components/auto-trader/auto-trader-gate.tsx:19
 msgid "The hosted Auto Trader service supports Mainnet only."
 msgstr ""
@@ -2240,9 +2340,29 @@ msgstr ""
 #~ msgid "The hosted Auto Trader service supports Mainnet only. Switch the terminal to Mainnet to configure it."
 #~ msgstr ""
 
+#: src/components/pages/order-guide.tsx:15
+msgid "The last trade is only a reference. The book can change before your order arrives. Any amount that cannot fill within your slippage limit is canceled."
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:51
+msgid "The mark can reach your target while buyers are bidding below your limit. The position stays open until a trade actually fills."
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:27
+msgid "The market can move past your bound without filling your order. Each price change can put you behind other orders already waiting at that price."
+msgstr ""
+
 #: src/components/pages/not-found-page.tsx:15
 #~ msgid "The page you are looking for does not exist."
 #~ msgstr "您查找的页面不存在。"
+
+#: src/components/pages/order-guide.tsx:45
+msgid "The trigger starts execution. Fast moves or thin liquidity can lead to a worse fill price or a partial fill."
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:69
+msgid "Thin liquidity can leave some of the order unfilled. Canceling a TWAP stops future slices and preserves trades that already filled."
+msgstr ""
 
 #: src/components/pages/not-found-page.tsx:27
 msgid "This page does not exist or it moved."
@@ -2268,6 +2388,10 @@ msgstr ""
 
 #: src/config/tooltips.ts:18
 msgid "Time In Force"
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:67
+msgid "Time-weighted average price (TWAP) spreads a trade over a period you choose, from 5 minutes to 24 hours. The exchange attempts smaller trades roughly every 30 seconds. Randomize varies the size of each slice."
 msgstr ""
 
 #: src/components/trade/positions/send-modal.tsx:300
@@ -2583,6 +2707,18 @@ msgstr ""
 msgid "Wallet not connected"
 msgstr "钱包未连接"
 
+#: src/components/pages/order-guide.tsx:125
+msgid "What to watch for"
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:62
+msgid "With a $5 trail on a long position, a $100 mark sets a sell stop at $95. If the mark climbs to $112 and the update succeeds, the stop rises to $107. It stays there as the mark falls to $109."
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:38
+msgid "With the mark at $100, you set a sell stop at $95 and a limit of $94. At the trigger, the exchange submits a sell order that can fill at $94 or higher."
+msgstr ""
+
 #: src/components/trade/tradebox/account-panel.tsx:111
 #: src/components/trade/tradebox/account-panel.tsx:114
 msgid "Withdraw"
@@ -2592,8 +2728,32 @@ msgstr "提款"
 msgid "Yes"
 msgstr ""
 
+#: src/components/pages/order-guide.tsx:50
+msgid "You are long with the mark at $100. Set a sell target of $110 and a limit of $109.50. When the mark reaches $110, the order can sell at $109.50 or higher."
+msgstr ""
+
 #: src/components/trade/testnet-banner.tsx:27
 msgid "You are on Testnet"
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:44
+msgid "You are short with the mark at $100. You set a buy stop at $105. When the mark reaches $105, the order may buy at $105.20 if that is the best available ask."
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:56
+msgid "You are short with the mark at $100. You set a buy target at $90. When the mark reaches $90, the exchange tries to buy at the available asks, which might start at $90.15."
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:32
+msgid "You buy 3 units over 3 levels from $100 to $96. X1 submits a buy for 1 unit at each of $100, $98 and $96. If all three fill at those prices, the average is $98 before fees."
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:14
+msgid "You buy 3 units. There are 2 for sale at $100 and 1 at $103. If both prices are within your slippage limit, you pay $303 in total, or $101 per unit before fees."
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:20
+msgid "You place a buy limit at $98 while sellers are asking $100. With GTC selected, the order waits. If a seller offers 1 unit at $98 and you are first in line, you buy that unit and the remaining quantity stays open."
 msgstr ""
 
 #: src/components/trade/tradebox/bridge/amount-entry-screen.tsx:84
@@ -2606,6 +2766,10 @@ msgstr ""
 #: src/components/trade/tradebox/bridge/amount-entry-screen.tsx:74
 #: src/components/trade/tradebox/bridge/confirmation-screen.tsx:79
 msgid "You send"
+msgstr ""
+
+#: src/components/pages/order-guide.tsx:26
+msgid "You set a buy cap of $101. With a $100 bid, a $100.05 ask and a $0.01 tick, Chase bids $100.01. If the best bid rises to $102, your order stays at or below $101."
 msgstr ""
 
 #: src/components/trade/mobile/offline-banner.tsx:65

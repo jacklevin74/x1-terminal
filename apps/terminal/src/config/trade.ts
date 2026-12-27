@@ -95,14 +95,14 @@ export const TIF_OPTIONS: Record<"Gtc" | "Ioc" | "Alo", { label: string }> = {
 };
 
 export const ADVANCED_ORDER_TYPES: AdvancedOrderType[] = [
-	"stopMarket",
-	"stopLimit",
-	"takeProfitMarket",
-	"takeProfitLimit",
 	"chase",
+	"scale",
+	"stopLimit",
+	"stopMarket",
+	"takeProfitLimit",
+	"takeProfitMarket",
 	"trailingStop",
 	"twap",
-	"scale",
 ];
 
 export const ADVANCED_ORDER_GROUPS: Record<AdvancedOrderType, AdvancedOrderGroup> = {
