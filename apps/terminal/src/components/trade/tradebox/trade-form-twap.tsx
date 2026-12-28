@@ -1,5 +1,5 @@
 import { Checkbox } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { FieldLabel } from "@/components/ui/field-label";
 import { NumberInput } from "@/components/ui/number-input";
 import { TWAP_MINUTES_MAX, TWAP_MINUTES_MIN } from "@/config/trade";
@@ -22,6 +22,7 @@ function clamp(n: number, min: number, max: number): number {
 }
 
 export function TradeFormTwap({ disabled }: Props) {
+	const { t } = useLingui();
 	const twapMinutesNum = useTwapMinutes();
 	const twapRandomize = useTwapRandomize();
 	const { setTwapMinutes, setTwapRandomize } = useOrderEntryActions();

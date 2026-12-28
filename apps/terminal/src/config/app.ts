@@ -18,6 +18,7 @@ export const USDC_TRANSFER_DECIMALS = 2;
 export const HL_ALL_DEXS = "ALL_DEXS" as const;
 
 export const STORAGE_KEYS = {
+	LOCALE: "x1-display-language",
 	MARKET_PREFS: "market-prefs-v2",
 	// Keep saved network choices separate when the deployment default changes.
 	GLOBAL_SETTINGS: `x1-global-settings-v1-${import.meta.env.VITE_HYPERLIQUID_TESTNET === "false" ? "mainnet" : "testnet"}`,

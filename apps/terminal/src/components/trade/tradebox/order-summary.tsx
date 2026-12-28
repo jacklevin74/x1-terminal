@@ -1,5 +1,5 @@
 import { Button } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { PencilSimpleIcon } from "@phosphor-icons/react";
 import { InfoRow, InfoRowGroup } from "@/components/ui/info-row";
 import { FALLBACK_VALUE_PLACEHOLDER } from "@/config/app";
@@ -41,6 +41,7 @@ export function OrderSummary({
 	orderType,
 	marketKind = "perp",
 }: Props) {
+	const { t } = useLingui();
 	const isLeveraged = marketKind !== "spot";
 	const showSlippage = isMarketExecutionOrderType(orderType);
 

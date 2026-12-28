@@ -1,4 +1,5 @@
 import { Button, Drawer, DrawerClose, DrawerContent, DrawerTrigger } from "@hypeterminal/ui";
+import { useLingui } from "@lingui/react/macro";
 import { CaretDownIcon, CaretLeftIcon, CaretRightIcon, RobotIcon, XIcon } from "@phosphor-icons/react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -38,6 +39,7 @@ type Tab = "market" | "all";
 type Page = { kind: "edit" } | { kind: "trader"; usr: string } | null;
 
 export function MoodMarketRing({ signal, coin, marketName, score, pool, selected }: Props) {
+	const { t } = useLingui();
 	const [chosenTab, setTab] = useState<Tab | null>(null);
 	const tab: Tab = chosenTab ?? (coin ? "market" : "all");
 	const [focus, setFocus] = useState<string | null>(null);
@@ -73,6 +75,13 @@ export function MoodMarketRing({ signal, coin, marketName, score, pool, selected
 	const pageTrader = page?.kind === "trader" ? pool?.find((t) => t.usr === page.usr) : undefined;
 	const pageTitle = pageTrader ? pageTrader.name : "Edit traders";
 	const pageKey = page?.kind === "trader" ? page.usr : (page?.kind ?? "");
+	const sentiment = {
+		"Strong bullish": t`Strong bullish`,
+		Bullish: t`Bullish`,
+		Neutral: t`Neutral`,
+		Bearish: t`Bearish`,
+		"Strong bearish": t`Strong bearish`,
+	};
 	const focused = focus !== null && tab === "market";
 	return (
 		<Drawer
@@ -88,9 +97,9 @@ export function MoodMarketRing({ signal, coin, marketName, score, pool, selected
 			<DrawerTrigger className="flex shrink-0 items-center gap-2.5 rounded-8 px-2 py-1 transition-colors hover:bg-fill-hover">
 				<ScoreArc value={s} size={26} stroke={3.5} />
 				<span className="text-left">
-					<span className="block text-2xs tracking-micro text-fg-muted uppercase">Mood</span>
+					<span className="block text-2xs tracking-micro text-fg-muted uppercase">{t`Mood`}</span>
 					<span className="block text-xs tabular-nums" style={{ color: score === null ? undefined : moodColor(s) }}>
-						{score === null ? "No pool data" : `${signedScore(s)} ${moodLabel(s)}`}
+						{score === null ? t`No pool data` : `${signedScore(s)} ${sentiment[moodLabel(s)]}`}
 					</span>
 				</span>
 			</DrawerTrigger>

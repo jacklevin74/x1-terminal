@@ -1,6 +1,6 @@
 import { useOrderbookSubscription } from "@hypeterminal/hl-react";
 import { Dropdown, Tabs, TabsContent, TabsList, TabsTrigger, Tooltip, tooltipUnderlineClass } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { getBaseQuoteFromPairName, getPercent } from "@/domain/market";
@@ -37,6 +37,7 @@ const HEADER_ROW_CLASS =
 	"grid h-6 shrink-0 grid-cols-3 items-center gap-2 px-3 text-2xs uppercase tracking-micro text-fg-muted";
 
 export function OrderbookPanel() {
+	const { t } = useLingui();
 	useRenderCommitTrack("orderbook");
 	const [depth, setDepth] = useState<OrderbookDepth>(15);
 	const fast = true;
@@ -141,12 +142,12 @@ export function OrderbookPanel() {
 		onSelect: () => setSelectedOptionKey(getPriceGroupingKey(option)),
 	}));
 
-	const depthItems = ORDERBOOK_DEPTH_OPTIONS.map((option) => ({
-		label: option.label,
-		active: option.value === depth,
-		onSelect: () => setDepth(option.value),
+	const depthItems = ORDERBOOK_DEPTH_OPTIONS.map((levels) => ({
+		label: t`${levels} levels`,
+		active: levels === depth,
+		onSelect: () => setDepth(levels),
 	}));
-	const depthLabel = ORDERBOOK_DEPTH_OPTIONS.find((option) => option.value === depth)?.label;
+	const depthLabel = depthItems.find((option) => option.active)?.label;
 
 	return (
 		<Tabs value={tab} onValueChange={setTab} className="flex h-full min-h-0 flex-col overflow-hidden">

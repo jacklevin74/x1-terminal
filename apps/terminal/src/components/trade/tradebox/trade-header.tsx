@@ -1,5 +1,5 @@
 import { Dropdown, Tabs, TabsList, TabsTrigger } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { CaretDownIcon, InfoIcon } from "@phosphor-icons/react";
 import { ADVANCED_ORDER_TYPES, type OrderType, SPOT_ALLOWED_TYPES } from "@/config/trade";
 import type { SideLabels } from "@/config/ui-text";
@@ -47,6 +47,7 @@ export function TradeHeader({
 	isLeveraged,
 	insetClassName,
 }: Props) {
+	const { t } = useLingui();
 	const tabsOrderType = getTabsOrderType(orderType);
 	const isAdvanced = tabsOrderType === "advanced";
 	const moreLabel = getAdvancedOrderLabel(orderType, t`Pro`);

@@ -1,5 +1,5 @@
 import { ButtonIcon, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { ArrowSquareOutIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 import { hyperEvm } from "viem/chains";
@@ -48,6 +48,7 @@ import { TransferModal } from "./transfer-modal";
 type TransferDirection = "toSpot" | "toPerp";
 
 export function BalancesTab() {
+	const { t } = useLingui();
 	const { isConnected, connector } = useConnection();
 	const { getToken } = useSpotTokens();
 	const [assetFilter, setAssetFilter] = useState("");
@@ -125,13 +126,13 @@ export function BalancesTab() {
 
 	function getPerpTag(shared: boolean): string {
 		if (!shared) return "Perps";
-		return accountAbstraction === "portfolioMargin" ? "Portfolio" : "Unified";
+		return accountAbstraction === "portfolioMargin" ? t`Portfolio` : t`Unified`;
 	}
 
 	async function copyContract(contract: string) {
 		setCopyError(null);
 		setCopiedContract(contract);
-		await copy(contract, () => setCopyError("Could not copy the contract address."));
+		await copy(contract, () => setCopyError(t`Could not copy the contract address.`));
 	}
 
 	function renderBalanceRow(row: BalanceRow) {
@@ -178,19 +179,19 @@ export function BalancesTab() {
 							className={accountTextLinkClass}
 							onClick={() => setWithdrawAsset(getWithdrawAsset(row.asset))}
 						>
-							Withdraw
+							{t`Withdraw`}
 						</button>
 					)}
 				</TableCell>
 				<TableCell className={accountCellClass}>
 					{canTransfer && (
 						<button type="button" className={accountTextLinkClass} onClick={() => handleTransferClick(row)}>
-							{row.type === "perp" ? "To Spot" : "To Perps"}
+							{row.type === "perp" ? t`To Spot` : t`To Perps`}
 						</button>
 					)}
 					{shared && row.asset === DEFAULT_QUOTE_TOKEN && (
 						<span className="text-fg-muted" title="Spot and perps already use this same balance.">
-							Shared balance
+							{t`Shared balance`}
 						</span>
 					)}
 				</TableCell>
@@ -225,7 +226,7 @@ export function BalancesTab() {
 				<TableCell className={cn(accountCellClass, "text-right")}>
 					{(row.type === "spot" || shared) && available && (
 						<button type="button" className={accountTextLinkClass} onClick={() => openSwapModal(row.asset)}>
-							Swap
+							{t`Swap`}
 						</button>
 					)}
 				</TableCell>
@@ -245,22 +246,22 @@ export function BalancesTab() {
 	const placeholder = renderPlaceholder();
 
 	const headings = [
-		{ label: "Asset", numeric: false },
-		{ label: "Total Balance", numeric: true },
-		{ label: "Available Balance", numeric: true },
-		{ label: "USDC Value", numeric: true },
-		{ label: "PNL (ROE %)", numeric: true },
-		{ label: "Withdraw", numeric: false },
-		{ label: "Transfer", numeric: false },
-		{ label: "Contract", numeric: false },
-		{ label: "Swap", numeric: true },
+		{ label: t`Asset`, numeric: false },
+		{ label: t`Total Balance`, numeric: true },
+		{ label: t`Available Balance`, numeric: true },
+		{ label: t`USDC Value`, numeric: true },
+		{ label: t`PNL (ROE %)`, numeric: true },
+		{ label: t`Withdraw`, numeric: false },
+		{ label: t`Transfer`, numeric: false },
+		{ label: t`Contract`, numeric: false },
+		{ label: t`Swap`, numeric: true },
 	];
 
 	function renderHeadContent(label: string) {
-		if (label === "USDC Value") {
+		if (label === t`USDC Value`) {
 			return <SortHeadButton label={label} descending={descending} onToggle={() => setDescending((v) => !v)} />;
 		}
-		if (label === "PNL (ROE %)") {
+		if (label === t`PNL (ROE %)`) {
 			return (
 				<span
 					title="Spot unrealized PNL relative to the recorded cost basis, as a percentage of that cost basis."
@@ -277,7 +278,7 @@ export function BalancesTab() {
 		<div className={accountTabRootClass}>
 			<AccountTableToolbar tab="balances">
 				<AccountFilterSelect
-					label="Asset"
+					label={t`Asset`}
 					ariaLabel="Balances asset filter"
 					value={assetFilter}
 					options={[...new Set(balances.map((b) => b.asset))].map((asset) => ({
@@ -287,7 +288,7 @@ export function BalancesTab() {
 					onChange={setAssetFilter}
 				/>
 				<ToolbarCheckbox
-					label="Hide Small Balances"
+					label={t`Hide Small Balances`}
 					checked={hideSmallBalances}
 					onCheckedChange={setHideSmallBalances}
 				/>
@@ -311,7 +312,7 @@ export function BalancesTab() {
 											key={heading.label}
 											scope="col"
 											className={cn(accountHeadClass, heading.numeric && accountNumHeadClass)}
-											aria-sort={getAriaSort(heading.label === "USDC Value", descending)}
+											aria-sort={getAriaSort(heading.label === t`USDC Value`, descending)}
 										>
 											{renderHeadContent(heading.label)}
 										</TableHead>
@@ -325,7 +326,7 @@ export function BalancesTab() {
 				)}
 			</div>
 			{!placeholder && !visibleBalances.length && (
-				<p className={accountFilteredEmptyClass}>No balances match these filters.</p>
+				<p className={accountFilteredEmptyClass}>{t`No balances match these filters.`}</p>
 			)}
 			<TransferModal
 				open={transferState.open}

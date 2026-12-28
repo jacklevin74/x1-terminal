@@ -1,8 +1,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { Suspense, useMemo, useState, useTransition } from "react";
 import { HL_ALL_DEXS } from "@/config/app";
-import { POSITIONS_TABS } from "@/config/trade";
 import { useDefaultDexBalances } from "@/hooks/trade/use-account-balances";
 import { useTradingAccount } from "@/hooks/use-trading-account";
 import { useSubscription, useUserPositions } from "@/lib/hyperliquid";
@@ -24,9 +23,19 @@ const PositionsTab = createLazyComponent(() => import("./positions-tab"), "Posit
 const TwapTab = createLazyComponent(() => import("./twap-tab"), "TwapTab");
 
 export function PositionsPanel() {
+	const { t } = useLingui();
+	const tabs = [
+		{ value: "balances", label: t`Balances` },
+		{ value: "positions", label: t`Positions` },
+		{ value: "orders", label: t`Open Orders` },
+		{ value: "twap", label: t`TWAP` },
+		{ value: "history", label: t`Trade History` },
+		{ value: "funding", label: t`Funding History` },
+		{ value: "orders-history", label: t`Order History` },
+	] as const;
 	useRenderCommitTrack("positions-table");
 	const storedTab = usePositionsActiveTab();
-	const activeTab = POSITIONS_TABS.some((tab) => tab.value === storedTab) ? storedTab : "positions";
+	const activeTab = tabs.some((tab) => tab.value === storedTab) ? storedTab : "positions";
 	const [toolbarTarget, setToolbarTarget] = useState<HTMLDivElement | null>(null);
 	const { setPositionsActiveTab } = useGlobalSettingsActions();
 	const [, startTransition] = useTransition();
@@ -86,7 +95,7 @@ export function PositionsPanel() {
 				<div className="flex h-9 shrink-0 items-stretch gap-3 border-b border-stroke-weak px-3">
 					<div className="h-full min-w-0 flex-1 overflow-x-auto scrollbar-none">
 						<TabsList className="h-full min-w-max border-b-0">
-							{POSITIONS_TABS.map((tab) => {
+							{tabs.map((tab) => {
 								const count = getTabCount(tab.value);
 								return (
 									<TabsTrigger key={tab.value} value={tab.value} className="h-full py-0">
@@ -143,5 +152,6 @@ export function PositionsPanel() {
 }
 
 function TabLoadingFallback() {
+	const { t } = useLingui();
 	return <LoadingRows label={t`Loading...`} />;
 }

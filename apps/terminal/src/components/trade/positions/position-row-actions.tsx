@@ -1,4 +1,4 @@
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { AutoLockedClose } from "@/components/trade/auto/auto-locked-close";
 
 interface Props {
@@ -14,6 +14,7 @@ const action =
 	"h-6 rounded-4 px-1.5 text-xs font-medium text-fg-secondary transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-stroke-focus disabled:pointer-events-none disabled:text-fg-disabled";
 
 export function PositionRowActions({ disabled, closing, lockedCoin, onLimit, onMarket, onReverse }: Props) {
+	const { t } = useLingui();
 	if (lockedCoin)
 		return (
 			<div className="inline-flex items-center justify-end gap-1">

@@ -14,6 +14,7 @@ vi.mock("@/lib/hyperliquid", () => ({
 	useExchange: (key: string) => ({ mutateAsync: key === "order" ? mock.place : mock.modify }),
 	useSubscription: () => ({ data: { orders: mock.orders } }),
 }));
+vi.mock("@lingui/react/macro", () => ({ useLingui: () => ({ t: String.raw }) }));
 vi.mock("@lingui/core/macro", () => ({ t: (str: TemplateStringsArray) => str[0] }));
 it.each(["chase", "trailingStop"] as const)(
 	"%s amends confirmed remaining size and stops on rejection or cancellation",

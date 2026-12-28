@@ -1,4 +1,5 @@
 import { Button, Modal, ModalContent, ModalDescription, ModalHeader, ModalPopup, ModalTitle } from "@hypeterminal/ui";
+import { useLingui } from "@lingui/react/macro";
 import { CaretDownIcon } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { useRef, useState } from "react";
@@ -10,29 +11,6 @@ import { getInfoClient, useExchange } from "@/lib/hyperliquid";
 import { useIsTestnet } from "@/stores/use-global-settings-store";
 
 type Mode = "disabled" | "unifiedAccount";
-
-const OPTIONS = [
-	{ value: "unifiedAccount", label: "Unified", description: "One shared balance for spot and perps." },
-	{
-		value: "disabled",
-		label: "Manual",
-		description: "Separate spot and perps balances. You move funds between them.",
-	},
-] as const;
-
-function modeLabel(mode: string | undefined) {
-	if (mode === "unifiedAccount") return "Unified";
-	if (mode === "portfolioMargin") return "Portfolio";
-	if (mode === "dexAbstraction") return "Legacy DEX";
-	if (mode === "default" || mode === "disabled") return "Manual";
-	return "Loading…";
-}
-
-function submitLabel(pending: boolean, same: boolean, target: string) {
-	if (pending) return "Confirm in wallet…";
-	if (same) return `${target} mode active`;
-	return `Switch to ${target}`;
-}
 
 function isCurrent(option: Mode, mode: string | undefined) {
 	if (option === "disabled") return mode === "disabled" || mode === "default";
@@ -47,6 +25,30 @@ export function AccountModeControl() {
 }
 
 function AccountModeContent({ address, testnet }: { address: `0x${string}`; testnet: boolean }) {
+	const { t } = useLingui();
+	const options = [
+		{ value: "unifiedAccount", label: t`Unified`, description: t`One shared balance for spot and perps.` },
+		{
+			value: "disabled",
+			label: t`Manual`,
+			description: t`Separate spot and perps balances. You move funds between them.`,
+		},
+	] as const;
+
+	function modeLabel(mode: string | undefined) {
+		if (mode === "unifiedAccount") return t`Unified`;
+		if (mode === "portfolioMargin") return t`Portfolio`;
+		if (mode === "dexAbstraction") return t`Legacy DEX`;
+		if (mode === "default" || mode === "disabled") return t`Manual`;
+		return t`Loading…`;
+	}
+
+	function submitLabel(pending: boolean, same: boolean, target: string) {
+		if (pending) return t`Confirm in wallet…`;
+		if (same) return t`${target} mode active`;
+		return t`Switch to ${target}`;
+	}
+
 	const [open, setOpen] = useState(false);
 	const [selected, setSelected] = useState<Mode>("disabled");
 	const popup = useRef<HTMLDivElement>(null);
@@ -59,7 +61,7 @@ function AccountModeContent({ address, testnet }: { address: `0x${string}`; test
 	});
 	const change = useExchange("userSetAbstraction");
 	const current = modeLabel(mode.data);
-	const target = selected === "disabled" ? "Manual" : "Unified";
+	const target = selected === "disabled" ? t`Manual` : t`Unified`;
 	const same = isCurrent(selected, mode.data);
 
 	async function submit() {
@@ -67,7 +69,7 @@ function AccountModeContent({ address, testnet }: { address: `0x${string}`; test
 		try {
 			await change.mutateAsync({ user: address, abstraction: selected });
 			await mode.refetch();
-			toast.success(`${target} mode is active.`);
+			toast.success(t`${target} mode is active.`);
 			setOpen(false);
 		} catch (cause) {
 			toast.error(autoTraderErrorMessage(cause));
@@ -86,11 +88,11 @@ function AccountModeContent({ address, testnet }: { address: `0x${string}`; test
 				variant="secondary"
 				intent="neutral"
 				size="sm"
-				aria-label={`Account mode: ${mode.isError ? "unavailable" : current}`}
+				aria-label={t`Account mode: ${mode.isError ? t`Unavailable` : current}`}
 				className="gap-2 whitespace-nowrap"
 				onClick={openDialog}
 			>
-				{mode.isError ? "Retry" : current}
+				{mode.isError ? t`Retry` : current}
 				<CaretDownIcon size={12} weight="bold" className="shrink-0 text-fg-muted" aria-hidden="true" />
 			</Button>
 			<Modal
@@ -101,13 +103,13 @@ function AccountModeContent({ address, testnet }: { address: `0x${string}`; test
 			>
 				<ModalPopup ref={popup} initialFocus={popup} size="sm" showClose={!change.isPending}>
 					<ModalHeader>
-						<ModalTitle>Account mode</ModalTitle>
-						<ModalDescription>Current mode: {mode.isError ? "Unavailable" : current}</ModalDescription>
+						<ModalTitle>{t`Account mode`}</ModalTitle>
+						<ModalDescription>{t`Current mode: ${mode.isError ? t`Unavailable` : current}`}</ModalDescription>
 					</ModalHeader>
 					<ModalContent className="flex flex-col gap-3">
 						<fieldset disabled={change.isPending} className="flex flex-col gap-2">
-							<legend className="sr-only">Choose account mode</legend>
-							{OPTIONS.map((option) => {
+							<legend className="sr-only">{t`Choose account mode`}</legend>
+							{options.map((option) => {
 								const checked = selected === option.value;
 								return (
 									<label
@@ -140,7 +142,7 @@ function AccountModeContent({ address, testnet }: { address: `0x${string}`; test
 												{option.label}
 												{isCurrent(option.value, mode.data) && (
 													<span className="rounded-4 bg-background px-1.5 py-0.5 text-2xs font-normal text-fg-muted">
-														Current
+														{t`Current`}
 													</span>
 												)}
 											</span>
@@ -151,7 +153,7 @@ function AccountModeContent({ address, testnet }: { address: `0x${string}`; test
 							})}
 						</fieldset>
 						<p className="text-xs text-fg-muted">
-							Applies to {address.slice(0, 6)}…{address.slice(-4)}. A wallet signature is required.
+							{t`Applies to ${address.slice(0, 6)}…${address.slice(-4)}. A wallet signature is required.`}
 						</p>
 						{mode.isError && (
 							<button
@@ -159,7 +161,7 @@ function AccountModeContent({ address, testnet }: { address: `0x${string}`; test
 								onClick={() => void mode.refetch()}
 								className="self-start text-xs text-fg-secondary"
 							>
-								Could not read the account mode. Retry
+								{t`Could not read the account mode. Retry`}
 							</button>
 						)}
 						<Button size="md" className="w-full" disabled={!mode.data || same || change.isPending} onClick={submit}>

@@ -24,31 +24,43 @@ msgid "{0} short position"
 msgstr "Pozycja krótka na {0}"
 
 #: src/components/trade/mobile/mobile-positions-tab.tsx:90
-#: src/components/trade/positions/positions-tab.tsx:144
+#: src/components/trade/positions/positions-tab.tsx:145
 msgid "{coin} position closed"
 msgstr "Zamknięto pozycję na {coin}"
 
-#: src/components/trade/positions/positions-tab.tsx:144
+#: src/components/trade/positions/positions-tab.tsx:145
 msgid "{coin} position reversed"
 msgstr "Odwrócono pozycję na {coin}"
+
+#: src/components/trade/orderbook/orderbook-panel.tsx:146
+msgid "{levels} levels"
+msgstr "{levels} poziomów"
 
 #: src/components/trade/tradebox/bridge/amount-entry-screen.tsx:51
 msgid "{p}%"
 msgstr "{p}%"
 
+#: src/components/trade/components/account-mode-control.tsx:48
+msgid "{target} mode active"
+msgstr "Aktywny tryb: {target}"
+
+#: src/components/trade/components/account-mode-control.tsx:72
+msgid "{target} mode is active."
+msgstr "Tryb {target} jest aktywny."
+
 #: src/components/trade/tradebox/bridge/success-screen.tsx:62
 msgid "{totalSeconds} seconds"
 msgstr "{totalSeconds} s"
 
-#: src/components/trade/tradebox/twap-order-summary.tsx:38
+#: src/components/trade/tradebox/twap-order-summary.tsx:39
 msgid "{TWAP_SUBORDER_INTERVAL_SECONDS} seconds"
 msgstr "{TWAP_SUBORDER_INTERVAL_SECONDS} s"
 
-#: src/components/trade/market-overview.tsx:33
+#: src/components/trade/market-overview.tsx:34
 msgid "1 year"
 msgstr "1 rok"
 
-#: src/components/trade/market-overview.tsx:136
+#: src/components/trade/market-overview.tsx:138
 msgid "24h"
 msgstr "24 h"
 
@@ -57,16 +69,17 @@ msgstr "24 h"
 msgid "24h Change"
 msgstr "Zmiana 24 h"
 
-#: src/components/trade/market-overview.tsx:143
-#: src/components/trade/market-overview.tsx:153
+#: src/components/trade/market-overview.tsx:145
+#: src/components/trade/market-overview.tsx:155
+#: src/components/trade/mobile/mobile-market-bar.tsx:78
 msgid "24H VOL"
 msgstr "WOLUMEN 24 H"
 
-#: src/components/trade/market-overview.tsx:32
+#: src/components/trade/market-overview.tsx:33
 msgid "30 days"
 msgstr "30 dni"
 
-#: src/components/trade/market-overview.tsx:31
+#: src/components/trade/market-overview.tsx:32
 msgid "7 days"
 msgstr "7 dni"
 
@@ -94,11 +107,12 @@ msgstr "Take Limit sprzedaży wysyła zlecenie z limitem, gdy cena mark wzrośni
 msgid "A sell Take Market sends a market order when the mark price rises to your target. A buy Take Market sends one when the mark falls to your target."
 msgstr "Take Market sprzedaży wysyła zlecenie rynkowe, gdy cena mark wzrośnie do celu. Take Market kupna robi to, gdy cena mark spadnie do celu."
 
-#: src/components/trade/tradebox/live-order-ticket.tsx:224
+#: src/components/trade/tradebox/live-order-ticket.tsx:225
 msgid "A stop market order follows favorable mark price moves."
 msgstr "Zlecenie Stop Market podąża za korzystnymi zmianami ceny mark."
 
-#: src/components/trade/components/global-settings-modal.tsx:88
+#: src/components/trade/components/global-settings-modal.tsx:96
+#: src/components/trade/mobile/mobile-positions-view.tsx:34
 #: src/components/trade/tradebox/account-panel.tsx:50
 msgid "Account"
 msgstr "Konto"
@@ -115,6 +129,15 @@ msgstr "Zmieniono konto. Ponownie sprawdź dane przelewu."
 msgid "Account Leverage"
 msgstr "Dźwignia konta"
 
+#: src/components/trade/components/account-mode-control.tsx:106
+msgid "Account mode"
+msgstr "Tryb konta"
+
+#. placeholder {0}: mode.isError ? t`Unavailable` : current
+#: src/components/trade/components/account-mode-control.tsx:91
+msgid "Account mode: {0}"
+msgstr "Tryb konta: {0}"
+
 #: src/components/auto-trader/auto-trader-panel.tsx:425
 msgid "Account readiness"
 msgstr "Gotowość konta"
@@ -127,15 +150,15 @@ msgstr "Podsumowanie konta"
 msgid "Account Summary"
 msgstr "Podsumowanie konta"
 
-#: src/components/trade/components/global-settings-modal.tsx:89
+#: src/components/trade/components/global-settings-modal.tsx:97
 msgid "Account type"
 msgstr "Typ konta"
 
-#: src/components/trade/positions/twap-tab.tsx:74
+#: src/components/trade/positions/twap-tab.tsx:75
 msgid "Actions"
 msgstr "Działania"
 
-#: src/components/trade/positions/twap-tab.tsx:53
+#: src/components/trade/positions/twap-tab.tsx:54
 msgid "active"
 msgstr "aktywne"
 
@@ -155,6 +178,10 @@ msgstr "Dodaj TP/SL"
 #: src/components/trade/mobile/mobile-account-view.tsx:100
 msgid "Address copied"
 msgstr "Skopiowano adres"
+
+#: src/components/trade/positions/history-tab.tsx:156
+msgid "Aggregate"
+msgstr "Grupuj"
 
 #: src/components/trade/chart/token-selector-content.tsx:96
 #: src/config/nav.tsx:17
@@ -182,6 +209,12 @@ msgstr "Kwota"
 msgid "Any portion that is not immediately filled will be canceled."
 msgstr "Część niezrealizowana natychmiast zostanie anulowana."
 
+#. placeholder {0}: address.slice(0, 6)
+#. placeholder {1}: address.slice(-4)
+#: src/components/trade/components/account-mode-control.tsx:156
+msgid "Applies to {0}…{1}. A wallet signature is required."
+msgstr "Dotyczy adresu {0}…{1}. Wymagany jest podpis w portfelu."
+
 #: src/components/trade/positions/position-tpsl-modal.tsx:203
 msgid "Applies to the entire position."
 msgstr "Dotyczy całej pozycji."
@@ -194,15 +227,18 @@ msgstr "Zaakceptuj opłatę 0,05%"
 msgid "Approve in wallet..."
 msgstr "Zatwierdź w portfelu…"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:631
+#: src/components/trade/mobile/mobile-trade-view.tsx:630
 msgid "Approve trading"
 msgstr "Zezwól na handel"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:214
+#: src/components/trade/orderbook/orderbook-panel.tsx:215
 msgid "Ask levels"
 msgstr "Poziomy sprzedaży"
 
-#: src/components/trade/positions/twap-tab.tsx:67
+#: src/components/trade/positions/balances-tab.tsx:249
+#: src/components/trade/positions/balances-tab.tsx:281
+#: src/components/trade/positions/positions-tab.tsx:63
+#: src/components/trade/positions/twap-tab.tsx:68
 msgid "Asset"
 msgstr "Aktywo"
 
@@ -213,6 +249,14 @@ msgstr "Aktywa"
 #: src/components/trade/tradebox/order-toast.tsx:111
 msgid "at"
 msgstr "po"
+
+#: src/components/trade/auto/trade-mode-switch.tsx:40
+msgid "Auto"
+msgstr "Auto"
+
+#: src/components/trade/components/global-settings-modal.tsx:81
+msgid "Auto (Follow Language)"
+msgstr "Automatyczny (wg języka)"
 
 #: src/components/auto-trader/auto-trader-panel.tsx:67
 msgid "Auto Trader"
@@ -235,16 +279,21 @@ msgid "Auto Trader settings"
 msgstr "Ustawienia Auto Tradera"
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:148
+#: src/components/trade/mobile/mobile-trade-view.tsx:387
 #: src/components/trade/positions/position-limit-close-modal.tsx:165
 #: src/components/trade/positions/send-modal.tsx:263
 #: src/components/trade/positions/transfer-modal.tsx:230
 #: src/components/trade/tradebox/deposit/deposit-form.tsx:31
-#: src/components/trade/tradebox/trade-form-fields.tsx:154
+#: src/components/trade/tradebox/trade-form-fields.tsx:155
 msgid "Available"
 msgstr "Dostępne"
 
+#: src/components/trade/positions/balances-tab.tsx:251
+msgid "Available Balance"
+msgstr "Dostępne saldo"
+
 #: src/components/trade/mobile/mobile-twap-tab.tsx:122
-#: src/components/trade/positions/twap-tab.tsx:70
+#: src/components/trade/positions/twap-tab.tsx:71
 msgid "Avg Price"
 msgstr "Śr. cena"
 
@@ -260,11 +309,20 @@ msgstr "Wstecz"
 msgid "Back online"
 msgstr "Przywrócono połączenie"
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:150
+#: src/components/trade/tradebox/trade-form-fields.tsx:151
 msgid "Balance available to trade"
 msgstr "Saldo dostępne do handlu"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:253
+#: src/components/trade/mobile/mobile-positions-view.tsx:33
+#: src/components/trade/positions/positions-panel.tsx:28
+msgid "Balances"
+msgstr "Salda"
+
+#: src/components/trade/mood/mood-market-ring.tsx:82
+msgid "Bearish"
+msgstr "Spadkowy"
+
+#: src/components/trade/orderbook/orderbook-panel.tsx:254
 msgid "Bid levels"
 msgstr "Poziomy kupna"
 
@@ -282,9 +340,13 @@ msgstr "Most"
 msgid "Bridge failed"
 msgstr "Transfer przez most nie powiódł się"
 
-#: src/components/trade/tradebox/order-summary.tsx:89
-#: src/components/trade/tradebox/scale-order-summary.tsx:72
-#: src/components/trade/tradebox/twap-order-summary.tsx:63
+#: src/components/trade/header/top-nav.tsx:94
+msgid "Bridge from other chains"
+msgstr "Przenieś z innych sieci"
+
+#: src/components/trade/tradebox/order-summary.tsx:90
+#: src/components/trade/tradebox/scale-order-summary.tsx:73
+#: src/components/trade/tradebox/twap-order-summary.tsx:64
 msgid "Builder Fee"
 msgstr "Opłata dla twórcy"
 
@@ -292,10 +354,19 @@ msgstr "Opłata dla twórcy"
 msgid "Builders"
 msgstr "Twórcy"
 
+#: src/components/trade/mood/mood-market-ring.tsx:80
+msgid "Bullish"
+msgstr "Wzrostowy"
+
 #: src/components/trade/mobile/mobile-trade-bar.tsx:41
 #: src/components/trade/mobile/mobile-twap-tab.tsx:90
+#: src/components/trade/positions/history-tab.tsx:100
+#: src/components/trade/positions/orders-history-tab.tsx:109
+#: src/components/trade/positions/orders-tab.tsx:241
 #: src/components/trade/tradebox/order-toast.tsx:60
 #: src/components/trade/tradebox/order-toast.tsx:62
+#: src/hooks/trade/use-order-entry-data.ts:124
+#: src/hooks/trade/use-order-entry-data.ts:124
 msgid "Buy"
 msgstr "Kup"
 
@@ -303,9 +374,23 @@ msgstr "Kup"
 msgid "Buy / Long"
 msgstr "Kup / Long"
 
+#: src/components/trade/chart/chart-marks-toggle.tsx:19
+#: src/lib/chart/marks-header-button.ts:31
+msgid "Buy and sell marks"
+msgstr "Znaczniki kupna i sprzedaży"
+
+#: src/hooks/trade/use-order-entry-data.ts:125
+msgid "Buy Long"
+msgstr "Kup, otwórz pozycję długą"
+
 #: src/components/trade/tradebox/order-toast.tsx:59
 msgid "Buying"
 msgstr "Kupowanie"
+
+#: src/components/trade/chart/chart-marks-toggle.tsx:35
+#: src/lib/chart/marks-header-button.ts:27
+msgid "Buys/Sells"
+msgstr "Kupno/sprzedaż"
 
 #: src/components/auto-trader/auto-trader-panel.tsx:842
 #: src/components/trade/mobile/mobile-orders-tab.tsx:313
@@ -313,8 +398,8 @@ msgstr "Kupowanie"
 #: src/components/trade/mobile/mobile-twap-tab.tsx:110
 #: src/components/trade/positions/position-limit-close-modal.tsx:191
 #: src/components/trade/positions/position-tpsl-modal.tsx:235
-#: src/components/trade/positions/positions-tab.tsx:382
-#: src/components/trade/positions/twap-tab.tsx:158
+#: src/components/trade/positions/positions-tab.tsx:383
+#: src/components/trade/positions/twap-tab.tsx:159
 #: src/components/trade/tradebox/deposit-modal.tsx:129
 #: src/components/trade/tradebox/leverage-control.tsx:181
 #: src/components/trade/tradebox/margin-mode-modal.tsx:224
@@ -322,14 +407,22 @@ msgid "Cancel"
 msgstr "Anuluj"
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:165
+#: src/components/trade/positions/orders-tab.tsx:348
 msgid "Cancel All"
 msgstr "Anuluj wszystkie"
 
-#: src/components/trade/positions/twap-tab.tsx:150
+#: src/components/trade/positions/orders-tab.tsx:299
+msgid "Cancel selected ({selectedCount})"
+msgstr "Anuluj wybrane ({selectedCount})"
+
+#: src/components/trade/positions/twap-tab.tsx:151
 msgid "Cancel TWAP order"
 msgstr "Anuluj zlecenie TWAP"
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:165
+#: src/components/trade/positions/orders-tab.tsx:299
+#: src/components/trade/positions/orders-tab.tsx:348
+#: src/components/trade/positions/orders-tab.tsx:444
 msgid "Canceling..."
 msgstr "Anulowanie…"
 
@@ -357,7 +450,7 @@ msgstr "Chase"
 msgid "Chase moves a Post Only limit order with the best bid or ask. It tries to improve the price by one tick when there is room between them. Set a maximum buy price or a minimum sell price."
 msgstr "Chase przesuwa zlecenie z limitem w trybie Post Only za najlepszą ofertą kupna lub sprzedaży. Jeśli pozwala na to spread, poprawia cenę o jeden krok. Ustaw maksymalną cenę kupna lub minimalną cenę sprzedaży."
 
-#: src/components/trade/tradebox/live-order-ticket.tsx:100
+#: src/components/trade/tradebox/live-order-ticket.tsx:101
 msgid "Check Open Orders before trying again."
 msgstr "Przed ponowną próbą sprawdź otwarte zlecenia."
 
@@ -369,9 +462,13 @@ msgstr "Wybierz sposób wpłaty"
 msgid "Choose a fixed distance or percentage. A sell stop follows the highest mark price observed and only moves up. A buy stop follows the lowest mark and only moves down. A reversal to the confirmed trigger sends a market order."
 msgstr "Wybierz stałą odległość lub procent. Stop sprzedaży śledzi najwyższą zaobserwowaną cenę mark i przesuwa się tylko w górę. Stop kupna śledzi najniższą cenę mark i przesuwa się tylko w dół. Powrót ceny do potwierdzonego progu aktywuje zlecenie rynkowe."
 
+#: src/components/trade/components/account-mode-control.tsx:111
+msgid "Choose account mode"
+msgstr "Wybierz tryb konta"
+
 #: src/components/trade/mobile/mobile-position-card.tsx:241
 #: src/components/trade/mobile/mobile-position-card.tsx:271
-#: src/components/trade/mobile/mobile-trade-view.tsx:356
+#: src/components/trade/mobile/mobile-trade-view.tsx:355
 #: src/components/trade/positions/position-actions-dropdown.tsx:20
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:55
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:117
@@ -383,16 +480,16 @@ msgstr "Zamknij"
 msgid "Close & pause"
 msgstr "Zamknij i wstrzymaj"
 
-#: src/components/trade/positions/positions-tab.tsx:312
-#: src/components/trade/positions/positions-tab.tsx:328
+#: src/components/trade/positions/positions-tab.tsx:313
+#: src/components/trade/positions/positions-tab.tsx:329
 msgid "Close All"
 msgstr "Zamknij wszystkie"
 
-#: src/components/trade/positions/positions-tab.tsx:392
+#: src/components/trade/positions/positions-tab.tsx:393
 msgid "Close all at market"
 msgstr "Zamknij wszystkie po cenie rynkowej"
 
-#: src/components/trade/positions/positions-tab.tsx:364
+#: src/components/trade/positions/positions-tab.tsx:365
 msgid "Close all positions?"
 msgstr "Zamknąć wszystkie pozycje?"
 
@@ -400,13 +497,13 @@ msgstr "Zamknąć wszystkie pozycje?"
 msgid "Close Position"
 msgstr "Zamknij pozycję"
 
-#: src/components/trade/positions/history-tab.tsx:82
+#: src/components/trade/positions/history-tab.tsx:83
 msgid "Closed PNL"
 msgstr "Zrealizowany PnL"
 
 #: src/components/trade/positions/position-actions-dropdown.tsx:20
-#: src/components/trade/positions/position-row-actions.tsx:41
-#: src/components/trade/positions/positions-tab.tsx:328
+#: src/components/trade/positions/position-row-actions.tsx:42
+#: src/components/trade/positions/positions-tab.tsx:329
 msgid "Closing..."
 msgstr "Zamykanie…"
 
@@ -428,6 +525,10 @@ msgstr "Potwierdź zamknięcie"
 msgid "Confirm in wallet"
 msgstr "Potwierdź w portfelu"
 
+#: src/components/trade/components/account-mode-control.tsx:47
+msgid "Confirm in wallet…"
+msgstr "Potwierdź w portfelu…"
+
 #: src/components/trade/positions/send-modal.tsx:322
 msgid "Confirm send"
 msgstr "Potwierdź wysyłkę"
@@ -444,9 +545,10 @@ msgstr "Połącz portfel, aby skonfigurować Auto Tradera."
 #: src/components/trade/mobile/mobile-account-view.tsx:67
 #: src/components/trade/mobile/mobile-account-view.tsx:73
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:176
-#: src/components/trade/mobile/mobile-positions-view.tsx:143
+#: src/components/trade/mobile/mobile-positions-view.tsx:155
+#: src/components/trade/mobile/mobile-trade-view.tsx:590
 #: src/components/trade/positions/connect-placeholder.tsx:18
-#: src/lib/trade/use-button-content.ts:49
+#: src/lib/trade/use-button-content.ts:46
 msgid "Connect Wallet"
 msgstr "Połącz portfel"
 
@@ -454,7 +556,7 @@ msgstr "Połącz portfel"
 msgid "Connect wallet to view account"
 msgstr "Połącz portfel, aby zobaczyć konto"
 
-#: src/components/trade/mobile/mobile-positions-view.tsx:141
+#: src/components/trade/mobile/mobile-positions-view.tsx:153
 msgid "Connect wallet to view positions"
 msgstr "Połącz portfel, aby zobaczyć pozycje"
 
@@ -471,36 +573,36 @@ msgid "Connect your wallet to bridge funds"
 msgstr "Połącz portfel, aby przesłać środki przez most"
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:101
-#: src/components/trade/positions/balances-tab.tsx:237
+#: src/components/trade/positions/balances-tab.tsx:238
 msgid "Connect your wallet to view balances."
 msgstr "Połącz portfel, aby zobaczyć salda."
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:42
-#: src/components/trade/positions/funding-tab.tsx:130
+#: src/components/trade/positions/funding-tab.tsx:131
 msgid "Connect your wallet to view funding payments."
 msgstr "Połącz portfel, aby zobaczyć rozliczenia finansowania."
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:129
-#: src/components/trade/positions/orders-tab.tsx:185
+#: src/components/trade/positions/orders-tab.tsx:186
 msgid "Connect your wallet to view open orders."
 msgstr "Połącz portfel, aby zobaczyć otwarte zlecenia."
 
-#: src/components/trade/positions/orders-history-tab.tsx:83
+#: src/components/trade/positions/orders-history-tab.tsx:84
 msgid "Connect your wallet to view order history."
 msgstr "Połącz portfel, aby zobaczyć historię zleceń."
 
 #: src/components/trade/mobile/mobile-positions-tab.tsx:125
-#: src/components/trade/positions/positions-tab.tsx:239
+#: src/components/trade/positions/positions-tab.tsx:240
 msgid "Connect your wallet to view positions."
 msgstr "Połącz portfel, aby zobaczyć pozycje."
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:40
-#: src/components/trade/positions/history-tab.tsx:65
+#: src/components/trade/positions/history-tab.tsx:66
 msgid "Connect your wallet to view trade history."
 msgstr "Połącz portfel, aby zobaczyć historię transakcji."
 
 #: src/components/trade/mobile/mobile-twap-tab.tsx:47
-#: src/components/trade/positions/twap-tab.tsx:58
+#: src/components/trade/positions/twap-tab.tsx:59
 msgid "Connect your wallet to view TWAP orders."
 msgstr "Połącz portfel, aby zobaczyć zlecenia TWAP."
 
@@ -520,6 +622,10 @@ msgstr "Łączenie"
 msgid "Continue"
 msgstr "Kontynuuj"
 
+#: src/components/trade/positions/balances-tab.tsx:256
+msgid "Contract"
+msgstr "Kontrakt"
+
 #: src/components/trade/components/mobile-agent-sync-modal.tsx:406
 #: src/components/trade/components/mobile-agent-sync-modal.tsx:453
 #: src/components/ui/copy-state-icon.tsx:35
@@ -538,6 +644,14 @@ msgstr "Kopiuj kod"
 msgid "Copy phone link"
 msgstr "Kopiuj link do telefonu"
 
+#: src/components/trade/positions/balances-tab.tsx:135
+msgid "Could not copy the contract address."
+msgstr "Nie udało się skopiować adresu kontraktu."
+
+#: src/components/trade/positions/funding-tab.tsx:116
+msgid "Could not export funding history. Try again."
+msgstr "Nie udało się wyeksportować historii finansowania. Spróbuj ponownie."
+
 #: src/components/trade/tradebox/bridge/asset-selection-screen.tsx:85
 msgid "Could not fetch your token balances"
 msgstr "Nie udało się pobrać sald tokenów"
@@ -545,6 +659,10 @@ msgstr "Nie udało się pobrać sald tokenów"
 #: src/components/trade/components/mobile-agent-sync-modal.tsx:188
 msgid "Could not link mobile device."
 msgstr "Nie udało się połączyć urządzenia mobilnego."
+
+#: src/components/trade/components/account-mode-control.tsx:164
+msgid "Could not read the account mode. Retry"
+msgstr "Nie udało się odczytać trybu konta. Spróbuj ponownie"
 
 #: src/components/trade/components/mobile-agent-sync-modal.tsx:123
 msgid "Could not render QR"
@@ -574,7 +692,7 @@ msgstr "Utwórz link do telefonu"
 msgid "Create secure phone access for trading from this account."
 msgstr "Skonfiguruj bezpieczny dostęp z telefonu, aby handlować na tym koncie."
 
-#: src/components/trade/positions/twap-tab.tsx:73
+#: src/components/trade/positions/twap-tab.tsx:74
 msgid "Created"
 msgstr "Utworzono"
 
@@ -588,7 +706,7 @@ msgstr "Utworzenie osobnego portfela API nie uruchamia handlu. Zarejestruj portf
 
 #: src/components/trade/tradebox/margin-mode-modal.tsx:33
 #: src/components/trade/tradebox/margin-mode-modal.tsx:78
-#: src/components/trade/tradebox/trade-header.tsx:63
+#: src/components/trade/tradebox/trade-header.tsx:64
 msgid "Cross"
 msgstr "Cross"
 
@@ -608,11 +726,17 @@ msgstr "Wskaźnik depozytu cross"
 msgid "Cross-perpetual exposure divided by the value of balances used as perpetual collateral. Other spot holdings are excluded."
 msgstr "Ekspozycja na kontrakty bezterminowe w trybie cross podzielona przez wartość sald stanowiących ich zabezpieczenie. Pozostałe aktywa spot są pomijane."
 
+#: src/components/trade/components/account-mode-control.tsx:145
 #: src/components/trade/tradebox/margin-mode-modal.tsx:174
 msgid "Current"
 msgstr "Obecnie"
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:149
+#. placeholder {0}: mode.isError ? t`Unavailable` : current
+#: src/components/trade/components/account-mode-control.tsx:107
+msgid "Current mode: {0}"
+msgstr "Bieżący tryb: {0}"
+
+#: src/components/trade/tradebox/trade-form-fields.tsx:150
 msgid "Current position available to close on this side; no additional opening margin is required."
 msgstr "Wielkość bieżącej pozycji, którą można zamknąć po tej stronie bez dodatkowego depozytu początkowego."
 
@@ -629,22 +753,27 @@ msgid "Daily loss stop reached. Opens and adds are blocked; the executor can onl
 msgstr "Osiągnięto dzienny limit straty. Otwieranie i zwiększanie pozycji jest zablokowane. Do północy UTC automat może tylko zmniejszać ekspozycję."
 
 #: src/components/trade/chart/chart-source-toggle.tsx:46
-#: src/components/trade/chart/tradingview-chart.tsx:181
+#: src/components/trade/chart/tradingview-chart.tsx:184
 msgid "Default"
 msgstr "Domyślne"
 
 #: src/components/trade/header/top-nav.tsx:83
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:165
+#: src/components/trade/mobile/mobile-trade-view.tsx:606
 #: src/components/trade/tradebox/account-panel.tsx:121
 #: src/components/trade/tradebox/account-panel.tsx:124
 #: src/components/trade/tradebox/deposit-modal.tsx:99
 #: src/components/trade/tradebox/deposit-modal.tsx:121
 #: src/components/trade/tradebox/deposit-modal.tsx:142
 #: src/components/trade/tradebox/deposit/deposit-form.tsx:93
-#: src/components/trade/tradebox/trade-form-fields.tsx:173
-#: src/lib/trade/use-button-content.ts:73
+#: src/components/trade/tradebox/trade-form-fields.tsx:174
+#: src/lib/trade/use-button-content.ts:70
 msgid "Deposit"
 msgstr "Wpłać"
+
+#: src/components/trade/positions/orders-history-tab.tsx:268
+msgid "Deposit and withdrawal history unavailable"
+msgstr "Historia wpłat i wypłat jest niedostępna"
 
 #: src/components/trade/tradebox/deposit-modal.tsx:101
 msgid "Deposit complete"
@@ -654,9 +783,17 @@ msgstr "Wpłata zakończona"
 msgid "Deposit failed"
 msgstr "Wpłata nie powiodła się"
 
+#: src/components/trade/header/top-nav.tsx:92
+msgid "Deposit from wallet"
+msgstr "Wpłać z portfela"
+
 #: src/components/trade/tradebox/bridge/success-screen.tsx:44
 msgid "Deposit successful"
 msgstr "Wpłata powiodła się"
+
+#: src/components/trade/header/top-nav.tsx:93
+msgid "Deposit USDC from Arbitrum"
+msgstr "Wpłać USDC z Arbitrum"
 
 #: src/components/trade/tradebox/bridge/confirmation-screen.tsx:65
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:99
@@ -672,7 +809,9 @@ msgstr "Adres docelowy"
 msgid "Direct USDC deposits use Arbitrum. To deposit native ETH from Ethereum, choose the ETH deposit route."
 msgstr "Bezpośrednie wpłaty USDC korzystają z sieci Arbitrum. Aby wpłacić natywne ETH z sieci Ethereum, wybierz wpłatę ETH."
 
-#: src/components/trade/positions/history-tab.tsx:77
+#: src/components/trade/positions/history-tab.tsx:78
+#: src/components/trade/positions/orders-history-tab.tsx:119
+#: src/components/trade/positions/orders-tab.tsx:220
 msgid "Direction"
 msgstr "Kierunek"
 
@@ -685,11 +824,11 @@ msgstr "Odłącz portfel"
 msgid "Dismiss"
 msgstr "Zamknij"
 
-#: src/components/trade/components/global-settings-modal.tsx:133
+#: src/components/trade/components/global-settings-modal.tsx:141
 msgid "Display"
 msgstr "Wyświetlanie"
 
-#: src/components/trade/components/global-settings-modal.tsx:142
+#: src/components/trade/components/global-settings-modal.tsx:150
 msgid "Display language"
 msgstr "Język interfejsu"
 
@@ -719,7 +858,7 @@ msgstr "Zmień kwotę"
 msgid "Edit price"
 msgstr "Zmień cenę"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:508
+#: src/components/trade/mobile/mobile-trade-view.tsx:507
 msgid "Edit slippage"
 msgstr "Zmień poślizg"
 
@@ -731,17 +870,18 @@ msgstr "Edytuj TP/SL"
 msgid "Edit value"
 msgstr "Zmień wartość"
 
-#: src/components/trade/components/trading-action-button.tsx:23
-#: src/lib/trade/use-button-content.ts:32
+#: src/components/trade/components/trading-action-button.tsx:24
+#: src/components/trade/mobile/mobile-trade-view.tsx:631
+#: src/lib/trade/use-button-content.ts:34
 msgid "Enable Trading"
 msgstr "Włącz handel"
 
-#: src/components/trade/components/trading-action-button.tsx:19
+#: src/components/trade/components/trading-action-button.tsx:20
 msgid "Enabling"
 msgstr "Włączanie"
 
-#: src/components/trade/tradebox/scale-order-summary.tsx:44
-#: src/components/trade/tradebox/trade-form-scale.tsx:32
+#: src/components/trade/tradebox/scale-order-summary.tsx:45
+#: src/components/trade/tradebox/trade-form-scale.tsx:33
 msgid "End Price"
 msgstr "Cena końcowa"
 
@@ -768,6 +908,7 @@ msgid "Enter trigger price"
 msgstr "Podaj cenę aktywacji"
 
 #: src/components/trade/mobile/mobile-position-card.tsx:176
+#: src/components/trade/positions/positions-tab.tsx:66
 msgid "Entry"
 msgstr "Wejście"
 
@@ -776,12 +917,13 @@ msgstr "Wejście"
 msgid "Entry Price"
 msgstr "Cena wejścia"
 
-#: src/components/trade/components/global-settings-modal.tsx:165
+#: src/components/trade/components/global-settings-modal.tsx:173
 msgid "Environment"
 msgstr "Środowisko"
 
-#: src/components/trade/tradebox/order-summary.tsx:83
-#: src/components/trade/tradebox/scale-order-summary.tsx:66
+#: src/components/trade/mobile/mobile-trade-view.tsx:516
+#: src/components/trade/tradebox/order-summary.tsx:84
+#: src/components/trade/tradebox/scale-order-summary.tsx:67
 msgid "Est. Fee"
 msgstr "Szac. opłata"
 
@@ -807,7 +949,7 @@ msgid "Exceeds max size"
 msgstr "Przekracza maksymalną wielkość"
 
 #: src/components/trade/mobile/mobile-twap-tab.tsx:118
-#: src/components/trade/positions/twap-tab.tsx:69
+#: src/components/trade/positions/twap-tab.tsx:70
 msgid "Executed"
 msgstr "Wykonano"
 
@@ -836,16 +978,20 @@ msgid "Failed to cancel order"
 msgstr "Nie udało się anulować zlecenia"
 
 #: src/components/trade/mobile/mobile-positions-tab.tsx:94
-#: src/components/trade/positions/positions-tab.tsx:145
+#: src/components/trade/positions/positions-tab.tsx:146
 msgid "Failed to close position"
 msgstr "Nie udało się zamknąć pozycji"
+
+#: src/components/trade/mobile/mobile-trade-view.tsx:233
+msgid "Failed to enable trading"
+msgstr "Nie udało się włączyć handlu"
 
 #: src/components/trade/tradebox/bridge/asset-selection-screen.tsx:82
 msgid "Failed to load balances"
 msgstr "Nie udało się wczytać sald"
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:109
-#: src/components/trade/positions/balances-tab.tsx:239
+#: src/components/trade/positions/balances-tab.tsx:240
 msgid "Failed to load balances."
 msgstr "Nie udało się wczytać sald."
 
@@ -854,25 +1000,25 @@ msgid "Failed to load chart."
 msgstr "Nie udało się wczytać wykresu."
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:50
-#: src/components/trade/positions/funding-tab.tsx:135
+#: src/components/trade/positions/funding-tab.tsx:136
 msgid "Failed to load funding history."
 msgstr "Nie udało się wczytać historii finansowania."
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:137
-#: src/components/trade/positions/orders-tab.tsx:190
+#: src/components/trade/positions/orders-tab.tsx:191
 msgid "Failed to load open orders."
 msgstr "Nie udało się wczytać otwartych zleceń."
 
-#: src/components/trade/positions/orders-history-tab.tsx:90
+#: src/components/trade/positions/orders-history-tab.tsx:91
 msgid "Failed to load order history."
 msgstr "Nie udało się wczytać historii zleceń."
 
 #: src/components/trade/mobile/mobile-positions-tab.tsx:133
-#: src/components/trade/positions/positions-tab.tsx:241
+#: src/components/trade/positions/positions-tab.tsx:242
 msgid "Failed to load positions."
 msgstr "Nie udało się wczytać pozycji."
 
-#: src/components/trade/orderbook/trades-panel.tsx:80
+#: src/components/trade/orderbook/trades-panel.tsx:81
 msgid "Failed to load trades."
 msgstr "Nie udało się wczytać transakcji."
 
@@ -888,16 +1034,16 @@ msgstr "Nie udało się złożyć zlecenia zamknięcia z limitem"
 msgid "Failed to remove trigger"
 msgstr "Nie udało się usunąć progu aktywacji"
 
-#: src/components/trade/positions/positions-tab.tsx:145
+#: src/components/trade/positions/positions-tab.tsx:146
 msgid "Failed to reverse position"
 msgstr "Nie udało się odwrócić pozycji"
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:113
-#: src/components/trade/positions/history-tab.tsx:81
+#: src/components/trade/positions/history-tab.tsx:82
 msgid "Fee"
 msgstr "Opłata"
 
-#: src/components/trade/tradebox/twap-order-summary.tsx:57
+#: src/components/trade/tradebox/twap-order-summary.tsx:58
 msgid "Fees"
 msgstr "Opłaty"
 
@@ -909,6 +1055,10 @@ msgstr "Stan realizacji"
 #: src/components/trade/tradebox/order-toast.tsx:45
 msgid "Filled"
 msgstr "Zrealizowano"
+
+#: src/components/trade/positions/orders-history-tab.tsx:121
+msgid "Filled Size"
+msgstr "Zrealizowana ilość"
 
 #. placeholder {0}: sub.label
 #: src/components/trade/chart/token-selector-content.tsx:152
@@ -923,10 +1073,11 @@ msgstr "Odwróć kierunek przelewu"
 msgid "For a 6-unit order over 30 minutes, the schedule targets about 60 trades of 0.1 units each with Randomize off."
 msgstr "Przy zleceniu na 6 jednostek w ciągu 30 minut i wyłączonej losowości harmonogram przewiduje około 60 transakcji po 0,1 jednostki."
 
-#: src/components/trade/tradebox/twap-order-summary.tsx:37
+#: src/components/trade/tradebox/twap-order-summary.tsx:38
 msgid "Frequency"
 msgstr "Częstotliwość"
 
+#: src/components/trade/positions/orders-history-tab.tsx:184
 #: src/components/trade/positions/send-modal.tsx:296
 #: src/components/trade/positions/transfer-modal.tsx:209
 #: src/components/trade/tradebox/deposit/deposit-form.tsx:26
@@ -935,16 +1086,19 @@ msgstr "Z"
 
 #: src/components/trade/chart/token-selector-columns.ts:83
 #: src/components/trade/chart/token-selector-content.tsx:25
-#: src/components/trade/mobile/mobile-market-bar.tsx:90
+#: src/components/trade/mobile/mobile-market-bar.tsx:85
 #: src/components/trade/mobile/mobile-position-card.tsx:187
+#: src/components/trade/mobile/mobile-positions-view.tsx:38
+#: src/components/trade/positions/positions-tab.tsx:74
 msgid "Funding"
 msgstr "Finansowanie"
 
-#: src/components/trade/market-overview.tsx:146
+#: src/components/trade/market-overview.tsx:148
 msgid "FUNDING"
 msgstr "FINANSOWANIE"
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:68
+#: src/components/trade/positions/positions-panel.tsx:33
 msgid "Funding History"
 msgstr "Historia finansowania"
 
@@ -970,16 +1124,25 @@ msgstr "GTC (ważne do anulowania)"
 msgid "GTC keeps the unfilled quantity open until filled or canceled. IOC cancels whatever cannot fill immediately. Post Only cancels an order that would match immediately."
 msgstr "W trybie GTC pozostała część zlecenia czeka na realizację lub anulowanie. IOC anuluje część, której nie można zrealizować od razu. Post Only anuluje zlecenie, które zostałoby natychmiast zrealizowane."
 
-#: src/components/trade/tradebox/trade-form-twap.tsx:57
+#: src/components/trade/tradebox/trade-form-twap.tsx:58
 msgid "H"
 msgstr "godz."
 
-#: src/components/trade/mobile/mobile-market-bar.tsx:62
+#: src/components/trade/chart/chart-marks-toggle.tsx:20
+#: src/lib/chart/marks-header-button.ts:32
+msgid "Hide buy and sell marks"
+msgstr "Ukryj znaczniki kupna i sprzedaży"
+
+#: src/components/trade/mobile/mobile-market-bar.tsx:60
 msgid "Hide market stats"
 msgstr "Ukryj statystyki rynku"
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:206
 msgid "Hide small"
+msgstr "Ukryj małe salda"
+
+#: src/components/trade/positions/balances-tab.tsx:291
+msgid "Hide Small Balances"
 msgstr "Ukryj małe salda"
 
 #: src/components/trade/tradebox/account-panel.tsx:213
@@ -994,7 +1157,7 @@ msgstr "Najwyższy na giełdach DEX kontraktów bezterminowych stosunek depozytu
 msgid "HIP-3"
 msgstr "HIP-3"
 
-#: src/components/trade/tradebox/trade-form-twap.tsx:51
+#: src/components/trade/tradebox/trade-form-twap.tsx:52
 msgid "Hour(s)"
 msgstr "Godz."
 
@@ -1014,11 +1177,11 @@ msgstr "Jeśli najlepsza oferta kupna spadnie od razu do 92 USD, zlecenie nie po
 msgid "If you only want to close part or all of a position, select Reduce Only. This prevents the order from opening a position in the opposite direction."
 msgstr "Aby tylko zamknąć pozycję w całości lub części, wybierz „Tylko redukcja”. Zapobiegnie to otwarciu pozycji w przeciwnym kierunku."
 
-#: src/components/trade/tradebox/live-order-ticket.tsx:233
+#: src/components/trade/tradebox/live-order-ticket.tsx:234
 msgid "Initial limit: {quote}"
 msgstr "Początkowy limit: {quote}"
 
-#: src/components/trade/tradebox/live-order-ticket.tsx:233
+#: src/components/trade/tradebox/live-order-ticket.tsx:234
 msgid "Initial trigger: {quote}"
 msgstr "Początkowy próg: {quote}"
 
@@ -1051,7 +1214,7 @@ msgstr "IOC (natychmiast lub anuluj)"
 
 #: src/components/trade/tradebox/margin-mode-modal.tsx:33
 #: src/components/trade/tradebox/margin-mode-modal.tsx:85
-#: src/components/trade/tradebox/trade-header.tsx:63
+#: src/components/trade/tradebox/trade-header.tsx:64
 msgid "Isolated"
 msgstr "Izolowany"
 
@@ -1067,9 +1230,13 @@ msgstr "Pozostaw pierwotny formularz zlecenia otwarty i zachowaj połączenie. X
 msgid "Last 24 hours"
 msgstr "Ostatnie 24 godziny"
 
-#: src/components/trade/tradebox/trade-header.tsx:116
+#: src/components/trade/tradebox/trade-header.tsx:117
 msgid "Learn More"
 msgstr "Dowiedz się więcej"
+
+#: src/components/trade/components/account-mode-control.tsx:41
+msgid "Legacy DEX"
+msgstr "Starszy tryb DEX"
 
 #: src/components/auto-trader/settings-card.tsx:34
 #: src/components/trade/tradebox/leverage-control.tsx:39
@@ -1079,9 +1246,9 @@ msgid "Leverage"
 msgstr "Dźwignia"
 
 #: src/components/pages/order-guide.tsx:76
-#: src/components/trade/positions/position-row-actions.tsx:20
-#: src/components/trade/positions/position-row-actions.tsx:38
-#: src/components/trade/tradebox/trade-header.tsx:89
+#: src/components/trade/positions/position-row-actions.tsx:21
+#: src/components/trade/positions/position-row-actions.tsx:39
+#: src/components/trade/tradebox/trade-header.tsx:90
 msgid "Limit"
 msgstr "Limit"
 
@@ -1096,7 +1263,8 @@ msgstr "Zamknij z limitem"
 msgid "Limit close order placed"
 msgstr "Złożono zlecenie zamknięcia z limitem"
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:208
+#: src/components/trade/mobile/mobile-trade-view.tsx:448
+#: src/components/trade/tradebox/trade-form-fields.tsx:209
 msgid "Limit Price"
 msgstr "Cena limitu"
 
@@ -1108,16 +1276,25 @@ msgstr "Połącz urządzenie mobilne"
 msgid "Liq"
 msgstr "Likw."
 
-#: src/components/trade/tradebox/order-summary.tsx:50
+#: src/components/trade/mobile/mobile-trade-view.tsx:484
+#: src/components/trade/tradebox/order-summary.tsx:51
 msgid "Liq. Price"
 msgstr "Cena likw."
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:91
-#: src/components/trade/positions/history-tab.tsx:222
+#: src/components/trade/positions/history-tab.tsx:223
 msgid "Liquidated"
 msgstr "Zlikwidowano"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:184
+#: src/components/trade/positions/positions-tab.tsx:72
+msgid "Liquidation"
+msgstr "Likwidacja"
+
+#: src/components/trade/auto/trade-mode-switch.tsx:48
+msgid "Live"
+msgstr "Aktywny"
+
+#: src/components/trade/orderbook/orderbook-panel.tsx:185
 msgid "Live fast top of book with refreshed depth at every size."
 msgstr "Najlepsze oferty w czasie rzeczywistym i aktualna głębokość rynku dla każdej wielkości zlecenia."
 
@@ -1135,11 +1312,11 @@ msgstr "Wczytywanie stanu Auto Tradera…"
 msgid "Loading balances across all chains..."
 msgstr "Wczytywanie sald ze wszystkich sieci…"
 
-#: src/components/trade/positions/balances-tab.tsx:238
+#: src/components/trade/positions/balances-tab.tsx:239
 msgid "Loading balances..."
 msgstr "Wczytywanie sald…"
 
-#: src/components/trade/positions/funding-tab.tsx:131
+#: src/components/trade/positions/funding-tab.tsx:132
 msgid "Loading funding history..."
 msgstr "Wczytywanie historii finansowania…"
 
@@ -1147,23 +1324,23 @@ msgstr "Wczytywanie historii finansowania…"
 msgid "Loading markets..."
 msgstr "Wczytywanie rynków…"
 
-#: src/components/trade/positions/orders-tab.tsx:186
+#: src/components/trade/positions/orders-tab.tsx:187
 msgid "Loading open orders..."
 msgstr "Wczytywanie otwartych zleceń…"
 
-#: src/components/trade/positions/orders-history-tab.tsx:85
+#: src/components/trade/positions/orders-history-tab.tsx:86
 msgid "Loading order history..."
 msgstr "Wczytywanie historii zleceń…"
 
-#: src/components/trade/positions/positions-tab.tsx:240
+#: src/components/trade/positions/positions-tab.tsx:241
 msgid "Loading positions..."
 msgstr "Wczytywanie pozycji…"
 
-#: src/components/trade/positions/history-tab.tsx:66
+#: src/components/trade/positions/history-tab.tsx:67
 msgid "Loading trade history..."
 msgstr "Wczytywanie historii transakcji…"
 
-#: src/components/trade/positions/twap-tab.tsx:59
+#: src/components/trade/positions/twap-tab.tsx:60
 msgid "Loading TWAP orders..."
 msgstr "Wczytywanie zleceń TWAP…"
 
@@ -1171,15 +1348,21 @@ msgstr "Wczytywanie zleceń TWAP…"
 msgid "Loading wallet..."
 msgstr "Wczytywanie portfela…"
 
-#: src/components/trade/positions/positions-panel.tsx:146
-#: src/lib/trade/use-button-content.ts:28
-#: src/lib/trade/use-button-content.ts:29
+#: src/components/trade/positions/positions-panel.tsx:156
+#: src/lib/trade/use-button-content.ts:30
+#: src/lib/trade/use-button-content.ts:31
 msgid "Loading..."
 msgstr "Wczytywanie…"
 
+#: src/components/trade/components/account-mode-control.tsx:43
+msgid "Loading…"
+msgstr "Wczytywanie…"
+
 #: src/components/trade/mobile/mobile-position-card.tsx:147
+#: src/components/trade/positions/funding-tab.tsx:162
+#: src/hooks/trade/use-order-entry-data.ts:125
 msgid "Long"
-msgstr "Long"
+msgstr "Długa"
 
 #: src/components/trade/positions/position-tpsl-modal.tsx:160
 msgid "long position"
@@ -1193,17 +1376,21 @@ msgstr "Zabezpieczenia nie gwarantują ograniczenia strat do określonej kwoty. 
 msgid "Low balance"
 msgstr "Niskie saldo"
 
-#: src/components/trade/tradebox/trade-form-twap.tsx:67
+#: src/components/trade/tradebox/trade-form-twap.tsx:68
 msgid "M"
 msgstr "min"
 
-#: src/components/trade/components/global-settings-modal.tsx:171
+#: src/components/trade/components/global-settings-modal.tsx:179
 msgid "Mainnet"
 msgstr "Sieć główna"
 
 #: src/components/trade/mobile/mobile-account-view.tsx:181
 msgid "Maintenance Margin"
 msgstr "Depozyt utrzymania"
+
+#: src/components/trade/positions/history-tab.tsx:109
+msgid "Maker"
+msgstr "Maker"
 
 #: src/components/auto-trader/auto-trader-panel.tsx:770
 msgid "Manage / revoke API wallets"
@@ -1223,7 +1410,15 @@ msgstr "Zarządzaj TP/SL pozycji długiej na {0}"
 msgid "Manage TP/SL for {0} short position"
 msgstr "Zarządzaj TP/SL pozycji krótkiej na {0}"
 
+#: src/components/trade/auto/trade-mode-switch.tsx:40
+#: src/components/trade/components/account-mode-control.tsx:33
+#: src/components/trade/components/account-mode-control.tsx:42
+#: src/components/trade/components/account-mode-control.tsx:64
+msgid "Manual"
+msgstr "Ręczny"
+
 #: src/components/trade/mobile/mobile-position-card.tsx:179
+#: src/components/trade/positions/positions-tab.tsx:73
 msgid "Margin"
 msgstr "Depozyt"
 
@@ -1235,16 +1430,18 @@ msgstr "Depozyt i dźwignia"
 msgid "Margin mode"
 msgstr "Tryb depozytu"
 
-#: src/components/trade/tradebox/trade-header.tsx:132
+#: src/components/trade/tradebox/trade-header.tsx:133
 msgid "Margin mode and leverage"
 msgstr "Tryb depozytu i dźwignia"
 
-#: src/components/trade/tradebox/order-summary.tsx:62
-#: src/components/trade/tradebox/scale-order-summary.tsx:60
+#: src/components/trade/mobile/mobile-trade-view.tsx:497
+#: src/components/trade/tradebox/order-summary.tsx:63
+#: src/components/trade/tradebox/scale-order-summary.tsx:61
 msgid "Margin Req."
 msgstr "Wym. depozyt"
 
 #: src/components/trade/mobile/mobile-position-card.tsx:177
+#: src/components/trade/positions/positions-tab.tsx:67
 msgid "Mark"
 msgstr "Mark"
 
@@ -1257,10 +1454,19 @@ msgstr "Cena mark"
 #: src/components/trade/chart/token-selector-columns.ts:51
 #: src/components/trade/chart/token-selector-content.tsx:168
 #: src/components/trade/mobile/mobile-orders-tab.tsx:252
-#: src/components/trade/positions/history-tab.tsx:76
-#: src/components/trade/positions/position-row-actions.tsx:20
-#: src/components/trade/positions/position-row-actions.tsx:41
-#: src/components/trade/tradebox/trade-header.tsx:83
+#: src/components/trade/positions/funding-tab.tsx:63
+#: src/components/trade/positions/funding-tab.tsx:168
+#: src/components/trade/positions/history-tab.tsx:77
+#: src/components/trade/positions/history-tab.tsx:114
+#: src/components/trade/positions/orders-history-tab.tsx:77
+#: src/components/trade/positions/orders-history-tab.tsx:110
+#: src/components/trade/positions/orders-history-tab.tsx:118
+#: src/components/trade/positions/orders-history-tab.tsx:242
+#: src/components/trade/positions/orders-tab.tsx:219
+#: src/components/trade/positions/orders-tab.tsx:246
+#: src/components/trade/positions/position-row-actions.tsx:21
+#: src/components/trade/positions/position-row-actions.tsx:42
+#: src/components/trade/tradebox/trade-header.tsx:84
 msgid "Market"
 msgstr "Rynek"
 
@@ -1290,7 +1496,7 @@ msgstr "Rynki"
 msgid "Max"
 msgstr "Maks."
 
-#: src/components/trade/tradebox/live-order-ticket.tsx:190
+#: src/components/trade/tradebox/live-order-ticket.tsx:191
 msgid "Maximum buy price"
 msgstr "Maksymalna cena kupna"
 
@@ -1323,7 +1529,7 @@ msgstr "Minimalna wpłata to 5 USDC"
 msgid "Minimum order (USD)"
 msgstr "Min. zlecenie (USD)"
 
-#: src/components/trade/tradebox/live-order-ticket.tsx:190
+#: src/components/trade/tradebox/live-order-ticket.tsx:191
 msgid "Minimum sell price"
 msgstr "Minimalna cena sprzedaży"
 
@@ -1336,9 +1542,18 @@ msgstr "Minimalna wypłata to ${0}"
 msgid "Minimum withdrawal is ${MIN_WITHDRAW_USD}"
 msgstr "Minimalna wypłata to ${MIN_WITHDRAW_USD}"
 
-#: src/components/trade/tradebox/trade-form-twap.tsx:61
+#: src/components/trade/tradebox/trade-form-twap.tsx:62
 msgid "Minute(s)"
 msgstr "Min"
+
+#: src/components/trade/mood/mood-market-ring.tsx:100
+msgid "Mood"
+msgstr "Nastrój"
+
+#: src/components/trade/header/top-nav.tsx:88
+#: src/components/trade/header/top-nav.tsx:89
+msgid "More deposit options"
+msgstr "Więcej opcji wpłaty"
 
 #: src/components/trade/tradebox/bridge/success-screen.tsx:101
 msgid "More details"
@@ -1352,9 +1567,13 @@ msgstr "Więcej interwałów"
 msgid "Move USDC between your Perp and Spot accounts."
 msgstr "Przenieś USDC między kontami Perp i Spot."
 
-#: src/components/trade/components/global-settings-modal.tsx:164
+#: src/components/trade/components/global-settings-modal.tsx:172
 msgid "Network"
 msgstr "Sieć"
+
+#: src/components/trade/mood/mood-market-ring.tsx:81
+msgid "Neutral"
+msgstr "Neutralny"
 
 #: src/components/trade/chart/token-selector-row.tsx:117
 msgid "NEW"
@@ -1364,17 +1583,17 @@ msgstr "NOWOŚĆ"
 msgid "New deposit"
 msgstr "Nowa wpłata"
 
-#: src/components/trade/positions/twap-tab.tsx:133
+#: src/components/trade/positions/twap-tab.tsx:134
 msgid "No"
 msgstr "Nie"
 
 #: src/components/trade/mobile/mobile-positions-tab.tsx:141
-#: src/components/trade/positions/positions-tab.tsx:242
+#: src/components/trade/positions/positions-tab.tsx:243
 msgid "No active positions."
 msgstr "Brak otwartych pozycji."
 
 #: src/components/trade/mobile/mobile-twap-tab.tsx:55
-#: src/components/trade/positions/twap-tab.tsx:60
+#: src/components/trade/positions/twap-tab.tsx:61
 msgid "No active TWAP orders."
 msgstr "Brak aktywnych zleceń TWAP."
 
@@ -1391,17 +1610,21 @@ msgid "No balances found"
 msgstr "Nie znaleziono sald"
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:117
-#: src/components/trade/positions/balances-tab.tsx:241
+#: src/components/trade/positions/balances-tab.tsx:242
 msgid "No balances found. Deposit funds to start trading."
 msgstr "Brak środków. Wpłać środki, aby rozpocząć handel."
 
+#: src/components/trade/positions/balances-tab.tsx:329
+msgid "No balances match these filters."
+msgstr "Brak sald pasujących do filtrów."
+
 #: src/components/trade/mobile/mobile-history-tab.tsx:47
-#: src/components/trade/positions/history-tab.tsx:68
+#: src/components/trade/positions/history-tab.tsx:69
 msgid "No fills found."
 msgstr "Brak realizacji."
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:59
-#: src/components/trade/positions/funding-tab.tsx:143
+#: src/components/trade/positions/funding-tab.tsx:144
 msgid "No funding payments found."
 msgstr "Brak rozliczeń finansowania."
 
@@ -1417,10 +1640,26 @@ msgstr "Brak rynku"
 msgid "No markets found."
 msgstr "Nie znaleziono rynków."
 
+#: src/components/trade/positions/orders-tab.tsx:457
+msgid "No open orders match these filters."
+msgstr "Brak otwartych zleceń pasujących do filtrów."
+
 #: src/components/trade/mobile/mobile-orders-tab.tsx:146
-#: src/components/trade/positions/orders-tab.tsx:195
+#: src/components/trade/positions/orders-tab.tsx:196
 msgid "No open orders."
 msgstr "Brak otwartych zleceń."
+
+#: src/components/trade/positions/orders-history-tab.tsx:101
+msgid "No order, deposit or withdrawal history found."
+msgstr "Brak historii zleceń, wpłat i wypłat."
+
+#: src/components/trade/positions/orders-history-tab.tsx:100
+msgid "No orders match these filters."
+msgstr "Brak zleceń pasujących do filtrów."
+
+#: src/components/trade/mood/mood-market-ring.tsx:102
+msgid "No pool data"
+msgstr "Brak danych grupy"
 
 #: src/lib/errors/stacks/perp-order.ts:73
 msgid "No position to reduce on this side"
@@ -1434,17 +1673,21 @@ msgstr "Brak dostępnej trasy. Spróbuj innej kwoty lub innego aktywa."
 msgid "No tokens with value found across supported chains"
 msgstr "Nie znaleziono tokenów o dodatniej wartości w obsługiwanych sieciach"
 
+#: src/components/trade/positions/history-tab.tsx:69
+msgid "No trades match these filters."
+msgstr "Brak transakcji pasujących do filtrów."
+
 #: src/lib/errors/definitions/connection.ts:27
 msgid "Not connected"
 msgstr "Nie połączono"
 
-#: src/components/trade/components/global-settings-modal.tsx:152
+#: src/components/trade/components/global-settings-modal.tsx:160
 msgid "Number format"
 msgstr "Format liczb"
 
-#: src/components/trade/tradebox/scale-order-summary.tsx:49
-#: src/components/trade/tradebox/trade-form-scale.tsx:42
-#: src/components/trade/tradebox/twap-order-summary.tsx:45
+#: src/components/trade/tradebox/scale-order-summary.tsx:50
+#: src/components/trade/tradebox/trade-form-scale.tsx:43
+#: src/components/trade/tradebox/twap-order-summary.tsx:46
 msgid "Number of Orders"
 msgstr "Liczba zleceń"
 
@@ -1452,6 +1695,10 @@ msgstr "Liczba zleceń"
 #: src/components/trade/footer/footer-bar.tsx:23
 msgid "Offline"
 msgstr "Offline"
+
+#: src/components/trade/components/account-mode-control.tsx:30
+msgid "One shared balance for spot and perps."
+msgstr "Wspólne saldo dla rynku spot i kontraktów bezterminowych."
 
 #: src/components/trade/footer/footer-bar.tsx:17
 msgid "Online"
@@ -1461,7 +1708,8 @@ msgstr "Online"
 msgid "Open Int"
 msgstr "Otwarte kontr."
 
-#: src/components/trade/market-overview.tsx:144
+#: src/components/trade/market-overview.tsx:146
+#: src/components/trade/mobile/mobile-market-bar.tsx:81
 msgid "OPEN INT"
 msgstr "OTWARTE KONTR."
 
@@ -1470,31 +1718,33 @@ msgid "Open Interest"
 msgstr "Otwarte kontrakty"
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:155
+#: src/components/trade/positions/positions-panel.tsx:30
 msgid "Open Orders"
 msgstr "Otwarte zlecenia"
 
-#: src/components/trade/market-overview.tsx:142
+#: src/components/trade/market-overview.tsx:144
+#: src/components/trade/mobile/mobile-market-bar.tsx:76
 msgid "ORACLE"
 msgstr "WYROCZNIA"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:155
+#: src/components/trade/orderbook/orderbook-panel.tsx:156
 msgid "Order Book"
 msgstr "Arkusz zleceń"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:188
+#: src/components/trade/orderbook/orderbook-panel.tsx:189
 msgid "Order book depth per side"
 msgstr "Głębokość arkusza po każdej stronie"
 
-#: src/components/trade/components/global-settings-modal.tsx:134
-#: src/components/trade/components/global-settings-modal.tsx:139
+#: src/components/trade/components/global-settings-modal.tsx:142
+#: src/components/trade/components/global-settings-modal.tsx:147
 msgid "Order book in quote asset"
 msgstr "Arkusz w walucie kwotowanej"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:207
+#: src/components/trade/orderbook/orderbook-panel.tsx:208
 msgid "Order book levels"
 msgstr "Poziomy arkusza zleceń"
 
-#: src/components/trade/tradebox/live-order-ticket.tsx:100
+#: src/components/trade/tradebox/live-order-ticket.tsx:101
 #: src/hooks/trade/use-order-submit.ts:163
 #: src/hooks/trade/use-submit-plan.ts:24
 msgid "Order failed"
@@ -1504,11 +1754,23 @@ msgstr "Zlecenie nie powiodło się"
 msgid "Order filled"
 msgstr "Zrealizowano zlecenie"
 
+#: src/components/trade/mobile/mobile-positions-view.tsx:37
+msgid "Order Hist."
+msgstr "Hist. zleceń"
+
+#: src/components/trade/positions/positions-panel.tsx:34
+msgid "Order History"
+msgstr "Historia zleceń"
+
+#: src/components/trade/positions/orders-history-tab.tsx:128
+msgid "Order ID / Track"
+msgstr "ID zlecenia / Śledź"
+
 #: src/components/trade/tradebox/bridge/success-screen.tsx:119
 msgid "Order submitted"
 msgstr "Wysłano zlecenie"
 
-#: src/components/trade/tradebox/trade-header.tsx:125
+#: src/components/trade/tradebox/trade-header.tsx:126
 msgid "Order type"
 msgstr "Typ zlecenia"
 
@@ -1517,8 +1779,13 @@ msgstr "Typ zlecenia"
 msgid "Order types"
 msgstr "Typy zleceń"
 
-#: src/components/trade/tradebox/order-summary.tsx:56
-#: src/components/trade/tradebox/scale-order-summary.tsx:54
+#: src/components/trade/mobile/mobile-trade-view.tsx:492
+#: src/components/trade/positions/orders-history-tab.tsx:122
+#: src/components/trade/positions/orders-tab.tsx:223
+#: src/components/trade/positions/orders-tab.tsx:271
+#: src/components/trade/positions/orders-tab.tsx:335
+#: src/components/trade/tradebox/order-summary.tsx:57
+#: src/components/trade/tradebox/scale-order-summary.tsx:55
 msgid "Order Value"
 msgstr "Wartość zlecenia"
 
@@ -1530,9 +1797,17 @@ msgstr "Zlecenie może tylko trafić do arkusza jako zlecenie z limitem. Ten try
 msgid "Order will rest until filled or canceled."
 msgstr "Zlecenie pozostanie w arkuszu do realizacji lub anulowania."
 
-#: src/components/trade/positions/positions-tab.tsx:371
+#: src/components/trade/mobile/mobile-positions-view.tsx:32
+msgid "Orders"
+msgstr "Zlecenia"
+
+#: src/components/trade/positions/positions-tab.tsx:372
 msgid "Orders are sent one at a time. If an order fails or the wallet changes, remaining orders are stopped."
 msgstr "Zlecenia są wysyłane pojedynczo. Błąd zlecenia lub zmiana portfela wstrzyma wysyłanie pozostałych."
+
+#: src/components/trade/positions/orders-tab.tsx:222
+msgid "Original Size"
+msgstr "Początkowa wielkość"
 
 #: src/components/trade/tradebox/advanced-order-dropdown.tsx:74
 #: src/components/trade/tradebox/advanced-order-dropdown.tsx:96
@@ -1543,13 +1818,25 @@ msgstr "Inne"
 msgid "Page not found"
 msgstr "Nie znaleziono strony"
 
-#: src/components/trade/components/global-settings-modal.tsx:165
+#: src/components/trade/components/global-settings-modal.tsx:173
 msgid "Page reloads when changed"
 msgstr "Po zmianie strona zostanie ponownie wczytana"
 
 #: src/components/trade/components/mobile-agent-sync-modal.tsx:394
 msgid "Pairing code"
 msgstr "Kod parowania"
+
+#: src/components/trade/auto/trade-mode-switch.tsx:26
+msgid "Pause Auto mode first"
+msgstr "Najpierw wstrzymaj tryb automatyczny"
+
+#: src/components/trade/auto/trade-mode-switch.tsx:48
+msgid "Paused"
+msgstr "Wstrzymany"
+
+#: src/components/trade/positions/funding-tab.tsx:66
+msgid "Payment"
+msgstr "Płatność"
 
 #: src/components/trade/chart/token-selector-content.tsx:97
 #: src/components/trade/positions/transfer-modal.tsx:85
@@ -1596,7 +1883,7 @@ msgid "Phone link ready"
 msgstr "Link do telefonu jest gotowy"
 
 #. placeholder {0}: input.sideLabel
-#: src/lib/trade/use-button-content.ts:80
+#: src/lib/trade/use-button-content.ts:77
 msgid "Place {0} Order"
 msgstr "Złóż zlecenie {0}"
 
@@ -1620,6 +1907,17 @@ msgstr "Plany uruchamiają się mniej więcej co pięć minut. Aktywny plan wyma
 msgid "Platform"
 msgstr "Platforma"
 
+#: src/components/trade/positions/positions-tab.tsx:69
+msgid "PNL"
+msgstr "PnL"
+
+#: src/components/trade/positions/balances-tab.tsx:253
+#: src/components/trade/positions/balances-tab.tsx:264
+msgid "PNL (ROE %)"
+msgstr "PnL (ROE %)"
+
+#: src/components/trade/components/account-mode-control.tsx:40
+#: src/components/trade/positions/balances-tab.tsx:129
 #: src/config/nav.tsx:51
 msgid "Portfolio"
 msgstr "Portfel"
@@ -1641,7 +1939,7 @@ msgid "Portfolio Value"
 msgstr "Wartość portfela"
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:97
-#: src/components/trade/tradebox/trade-form-fields.tsx:183
+#: src/components/trade/tradebox/trade-form-fields.tsx:184
 msgid "Position"
 msgstr "Pozycja"
 
@@ -1649,7 +1947,12 @@ msgstr "Pozycja"
 msgid "Position close actions"
 msgstr "Opcje zamknięcia pozycji"
 
-#: src/components/trade/tradebox/live-order-ticket.tsx:223
+#: src/components/trade/mobile/mobile-positions-view.tsx:31
+#: src/components/trade/positions/positions-panel.tsx:29
+msgid "Positions"
+msgstr "Pozycje"
+
+#: src/components/trade/tradebox/live-order-ticket.tsx:224
 msgid "Post only. Follows the best bid or ask up to your price bound."
 msgstr "Post Only. Podąża za najlepszą ofertą kupna lub sprzedaży do ustalonej granicy ceny."
 
@@ -1661,12 +1964,14 @@ msgstr "Przygotowywanie wyceny…"
 #: src/components/trade/chart/token-selector-content.tsx:17
 #: src/components/trade/mobile/mobile-history-tab.tsx:110
 #: src/components/trade/mobile/mobile-orders-tab.tsx:251
-#: src/components/trade/orderbook/orderbook-panel.tsx:200
-#: src/components/trade/orderbook/trades-panel.tsx:104
-#: src/components/trade/positions/history-tab.tsx:78
+#: src/components/trade/orderbook/orderbook-panel.tsx:201
+#: src/components/trade/orderbook/trades-panel.tsx:105
+#: src/components/trade/positions/history-tab.tsx:79
+#: src/components/trade/positions/orders-history-tab.tsx:123
+#: src/components/trade/positions/orders-tab.tsx:224
 #: src/components/trade/positions/position-limit-close-modal.tsx:140
-#: src/components/trade/tradebox/live-order-ticket.tsx:216
-#: src/components/trade/tradebox/price-input-with-percent.tsx:38
+#: src/components/trade/tradebox/live-order-ticket.tsx:217
+#: src/components/trade/tradebox/price-input-with-percent.tsx:39
 msgid "Price"
 msgstr "Cena"
 
@@ -1686,16 +1991,16 @@ msgstr "Cena poniżej {slPriceInput}"
 msgid "Price below {tpPriceInput}"
 msgstr "Cena poniżej {tpPriceInput}"
 
-#: src/components/trade/tradebox/live-order-ticket.tsx:167
+#: src/components/trade/tradebox/live-order-ticket.tsx:168
 msgid "Price crossed the proposed trigger before the update. Check the last exchange stop immediately."
 msgstr "Cena przekroczyła proponowany próg przed aktualizacją. Natychmiast sprawdź ostatnie zlecenie stop na giełdzie."
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:166
+#: src/components/trade/orderbook/orderbook-panel.tsx:167
 msgid "Price grouping"
 msgstr "Grupowanie cen"
 
-#: src/components/trade/tradebox/trade-header.tsx:52
 #: src/components/trade/tradebox/trade-header.tsx:53
+#: src/components/trade/tradebox/trade-header.tsx:54
 msgid "Pro"
 msgstr "Pro"
 
@@ -1715,22 +2020,26 @@ msgstr "Przetwarzanie…"
 msgid "QR visible"
 msgstr "Kod QR widoczny"
 
-#: src/components/trade/tradebox/trade-form-twap.tsx:78
+#: src/components/trade/tradebox/trade-form-twap.tsx:79
 msgid "Randomize timing"
 msgstr "Losowe odstępy czasu"
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:101
+#: src/components/trade/positions/funding-tab.tsx:67
 msgid "Rate"
 msgstr "Stawka"
 
-#: src/components/trade/positions/twap-tab.tsx:72
-#: src/components/trade/tradebox/trade-form-fields.tsx:286
-#: src/components/trade/tradebox/trade-form-fields.tsx:290
+#: src/components/trade/mobile/mobile-trade-view.tsx:467
+#: src/components/trade/positions/orders-history-tab.tsx:124
+#: src/components/trade/positions/orders-tab.tsx:225
+#: src/components/trade/positions/twap-tab.tsx:73
+#: src/components/trade/tradebox/trade-form-fields.tsx:287
+#: src/components/trade/tradebox/trade-form-fields.tsx:291
 msgid "Reduce Only"
 msgstr "Tylko redukcja"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:388
-#: src/components/trade/tradebox/trade-form-fields.tsx:154
+#: src/components/trade/mobile/mobile-trade-view.tsx:387
+#: src/components/trade/tradebox/trade-form-fields.tsx:155
 msgid "Reducible"
 msgstr "Do zmniejszenia"
 
@@ -1775,7 +2084,7 @@ msgstr "Zresetuj dostęp z telefonu"
 msgid "Reset to saved"
 msgstr "Przywróć zapisane"
 
-#: src/components/trade/market-overview.tsx:39
+#: src/components/trade/market-overview.tsx:40
 msgid "Resets in"
 msgstr "Reset za"
 
@@ -1783,15 +2092,17 @@ msgstr "Reset za"
 msgid "Resetting..."
 msgstr "Resetowanie…"
 
+#: src/components/trade/components/account-mode-control.tsx:95
 #: src/components/trade/mobile/offline-banner.tsx:80
+#: src/components/trade/positions/orders-history-tab.tsx:276
 #: src/components/trade/tradebox/deposit-modal.tsx:132
 #: src/components/trade/tradebox/leverage-control.tsx:192
 msgid "Retry"
 msgstr "Spróbuj ponownie"
 
 #: src/components/trade/positions/position-actions-dropdown.tsx:41
-#: src/components/trade/positions/position-row-actions.tsx:20
-#: src/components/trade/positions/position-row-actions.tsx:44
+#: src/components/trade/positions/position-row-actions.tsx:21
+#: src/components/trade/positions/position-row-actions.tsx:45
 msgid "Reverse"
 msgstr "Odwróć"
 
@@ -1803,7 +2114,7 @@ msgstr "Sprawdź dane przed wysłaniem. Tej operacji nie można cofnąć."
 msgid "Review send"
 msgstr "Sprawdź przelew"
 
-#: src/components/trade/tradebox/tp-sl-section.tsx:138
+#: src/components/trade/tradebox/tp-sl-section.tsx:139
 msgid "Risk/Reward"
 msgstr "Ryzyko/zysk"
 
@@ -1812,16 +2123,24 @@ msgstr "Ryzyko/zysk"
 msgid "RO"
 msgstr "RO"
 
+#: src/components/trade/positions/positions-tab.tsx:70
+msgid "ROE"
+msgstr "ROE"
+
+#: src/components/trade/positions/history-tab.tsx:105
+msgid "Role"
+msgstr "Rola"
+
 #: src/components/trade/tradebox/order-toast.tsx:51
 msgid "Running"
 msgstr "W toku"
 
 #. placeholder {0}: TWAP_MINUTES_MAX / 60
-#: src/components/trade/tradebox/trade-form-twap.tsx:48
+#: src/components/trade/tradebox/trade-form-twap.tsx:49
 msgid "Running Time ({TWAP_MINUTES_MIN}m - {0}h)"
 msgstr "Czas trwania ({TWAP_MINUTES_MIN} min – {0} godz.)"
 
-#: src/components/trade/tradebox/twap-order-summary.tsx:40
+#: src/components/trade/tradebox/twap-order-summary.tsx:41
 msgid "Runtime"
 msgstr "Czas działania"
 
@@ -1866,14 +2185,23 @@ msgstr "Wybierz token"
 
 #: src/components/trade/mobile/mobile-trade-bar.tsx:44
 #: src/components/trade/mobile/mobile-twap-tab.tsx:90
+#: src/components/trade/positions/history-tab.tsx:101
+#: src/components/trade/positions/orders-history-tab.tsx:109
+#: src/components/trade/positions/orders-tab.tsx:242
 #: src/components/trade/tradebox/order-toast.tsx:60
 #: src/components/trade/tradebox/order-toast.tsx:62
+#: src/hooks/trade/use-order-entry-data.ts:124
+#: src/hooks/trade/use-order-entry-data.ts:124
 msgid "Sell"
 msgstr "Sprzedaj"
 
 #: src/components/trade/mobile/mobile-trade-bar.tsx:44
 msgid "Sell / Short"
 msgstr "Sprzedaj / Short"
+
+#: src/hooks/trade/use-order-entry-data.ts:125
+msgid "Sell Short"
+msgstr "Sprzedaj, otwórz pozycję krótką"
 
 #: src/components/trade/tradebox/order-toast.tsx:59
 msgid "Selling"
@@ -1907,6 +2235,10 @@ msgstr "Wysyłanie…"
 msgid "sent to Hyperliquid"
 msgstr "wysłano do Hyperliquid"
 
+#: src/components/trade/components/account-mode-control.tsx:34
+msgid "Separate spot and perps balances. You move funds between them."
+msgstr "Oddzielne salda dla rynku spot i kontraktów bezterminowych. Samodzielnie przenosisz środki między nimi."
+
 #: src/components/trade/tradebox/order-toast.tsx:49
 msgid "Set"
 msgstr "Ustaw"
@@ -1915,29 +2247,46 @@ msgstr "Ustaw"
 msgid "Set the most you will pay to buy or the least you will accept to sell. The order can fill immediately if a matching price is already available."
 msgstr "Ustaw najwyższą cenę kupna lub najniższą cenę sprzedaży, którą akceptujesz. Jeśli dostępna jest pasująca oferta, zlecenie może zostać zrealizowane od razu."
 
-#: src/components/trade/tradebox/price-input-with-percent.tsx:60
+#: src/components/trade/tradebox/price-input-with-percent.tsx:61
 msgid "Set to {p}%"
 msgstr "Ustaw na {p}%"
 
-#: src/components/trade/components/global-settings-modal.tsx:83
+#: src/components/trade/components/global-settings-modal.tsx:91
 #: src/components/trade/header/top-nav.tsx:102
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:147
 msgid "Settings"
 msgstr "Ustawienia"
 
+#: src/components/trade/positions/balances-tab.tsx:194
+msgid "Shared balance"
+msgstr "Wspólne saldo"
+
 #: src/components/trade/mobile/mobile-position-card.tsx:147
+#: src/components/trade/positions/funding-tab.tsx:163
+#: src/hooks/trade/use-order-entry-data.ts:125
 msgid "Short"
-msgstr "Short"
+msgstr "Krótka"
 
 #: src/components/trade/positions/position-tpsl-modal.tsx:160
 msgid "short position"
 msgstr "pozycja krótka"
 
-#: src/components/trade/mobile/mobile-market-bar.tsx:62
+#: src/components/trade/chart/chart-marks-toggle.tsx:20
+#: src/lib/chart/marks-header-button.ts:32
+msgid "Show buy and sell marks"
+msgstr "Pokaż znaczniki kupna i sprzedaży"
+
+#: src/components/trade/positions/funding-tab.tsx:251
+#: src/components/trade/positions/orders-tab.tsx:462
+msgid "Show Less"
+msgstr "Pokaż mniej"
+
+#: src/components/trade/mobile/mobile-market-bar.tsx:60
 msgid "Show market stats"
 msgstr "Pokaż statystyki rynku"
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:146
+#: src/components/trade/positions/history-tab.tsx:271
 msgid "Show more trades"
 msgstr "Pokaż więcej transakcji"
 
@@ -1945,7 +2294,16 @@ msgstr "Pokaż więcej transakcji"
 msgid "Show QR"
 msgstr "Pokaż kod QR"
 
-#: src/lib/trade/use-button-content.ts:30
+#: src/components/trade/positions/funding-tab.tsx:65
+#: src/components/trade/positions/funding-tab.tsx:158
+#: src/components/trade/positions/history-tab.tsx:96
+#: src/components/trade/positions/orders-history-tab.tsx:75
+#: src/components/trade/positions/orders-history-tab.tsx:109
+#: src/components/trade/positions/orders-tab.tsx:237
+msgid "Side"
+msgstr "Strona"
+
+#: src/lib/trade/use-button-content.ts:32
 msgid "Sign in wallet..."
 msgstr "Podpisz w portfelu…"
 
@@ -1953,22 +2311,31 @@ msgstr "Podpisz w portfelu…"
 msgid "Signer not ready"
 msgstr "Moduł podpisujący nie jest gotowy"
 
+#: src/components/trade/mobile/mobile-trade-view.tsx:629
+msgid "Signing..."
+msgstr "Podpisywanie…"
+
 #: src/components/trade/mobile/mobile-history-tab.tsx:111
 #: src/components/trade/mobile/mobile-orders-tab.tsx:255
 #: src/components/trade/mobile/mobile-position-card.tsx:166
+#: src/components/trade/mobile/mobile-trade-view.tsx:397
 #: src/components/trade/mobile/mobile-twap-tab.tsx:116
-#: src/components/trade/orderbook/orderbook-panel.tsx:201
-#: src/components/trade/orderbook/trades-panel.tsx:110
-#: src/components/trade/positions/history-tab.tsx:79
+#: src/components/trade/orderbook/orderbook-panel.tsx:202
+#: src/components/trade/orderbook/trades-panel.tsx:111
+#: src/components/trade/positions/funding-tab.tsx:64
+#: src/components/trade/positions/history-tab.tsx:80
+#: src/components/trade/positions/orders-history-tab.tsx:120
+#: src/components/trade/positions/orders-tab.tsx:221
 #: src/components/trade/positions/position-limit-close-modal.tsx:123
 #: src/components/trade/positions/position-limit-close-modal.tsx:151
 #: src/components/trade/positions/position-tpsl-modal.tsx:166
-#: src/components/trade/positions/twap-tab.tsx:68
-#: src/components/trade/tradebox/trade-form-fields.tsx:223
+#: src/components/trade/positions/positions-tab.tsx:64
+#: src/components/trade/positions/twap-tab.tsx:69
+#: src/components/trade/tradebox/trade-form-fields.tsx:224
 msgid "Size"
 msgstr "Wielkość"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:176
+#: src/components/trade/orderbook/orderbook-panel.tsx:177
 msgid "Size and total unit"
 msgstr "Jednostka wielkości i sumy"
 
@@ -1976,16 +2343,20 @@ msgstr "Jednostka wielkości i sumy"
 msgid "Size exceeds position"
 msgstr "Wielkość przekracza pozycję"
 
-#: src/components/trade/tradebox/twap-order-summary.tsx:50
+#: src/components/trade/tradebox/twap-order-summary.tsx:51
 msgid "Size per Suborder"
 msgstr "Wielkość zlecenia cząstkowego"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:430
-#: src/components/trade/mobile/mobile-trade-view.tsx:442
-#: src/components/trade/tradebox/trade-form-fields.tsx:256
-#: src/components/trade/tradebox/trade-form-fields.tsx:268
+#: src/components/trade/mobile/mobile-trade-view.tsx:429
+#: src/components/trade/mobile/mobile-trade-view.tsx:441
+#: src/components/trade/tradebox/trade-form-fields.tsx:257
+#: src/components/trade/tradebox/trade-form-fields.tsx:269
 msgid "Size percentage"
 msgstr "Wielkość w procentach"
+
+#: src/components/trade/positions/positions-tab.tsx:77
+msgid "SL"
+msgstr "SL"
 
 #: src/lib/errors/definitions/tpsl.ts:50
 msgid "SL must be above entry"
@@ -2003,18 +2374,19 @@ msgstr "SL musi być poniżej ceny wejścia"
 msgid "SL must be below mark price"
 msgstr "SL musi być poniżej ceny mark"
 
-#: src/components/trade/tradebox/tp-sl-section.tsx:93
-#: src/components/trade/tradebox/tp-sl-section.tsx:124
+#: src/components/trade/tradebox/tp-sl-section.tsx:94
+#: src/components/trade/tradebox/tp-sl-section.tsx:125
 msgid "SL Price"
 msgstr "Cena SL"
 
-#: src/components/trade/tradebox/order-summary.tsx:69
-#: src/components/trade/tradebox/order-summary.tsx:75
+#: src/components/trade/mobile/mobile-trade-view.tsx:502
+#: src/components/trade/tradebox/order-summary.tsx:70
+#: src/components/trade/tradebox/order-summary.tsx:76
 msgid "Slippage"
 msgstr "Poślizg"
 
-#: src/components/trade/components/global-settings-modal.tsx:97
-#: src/components/trade/components/global-settings-modal.tsx:109
+#: src/components/trade/components/global-settings-modal.tsx:105
+#: src/components/trade/components/global-settings-modal.tsx:117
 msgid "Slippage tolerance"
 msgstr "Tolerancja poślizgu"
 
@@ -2059,7 +2431,7 @@ msgstr "Konto Spot"
 msgid "Spot and perpetuals"
 msgstr "Spot i kontrakty bezterminowe"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:245
+#: src/components/trade/orderbook/orderbook-panel.tsx:246
 msgid "Spread"
 msgstr "Spread"
 
@@ -2067,10 +2439,14 @@ msgstr "Spread"
 msgid "Start and end must differ"
 msgstr "Początek i koniec muszą się różnić"
 
-#: src/components/trade/tradebox/scale-order-summary.tsx:39
-#: src/components/trade/tradebox/trade-form-scale.tsx:22
+#: src/components/trade/tradebox/scale-order-summary.tsx:40
+#: src/components/trade/tradebox/trade-form-scale.tsx:23
 msgid "Start Price"
 msgstr "Cena początkowa"
+
+#: src/components/trade/positions/orders-history-tab.tsx:127
+msgid "Status"
+msgstr "Status"
 
 #: src/lib/trade/order-types.ts:9
 msgid "Stop Limit"
@@ -2081,7 +2457,7 @@ msgid "Stop Lmt"
 msgstr "Stop Lmt"
 
 #: src/components/trade/positions/position-tpsl-modal.tsx:194
-#: src/components/trade/tradebox/tp-sl-section.tsx:95
+#: src/components/trade/tradebox/tp-sl-section.tsx:96
 msgid "Stop Loss"
 msgstr "Stop Loss"
 
@@ -2105,12 +2481,20 @@ msgstr "Próg stop musi być powyżej środka spreadu"
 msgid "Stop trigger must be below mid"
 msgstr "Próg stop musi być poniżej środka spreadu"
 
-#: src/components/trade/tradebox/live-order-ticket.tsx:237
+#: src/components/trade/tradebox/live-order-ticket.tsx:238
 msgid "Stop updating and keep order"
 msgstr "Zatrzymaj aktualizacje i zachowaj zlecenie"
 
+#: src/components/trade/mood/mood-market-ring.tsx:83
+msgid "Strong bearish"
+msgstr "Silnie spadkowy"
+
+#: src/components/trade/mood/mood-market-ring.tsx:79
+msgid "Strong bullish"
+msgstr "Silnie wzrostowy"
+
 #. placeholder {0}: positions.length
-#: src/components/trade/positions/positions-tab.tsx:366
+#: src/components/trade/positions/positions-tab.tsx:367
 msgid "Submit market orders to close all {0} positions shown here. Market slippage and trading fees apply."
 msgstr "Złóż zlecenia rynkowe, aby zamknąć wszystkie widoczne pozycje ({0}). Obowiązują opłaty transakcyjne i może wystąpić poślizg cenowy."
 
@@ -2129,7 +2513,9 @@ msgstr "Suma ({quoteToken})"
 
 #: src/components/trade/components/spot-swap-modal.tsx:338
 #: src/components/trade/mobile/mobile-balances-tab.tsx:175
-#: src/components/trade/tradebox/trade-form-fields.tsx:162
+#: src/components/trade/positions/balances-tab.tsx:229
+#: src/components/trade/positions/balances-tab.tsx:257
+#: src/components/trade/tradebox/trade-form-fields.tsx:163
 msgid "Swap"
 msgstr "Zamień"
 
@@ -2141,24 +2527,24 @@ msgstr "Kierunek wymiany"
 msgid "Swap failed"
 msgstr "Wymiana nie powiodła się"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:405
+#: src/components/trade/mobile/mobile-trade-view.tsx:404
 msgid "Switch size unit"
 msgstr "Zmień jednostkę wielkości"
 
 #. placeholder {0}: fill.coin
 #. placeholder {0}: update.coin
 #: src/components/trade/mobile/mobile-funding-tab.tsx:85
-#: src/components/trade/positions/history-tab.tsx:218
+#: src/components/trade/positions/history-tab.tsx:219
 msgid "Switch to {0} market"
 msgstr "Przejdź do rynku {0}"
 
 #. placeholder {0}: state.coin
-#: src/components/trade/positions/twap-tab.tsx:119
+#: src/components/trade/positions/twap-tab.tsx:120
 msgid "Switch to {0} market, buy TWAP"
 msgstr "Przejdź do rynku {0}, kupno TWAP"
 
 #. placeholder {0}: state.coin
-#: src/components/trade/positions/twap-tab.tsx:120
+#: src/components/trade/positions/twap-tab.tsx:121
 msgid "Switch to {0} market, sell TWAP"
 msgstr "Przejdź do rynku {0}, sprzedaż TWAP"
 
@@ -2170,8 +2556,13 @@ msgstr "Przejdź do rynku {displayName}, pozycja długa"
 msgid "Switch to {displayName} market, short position"
 msgstr "Przejdź do rynku {displayName}, pozycja krótka"
 
+#: src/components/trade/components/account-mode-control.tsx:49
+msgid "Switch to {target}"
+msgstr "Przełącz na tryb {target}"
+
+#: src/components/trade/mobile/mobile-trade-view.tsx:598
 #: src/components/trade/tradebox/deposit/wrong-network-screen.tsx:65
-#: src/lib/trade/use-button-content.ts:57
+#: src/lib/trade/use-button-content.ts:54
 msgid "Switch to Arbitrum"
 msgstr "Przełącz na Arbitrum"
 
@@ -2180,8 +2571,9 @@ msgstr "Przełącz na Arbitrum"
 msgid "Switch to Mainnet"
 msgstr "Przełącz na sieć główną"
 
+#: src/components/trade/mobile/mobile-trade-view.tsx:598
 #: src/components/trade/tradebox/deposit/wrong-network-screen.tsx:62
-#: src/lib/trade/use-button-content.ts:57
+#: src/lib/trade/use-button-content.ts:54
 msgid "Switching..."
 msgstr "Przełączanie…"
 
@@ -2194,11 +2586,11 @@ msgid "Take Market"
 msgstr "Take Market"
 
 #: src/components/trade/positions/position-tpsl-modal.tsx:185
-#: src/components/trade/tradebox/tp-sl-section.tsx:85
+#: src/components/trade/tradebox/tp-sl-section.tsx:86
 msgid "Take Profit"
 msgstr "Take Profit"
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:295
+#: src/components/trade/tradebox/trade-form-fields.tsx:296
 msgid "Take Profit / Stop Loss"
 msgstr "Take Profit / Stop Loss"
 
@@ -2214,11 +2606,15 @@ msgstr "Próg Take Profit musi być powyżej środka spreadu"
 msgid "Take profit trigger must be below mid"
 msgstr "Próg Take Profit musi być poniżej środka spreadu"
 
+#: src/components/trade/positions/history-tab.tsx:110
+msgid "Taker"
+msgstr "Taker"
+
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:42
 msgid "Taking longer than expected"
 msgstr "Trwa to dłużej niż zwykle"
 
-#: src/components/trade/components/global-settings-modal.tsx:172
+#: src/components/trade/components/global-settings-modal.tsx:180
 msgid "Testnet"
 msgstr "Sieć testowa"
 
@@ -2258,17 +2654,23 @@ msgstr "Ta strona nie istnieje lub zmieniła adres."
 msgid "This setup key exists only in this page's memory. Register it before leaving. It is encrypted for the service; it is not saved to browser storage."
 msgstr "Ten klucz konfiguracyjny istnieje tylko w pamięci tej strony. Zarejestruj go przed wyjściem. Jest szyfrowany dla usługi i nie jest zapisywany w pamięci trwałej przeglądarki."
 
-#: src/components/trade/tradebox/trade-form-tif.tsx:21
+#: src/components/trade/tradebox/trade-form-tif.tsx:22
 msgid "TIF"
 msgstr "TIF"
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:105
-#: src/components/trade/orderbook/trades-panel.tsx:103
-#: src/components/trade/positions/history-tab.tsx:75
+#: src/components/trade/orderbook/trades-panel.tsx:104
+#: src/components/trade/positions/funding-tab.tsx:62
+#: src/components/trade/positions/funding-tab.tsx:187
+#: src/components/trade/positions/funding-tab.tsx:189
+#: src/components/trade/positions/history-tab.tsx:76
+#: src/components/trade/positions/orders-history-tab.tsx:116
+#: src/components/trade/positions/orders-tab.tsx:217
+#: src/components/trade/positions/orders-tab.tsx:257
 msgid "Time"
 msgstr "Czas"
 
-#: src/components/trade/positions/twap-tab.tsx:71
+#: src/components/trade/positions/twap-tab.tsx:72
 msgid "Time / Total"
 msgstr "Czas / Łącznie"
 
@@ -2280,6 +2682,7 @@ msgstr "Czas ważności"
 msgid "Time-weighted average price (TWAP) spreads a trade over a period you choose, from 5 minutes to 24 hours. The exchange attempts smaller trades roughly every 30 seconds. Randomize varies the size of each slice."
 msgstr "TWAP (średnia cena ważona czasem) rozkłada transakcję na wybrany okres od 5 minut do 24 godzin. Giełda próbuje realizować mniejsze zlecenia mniej więcej co 30 sekund. Opcja losowości zmienia wielkość poszczególnych części."
 
+#: src/components/trade/positions/orders-history-tab.tsx:184
 #: src/components/trade/positions/send-modal.tsx:300
 #: src/components/trade/positions/transfer-modal.tsx:223
 msgid "To"
@@ -2289,26 +2692,35 @@ msgstr "Do"
 msgid "To Perp"
 msgstr "Na Perp"
 
+#: src/components/trade/positions/balances-tab.tsx:189
+msgid "To Perps"
+msgstr "Na Perp"
+
 #: src/components/trade/mobile/mobile-balances-tab.tsx:128
+#: src/components/trade/positions/balances-tab.tsx:189
 msgid "To Spot"
 msgstr "Na Spot"
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:230
+#: src/components/trade/tradebox/trade-form-fields.tsx:231
 msgid "Toggle size mode"
 msgstr "Zmień tryb wielkości"
 
-#: src/components/trade/market-overview.tsx:156
+#: src/components/trade/market-overview.tsx:158
 msgid "TOKEN"
 msgstr "TOKEN"
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:149
-#: src/components/trade/orderbook/orderbook-panel.tsx:202
+#: src/components/trade/orderbook/orderbook-panel.tsx:203
 msgid "Total"
 msgstr "Łącznie"
 
 #: src/components/trade/tradebox/account-panel.tsx:219
 msgid "Total absolute perpetual position value across DEXs divided by portfolio value. This is account exposure, not an individual order’s leverage setting."
 msgstr "Suma wartości bezwzględnych pozycji na kontraktach bezterminowych na wszystkich giełdach DEX podzielona przez wartość portfela. To ekspozycja całego konta, a nie dźwignia pojedynczego zlecenia."
+
+#: src/components/trade/positions/balances-tab.tsx:250
+msgid "Total Balance"
+msgstr "Łączne saldo"
 
 #: src/components/trade/tradebox/bridge/success-screen.tsx:62
 msgid "Total time"
@@ -2321,6 +2733,10 @@ msgstr "Łączny wolumen ({baseToken})"
 #: src/config/nav.tsx:47
 msgid "Tournament"
 msgstr "Turniej"
+
+#: src/components/trade/positions/positions-tab.tsx:76
+msgid "TP"
+msgstr "TP"
 
 #: src/lib/trade/order-types.ts:33
 msgid "TP Lmt"
@@ -2346,13 +2762,16 @@ msgstr "TP musi być poniżej ceny wejścia"
 msgid "TP must be below mark price"
 msgstr "TP musi być poniżej ceny mark"
 
-#: src/components/trade/tradebox/tp-sl-section.tsx:83
-#: src/components/trade/tradebox/tp-sl-section.tsx:110
+#: src/components/trade/tradebox/tp-sl-section.tsx:84
+#: src/components/trade/tradebox/tp-sl-section.tsx:111
 msgid "TP Price"
 msgstr "Cena TP"
 
 #: src/components/trade/mobile/mobile-position-card.tsx:237
-#: src/components/trade/tradebox/trade-form-fields.tsx:299
+#: src/components/trade/mobile/mobile-trade-view.tsx:475
+#: src/components/trade/positions/orders-history-tab.tsx:126
+#: src/components/trade/positions/orders-tab.tsx:227
+#: src/components/trade/tradebox/trade-form-fields.tsx:300
 msgid "TP/SL"
 msgstr "TP/SL"
 
@@ -2360,11 +2779,11 @@ msgstr "TP/SL"
 msgid "Track on LI.FI Explorer"
 msgstr "Śledź w LI.FI Explorer"
 
-#: src/components/trade/tradebox/live-order-ticket.tsx:230
+#: src/components/trade/tradebox/live-order-ticket.tsx:231
 msgid "Tracking"
 msgstr "Śledzenie"
 
-#: src/components/trade/tradebox/live-order-ticket.tsx:95
+#: src/components/trade/tradebox/live-order-ticket.tsx:96
 msgid "Tracking ended. Check Open Orders for any remaining order."
 msgstr "Śledzenie zakończone. Sprawdź, czy w otwartych zleceniach pozostało zlecenie."
 
@@ -2373,18 +2792,20 @@ msgid "Trade"
 msgstr "Handel"
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:55
+#: src/components/trade/positions/positions-panel.tsx:32
 msgid "Trade History"
 msgstr "Historia transakcji"
 
-#: src/components/trade/positions/history-tab.tsx:80
+#: src/components/trade/positions/history-tab.tsx:81
 msgid "Trade Value"
 msgstr "Wartość transakcji"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:158
+#: src/components/trade/mobile/mobile-positions-view.tsx:36
+#: src/components/trade/orderbook/orderbook-panel.tsx:159
 msgid "Trades"
 msgstr "Transakcje"
 
-#: src/components/trade/components/global-settings-modal.tsx:94
+#: src/components/trade/components/global-settings-modal.tsx:102
 msgid "Trading"
 msgstr "Handel"
 
@@ -2397,15 +2818,15 @@ msgid "Trading key still approved until {agentExpiresLabel}. Create a new link t
 msgstr "Klucz handlowy jest nadal ważny do {agentExpiresLabel}. Utwórz nowy link do importu na telefonie."
 
 #: src/components/trade/chart/chart-source-toggle.tsx:59
-#: src/components/trade/chart/tradingview-chart.tsx:171
+#: src/components/trade/chart/tradingview-chart.tsx:174
 msgid "TradingView"
 msgstr "TradingView"
 
-#: src/components/trade/tradebox/live-order-ticket.tsx:190
+#: src/components/trade/tradebox/live-order-ticket.tsx:191
 msgid "Trail distance"
 msgstr "Odległość stopu"
 
-#: src/components/trade/tradebox/live-order-ticket.tsx:207
+#: src/components/trade/tradebox/live-order-ticket.tsx:208
 msgid "Trail unit"
 msgstr "Jednostka odległości"
 
@@ -2421,6 +2842,7 @@ msgstr "Szczegóły transakcji"
 msgid "Transaction was rejected"
 msgstr "Transakcja została odrzucona"
 
+#: src/components/trade/positions/balances-tab.tsx:255
 #: src/components/trade/positions/transfer-modal.tsx:269
 #: src/components/trade/tradebox/deposit/wrong-network-screen.tsx:20
 msgid "Transfer"
@@ -2444,7 +2866,12 @@ msgstr "Przenoszenie…"
 msgid "Trigger"
 msgstr "Aktywacja"
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:194
+#: src/components/trade/positions/orders-history-tab.tsx:125
+#: src/components/trade/positions/orders-tab.tsx:226
+msgid "Trigger Conditions"
+msgstr "Warunki aktywacji"
+
+#: src/components/trade/tradebox/trade-form-fields.tsx:195
 msgid "Trigger Price"
 msgstr "Cena aktywacji"
 
@@ -2457,6 +2884,8 @@ msgstr "Spróbuj ponownie"
 msgid "Try Again"
 msgstr "Spróbuj ponownie"
 
+#: src/components/trade/mobile/mobile-positions-view.tsx:35
+#: src/components/trade/positions/positions-panel.tsx:31
 #: src/lib/trade/order-types.ts:19
 msgid "TWAP"
 msgstr "TWAP"
@@ -2473,6 +2902,26 @@ msgstr "Za mała wartość zlecenia TWAP. Minimum to ${min}, czyli ${TWAP_MIN_NO
 msgid "TWAP Orders"
 msgstr "Zlecenia TWAP"
 
+#: src/components/trade/positions/history-tab.tsx:87
+#: src/components/trade/positions/orders-history-tab.tsx:70
+#: src/components/trade/positions/orders-history-tab.tsx:117
+#: src/components/trade/positions/orders-tab.tsx:218
+#: src/components/trade/positions/orders-tab.tsx:231
+msgid "Type"
+msgstr "Typ"
+
+#: src/components/trade/components/account-mode-control.tsx:91
+#: src/components/trade/components/account-mode-control.tsx:107
+msgid "Unavailable"
+msgstr "Niedostępny"
+
+#: src/components/trade/components/account-mode-control.tsx:30
+#: src/components/trade/components/account-mode-control.tsx:39
+#: src/components/trade/components/account-mode-control.tsx:64
+#: src/components/trade/positions/balances-tab.tsx:129
+msgid "Unified"
+msgstr "Zunifikowany"
+
 #: src/components/trade/tradebox/account-panel.tsx:214
 msgid "Unified Account Leverage"
 msgstr "Dźwignia konta zunifikowanego"
@@ -2485,7 +2934,7 @@ msgstr "Wskaźnik konta zunifikowanego"
 msgid "Unified Account Summary"
 msgstr "Podsumowanie konta zunifikowanego"
 
-#: src/components/trade/components/global-settings-modal.tsx:89
+#: src/components/trade/components/global-settings-modal.tsx:97
 msgid "Unified shares one balance across spot and perps."
 msgstr "Konto zunifikowane ma wspólne saldo dla rynku spot i kontraktów bezterminowych."
 
@@ -2529,7 +2978,7 @@ msgstr "Zaktualizowano"
 msgid "Updated live"
 msgstr "Aktualizowane na żywo"
 
-#: src/components/trade/tradebox/live-order-ticket.tsx:225
+#: src/components/trade/tradebox/live-order-ticket.tsx:226
 msgid "Updates run once per second while this ticket is open. Leaving the ticket stops updates. The last accepted order can still fill."
 msgstr "Aktualizacje odbywają się co sekundę, gdy formularz zlecenia jest otwarty. Wyjście z formularza zatrzymuje aktualizacje. Ostatnie przyjęte zlecenie nadal może się zrealizować."
 
@@ -2545,13 +2994,28 @@ msgstr "USDC"
 msgid "USDC deposits use the mainnet bridge. Switch to mainnet to deposit."
 msgstr "Wpłaty USDC korzystają z mostu w sieci głównej. Przełącz na sieć główną, aby dokonać wpłaty."
 
+#: src/components/trade/positions/balances-tab.tsx:252
+#: src/components/trade/positions/balances-tab.tsx:261
+#: src/components/trade/positions/balances-tab.tsx:315
+msgid "USDC Value"
+msgstr "Wartość w USDC"
+
 #: src/components/trade/components/mobile-agent-sync-modal.tsx:248
 msgid "Using"
 msgstr "Za pomocą"
 
-#: src/lib/trade/use-button-content.ts:31
+#: src/components/trade/positions/positions-tab.tsx:65
+msgid "Value"
+msgstr "Wartość"
+
+#: src/lib/trade/use-button-content.ts:33
 msgid "Verifying..."
 msgstr "Weryfikacja…"
+
+#: src/components/trade/positions/funding-tab.tsx:251
+#: src/components/trade/positions/orders-tab.tsx:462
+msgid "View All"
+msgstr "Pokaż wszystkie"
 
 #: src/components/trade/tradebox/deposit/shared-ui.tsx:96
 msgid "View on explorer"
@@ -2562,15 +3026,15 @@ msgstr "Zobacz w eksploratorze"
 msgid "Volume"
 msgstr "Wolumen"
 
-#: src/components/trade/tradebox/live-order-ticket.tsx:117
+#: src/components/trade/tradebox/live-order-ticket.tsx:118
 msgid "Waiting for a fresh order book."
 msgstr "Oczekiwanie na aktualny arkusz zleceń."
 
-#: src/components/trade/tradebox/live-order-ticket.tsx:230
+#: src/components/trade/tradebox/live-order-ticket.tsx:231
 msgid "Waiting for exchange confirmation"
 msgstr "Oczekiwanie na potwierdzenie giełdy"
 
-#: src/components/trade/orderbook/trades-panel.tsx:83
+#: src/components/trade/orderbook/trades-panel.tsx:84
 msgid "Waiting for trades..."
 msgstr "Oczekiwanie na transakcje…"
 
@@ -2597,12 +3061,14 @@ msgstr "Przy pozycji długiej z odległością 5 USD i ceną mark 100 USD stop s
 msgid "With the mark at $100, you set a sell stop at $95 and a limit of $94. At the trigger, the exchange submits a sell order that can fill at $94 or higher."
 msgstr "Przy cenie mark 100 USD ustawiasz stop sprzedaży na 95 USD i limit na 94 USD. Po aktywacji giełda składa zlecenie sprzedaży po 94 USD lub drożej."
 
+#: src/components/trade/positions/balances-tab.tsx:182
+#: src/components/trade/positions/balances-tab.tsx:254
 #: src/components/trade/tradebox/account-panel.tsx:111
 #: src/components/trade/tradebox/account-panel.tsx:114
 msgid "Withdraw"
 msgstr "Wypłać"
 
-#: src/components/trade/positions/twap-tab.tsx:133
+#: src/components/trade/positions/twap-tab.tsx:134
 msgid "Yes"
 msgstr "Tak"
 
@@ -2662,7 +3128,7 @@ msgstr "Uprawnienia agenta wygasną w ciągu 14 dni. Odnów portfel API, zarejes
 msgid "Your bridge is still processing. Funds are safe."
 msgstr "Transfer przez most nadal trwa. Środki są bezpieczne."
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:182
+#: src/components/trade/tradebox/trade-form-fields.tsx:183
 msgid "Your current open position on this market"
 msgstr "Twoja otwarta pozycja na tym rynku"
 

@@ -1,5 +1,6 @@
 import { Button, ButtonIcon, Checkbox, Slider } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { t as translate } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { PencilIcon, SpinnerGapIcon, XIcon } from "@phosphor-icons/react";
 import { type ChangeEvent, useEffect, useState } from "react";
 import { useConnection, useSwitchChain, useWalletClient } from "wagmi";
@@ -9,7 +10,6 @@ import { PriceInput } from "@/components/ui/price-input";
 import { FALLBACK_VALUE_PLACEHOLDER } from "@/config/app";
 import { ARBITRUM_CHAIN_ID } from "@/config/contracts";
 import { SIZE_PERCENT_OPTIONS } from "@/config/trade";
-import { UI_TEXT } from "@/config/ui-text";
 import { get24hChange } from "@/domain/market";
 import { getLiquidationInfo } from "@/domain/trade/order/metrics";
 import { getSliderValue } from "@/domain/trade/order/size";
@@ -48,14 +48,13 @@ import { OrderToast } from "../tradebox/order-toast";
 import { TradeHeader } from "../tradebox/trade-header";
 import { TradePanel } from "../tradebox/trade-panel";
 
-const ORDER_TEXT = UI_TEXT.ORDER_ENTRY;
-
 interface Props {
 	className?: string;
 	onClose?: () => void;
 }
 
 export function MobileTradeView({ className, onClose }: Props) {
+	const { t } = useLingui();
 	const mode = useTradeMode();
 	const { address, isConnected } = useConnection();
 	const { data: walletClient, isLoading: isWalletLoading, error: walletClientError } = useWalletClient();
@@ -231,7 +230,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 		try {
 			window.dispatchEvent(new Event("x1:setup"));
 		} catch (error) {
-			setApprovalError(error instanceof Error ? error.message : ORDER_TEXT.APPROVAL_ERROR_FALLBACK);
+			setApprovalError(error instanceof Error ? error.message : t`Failed to enable trading`);
 		}
 	}
 
@@ -385,7 +384,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 						/>
 						<div className="px-3 py-3 flex flex-col gap-3">
 							<InfoRow
-								label={isReducing ? t`Reducible` : ORDER_TEXT.AVAILABLE_LABEL}
+								label={isReducing ? t`Reducible` : t`Available`}
 								value={
 									<>
 										{formatAvailableBalance()}
@@ -395,7 +394,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 							/>
 
 							<NumberInput
-								inlineLabel={ORDER_TEXT.SIZE_LABEL}
+								inlineLabel={t`Size`}
 								inputMode="decimal"
 								placeholder="0.00"
 								value={sizeInput}
@@ -446,7 +445,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 
 							{usesLimitPrice && (
 								<PriceInput
-									inlineLabel={ORDER_TEXT.LIMIT_PRICE_LABEL}
+									inlineLabel={t`Limit Price`}
 									inputMode="decimal"
 									placeholder="0.00"
 									value={limitPriceInput}
@@ -465,7 +464,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 											checked={reduceOnly}
 											onCheckedChange={(checked: boolean | "indeterminate") => setReduceOnly(checked === true)}
 											disabled={!isConnected}
-											label={ORDER_TEXT.REDUCE_ONLY_LABEL}
+											label={t`Reduce Only`}
 										/>
 									)}
 									{capabilities.hasTpSl && canUseTpSl && (
@@ -473,7 +472,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 											checked={tpSlEnabled}
 											onCheckedChange={(checked: boolean | "indeterminate") => setTpSlEnabled(checked === true)}
 											disabled={isFormDisabled}
-											label={ORDER_TEXT.TPSL_LABEL}
+											label={t`TP/SL`}
 										/>
 									)}
 								</div>
@@ -482,7 +481,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 							<InfoRowGroup className="border-t border-stroke-weak pt-2">
 								{capabilities.isLeveraged && (
 									<InfoRow
-										label={ORDER_TEXT.SUMMARY_LIQ}
+										label={t`Liq. Price`}
 										value={
 											liqPrice ? formatPrice(liqPrice, { szDecimals: market?.szDecimals }) : FALLBACK_VALUE_PLACEHOLDER
 										}
@@ -490,17 +489,17 @@ export function MobileTradeView({ className, onClose }: Props) {
 									/>
 								)}
 								<InfoRow
-									label={ORDER_TEXT.SUMMARY_ORDER_VALUE}
+									label={t`Order Value`}
 									value={orderValue > 0 ? formatUSD(orderValue) : FALLBACK_VALUE_PLACEHOLDER}
 								/>
 								{capabilities.isLeveraged && (
 									<InfoRow
-										label={ORDER_TEXT.SUMMARY_MARGIN_REQ}
+										label={t`Margin Req.`}
 										value={marginRequired > 0 ? formatUSD(marginRequired) : FALLBACK_VALUE_PLACEHOLDER}
 									/>
 								)}
 								<InfoRow
-									label={ORDER_TEXT.SUMMARY_SLIPPAGE}
+									label={t`Slippage`}
 									value={
 										<button
 											type="button"
@@ -514,7 +513,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 									}
 								/>
 								<InfoRow
-									label={ORDER_TEXT.SUMMARY_FEE}
+									label={t`Est. Fee`}
 									value={orderValue > 0 ? `${feeRatePercent} (${formatUSD(estimatedFee)})` : feeRatePercent}
 								/>
 							</InfoRowGroup>
@@ -588,7 +587,7 @@ interface MobileButtonContentInput {
 function getMobileOrderButtonContent(input: MobileButtonContentInput): ButtonContent {
 	if (!input.isConnected) {
 		return {
-			text: ORDER_TEXT.BUTTON_CONNECT,
+			text: translate`Connect Wallet`,
 			action: input.onConnect,
 			disabled: false,
 			variant: "cyan",
@@ -596,7 +595,7 @@ function getMobileOrderButtonContent(input: MobileButtonContentInput): ButtonCon
 	}
 	if (input.needsChainSwitch) {
 		return {
-			text: input.isSwitchingChain ? ORDER_TEXT.BUTTON_SWITCHING : ORDER_TEXT.BUTTON_SWITCH_CHAIN,
+			text: input.isSwitchingChain ? translate`Switching...` : translate`Switch to Arbitrum`,
 			action: input.onSwitchChain,
 			disabled: input.isSwitchingChain,
 			variant: "cyan",
@@ -604,7 +603,7 @@ function getMobileOrderButtonContent(input: MobileButtonContentInput): ButtonCon
 	}
 	if (input.availableBalance <= 0 && !input.reduceOnly) {
 		return {
-			text: ORDER_TEXT.BUTTON_DEPOSIT,
+			text: translate`Deposit`,
 			action: input.onDeposit,
 			disabled: false,
 			variant: "cyan",
@@ -627,7 +626,7 @@ function getMobileOrderButtonContent(input: MobileButtonContentInput): ButtonCon
 }
 
 function getApprovalButtonText(isRegistering: boolean, canApprove: boolean): string {
-	if (isRegistering) return ORDER_TEXT.BUTTON_SIGNING;
-	if (!canApprove) return t`Approve trading`;
-	return ORDER_TEXT.BUTTON_ENABLE_TRADING;
+	if (isRegistering) return translate`Signing...`;
+	if (!canApprove) return translate`Approve trading`;
+	return translate`Enable Trading`;
 }

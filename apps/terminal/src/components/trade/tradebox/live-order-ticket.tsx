@@ -1,6 +1,6 @@
 import { useOrderbookSubscription } from "@hypeterminal/hl-react";
 import { Button } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { HL_ALL_DEXS } from "@/config/app";
 import { formatSizeForOrder } from "@/domain/trade/orders";
@@ -52,6 +52,7 @@ export function LiveOrderTicket({
 	reduceOnly,
 	button,
 }: Props) {
+	const { t } = useLingui();
 	const chase = mode === "chase";
 	const [input, setInput] = useState("");
 	const [percent, setPercent] = useState(false);

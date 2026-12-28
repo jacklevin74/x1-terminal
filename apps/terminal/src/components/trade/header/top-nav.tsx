@@ -1,6 +1,5 @@
 import { Button, ButtonIcon, Dropdown } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { DownloadSimpleIcon, GearIcon } from "@phosphor-icons/react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { Suspense } from "react";
@@ -24,6 +23,7 @@ const UserMenu = createLazyComponent(() => import("./user-menu"), "UserMenu");
 const NAV_LINK_CLASS = "flex h-7 items-center text-xs font-medium transition-colors duration-150";
 
 export function TopNav() {
+	const { t } = useLingui();
 	const { open: openDepositModal } = useDepositModalActions();
 	const { open: openSettingsDialog } = useSettingsDialogActions();
 	const { isConnected } = useConnection();
@@ -85,13 +85,13 @@ export function TopNav() {
 						<Dropdown
 							align="end"
 							size="sm"
-							triggerAriaLabel="More deposit options"
-							trigger={<span className="sr-only">More deposit options</span>}
+							triggerAriaLabel={t`More deposit options`}
+							trigger={<span className="sr-only">{t`More deposit options`}</span>}
 							triggerClassName="h-8 max-md:h-8 rounded-l-none px-2"
 							items={[
-								{ label: "Deposit from wallet", onSelect: () => openDepositModal("wallet") },
-								{ label: "Deposit USDC from Arbitrum", onSelect: () => openDepositModal("usdc") },
-								{ label: "Bridge from other chains", onSelect: () => openDepositModal("bridge") },
+								{ label: t`Deposit from wallet`, onSelect: () => openDepositModal("wallet") },
+								{ label: t`Deposit USDC from Arbitrum`, onSelect: () => openDepositModal("usdc") },
+								{ label: t`Bridge from other chains`, onSelect: () => openDepositModal("bridge") },
 							]}
 						/>
 					</div>
