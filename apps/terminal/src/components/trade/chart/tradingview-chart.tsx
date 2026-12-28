@@ -47,7 +47,7 @@ export function TradingViewChart({
 	onSwitchToDefault,
 }: Props) {
 	const { i18n } = useLingui();
-	const locale = i18n.locale === "pl" ? "pl" : CHART_LOCALE;
+	const locale = i18n.locale === "pl" || i18n.locale === "ru" ? i18n.locale : CHART_LOCALE;
 	const chartKey = `${locale}:${symbol}:${interval}:${theme}`;
 	const [readyWidget, setReadyWidget] = useState<{ widget: IChartingLibraryWidget; key: string } | null>(null);
 	const activeWidget = readyWidget?.key === chartKey ? readyWidget.widget : null;

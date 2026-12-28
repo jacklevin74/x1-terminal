@@ -73,7 +73,8 @@ export function GlobalSettingsModal() {
 	}
 
 	const languageOptions = localeList.map(({ code, name }) => ({ value: code, label: name }));
-	const languageNames = i18n.locale === "pl" ? new Intl.DisplayNames(["pl"], { type: "language" }) : null;
+	const languageNames =
+		i18n.locale === "pl" || i18n.locale === "ru" ? new Intl.DisplayNames([i18n.locale], { type: "language" }) : null;
 	const numberFormatOptions = numberFormatLocaleList.map(({ code, name }) => ({
 		value: code,
 		label:
