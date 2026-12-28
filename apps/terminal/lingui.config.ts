@@ -7,7 +7,6 @@ export default defineConfig({
       path: "<rootDir>/src/locales/{locale}/messages",
     },
   ],
-	// Top 6 most spoken languages globally
-	locales: ["en", "zh", "hi", "es", "fr", "ar"],
+	locales: ["en", "zh", "hi", "es", "fr", "ar", "pl"],
 	sourceLocale: "en",
 })
