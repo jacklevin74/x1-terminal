@@ -28,6 +28,7 @@ export interface HyperliquidContextValue {
 	builderConfig: BuilderConfig;
 	agentName: string;
 	clientKey: string;
+	assertWriteAllowed: () => void;
 	vaultAddress?: `0x${string}`;
 }
 
@@ -40,6 +41,8 @@ export interface HyperliquidProviderProps {
 	userAddress: `0x${string}` | undefined;
 	vaultAddress?: `0x${string}`;
 	builderConfig: BuilderConfig;
+	/** Throws when the user may not sign. Runs before every exchange write. */
+	assertWriteAllowed: () => void;
 	agentName?: string;
 }
 
@@ -71,6 +74,7 @@ export function HyperliquidProvider({
 	userAddress,
 	vaultAddress,
 	builderConfig,
+	assertWriteAllowed,
 	agentName = "app",
 }: HyperliquidProviderProps) {
 	const isTestnet = env === "Testnet";
@@ -109,6 +113,7 @@ export function HyperliquidProvider({
 		builderConfig,
 		agentName,
 		clientKey,
+		assertWriteAllowed,
 		vaultAddress,
 	};
 

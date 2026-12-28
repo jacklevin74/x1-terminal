@@ -5,6 +5,7 @@ import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { TimeTicker } from "@/components/ui/time-ticker";
 import { HL_ALL_DEXS } from "@/config/app";
 import { getAvgPrice } from "@/domain/market";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { useTradingAccount } from "@/hooks/use-trading-account";
 import { cn } from "@/lib/cn";
 import { formatDateTime, formatDuration, formatNumber, formatPrice } from "@/lib/format";
@@ -40,6 +41,7 @@ export function TwapTab() {
 	);
 	const markets = useMarkets();
 	const { mutate: cancelTwap, isPending: isCancelling } = useExchange("twapCancel");
+	const { canTrade, blockedMessage } = useTradingAccess();
 
 	const twapStates = twapStatesEvent?.states ?? [];
 
@@ -149,7 +151,8 @@ export function TwapTab() {
 													intent="neutral"
 													size="xs"
 													aria-label={t`Cancel TWAP order`}
-													disabled={isCancelling}
+													title={blockedMessage}
+													disabled={isCancelling || !canTrade}
 													onClick={() => {
 														const assetId = markets.getAssetId(state.coin);
 														if (typeof assetId !== "number") return;

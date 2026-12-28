@@ -11,7 +11,12 @@ vi.mock("@tanstack/react-query", () => ({
 	useMutation: (options: { mutationFn: unknown }) => ({ mutateAsync: options.mutationFn }),
 }));
 vi.mock("@hypeterminal/hl-react/provider", () => ({
-	useHyperliquid: () => ({ builderConfig: state.builder, clientKey: "test", vaultAddress: state.vaultAddress }),
+	useHyperliquid: () => ({
+		assertWriteAllowed: () => {},
+		builderConfig: state.builder,
+		clientKey: "test",
+		vaultAddress: state.vaultAddress,
+	}),
 }));
 vi.mock("@hypeterminal/hl-react/hooks/useClients", () => ({
 	useHyperliquidClients: () => ({ trading: { order: state.order }, user: { approveBuilderFee: state.approve } }),

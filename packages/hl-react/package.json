@@ -11,6 +11,7 @@
 		"./provider": "./src/provider.tsx",
 		"./clients": "./src/clients.ts",
 		"./create-config": "./src/create-config.ts",
+		"./guard-exchange-client": "./src/guard-exchange-client.ts",
 		"./hooks/useApiStatus": "./src/hooks/useApiStatus.ts",
 		"./hooks/useClients": "./src/hooks/useClients.ts",
 		"./hooks/useExchange": "./src/hooks/useExchange.ts",

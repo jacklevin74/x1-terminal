@@ -4,7 +4,10 @@ import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vitest";
 import { WrongNetworkScreen } from "@/components/trade/tradebox/deposit/wrong-network-screen";
 
-vi.mock("@lingui/react/macro", () => ({ Trans: ({ children }: { children: ReactNode }) => children }));
+vi.mock("@lingui/react/macro", () => ({
+	Trans: ({ children }: { children: ReactNode }) => children,
+	useLingui: () => ({ t: String.raw }),
+}));
 vi.mock("@hypeterminal/ui", () => {
 	const Wrapper = ({ children }: { children: ReactNode }) => createElement("div", null, children);
 	return {

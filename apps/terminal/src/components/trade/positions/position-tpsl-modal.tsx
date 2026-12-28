@@ -15,6 +15,7 @@ import { toast } from "sonner";
 import { InfoRow, InfoRowGroup } from "@/components/ui/info-row";
 import { buildPositionTpSlUpdate } from "@/domain/trade/position-tpsl-update";
 import { useSubmitPlan } from "@/hooks/trade/use-submit-plan";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { cn } from "@/lib/cn";
 import { formatPercent, formatPrice, formatToken, formatUSD } from "@/lib/format";
 import { useExchange } from "@/lib/hyperliquid";
@@ -70,6 +71,7 @@ function PositionTpSlModalBody({ position, onOpenChange }: BodyProps) {
 	const { mutateAsync: cancelOrders, isPending: isCancelling } = useExchange("cancel");
 	const [refreshRequired, setRefreshRequired] = useState(false);
 	const isSubmitting = isPlacing || isCancelling;
+	const { canTrade } = useTradingAccess();
 
 	const tpPriceNum = toNumber(tpPriceInput);
 	const slPriceNum = toNumber(slPriceInput);
@@ -184,7 +186,7 @@ function PositionTpSlModalBody({ position, onOpenChange }: BodyProps) {
 							<TriggerRow
 								label={t`Take Profit`}
 								text={position.isLong ? t`Price above ${tpPriceInput}` : t`Price below ${tpPriceInput}`}
-								disabled={isSubmitting}
+								disabled={isSubmitting || !canTrade}
 								onEdit={() => setTpEditing(true)}
 								onRemove={() => handleRemove("tp")}
 							/>
@@ -193,7 +195,7 @@ function PositionTpSlModalBody({ position, onOpenChange }: BodyProps) {
 							<TriggerRow
 								label={t`Stop Loss`}
 								text={position.isLong ? t`Price below ${slPriceInput}` : t`Price above ${slPriceInput}`}
-								disabled={isSubmitting}
+								disabled={isSubmitting || !canTrade}
 								onEdit={() => setSlEditing(true)}
 								onRemove={() => handleRemove("sl")}
 							/>

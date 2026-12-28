@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-
 import { ARBITRUM_CHAIN_ID } from "@/config/contracts";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import type { RegistrationStatus } from "@/lib/hyperliquid";
 import type { ButtonContent, FormValidationResult, Side } from "@/lib/trade/types";
 
@@ -26,6 +26,7 @@ interface ButtonContentInput {
 
 export function useButtonContent(input: ButtonContentInput): ButtonContent {
 	const { t } = useLingui();
+	const { blockedLabel } = useTradingAccess();
 	function getRegisterText(isLoading: boolean, registerStatus: RegistrationStatus, canApprove: boolean): string {
 		if (isLoading) return t`Loading...`;
 		if (!canApprove) return t`Loading...`;
@@ -48,6 +49,9 @@ export function useButtonContent(input: ButtonContentInput): ButtonContent {
 			disabled: false,
 			variant: "cyan",
 		};
+	}
+	if (blockedLabel) {
+		return { text: blockedLabel, action: () => {}, disabled: true, variant: "cyan" };
 	}
 	if (input.needsChainSwitch) {
 		return {

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { CopyStateIcon } from "@/components/ui/copy-state-icon";
 import { useCopyToClipboard } from "@/hooks/ui/use-copy-to-clipboard";
 import { useSubaccountActions } from "@/hooks/use-subaccount-actions";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { cn } from "@/lib/cn";
 import { formatUSD } from "@/lib/format";
 import type { MenuAccount } from "./account-menu-types";
@@ -115,6 +116,7 @@ interface MoveProps {
 function MoveForm({ sub, from, toSub, onMoved }: MoveProps) {
 	const [amount, setAmount] = useState("");
 	const actions = useSubaccountActions();
+	const { canTrade, blockedMessage } = useTradingAccess();
 	async function submit() {
 		if (!(await actions.transfer(sub, toSub, Number(amount)))) return;
 		setAmount("");
@@ -145,7 +147,8 @@ function MoveForm({ sub, from, toSub, onMoved }: MoveProps) {
 				</span>
 				<button
 					type="button"
-					disabled={actions.busy}
+					title={blockedMessage}
+					disabled={!canTrade || actions.busy}
 					onClick={() => void submit()}
 					className="h-8 rounded-8 bg-fill px-3 text-xs font-medium text-fg-inverse hover:opacity-90 disabled:opacity-50"
 				>

@@ -1,6 +1,7 @@
 import { Button, Modal, ModalContent, ModalDescription, ModalHeader, ModalPopup, ModalTitle } from "@hypeterminal/ui";
 import { Trans } from "@lingui/react/macro";
 import { Suspense, useState } from "react";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { useTradingAccount } from "@/hooks/use-trading-account";
 import { formatTransferError } from "@/lib/errors/format";
 import { useDeposit } from "@/lib/hyperliquid";
@@ -10,6 +11,7 @@ import { DepositForm } from "./deposit/deposit-form";
 import { NativeDepositModal } from "./deposit/native-deposit-modal";
 import { NativeWithdrawModal } from "./deposit/native-withdraw-modal";
 import { StatusScreen } from "./deposit/shared-ui";
+import { TransfersBlockedModal } from "./deposit/transfers-blocked-modal";
 import { WalletDepositModal } from "./deposit/wallet-deposit-modal";
 import { WrongNetworkScreen } from "./deposit/wrong-network-screen";
 
@@ -21,6 +23,7 @@ export function DepositModal() {
 	const { isSubaccount } = useTradingAccount();
 	const open = useDepositModalOpen();
 	const activeTab = useDepositModalTab();
+	const { canTrade } = useTradingAccess();
 	const { close, setTab } = useDepositModalActions();
 
 	const [depositAmount, setDepositAmount] = useState("");
@@ -56,6 +59,7 @@ export function DepositModal() {
 	}
 
 	if (!open) return null;
+	if (!canTrade) return <TransfersBlockedModal onClose={handleClose} />;
 	if (isSubaccount) {
 		return (
 			<Modal open onOpenChange={handleClose}>

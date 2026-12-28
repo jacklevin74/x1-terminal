@@ -2,7 +2,9 @@ import { Button, Modal, ModalContent, ModalDescription, ModalHeader, ModalPopup,
 import { SpinnerGapIcon } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import { useConnection, useWalletClient } from "wagmi";
+import { TradingAccessNotice } from "@/components/trade/components/trading-access-notice";
 import { BUILDER_CONFIGURED } from "@/config/hyperliquid";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { useAgentRegistration, useAgentStatus } from "@/lib/hyperliquid";
 import { useIsTestnet } from "@/stores/use-global-settings-store";
 import { WalletModal } from "./wallet-modal";
@@ -17,6 +19,7 @@ export function X1Setup() {
 	const [walletOpen, setWalletOpen] = useState(false);
 	const { register, status, error } = useAgentRegistration();
 	const testnet = useIsTestnet();
+	const { canTrade, blockedLabel } = useTradingAccess();
 	const [open, setOpen] = useState(false);
 	const [localError, setLocalError] = useState<string | null>(null);
 	const busy = status === "approving_fee" || status === "approving_agent" || status === "verifying";
@@ -85,6 +88,7 @@ export function X1Setup() {
 						<ModalDescription>Approve in your wallet to enable trading.</ModalDescription>
 					</ModalHeader>
 					<ModalContent className="flex flex-col gap-4">
+						<TradingAccessNotice />
 						{steps.length > 0 && (
 							<ol className="flex flex-col gap-3 text-xs text-fg">
 								{steps.map((step, index) => (
@@ -127,11 +131,11 @@ export function X1Setup() {
 							intent="brand"
 							size="md"
 							className="w-full"
-							disabled={busy || !BUILDER_CONFIGURED || (!!walletClient && isLoading)}
+							disabled={busy || !BUILDER_CONFIGURED || (!!walletClient && (isLoading || !canTrade))}
 							iconLeft={busy ? <SpinnerGapIcon className="size-4 animate-spin" /> : undefined}
 							onClick={handleApprove}
 						>
-							{buttonLabel}
+							{walletClient ? (blockedLabel ?? buttonLabel) : buttonLabel}
 						</Button>
 					</ModalContent>
 				</ModalPopup>

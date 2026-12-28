@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { TimeTicker } from "@/components/ui/time-ticker";
 import { FALLBACK_VALUE_PLACEHOLDER, HL_ALL_DEXS } from "@/config/app";
 import { getAvgPrice } from "@/domain/market";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { useTradingAccount } from "@/hooks/use-trading-account";
 import { cn } from "@/lib/cn";
 import { formatDateTime, formatDuration, formatNumber, formatPrice } from "@/lib/format";
@@ -30,6 +31,7 @@ export function MobileTwapTab({ className }: Props) {
 	);
 	const markets = useMarkets();
 	const { mutate: cancelTwap, isPending: isCancelling } = useExchange("twapCancel");
+	const { canTrade, blockedMessage } = useTradingAccess();
 
 	const twapStates = twapStatesEvent?.states ?? [];
 	const activeOrders = useMemo(
@@ -100,7 +102,8 @@ export function MobileTwapTab({ className }: Props) {
 											variant="secondary"
 											intent="neutral"
 											size="sm"
-											disabled={isCancelling}
+											title={blockedMessage}
+											disabled={isCancelling || !canTrade}
 											onClick={() => {
 												const assetId = markets.getAssetId(state.coin);
 												if (typeof assetId !== "number") return;

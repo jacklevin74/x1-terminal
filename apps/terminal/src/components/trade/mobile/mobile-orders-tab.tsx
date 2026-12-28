@@ -5,6 +5,7 @@ import { Skeleton } from "boneyard-js/react";
 import { useState } from "react";
 import { Spinner } from "@/components/ui/spinner";
 import { FALLBACK_VALUE_PLACEHOLDER, HL_ALL_DEXS } from "@/config/app";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { useTradingAccount } from "@/hooks/use-trading-account";
 import { cn } from "@/lib/cn";
 import { formatDateTime, formatPrice, formatToken } from "@/lib/format";
@@ -58,6 +59,7 @@ export function MobileOrdersTab({ className }: Props) {
 	);
 
 	const { mutate: cancelOrders, error: cancelError, reset: resetCancelError } = useExchange("cancel");
+	const { canTrade } = useTradingAccess();
 
 	const [editing, setEditing] = useState<{ oid: number; field: EditField } | null>(null);
 	const [cancellingOids, setCancellingOids] = useState<Set<number>>(() => new Set());
@@ -160,7 +162,7 @@ export function MobileOrdersTab({ className }: Props) {
 						size="sm"
 						className="ml-auto"
 						onClick={handleCancelAll}
-						disabled={pendingScopes.has("all") || openOrders.length === 0}
+						disabled={!canTrade || pendingScopes.has("all") || openOrders.length === 0}
 					>
 						{pendingScopes.has("all") ? t`Canceling...` : t`Cancel All`}
 					</Button>
@@ -212,6 +214,7 @@ function MobileOrderCard({
 	onSelectMarket,
 	onEdit,
 }: MobileOrderCardProps) {
+	const { canTrade } = useTradingAccess();
 	const typeConfig = getOrderTypeConfig(order);
 	const sideLabel = getSideLabel(order.side, kind);
 	const isLong = order.side === "B";
@@ -270,7 +273,7 @@ function MobileOrderCard({
 								variant="secondary"
 								intent="neutral"
 								size="sm"
-								disabled={isCancelling}
+								disabled={isCancelling || !canTrade}
 								onClick={() => onEdit("amount")}
 							>
 								{t`Edit amount`}
@@ -279,7 +282,7 @@ function MobileOrderCard({
 								variant="secondary"
 								intent="neutral"
 								size="sm"
-								disabled={isCancelling}
+								disabled={isCancelling || !canTrade}
 								onClick={() => onEdit("value")}
 							>
 								{t`Edit value`}
@@ -290,7 +293,7 @@ function MobileOrderCard({
 						variant="secondary"
 						intent="neutral"
 						size="sm"
-						disabled={isCancelling}
+						disabled={isCancelling || !canTrade}
 						onClick={() => onEdit("price")}
 					>
 						{t`Edit price`}
@@ -307,7 +310,7 @@ function MobileOrderCard({
 					intent="neutral"
 					size="sm"
 					onClick={() => onCancel([order])}
-					disabled={isCancelling}
+					disabled={isCancelling || !canTrade}
 					iconLeft={isCancelling ? <Spinner className="size-3" /> : <XIcon className="size-3.5" />}
 				>
 					{t`Cancel`}

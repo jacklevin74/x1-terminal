@@ -1,6 +1,7 @@
 import { Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@hypeterminal/ui";
 import { useLingui } from "@lingui/react/macro";
 import { useState, useTransition } from "react";
+import { TradingAccessNotice } from "@/components/trade/components/trading-access-notice";
 import { Spinner } from "@/components/ui/spinner";
 import { HL_ALL_DEXS } from "@/config/app";
 import type { MobilePositionsTabValue } from "@/config/trade";
@@ -81,6 +82,7 @@ export function MobilePositionsView({ className }: Props) {
 
 	return (
 		<div className={cn("flex flex-col bg-surface", className)}>
+			<TradingAccessNotice className="m-3" />
 			<Tabs value={activeTab} onValueChange={handleTabChange} variant="underline" className="flex-1 flex flex-col">
 				<div
 					className={cn(

@@ -12,11 +12,13 @@ import { t } from "@lingui/core/macro";
 import { ArrowsLeftRightIcon, SpinnerGapIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import { useConnection } from "wagmi";
+import { TradingAccessNotice } from "@/components/trade/components/trading-access-notice";
 import { NumberInput } from "@/components/ui/number-input";
 import { DEFAULT_QUOTE_TOKEN } from "@/config/app";
 import { exceedsBalance, getTokenTransferDecimals, isAmountWithinBalance } from "@/domain/market";
 import { getNormalizedWithdrawable, getSpotAvailable, getSpotBalance } from "@/domain/trade/balances";
 import { useDefaultDexBalances } from "@/hooks/trade/use-account-balances";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { useExchange } from "@/lib/hyperliquid";
 import { useSpotTokens } from "@/lib/hyperliquid/markets/use-spot-tokens";
 import { hasUnifiedSpotBalance } from "@/lib/trade/account-mode";
@@ -61,6 +63,7 @@ export function TransferModalBody({ onOpenChange, initialDirection, embedded = f
 	const { address } = useConnection();
 	const { getToken } = useSpotTokens();
 	const { mutateAsync: sendAsset, isPending } = useExchange("sendAsset");
+	const { canTrade } = useTradingAccess();
 	useEffect(() => {
 		onBusyChange?.(isPending);
 		return () => onBusyChange?.(false);
@@ -80,7 +83,8 @@ export function TransferModalBody({ onOpenChange, initialDirection, embedded = f
 			? Number(getNormalizedWithdrawable(withdrawable, spotBalances, spotAvailableAfterMaintenance, accountAbstraction))
 			: getSpotAvailable(spotUsdcBal, spotAvailableAfterMaintenance);
 
-	const isValidAmount = isAmountWithinBalance(amount, availableBalanceValue) && !!address && !!usdcTokenId && !unified;
+	const isValidAmount =
+		canTrade && isAmountWithinBalance(amount, availableBalanceValue) && !!address && !!usdcTokenId && !unified;
 
 	const fromLabel = direction === "toSpot" ? t`Perp` : t`Spot`;
 	const toLabel = direction === "toSpot" ? t`Spot` : t`Perp`;
@@ -204,6 +208,7 @@ export function TransferModalBody({ onOpenChange, initialDirection, embedded = f
 			</ModalHeader>
 
 			<ModalContent className="space-y-3">
+				<TradingAccessNotice />
 				<div className="flex items-center gap-2">
 					<div className="flex h-8 flex-1 items-center justify-between rounded-8 bg-control px-3 text-xs max-md:h-10">
 						<span className="text-fg-muted">{t`From`}</span>

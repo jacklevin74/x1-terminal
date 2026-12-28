@@ -6,6 +6,7 @@ import { CopyStateIcon } from "@/components/ui/copy-state-icon";
 import { CopySwapLabel } from "@/components/ui/copy-swap-label";
 import { NumberInput } from "@/components/ui/number-input";
 import { useCopyToClipboard } from "@/hooks/ui/use-copy-to-clipboard";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { formatDepositAddressError } from "@/lib/jurisdiction";
 import { readSolDepositBalance } from "@/lib/solana/deposit-balance";
 import { sendSolDeposit } from "@/lib/solana/phantom-deposit";
@@ -33,6 +34,7 @@ export function SolDeposit({ compact = false }: { compact?: boolean }) {
 	return <SolDepositAccount key={address} recipient={address} compact={compact} />;
 }
 function SolDepositAccount({ recipient, compact }: { recipient: `0x${string}`; compact: boolean }) {
+	const { canTrade } = useTradingAccess();
 	const amountId = useId();
 	const { connector, address } = useConnection();
 	const active = useRef(true);
@@ -208,7 +210,7 @@ function SolDepositAccount({ recipient, compact }: { recipient: `0x${string}`; c
 						size="md"
 						className="w-full"
 						onClick={() => void send()}
-						disabled={sending || readingBalance || !balance || !amount || !!amountError}
+						disabled={!canTrade || sending || readingBalance || !balance || !amount || !!amountError}
 					>
 						{sending ? "Confirm in wallet…" : "Deposit"}
 					</Button>

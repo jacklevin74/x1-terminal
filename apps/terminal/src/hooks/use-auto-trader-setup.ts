@@ -10,6 +10,7 @@ import {
 	AUTO_TRADER_MIN_EQUITY,
 } from "@/config/auto-trader";
 import { BUILDER_CONFIGURED, DEFAULT_BUILDER_CONFIG } from "@/config/hyperliquid";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { useTradingAccount } from "@/hooks/use-trading-account";
 import { sealAgentKey } from "@/lib/auto-trader/api";
 import { demoAction, demoApproveFee, demoFeeApproved, isDemoSession } from "@/lib/auto-trader/demo-sim";
@@ -17,6 +18,7 @@ import { autoTraderErrorMessage } from "@/lib/auto-trader/error-message";
 import { useAutoTraderMutation, useAutoTraderStatus } from "@/lib/auto-trader/hooks";
 import { accountEquity } from "@/lib/auto-trader/targets";
 import { readAgentFromStorage, useExchange, useHyperliquid, useInfo } from "@/lib/hyperliquid";
+import { assertTradingAllowed } from "@/lib/trading-access";
 
 const KEY_DAYS = 90;
 const DAY_MS = 86_400_000;
@@ -57,6 +59,7 @@ export function useAutoTraderSetup() {
 		[],
 	);
 
+	const { canTrade } = useTradingAccess();
 	const configured = BUILDER_CONFIGURED && DEFAULT_BUILDER_CONFIG?.b.toLowerCase() === AUTO_TRADER_BUILDER;
 	const demo = isDemoSession();
 	const [demoFee, setDemoFee] = useState(() => demo && demoFeeApproved(master));
@@ -70,6 +73,7 @@ export function useAutoTraderSetup() {
 	else if (!fundsDone) current = "funds";
 
 	function guard() {
+		if (!demo) assertTradingAllowed();
 		if (env !== "Mainnet") throw new Error("Auto Trader runs on Mainnet only.");
 		if (!owner || !address) throw new Error("Connect your wallet first.");
 		if (!configured) throw new Error("This terminal's builder does not match the Auto Trader service.");
@@ -210,6 +214,7 @@ export function useAutoTraderSetup() {
 	const apiWallets = (agents.data ?? []).filter((row) => row.validUntil > Date.now());
 
 	return {
+		blocked: !canTrade && !demo,
 		apiWallets,
 		hasLocalKey,
 		registerExisting,

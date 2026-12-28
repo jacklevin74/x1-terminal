@@ -49,7 +49,12 @@ describe("HyperliquidProvider userAddress prop", () => {
 		const root = createRoot(container);
 		act(() => {
 			root.render(
-				<HyperliquidProvider env="Testnet" userAddress={undefined} builderConfig={TEST_BUILDER_CONFIG}>
+				<HyperliquidProvider
+					env="Testnet"
+					userAddress={undefined}
+					builderConfig={TEST_BUILDER_CONFIG}
+					assertWriteAllowed={() => {}}
+				>
 					<Consumer />
 				</HyperliquidProvider>,
 			);
@@ -74,7 +79,12 @@ describe("HyperliquidProvider userAddress prop", () => {
 		const root = createRoot(container);
 		act(() => {
 			root.render(
-				<HyperliquidProvider env="Testnet" userAddress={testAddress} builderConfig={TEST_BUILDER_CONFIG}>
+				<HyperliquidProvider
+					env="Testnet"
+					userAddress={testAddress}
+					builderConfig={TEST_BUILDER_CONFIG}
+					assertWriteAllowed={() => {}}
+				>
 					<Consumer />
 				</HyperliquidProvider>,
 			);

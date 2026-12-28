@@ -30,7 +30,10 @@ vi.mock("@/lib/auto-trader/close-now", () => ({
 	}),
 }));
 vi.mock("@/hooks/trade/use-submit-plan", () => ({ useSubmitPlan: () => ({ submitPlan: vi.fn() }) }));
-vi.mock("@lingui/react/macro", () => ({ Trans: ({ children }: { children: ReactNode }) => children }));
+vi.mock("@lingui/react/macro", () => ({
+	Trans: ({ children }: { children: ReactNode }) => children,
+	useLingui: () => ({ t: String.raw }),
+}));
 vi.mock("wagmi", () => ({
 	useConnection: () => ({ address: state.owner, isConnected: true }),
 	useWalletClient: () => ({ data: { account: { address: state.owner } } }),

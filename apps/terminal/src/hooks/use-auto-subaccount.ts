@@ -4,6 +4,7 @@ import { useConnection } from "wagmi";
 import { autoTraderErrorMessage } from "@/lib/auto-trader/error-message";
 import { useHyperliquidClients } from "@/lib/hyperliquid";
 import { getNetwork } from "@/lib/network";
+import { assertTradingAllowed } from "@/lib/trading-access";
 import { useOrderEntryActions } from "@/stores/use-order-entry-store";
 import { useTradingAccountStore } from "@/stores/use-trading-account-store";
 
@@ -16,6 +17,12 @@ export function useAutoSubaccount() {
 
 	async function create(rawName: string, amount: number) {
 		if (busy) return false;
+		try {
+			assertTradingAllowed();
+		} catch (e) {
+			toast.error(autoTraderErrorMessage(e));
+			return false;
+		}
 		const name = rawName.trim();
 		if (!owner || !user) {
 			toast.error("Connect and unlock your owner wallet to create a sub-account.");

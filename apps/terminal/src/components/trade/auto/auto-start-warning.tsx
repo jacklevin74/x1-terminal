@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AssetDisplay } from "@/components/trade/components/asset-display";
 import { useAccountBalances } from "@/hooks/trade/use-account-balances";
 import { useAutoSubaccount } from "@/hooks/use-auto-subaccount";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { cn } from "@/lib/cn";
 import { formatToken, formatUSD } from "@/lib/format";
 import type { Position } from "@/lib/hyperliquid";
@@ -26,6 +27,7 @@ const WARNING = "These open positions may be adjusted or closed by Auto Trader."
 const SUB_DEFAULT_NAME = "Auto Trader";
 
 export function AutoStartWarning({ open, positions, onCancel, onConfirm }: Props) {
+	const { canTrade } = useTradingAccess();
 	const [where, setWhere] = useState<Where>("main");
 	const [name, setName] = useState(SUB_DEFAULT_NAME);
 	const [amount, setAmount] = useState("");
@@ -103,7 +105,7 @@ export function AutoStartWarning({ open, positions, onCancel, onConfirm }: Props
 							intent="brand"
 							size="md"
 							className="w-full"
-							disabled={sub.busy || !Number(amount) || Number(amount) > available || !name.trim()}
+							disabled={!canTrade || sub.busy || !Number(amount) || Number(amount) > available || !name.trim()}
 							onClick={() => void createSub()}
 						>
 							{sub.busy ? "Confirm in wallet…" : "Create sub-account"}

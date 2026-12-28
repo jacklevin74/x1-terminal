@@ -18,6 +18,7 @@ interface Props {
 	live: boolean;
 	stateLabel: string;
 	disabled: boolean;
+	changeDisabled: boolean;
 	onPause: () => void;
 	onApply: (fields: ChoiceFields) => void;
 }
@@ -27,7 +28,16 @@ export function AutoRunning(props: Props) {
 	return <BasketRunning {...props} />;
 }
 
-function CopyRunning({ settings, live, stateLabel, disabled, onPause, onApply, follow }: Props & { follow: string }) {
+function CopyRunning({
+	settings,
+	live,
+	stateLabel,
+	disabled,
+	changeDisabled,
+	onPause,
+	onApply,
+	follow,
+}: Props & { follow: string }) {
 	const [dirOpen, setDirOpen] = useState(false);
 	const leverage = useAutoChoiceStore((s) => s.leverage);
 	const trader = pastedTrader(follow);
@@ -55,7 +65,13 @@ function CopyRunning({ settings, live, stateLabel, disabled, onPause, onApply, f
 				<Button variant="secondary" intent="neutral" size="sm" disabled={disabled} onClick={onPause}>
 					Pause
 				</Button>
-				<Button variant="secondary" intent="neutral" size="sm" disabled={disabled} onClick={() => setDirOpen(true)}>
+				<Button
+					variant="secondary"
+					intent="neutral"
+					size="sm"
+					disabled={changeDisabled}
+					onClick={() => setDirOpen(true)}
+				>
 					Change trader
 				</Button>
 			</div>
@@ -73,7 +89,7 @@ function CopyRunning({ settings, live, stateLabel, disabled, onPause, onApply, f
 	);
 }
 
-function BasketRunning({ settings, live, stateLabel, disabled, onPause, onApply }: Props) {
+function BasketRunning({ settings, live, stateLabel, disabled, changeDisabled, onPause, onApply }: Props) {
 	const [editorOpen, setEditorOpen] = useState(false);
 	const draft = useAutoChoiceStore((s) => s.members);
 	const members = membersOrDefault(draft);
@@ -102,7 +118,13 @@ function BasketRunning({ settings, live, stateLabel, disabled, onPause, onApply 
 				<MemberStack ids={ids} />
 			</div>
 			<div className="grid grid-cols-2 gap-2">
-				<Button variant="secondary" intent="neutral" size="sm" disabled={disabled} onClick={() => setEditorOpen(true)}>
+				<Button
+					variant="secondary"
+					intent="neutral"
+					size="sm"
+					disabled={changeDisabled}
+					onClick={() => setEditorOpen(true)}
+				>
 					Edit basket
 				</Button>
 				<Button variant="secondary" intent="neutral" size="sm" disabled={disabled} onClick={onPause}>

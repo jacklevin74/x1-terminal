@@ -6,7 +6,9 @@ import { mainnet } from "wagmi/chains";
 import { CopyStateIcon } from "@/components/ui/copy-state-icon";
 import { CopySwapLabel } from "@/components/ui/copy-swap-label";
 import { useCopyToClipboard } from "@/hooks/ui/use-copy-to-clipboard";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { formatDepositAddressError } from "@/lib/jurisdiction";
+import { assertTradingAllowed } from "@/lib/trading-access";
 import {
 	fetchEthDepositAddress,
 	fetchEthDepositFees,
@@ -32,6 +34,7 @@ export function EthDeposit() {
 }
 
 function EthDepositAccount({ recipient }: { recipient: `0x${string}` }) {
+	const { canTrade } = useTradingAccess();
 	const amountId = useId();
 	const { connector, chainId } = useConnection();
 	const { mutateAsync: switchChain, isPending: switching } = useSwitchChain();
@@ -59,10 +62,12 @@ function EthDepositAccount({ recipient }: { recipient: `0x${string}` }) {
 	async function sendEth() {
 		setError(null);
 		try {
+			assertTradingAllowed();
 			if (!depositAddress.data) throw new Error("Wait for a verified deposit address.");
 			if (!supportsEth) throw new Error("Use an Ethereum wallet to send ETH to the displayed address.");
 			const value = parseEthDepositAmount(amount);
 			if (chainId !== mainnet.id) await switchChain({ chainId: mainnet.id });
+			assertTradingAllowed();
 			await send({ account: recipient, to: depositAddress.data, value, chainId: mainnet.id });
 		} catch (e) {
 			setError(e instanceof Error ? e.message : "ETH transfer failed.");
@@ -126,7 +131,7 @@ function EthDepositAccount({ recipient }: { recipient: `0x${string}` }) {
 						size="md"
 						className="w-full"
 						onClick={() => void sendEth()}
-						disabled={sending || switching || !amount}
+						disabled={!canTrade || sending || switching || !amount}
 					>
 						{getSendLabel(switching, sending, walletName)}
 					</Button>

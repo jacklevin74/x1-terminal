@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { NumberInput } from "@/components/ui/number-input";
 import { getPositionDex } from "@/domain/market";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { useTradingAccount } from "@/hooks/use-trading-account";
 import { useExchange, useMarkets, useUserPositions } from "@/lib/hyperliquid";
 import {
@@ -36,6 +37,7 @@ export function EditOrderModal({
 	const market = useMarkets().getMarket(order.coin);
 	const positions = useUserPositions();
 	const { mutateAsync: modify, isPending } = useExchange("modify");
+	const { canTrade, blockedLabel } = useTradingAccess();
 	const [mode, setMode] = useState(field);
 	const [input, setInput] = useState(
 		field === "price"
@@ -183,8 +185,8 @@ export function EditOrderModal({
 					<Button variant="outline" onClick={onClose} disabled={isPending}>
 						Cancel
 					</Button>
-					<Button onClick={() => void save()} disabled={!amendment || !!validationError || isPending}>
-						{isPending ? "Updating…" : "Update order"}
+					<Button onClick={() => void save()} disabled={!canTrade || !amendment || !!validationError || isPending}>
+						{blockedLabel ?? (isPending ? "Updating…" : "Update order")}
 					</Button>
 				</ModalFooter>
 			</ModalPopup>

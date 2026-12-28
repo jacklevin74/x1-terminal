@@ -6,6 +6,7 @@ import Big from "big.js";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { InfoRow, InfoRowGroup } from "@/components/ui/info-row";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { formatSendAmount, formatTokenAmount } from "@/lib/bridge/format";
 import { formatDuration, formatUSD, shortenAddress } from "@/lib/format";
 import type { BridgeToken } from "@/lib/lifi/use-balances";
@@ -21,6 +22,7 @@ interface Props {
 }
 
 export function ConfirmationScreen({ token, tokenAmount, address, onBack, onConfirm }: Props) {
+	const { canTrade } = useTradingAccess();
 	const quoteParams = {
 		fromChainId: token.chainId,
 		fromTokenAddress: token.address,
@@ -136,7 +138,7 @@ export function ConfirmationScreen({ token, tokenAmount, address, onBack, onConf
 				intent="neutral"
 				size="md"
 				className="mt-auto w-full"
-				disabled={!quote || quoteLoading}
+				disabled={!canTrade || !quote || quoteLoading}
 				onClick={() => quote && onConfirm(quote)}
 			>
 				{quoteLoading ? (

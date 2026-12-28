@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { zeroAddress } from "viem";
 import { useConnection } from "wagmi";
 import { useCopyToClipboard } from "@/hooks/ui/use-copy-to-clipboard";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { cn } from "@/lib/cn";
 import { useHyperliquid, useHyperliquidClients, useInfo } from "@/lib/hyperliquid";
 import { apiCard, apiCardTitle, apiError, apiField, apiLabel, apiMessage, apiNote } from "./api-styles";
@@ -11,6 +12,7 @@ export function SubaccountsSection() {
 	const { address, connector } = useConnection();
 	const { env } = useHyperliquid();
 	const { user } = useHyperliquidClients();
+	const { canTrade } = useTradingAccess();
 	const accounts = useInfo(
 		"subAccounts",
 		{ user: address ?? zeroAddress },
@@ -128,7 +130,7 @@ export function SubaccountsSection() {
 				</label>
 				<button
 					type="submit"
-					disabled={busy || !address || !user || !name.trim()}
+					disabled={!canTrade || busy || !address || !user || !name.trim()}
 					className="h-9 rounded-8 bg-brand px-4 text-sm font-semibold text-fg-inverse transition-[filter] hover:brightness-110 disabled:cursor-not-allowed disabled:bg-control disabled:text-fg-disabled disabled:hover:brightness-100 max-md:h-10"
 				>
 					{busy ? "Confirm in wallet…" : "Create subaccount"}

@@ -1,4 +1,5 @@
 import { Connection, PublicKey, SystemProgram, Transaction } from "@solana/web3.js";
+import { assertTradingAllowed } from "../trading-access";
 import { isSolDepositAddress, parseSolDepositAmount } from "../unit/sol-deposit";
 import { confirmSolDeposit, SolDepositConfirmationPendingError } from "./confirm-deposit";
 import { connectSolSource, getSolSourceWallet, type SolSourceKind } from "./source-wallet";
@@ -22,6 +23,7 @@ export async function sendSolDeposit(
 ): Promise<string> {
 	let submitted = false;
 	try {
+		assertTradingAllowed();
 		const lamports = parseSolDepositAmount(amount);
 		if (!isSolDepositAddress(destination)) throw new Error("Invalid SOL deposit address.");
 		const provider = getSolSourceWallet(source.kind);
@@ -51,6 +53,7 @@ export async function sendSolDeposit(
 		if (provider.publicKey?.toBase58() !== publicKey.toBase58())
 			throw new Error("Wallet source account changed. Read your SOL balance again.");
 		if (!provider.signAndSendTransaction) throw new Error("Phantom cannot send this SOL transaction.");
+		assertTradingAllowed();
 		const { signature } = await provider.signAndSendTransaction(transaction);
 		if (typeof signature !== "string" || !/^[1-9A-HJ-NP-Za-km-z]{64,88}$/.test(signature))
 			throw new Error("Wallet returned an invalid transaction signature. Check wallet activity before retrying.");

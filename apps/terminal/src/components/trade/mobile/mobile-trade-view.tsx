@@ -4,6 +4,7 @@ import { useLingui } from "@lingui/react/macro";
 import { PencilIcon, SpinnerGapIcon, XIcon } from "@phosphor-icons/react";
 import { type ChangeEvent, useEffect, useState } from "react";
 import { useConnection, useSwitchChain, useWalletClient } from "wagmi";
+import { TradingAccessNotice } from "@/components/trade/components/trading-access-notice";
 import { InfoRow, InfoRowGroup } from "@/components/ui/info-row";
 import { NumberInput } from "@/components/ui/number-input";
 import { PriceInput } from "@/components/ui/price-input";
@@ -18,6 +19,7 @@ import { useFeeRates } from "@/hooks/trade/use-fee-rates";
 import { useOrderEntryData } from "@/hooks/trade/use-order-entry-data";
 import { useOrderSubmit } from "@/hooks/trade/use-order-submit";
 import { useTradeMode } from "@/hooks/use-trade-mode";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { cn } from "@/lib/cn";
 import { formatPrice, formatToken, formatUSD } from "@/lib/format";
 import { useAgentRegistration, useAgentWallet, useSelectedMarketInfo } from "@/lib/hyperliquid";
@@ -56,6 +58,7 @@ interface Props {
 export function MobileTradeView({ className, onClose }: Props) {
 	const { t } = useLingui();
 	const mode = useTradeMode();
+	const { blockedLabel } = useTradingAccess();
 	const { address, isConnected } = useConnection();
 	const { data: walletClient, isLoading: isWalletLoading, error: walletClientError } = useWalletClient();
 	const { switchChain, isPending: isSwitchingChain } = useSwitchChain();
@@ -286,6 +289,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 	}
 
 	const buttonContent = getMobileOrderButtonContent({
+		blockedLabel,
 		reduceOnly: isReducing,
 		isConnected,
 		needsChainSwitch,
@@ -358,6 +362,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 				)}
 			</div>
 			<TradeModeSwitch mode={mode} />
+			<TradingAccessNotice className="mx-3 mt-3 shrink-0" />
 			{mode === "auto" ? (
 				<div className="flex-1 min-h-0 overflow-y-auto bg-surface">
 					<AutoTradePanel />
@@ -565,6 +570,7 @@ function formatPercentValue(value: number): string {
 }
 
 interface MobileButtonContentInput {
+	blockedLabel: string | undefined;
 	reduceOnly?: boolean;
 	isConnected: boolean;
 	needsChainSwitch: boolean;
@@ -592,6 +598,9 @@ function getMobileOrderButtonContent(input: MobileButtonContentInput): ButtonCon
 			disabled: false,
 			variant: "cyan",
 		};
+	}
+	if (input.blockedLabel) {
+		return { text: input.blockedLabel, action: () => {}, disabled: true, variant: "cyan" };
 	}
 	if (input.needsChainSwitch) {
 		return {

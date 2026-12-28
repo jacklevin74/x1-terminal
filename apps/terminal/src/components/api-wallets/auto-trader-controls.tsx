@@ -3,6 +3,7 @@ import type { Address, Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { useWalletClient } from "wagmi";
 import { AUTO_TRADER_BUILDER, AUTO_TRADER_DEFAULTS } from "@/config/auto-trader";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { sealAgentKey } from "@/lib/auto-trader/api";
 import { useAutoTraderMutation, useAutoTraderSignal, useAutoTraderStatus } from "@/lib/auto-trader/hooks";
 import { accountEquity, validateSettings } from "@/lib/auto-trader/targets";
@@ -23,6 +24,7 @@ export function AutoTraderControls({
 }) {
 	const { env } = useHyperliquid(),
 		{ data: wallet } = useWalletClient();
+	const { canTrade } = useTradingAccess();
 	const signal = useAutoTraderSignal();
 	const status = useAutoTraderStatus(account),
 		control = useAutoTraderMutation(account);
@@ -136,6 +138,7 @@ export function AutoTraderControls({
 				<button
 					type="button"
 					disabled={
+						!canTrade ||
 						busy ||
 						env !== "Mainnet" ||
 						validUntil <= Date.now() ||
@@ -189,7 +192,7 @@ export function AutoTraderControls({
 					<span className="flex flex-wrap gap-2">
 						<button
 							type="button"
-							disabled={busy}
+							disabled={busy || !canTrade}
 							className="inline-flex h-7 items-center rounded-8 bg-brand px-3 text-xs font-medium text-fg-inverse transition-[filter] hover:brightness-110 disabled:cursor-not-allowed disabled:bg-control-hover disabled:text-fg-disabled"
 							onClick={() => void run(true)}
 						>

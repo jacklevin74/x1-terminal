@@ -65,7 +65,7 @@ export function AutoExistingWallet({ setup, onCancel }: Props) {
 			<Button
 				size="md"
 				className="w-full"
-				disabled={!selected || (needsKey && !key) || setup.busy !== null}
+				disabled={!selected || (needsKey && !key) || setup.busy !== null || setup.blocked}
 				onClick={() => selected && void setup.registerExisting(selected, key)}
 			>
 				Register API wallet

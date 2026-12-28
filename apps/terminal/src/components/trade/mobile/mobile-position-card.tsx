@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AutoLockedClose } from "@/components/trade/auto/auto-locked-close";
 import { Spinner } from "@/components/ui/spinner";
 import { LIQ_WARNING_PROXIMITY } from "@/config/trade";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { cn } from "@/lib/cn";
 import { formatPercent, formatPrice, formatToken, formatUSD } from "@/lib/format";
 import type { Position } from "@/lib/hyperliquid";
@@ -47,6 +48,7 @@ export function MobilePositionCard({
 	onSelectMarket,
 }: Props) {
 	const [confirmingClose, setConfirmingClose] = useState(false);
+	const { canTrade } = useTradingAccess();
 
 	const size = toBig(p.szi)?.toNumber() ?? Number.NaN;
 	const isLong = size > 0;
@@ -205,7 +207,7 @@ export function MobilePositionCard({
 							size="sm"
 							className="flex-1"
 							onClick={handleClose}
-							disabled={!canClose || isRowClosing}
+							disabled={!canTrade || !canClose || isRowClosing}
 							iconLeft={isRowClosing ? <Spinner className="size-3" /> : <XIcon className="size-3.5" />}
 						>
 							{t`Confirm Close`}
@@ -219,7 +221,7 @@ export function MobilePositionCard({
 							size="sm"
 							className={cn("min-w-0", hasTpSl ? "flex-2" : "flex-1")}
 							onClick={handleOpenTpSl}
-							disabled={typeof assetId !== "number"}
+							disabled={!canTrade || typeof assetId !== "number"}
 							iconLeft={hasTpSl ? undefined : <PlusIcon className="size-3.5" />}
 							iconRight={hasTpSl ? <PencilIcon className="size-3 shrink-0 text-fg-muted" /> : undefined}
 						>
@@ -255,7 +257,7 @@ export function MobilePositionCard({
 									size="sm"
 									className="flex-1"
 									onClick={handleLimitClose}
-									disabled={!canClose || isRowClosing}
+									disabled={!canTrade || !canClose || isRowClosing}
 								>
 									{t`Limit Close`}
 								</Button>
@@ -265,7 +267,7 @@ export function MobilePositionCard({
 									size="sm"
 									className="flex-1"
 									onClick={() => setConfirmingClose(true)}
-									disabled={!canClose || isRowClosing}
+									disabled={!canTrade || !canClose || isRowClosing}
 									iconLeft={<XIcon className="size-3.5" />}
 								>
 									{t`Close`}
