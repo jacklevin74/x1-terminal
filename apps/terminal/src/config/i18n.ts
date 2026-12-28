@@ -5,6 +5,7 @@ export const locales = {
 	es: "Español",
 	fr: "Français",
 	ar: "العربية",
+	pl: "Polski",
 } as const;
 
 export type LocaleCode = keyof typeof locales;
@@ -25,6 +26,7 @@ export const numberFormatLocales = {
 	"ja-JP": "Japanese - 1,234.56",
 	"ar-SA": "Arabic - ١٬٢٣٤٫٥٦",
 	"hi-IN": "Hindi - 1,234.56",
+	"pl-PL": "Polish - 1 234,56",
 	"pt-BR": "Portuguese (Brazil) - 1.234,56",
 	"ru-RU": "Russian - 1 234,56",
 } as const;
@@ -43,6 +45,7 @@ export const languageToIntlLocale: Record<LocaleCode, string> = {
 	es: "es-ES",
 	fr: "fr-FR",
 	ar: "ar-SA",
+	pl: "pl-PL",
 };
 
 export const defaultLocale: LocaleCode = "en";
