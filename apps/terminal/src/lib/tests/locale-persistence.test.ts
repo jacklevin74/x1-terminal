@@ -9,19 +9,22 @@ beforeEach(() => {
 	vi.resetModules();
 });
 
-it("restores Polish on a new page and remembers switching back to English", async () => {
+it.each([
+	["pl", "Ustawienia", "pl-PL"],
+	["ru", "Настройки", "ru-RU"],
+] as const)("restores %s on a new page and remembers switching back to English", async (locale, settings, format) => {
 	const first = await import("@/lib/i18n");
-	await first.dynamicActivate("pl");
-	expect(localStorage.getItem(STORAGE_KEYS.LOCALE)).toBe("pl");
+	await first.dynamicActivate(locale);
+	expect(localStorage.getItem(STORAGE_KEYS.LOCALE)).toBe(locale);
 	vi.resetModules();
 	const next = await import("@/lib/i18n");
 	const { i18n } = await import("@lingui/core");
 	expect(i18n.locale).toBe("en");
 	await next.restoreLocale();
-	expect(i18n.locale).toBe("pl");
-	expect(Object.values(i18n.messages)).toContainEqual(["Ustawienia"]);
-	expect(document.documentElement.lang).toBe("pl");
-	expect(resolveNumberFormatLocale("auto", "pl")).toBe("pl-PL");
+	expect(i18n.locale).toBe(locale);
+	expect(Object.values(i18n.messages)).toContainEqual([settings]);
+	expect(document.documentElement.lang).toBe(locale);
+	expect(resolveNumberFormatLocale("auto", locale)).toBe(format);
 	await next.dynamicActivate("en");
 	expect(localStorage.getItem(STORAGE_KEYS.LOCALE)).toBe("en");
 	expect(i18n.locale).toBe("en");
