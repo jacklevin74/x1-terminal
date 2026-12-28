@@ -1,20 +1,22 @@
-import {useTradingAccount} from "@/hooks/use-trading-account";
 import { Button } from "@hypeterminal/ui";
 import { t } from "@lingui/core/macro";
-import { ChartLineIcon, ListChecksIcon, TrendUpIcon } from "@phosphor-icons/react";
+import { TrendUpIcon } from "@phosphor-icons/react";
 import { Skeleton } from "boneyard-js/react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { FALLBACK_VALUE_PLACEHOLDER, HL_ALL_DEXS } from "@/config/app";
 import { buildOrderPlan } from "@/domain/trade/order-intent";
 import { useSubmitPlan } from "@/hooks/trade/use-submit-plan";
+import { useAutoManaged } from "@/hooks/use-auto-managed";
+import { useTradingAccount } from "@/hooks/use-trading-account";
 import { useMarkets, useSubscription, useUserPositions } from "@/lib/hyperliquid";
 import { buildClosePositionDescription } from "@/lib/trade/close-toast";
 import { buildTpSlOrdersByCoin } from "@/lib/trade/open-orders";
 import type { Side } from "@/lib/trade/types";
 import { useExchangeScope } from "@/providers/exchange-scope";
-import { useGlobalSettingsActions, useMarketOrderSlippageBps } from "@/stores/use-global-settings-store";
+import { useMarketOrderSlippageBps } from "@/stores/use-global-settings-store";
 import { useMarketActions } from "@/stores/use-market-store";
+import { openMobileOrderSheet } from "@/stores/use-mobile-order-sheet-store";
 import { useOrderEntryActions } from "@/stores/use-order-entry-store";
 import type { ClosePositionData, LimitClosePositionData, TpSlPositionData } from "../positions/position-dialog-types";
 import { PositionLimitCloseModal } from "../positions/position-limit-close-modal";
@@ -23,16 +25,16 @@ import { MobilePositionCard } from "./mobile-position-card";
 
 export function MobilePositionsTab() {
 	const { address, isConnected } = useTradingAccount();
+	const auto = useAutoManaged();
 	const slippageBps = useMarketOrderSlippageBps();
 	const { scope } = useExchangeScope();
 	const { setSelectedMarket } = useMarketActions();
-	const { setMobileActiveTab } = useGlobalSettingsActions();
 	const { setSide } = useOrderEntryActions();
 
 	function handleSelectMarket(name: string, side: Side) {
 		setSelectedMarket(scope, name);
 		setSide(side);
-		setMobileActiveTab("trade");
+		openMobileOrderSheet();
 	}
 	const [tpSlModalOpen, setTpSlModalOpen] = useState(false);
 	const [selectedTpSlPosition, setSelectedTpSlPosition] = useState<TpSlPositionData | null>(null);
@@ -85,7 +87,7 @@ export function MobilePositionsTab() {
 
 		const result = await submitPlan(plan);
 		if (result.ok) {
-			toast.success(t`Position closed — ${coin}`, {
+			toast.success(t`${coin} position closed`, {
 				description: buildClosePositionDescription({ size, szDecimals, coin, unrealizedPnl, roe }),
 			});
 		} else {
@@ -119,7 +121,7 @@ export function MobilePositionsTab() {
 
 	if (!isConnected) {
 		return (
-			<div className="flex-1 flex items-center justify-center p-6 text-sm text-fg-muted">
+			<div className="flex-1 flex items-center justify-center px-3 py-6 text-center text-xs text-fg-muted">
 				{t`Connect your wallet to view positions.`}
 			</div>
 		);
@@ -127,7 +129,7 @@ export function MobilePositionsTab() {
 
 	if (positionsError) {
 		return (
-			<div className="flex-1 flex items-center justify-center p-6 text-sm text-error">
+			<div className="flex-1 flex items-center justify-center px-3 py-6 text-center text-xs text-market-down">
 				{t`Failed to load positions.`}
 			</div>
 		);
@@ -135,17 +137,14 @@ export function MobilePositionsTab() {
 
 	if (!positionsLoading && positions.length === 0) {
 		return (
-			<div className="flex-1 flex flex-col items-center justify-center gap-3 p-6 text-center">
-				<div className="size-12 rounded-full flex items-center justify-center bg-surface">
-					<ChartLineIcon className="size-6 text-fg-muted" />
-				</div>
-				<p className="text-sm text-fg-muted text-pretty">{t`No active positions.`}</p>
+			<div className="flex-1 flex flex-col items-center justify-center gap-3 px-3 py-6 text-center">
+				<p className="text-xs text-fg-muted text-pretty">{t`No active positions.`}</p>
 				<Button
-					variant="outline"
+					variant="secondary"
 					intent="neutral"
 					size="sm"
-					iconLeft={<TrendUpIcon className="size-4" />}
-					onClick={() => setMobileActiveTab("trade")}
+					iconLeft={<TrendUpIcon className="size-3.5" />}
+					onClick={openMobileOrderSheet}
 				>
 					{t`Go to Trade`}
 				</Button>
@@ -156,12 +155,11 @@ export function MobilePositionsTab() {
 	return (
 		<Skeleton name="positions-tab" loading={positionsLoading}>
 			<div className="flex-1 min-h-0 flex flex-col">
-				<div className="px-3 py-2 flex items-center gap-2 text-xs uppercase text-fg-muted">
-					<ListChecksIcon className="size-3" />
-					{t`Active Positions`}
-					<span className="font-semibold text-success ml-auto tabular-nums">{headerCount}</span>
+				<div className="shrink-0 h-8 px-3 flex items-center justify-between gap-2">
+					<span className="text-2xs uppercase tracking-micro text-fg-muted">{t`Active Positions`}</span>
+					<span className="text-xs tabular-nums text-fg">{headerCount}</span>
 				</div>
-				<div className="flex-1 min-h-0 overflow-y-auto px-3 pb-3 space-y-2">
+				<div className="flex-1 min-h-0 overflow-y-auto divide-y divide-stroke-faint border-t border-stroke-faint">
 					{positions.map((p) => {
 						const assetId = markets.getAssetId(p.coin);
 						const isRowClosing = typeof assetId === "number" && closingAssetIds.has(assetId);
@@ -172,6 +170,7 @@ export function MobilePositionsTab() {
 								position={p}
 								markets={markets}
 								markPx={mids?.[p.coin]}
+								autoManaged={auto.isManaged(p.coin)}
 								tpSlInfo={tpSlOrdersByCoin.get(p.coin)}
 								isRowClosing={isRowClosing}
 								closeErrorMessage={closeErrorMessage}

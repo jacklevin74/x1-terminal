@@ -39,6 +39,8 @@ const ADVANCED_ORDER_ICONS: Record<AdvancedOrderType, Icon> = {
 	stopLimit: XCircleIcon,
 	takeProfitMarket: TargetIcon,
 	takeProfitLimit: CrosshairIcon,
+	chase: CrosshairIcon,
+	trailingStop: OctagonIcon,
 	twap: TimerIcon,
 	scale: RowsIcon,
 };

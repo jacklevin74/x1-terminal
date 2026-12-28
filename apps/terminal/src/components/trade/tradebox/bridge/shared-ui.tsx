@@ -1,9 +1,10 @@
 import { Trans } from "@lingui/react/macro";
-import { ArrowSquareOutIcon, CoinIcon, WalletIcon } from "@phosphor-icons/react";
+import { ArrowSquareOutIcon, WalletIcon } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import { HL_ICON_URL, USDC_ICON_URL } from "@/config/bridge";
 import { cn } from "@/lib/cn";
 import type { BridgeToken } from "@/lib/lifi/use-balances";
+import { coinIcon } from "@/lib/portfolio/format";
 import { isSafeHttpUrl } from "@/lib/safe-url";
 
 export function LiFiLogo({ className }: { className?: string }) {
@@ -40,25 +41,48 @@ export function PoweredByLiFi() {
 			href="https://li.fi"
 			target="_blank"
 			rel="noopener noreferrer"
-			className="flex items-center justify-center gap-1.5 text-fg-disabled opacity-70 hover:opacity-100 transition-opacity"
+			className="flex min-h-6 items-center justify-center gap-1 text-fg-muted transition-colors hover:text-fg"
 		>
-			<span className="text-3xs">Powered by</span>
-			<LiFiLogo className="h-2.5" />
+			<span className="text-2xs uppercase tracking-micro">Powered by</span>
+			<LiFiLogo className="h-3" />
 		</a>
 	);
 }
 
-export function HyperCoreUsdcIcon({ size = "md" }: { size?: "sm" | "md" }) {
-	const iconSize = size === "sm" ? "size-5" : "size-8";
-	const badgeSize = size === "sm" ? "size-2.5" : "size-3.5";
+interface IconProps {
+	size?: "sm" | "md";
+	ring?: string;
+}
+
+interface BadgeProps extends IconProps {
+	src: string;
+	alt: string;
+	glyph?: boolean;
+}
+
+function ChainBadge({ src, alt, size = "md", ring = "ring-overlay", glyph = false }: BadgeProps) {
+	return (
+		<span
+			className={cn(
+				"absolute -right-0.5 -bottom-0.5 grid place-items-center overflow-hidden rounded-[26%] bg-background ring-[1.5px]",
+				ring,
+				size === "sm" ? "size-2" : "size-3",
+			)}
+		>
+			<img src={src} alt={alt} className={glyph ? "size-[72%]" : "size-full"} />
+		</span>
+	);
+}
+
+const TOKEN_CIRCLE = "block overflow-hidden rounded-full bg-white";
+
+export function HyperCoreUsdcIcon({ size = "md", ring }: IconProps) {
 	return (
 		<div className="relative shrink-0">
-			<img src={USDC_ICON_URL} alt="USDC" className={cn(iconSize, "rounded-full")} />
-			<img
-				src={HL_ICON_URL}
-				alt="Hyperliquid"
-				className={cn("absolute -bottom-0.5 -right-0.5 rounded-full border border-overlay", badgeSize)}
-			/>
+			<span className={cn(TOKEN_CIRCLE, size === "sm" ? "size-5" : "size-8")}>
+				<img src={USDC_ICON_URL} alt="USDC" className="size-full" />
+			</span>
+			<ChainBadge src={HL_ICON_URL} alt="Hyperliquid" size={size} ring={ring} glyph />
 		</div>
 	);
 }
@@ -66,14 +90,14 @@ export function HyperCoreUsdcIcon({ size = "md" }: { size?: "sm" | "md" }) {
 export function BridgeWalletNotConnected() {
 	return (
 		<div className="flex flex-col items-center gap-4 py-8">
-			<div className="flex size-12 items-center justify-center rounded-full bg-surface border border-stroke-weak/40">
-				<WalletIcon className="size-6 text-fg" />
+			<div className="flex size-12 items-center justify-center rounded-8 bg-control">
+				<WalletIcon className="size-6 text-fg-muted" />
 			</div>
-			<div className="text-center space-y-1">
-				<p className="text-sm font-medium">
+			<div className="space-y-1 text-center">
+				<p className="text-lg font-medium text-fg">
 					<Trans>Wallet not connected</Trans>
 				</p>
-				<p className="text-xs text-fg">
+				<p className="text-xs text-fg-muted">
 					<Trans>Connect your wallet to bridge funds</Trans>
 				</p>
 			</div>
@@ -81,34 +105,36 @@ export function BridgeWalletNotConnected() {
 	);
 }
 
-export function TokenIcon({ token, size = "md" }: { token: BridgeToken; size?: "sm" | "md" }) {
+export function TokenIcon({ token, size = "md", ring }: IconProps & { token: BridgeToken }) {
+	const [failed, setFailed] = useState(0);
 	const iconSize = size === "sm" ? "size-5" : "size-8";
-	const badgeSize = size === "sm" ? "size-2.5" : "size-3.5";
-	const fallbackIconSize = size === "sm" ? "size-3" : "size-4";
+	const sources = [token.logoURI, coinIcon(token.symbol.toUpperCase())].filter((src) => !!src);
+	const src = sources[failed];
 	return (
 		<div className="relative shrink-0">
-			{token.logoURI ? (
-				<img
-					src={token.logoURI}
-					alt={token.symbol}
-					className={cn(iconSize, "rounded-full")}
-					onError={(e) => {
-						e.currentTarget.style.display = "none";
-						e.currentTarget.nextElementSibling?.classList.remove("hidden");
-					}}
-				/>
-			) : null}
-			<div
-				className={cn("rounded-full bg-surface flex items-center justify-center", iconSize, token.logoURI && "hidden")}
-			>
-				<CoinIcon className={cn(fallbackIconSize, "text-fg-muted")} />
-			</div>
+			{src ? (
+				<span className={cn(TOKEN_CIRCLE, iconSize)}>
+					<img
+						key={src}
+						src={src}
+						alt={token.symbol}
+						className="size-full object-contain"
+						onError={() => setFailed(failed + 1)}
+					/>
+				</span>
+			) : (
+				<div
+					className={cn(
+						"flex items-center justify-center rounded-full bg-control-hover font-medium text-fg-secondary",
+						iconSize,
+						size === "sm" ? "text-2xs" : "text-sm",
+					)}
+				>
+					{token.symbol.slice(0, 1).toUpperCase()}
+				</div>
+			)}
 			{token.chainLogoURI ? (
-				<img
-					src={token.chainLogoURI}
-					alt={token.chainName}
-					className={cn("absolute -bottom-0.5 -right-0.5 rounded-full border border-overlay", badgeSize)}
-				/>
+				<ChainBadge src={token.chainLogoURI} alt={token.chainName} size={size} ring={ring} />
 			) : null}
 		</div>
 	);
@@ -128,7 +154,7 @@ export function ExplorerLink({ href, children }: { href: string; children: React
 			href={href}
 			target="_blank"
 			rel="noopener noreferrer"
-			className="inline-flex items-center gap-1 text-brand hover:opacity-80"
+			className="inline-flex items-center gap-1 text-fg underline decoration-dashed decoration-fg-muted underline-offset-4 transition-colors hover:text-fg-secondary"
 		>
 			{children}
 			<ArrowSquareOutIcon className="size-3" aria-hidden="true" />
@@ -165,7 +191,7 @@ export function QuoteCountdown({ dataUpdatedAt }: { dataUpdatedAt: number }) {
 					fill="none"
 					stroke="currentColor"
 					strokeWidth="2"
-					className="text-stroke-weak"
+					className="text-control-hover"
 				/>
 				<circle
 					cx="12"
@@ -174,7 +200,7 @@ export function QuoteCountdown({ dataUpdatedAt }: { dataUpdatedAt: number }) {
 					fill="none"
 					stroke="currentColor"
 					strokeWidth="2"
-					className="text-brand transition-[stroke-dashoffset] duration-1000 ease-linear"
+					className="text-fg-secondary transition-[stroke-dashoffset] duration-1000 ease-linear motion-reduce:transition-none"
 					strokeDasharray={circumference}
 					strokeDashoffset={offset}
 					strokeLinecap="round"
@@ -184,3 +210,10 @@ export function QuoteCountdown({ dataUpdatedAt }: { dataUpdatedAt: number }) {
 		</div>
 	);
 }
+
+export function StatusBadgeIcon({ children }: { children: React.ReactNode }) {
+	return <div className="flex size-12 items-center justify-center rounded-8 bg-control">{children}</div>;
+}
+
+export const disclosureTriggerClass =
+	"group flex h-7 w-full items-center justify-between rounded-8 px-2 text-xs text-fg-muted transition-colors hover:bg-control hover:text-fg";

@@ -1,44 +1,77 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { Button } from "@hypeterminal/ui";
+import { type ReactNode, useEffect, useId, useState } from "react";
 import { checkJurisdiction, RESTRICTED_JURISDICTION_MESSAGE } from "@/lib/jurisdiction";
+import { DbIpAttribution } from "./db-ip-attribution";
 
-type GateState = "checking" | "allowed" | "restricted" | "unavailable";
+interface Props {
+	children: ReactNode;
+	failOpen?: boolean;
+}
 
-/**
- * Mounts the app only after /api/jurisdiction says the visitor is not restricted.
- * Production builds fail CLOSED: an error, a bad response or the 4 s timeout shows a retry screen, never the app.
- * Dev builds (import.meta.env.DEV, e.g. local Vite without the endpoint) fail open so local work is not blocked.
- */
-export function JurisdictionGate({ children, failOpen = import.meta.env.DEV }: { children: ReactNode; failOpen?: boolean }) {
- const [state, setState] = useState<GateState>("checking");
- const [attempt, setAttempt] = useState(0);
- useEffect(() => {
-  const controller = new AbortController();
-  let active = true;
-  setState("checking");
-  const timeout = window.setTimeout(() => controller.abort(), 4000);
-  void checkJurisdiction(controller.signal).then(restricted => {
-   if (active) setState(restricted ? "restricted" : "allowed");
-  }).catch(() => {
-   if (active) setState(failOpen ? "allowed" : "unavailable");
-  }).finally(() => window.clearTimeout(timeout));
-  return () => { active = false; controller.abort(); window.clearTimeout(timeout); };
- }, [attempt, failOpen]);
- if (state === "checking") return <main className="min-h-dvh bg-background text-fg flex items-center justify-center p-6"><p role="status" className="text-sm text-fg-muted">Checking availability…</p></main>;
- if (state === "allowed") return children;
- if (state === "unavailable") return <main className="min-h-dvh bg-background text-fg flex items-center justify-center p-6">
-  <section aria-labelledby="jurisdiction-unavailable-title" className="w-full max-w-lg rounded-12 border border-stroke-weak bg-surface p-8">
-   <h1 id="jurisdiction-unavailable-title" className="text-xl font-semibold">Location check unavailable</h1>
-   <p role="alert" className="mt-4 text-sm leading-relaxed text-fg-muted">We could not confirm that our services are available in your location. Try again in a moment.</p>
-   <button type="button" className="mt-6 rounded bg-brand px-4 py-2 text-sm text-fg-inverse" onClick={() => setAttempt(n => n + 1)}>Try again</button>
-   <p className="mt-6 text-xs text-fg-muted"><a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" className="underline">IP Geolocation by DB-IP</a></p>
-  </section>
- </main>;
- return <main className="min-h-dvh bg-background text-fg flex items-center justify-center p-6">
-  <section aria-labelledby="jurisdiction-title" className="w-full max-w-lg rounded-12 border border-stroke-weak bg-surface p-8">
-   <h1 id="jurisdiction-title" className="text-xl font-semibold">Restricted jurisdiction</h1>
-   <p role="alert" className="mt-4 text-sm leading-relaxed text-fg-muted">{RESTRICTED_JURISDICTION_MESSAGE}</p>
-   <p className="mt-4 text-sm text-fg-muted">Our products and services are unavailable to U.S. users.</p>
-   <p className="mt-6 text-xs text-fg-muted"><a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" className="underline">IP Geolocation by DB-IP</a></p>
-  </section>
- </main>;
+export function JurisdictionGate({ children, failOpen = import.meta.env.DEV }: Props) {
+	const [state, setState] = useState<"checking" | "allowed" | "restricted" | "unavailable">("checking");
+	const [attempt, setAttempt] = useState(0);
+	const titleId = useId();
+	useEffect(() => {
+		const controller = new AbortController();
+		let active = true;
+		setState("checking");
+		const timeout = window.setTimeout(() => controller.abort(), 4000);
+		void checkJurisdiction(controller.signal)
+			.then((restricted) => {
+				if (active) setState(restricted ? "restricted" : "allowed");
+			})
+			.catch(() => {
+				if (active) setState(failOpen ? "allowed" : "unavailable");
+			})
+			.finally(() => window.clearTimeout(timeout));
+		return () => {
+			active = false;
+			controller.abort();
+			window.clearTimeout(timeout);
+		};
+	}, [attempt, failOpen]);
+
+	if (state === "checking") {
+		return (
+			<main className="flex min-h-dvh items-center justify-center bg-background p-3 text-fg">
+				<output className="text-xs text-fg-muted">Checking availability…</output>
+			</main>
+		);
+	}
+	if (state === "allowed") return children;
+
+	if (state === "unavailable") {
+		return (
+			<main className="flex min-h-dvh items-center justify-center bg-background p-3 text-fg">
+				<section aria-labelledby={titleId} className="flex w-full max-w-md flex-col gap-4 rounded-8 bg-surface p-6">
+					<h1 id={titleId} className="text-lg font-medium text-fg">
+						Location check unavailable
+					</h1>
+					<p role="alert" className="text-xs text-fg-secondary text-pretty">
+						We could not confirm that our services are available in your location. Try again in a moment.
+					</p>
+					<Button size="sm" className="self-start" onClick={() => setAttempt((n) => n + 1)}>
+						Try again
+					</Button>
+					<DbIpAttribution className="self-start text-xs underline" />
+				</section>
+			</main>
+		);
+	}
+
+	return (
+		<main className="flex min-h-dvh items-center justify-center bg-background p-3 text-fg">
+			<section aria-labelledby={titleId} className="flex w-full max-w-md flex-col gap-4 rounded-8 bg-surface p-6">
+				<h1 id={titleId} className="text-lg font-medium text-fg">
+					Restricted jurisdiction
+				</h1>
+				<p role="alert" className="text-xs text-fg-secondary text-pretty">
+					{RESTRICTED_JURISDICTION_MESSAGE}
+				</p>
+				<p className="text-xs text-fg-muted">Our products and services are unavailable to U.S. users.</p>
+				<DbIpAttribution className="self-start text-xs underline" />
+			</section>
+		</main>
+	);
 }

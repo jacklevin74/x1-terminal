@@ -210,4 +210,65 @@ describe("createL1AgentWallet", () => {
 			expect(actual).toBe(expected);
 		});
 	});
+
+	// The SDK's signL1Action passes chainId as the number 1337 (not a bigint), which
+	// is the only shape that reaches the pre-computed fast path.
+	describe("SDK-shaped L1 domain (numeric chainId)", () => {
+		const SDK_L1_DOMAIN = { ...L1_DOMAIN, chainId: 1337 } as const;
+		// viem types chainId as bigint; the SDK passes a number at runtime.
+		const viemSign = (params: unknown) => account.signTypedData(params as Parameters<typeof account.signTypedData>[0]);
+		const fastSign = (params: unknown) =>
+			l1Wallet.signTypedData(params as Parameters<typeof l1Wallet.signTypedData>[0]);
+
+		it.each(["a", "b"])("fast path matches viem for source %s", async (source) => {
+			const params = {
+				domain: SDK_L1_DOMAIN,
+				types: L1_TYPES,
+				primaryType: "Agent",
+				message: { source, connectionId: GENESIS_BLOCK_HASH },
+			} as const;
+
+			expect(await fastSign(params)).toBe(await viemSign(params));
+		});
+
+		it("does not sign an unknown source as testnet", async () => {
+			const params = {
+				domain: SDK_L1_DOMAIN,
+				types: L1_TYPES,
+				primaryType: "Agent",
+				message: { source: "c", connectionId: GENESIS_BLOCK_HASH },
+			} as const;
+			const testnetSignature = await viemSign({
+				...params,
+				message: { source: "b", connectionId: GENESIS_BLOCK_HASH },
+			});
+
+			const actual = await fastSign(params);
+
+			expect(actual).not.toBe(testnetSignature);
+			expect(actual).toBe(await viemSign(params));
+		});
+
+		it("signs the requested domain when version differs from the pre-computed one", async () => {
+			const params = {
+				domain: { ...SDK_L1_DOMAIN, version: "2" },
+				types: L1_TYPES,
+				primaryType: "Agent",
+				message: { source: "a", connectionId: GENESIS_BLOCK_HASH },
+			} as const;
+
+			expect(await fastSign(params)).toBe(await viemSign(params));
+		});
+
+		it("signs the requested domain when verifyingContract differs from the pre-computed one", async () => {
+			const params = {
+				domain: { ...SDK_L1_DOMAIN, verifyingContract: "0x000000000000000000000000000000000000dEaD" },
+				types: L1_TYPES,
+				primaryType: "Agent",
+				message: { source: "a", connectionId: GENESIS_BLOCK_HASH },
+			} as const;
+
+			expect(await fastSign(params)).toBe(await viemSign(params));
+		});
+	});
 });

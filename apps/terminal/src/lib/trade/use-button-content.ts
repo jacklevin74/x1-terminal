@@ -5,7 +5,7 @@ import type { RegistrationStatus } from "@/lib/hyperliquid";
 import type { ButtonContent, FormValidationResult, Side } from "@/lib/trade/types";
 
 interface ButtonContentInput {
- reduceOnly?: boolean;
+	reduceOnly?: boolean;
 	isConnected: boolean;
 	needsChainSwitch: boolean;
 	isSwitchingChain: boolean;
@@ -77,7 +77,7 @@ export function useButtonContent(input: ButtonContentInput): ButtonContent {
 			};
 		}
 		return {
-			text: t`Place ${input.sideLabel} Order`,
+			text: input.validation.blockingError ?? t`Place ${input.sideLabel} Order`,
 			action: input.onSubmit,
 			disabled: !input.validation.canSubmit || input.isSubmitting,
 			variant: input.side as "buy" | "sell",
@@ -88,9 +88,10 @@ export function useButtonContent(input: ButtonContentInput): ButtonContent {
 		input.isSwitchingChain,
 		input.switchChain,
 		input.availableBalance,
-  input.reduceOnly,
+		input.reduceOnly,
 		input.validation.needsApproval,
 		input.validation.canSubmit,
+		input.validation.blockingError,
 		registerText,
 		isRegistering,
 		input.canApprove,

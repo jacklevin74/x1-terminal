@@ -57,6 +57,7 @@ export const MOBILE_POSITIONS_TABS = [
 	{ value: "positions", label: "Positions" },
 	{ value: "orders", label: "Orders" },
 	{ value: "balances", label: "Balances" },
+	{ value: "account", label: "Account" },
 	{ value: "twap", label: "TWAP" },
 	{ value: "history", label: "Trades" },
 	{ value: "orders-history", label: "Order Hist." },
@@ -72,6 +73,8 @@ export const ORDER_TYPES = [
 	"stopLimit",
 	"takeProfitMarket",
 	"takeProfitLimit",
+	"chase",
+	"trailingStop",
 	"twap",
 	"scale",
 ] as const;
@@ -92,12 +95,14 @@ export const TIF_OPTIONS: Record<"Gtc" | "Ioc" | "Alo", { label: string }> = {
 };
 
 export const ADVANCED_ORDER_TYPES: AdvancedOrderType[] = [
-	"stopMarket",
-	"stopLimit",
-	"takeProfitMarket",
-	"takeProfitLimit",
-	"twap",
+	"chase",
 	"scale",
+	"stopLimit",
+	"stopMarket",
+	"takeProfitLimit",
+	"takeProfitMarket",
+	"trailingStop",
+	"twap",
 ];
 
 export const ADVANCED_ORDER_GROUPS: Record<AdvancedOrderType, AdvancedOrderGroup> = {
@@ -105,11 +110,13 @@ export const ADVANCED_ORDER_GROUPS: Record<AdvancedOrderType, AdvancedOrderGroup
 	stopLimit: "trigger",
 	takeProfitMarket: "trigger",
 	takeProfitLimit: "trigger",
+	chase: "execution",
+	trailingStop: "trigger",
 	twap: "execution",
 	scale: "execution",
 };
 
-export const SPOT_ALLOWED_TYPES: AdvancedOrderType[] = ["twap", "scale"];
+export const SPOT_ALLOWED_TYPES: AdvancedOrderType[] = ["chase", "twap", "scale"];
 
 export const OPEN_ORDER_TYPE_PREFIXES = {
 	takeProfit: "Take Profit",

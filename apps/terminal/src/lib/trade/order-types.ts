@@ -8,9 +8,13 @@ export function getAdvancedOrderTypeLabel(orderType: AdvancedOrderType): string 
 		case "stopLimit":
 			return t`Stop Limit`;
 		case "takeProfitMarket":
-			return t`Take Profit Market`;
+			return t`Take Market`;
 		case "takeProfitLimit":
-			return t`Take Profit Limit`;
+			return t`Take Limit`;
+		case "chase":
+			return t`Chase`;
+		case "trailingStop":
+			return t`Trailing Stop`;
 		case "twap":
 			return t`TWAP`;
 		case "scale":
@@ -20,6 +24,18 @@ export function getAdvancedOrderTypeLabel(orderType: AdvancedOrderType): string 
 
 export function getAdvancedOrderLabel(orderType: OrderType, fallback: string): string {
 	return isAdvancedOrderType(orderType) ? getAdvancedOrderTypeLabel(orderType) : fallback;
+}
+
+const SHORT_LABELS: Partial<Record<AdvancedOrderType, () => string>> = {
+	stopMarket: () => t`Stop Mkt`,
+	stopLimit: () => t`Stop Lmt`,
+	takeProfitMarket: () => t`TP Mkt`,
+	takeProfitLimit: () => t`TP Lmt`,
+};
+
+export function getShortAdvancedOrderLabel(orderType: OrderType, fallback: string): string {
+	if (!isAdvancedOrderType(orderType)) return fallback;
+	return SHORT_LABELS[orderType]?.() ?? getAdvancedOrderTypeLabel(orderType);
 }
 
 export function isAdvancedOrderType(orderType: OrderType): orderType is AdvancedOrderType {
@@ -60,7 +76,11 @@ export function canUseTpSl(orderType: OrderType): boolean {
 
 export function isTakerOrderType(orderType: OrderType): boolean {
 	return (
-		orderType === "market" || orderType === "stopMarket" || orderType === "takeProfitMarket" || orderType === "twap"
+		orderType === "market" ||
+		orderType === "stopMarket" ||
+		orderType === "takeProfitMarket" ||
+		orderType === "twap" ||
+		orderType === "trailingStop"
 	);
 }
 

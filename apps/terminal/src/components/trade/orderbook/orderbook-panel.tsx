@@ -1,28 +1,52 @@
 import { useOrderbookSubscription } from "@hypeterminal/hl-react";
-import { Dropdown, Tabs, TabsContent, TabsList, TabsTrigger } from "@hypeterminal/ui";
+import { Dropdown, Tabs, TabsContent, TabsList, TabsTrigger, Tooltip, tooltipUnderlineClass } from "@hypeterminal/ui";
 import { t } from "@lingui/core/macro";
-import { BookBookmarkIcon, ListDashesIcon } from "@phosphor-icons/react";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { getBaseQuoteFromPairName, getPercent } from "@/domain/market";
 import { formatNumber, szDecimalsToPriceDecimals } from "@/lib/format";
 import { useSelectedMarketInfo } from "@/lib/hyperliquid";
 import { useRenderCommitTrack } from "@/lib/performance/render-profile";
 import { toNumber } from "@/lib/trade/numbers";
-import { getMaxTotal, getPriceGroupingKey, getPriceGroupingOptions, processLevels } from "@/lib/trade/orderbook";
+import {
+	getMaxTotal,
+	getPriceGroupingKey,
+	getPriceGroupingOptions,
+	ORDERBOOK_DEPTH_OPTIONS,
+	type OrderbookDepth,
+	processLevels,
+	withQuoteTotals,
+} from "@/lib/trade/orderbook";
+import {
+	type BookHover,
+	getBookHoverAnchor,
+	getBookHoverStats,
+	getHoveredLevel,
+	isLevelInHover,
+} from "@/lib/trade/orderbook-hover";
 import { useGlobalSettings, useGlobalSettingsActions } from "@/stores/use-global-settings-store";
+import { OrderbookHoverCard } from "./orderbook-hover-card";
 import { OrderbookRow } from "./orderbook-row";
 import { TradesPanel } from "./trades-panel";
 
+const BOOK_SLOTS = Array.from({ length: 20 }, (_, slot) => `empty-${slot}`);
+
+const TEXT_TAB = "px-0 data-active:bg-transparent";
+
+const HEADER_ROW_CLASS =
+	"grid h-6 shrink-0 grid-cols-3 items-center gap-2 px-3 text-2xs uppercase tracking-micro text-fg-muted";
 
 export function OrderbookPanel() {
 	useRenderCommitTrack("orderbook");
-	const [depth, setDepth] = useState<5 | 10 | 15 | 20>(15);
- const fast = depth === 5;
- const [selectedOptionKey, setSelectedOptionKey] = useState<string | null>(null);
+	const [depth, setDepth] = useState<OrderbookDepth>(15);
+	const fast = true;
+	const [selectedOptionKey, setSelectedOptionKey] = useState<string | null>(null);
 	const { showOrderbookInQuote } = useGlobalSettings();
 	const { setShowOrderbookInQuote } = useGlobalSettingsActions();
 
 	const [tab, setTab] = useState("book");
+	const [pointer, setHover] = useState<BookHover | null>(null);
+	const bookRef = useRef<HTMLElement>(null);
 
 	const { data: selectedMarket } = useSelectedMarketInfo();
 	const markPx = toNumber(selectedMarket?.markPx);
@@ -34,35 +58,29 @@ export function OrderbookPanel() {
 	const subscriptionParams = useMemo(
 		() => ({
 			coin: selectedMarket?.name ?? "",
-   fast,
+			fast,
 			nSigFigs: selectedOption?.nSigFigs ?? 5,
 			mantissa: selectedOption?.mantissa,
 		}),
-		[selectedMarket?.name, selectedOption?.mantissa, selectedOption?.nSigFigs, fast],
+		[selectedMarket?.name, selectedOption?.mantissa, selectedOption?.nSigFigs],
 	);
 
- const { data: orderbook, status: orderbookStatus } = useOrderbookSubscription(subscriptionParams, !!selectedMarket?.name);
+	const { data: orderbook } = useOrderbookSubscription(subscriptionParams, !!selectedMarket?.name && tab === "book");
 
 	const { baseToken, quoteToken } = useMemo(() => {
 		if (!selectedMarket) return { baseToken: "", quoteToken: "" };
 		return getBaseQuoteFromPairName(selectedMarket.pairName, selectedMarket.kind);
 	}, [selectedMarket]);
 
-	const bids = useMemo(
-		() => processLevels(orderbook?.levels[0], depth),
-		[orderbook?.levels, depth],
-	);
-	const asks = useMemo(
-		() => processLevels(orderbook?.levels[1], depth),
-		[orderbook?.levels, depth],
-	);
+	const bids = useMemo(() => withQuoteTotals(processLevels(orderbook?.levels[0], depth)), [orderbook?.levels, depth]);
+	const asks = useMemo(() => withQuoteTotals(processLevels(orderbook?.levels[1], depth)), [orderbook?.levels, depth]);
 	const asksReversed = useMemo(() => {
-		const reversed = new Array(asks.length);
-		for (let i = 0; i < asks.length; i += 1) {
-			reversed[i] = asks[asks.length - 1 - i];
+		const reversed = new Array(depth);
+		for (let i = 0; i < depth; i += 1) {
+			reversed[i] = asks[depth - 1 - i];
 		}
 		return reversed;
-	}, [asks]);
+	}, [asks, depth]);
 	const maxTotal = useMemo(() => getMaxTotal(bids, asks), [asks, bids]);
 	const spread = orderbook?.spread;
 	const spreadPct = getPercent(spread, selectedMarket?.markPx);
@@ -71,129 +89,214 @@ export function OrderbookPanel() {
 	const priceDecimals = selectedOption?.decimals ?? szDecimalsToPriceDecimals(szDecimals);
 
 	const displayAsset = showOrderbookInQuote ? quoteToken : baseToken;
-	const toggleAssetDisplay = () => setShowOrderbookInQuote(!showOrderbookInQuote);
+	const unitItems = [baseToken, quoteToken].map((token, i) => ({
+		label: token,
+		active: (i === 1) === showOrderbookInQuote,
+		onSelect: () => setShowOrderbookInQuote(i === 1),
+	}));
 
-	const hasData = orderbookStatus !== "error";
+	const hover = getHoveredLevel(pointer, asks, bids);
+	const placeCard = useCallback(
+		(card: HTMLDivElement | null) => {
+			if (!card || !pointer) return;
+			const { left, top } = getBookHoverAnchor(
+				pointer,
+				card.getBoundingClientRect(),
+				window.innerWidth,
+				window.innerHeight,
+			);
+			card.style.left = left + "px";
+			card.style.top = top + "px";
+		},
+		[pointer],
+	);
+	useEffect(() => {
+		if (!pointer) return;
+		const clear = () => setHover(null);
+		window.addEventListener("resize", clear);
+		window.addEventListener("scroll", clear, true);
+		return () => {
+			window.removeEventListener("resize", clear);
+			window.removeEventListener("scroll", clear, true);
+		};
+	}, [pointer]);
+	const hoverStats = hover ? getBookHoverStats(hover.side === "ask" ? asks : bids, hover) : null;
 
-	const dropdownItems = priceGroupingOptions.map((option) => ({
+	function handleBookHover(target: EventTarget) {
+		const row = target instanceof Element ? target.closest<HTMLElement>("[data-book-price]") : null;
+		if (!row || !bookRef.current || !window.matchMedia("(hover: hover)").matches) return setHover(null);
+		const price = Number(row.dataset.bookPrice);
+		const side = row.dataset.bookSide === "ask" ? "ask" : "bid";
+		const index = (side === "ask" ? asks : bids).findIndex((level) => level.price === price);
+		if (index < 0) return setHover(null);
+		if (pointer?.side === side && pointer.index === index) return;
+		const rect = row.getBoundingClientRect();
+		const panel = bookRef.current.getBoundingClientRect();
+		setHover({ side, index, center: rect.top + rect.height / 2, panelLeft: panel.left, panelRight: panel.right });
+	}
+
+	const groupingItems = priceGroupingOptions.map((option) => ({
 		label: option.label,
 		active: option.key === selectedOption?.key,
 		onSelect: () => setSelectedOptionKey(getPriceGroupingKey(option)),
 	}));
 
-	return (
-		<Tabs
-			value={tab}
-			onValueChange={setTab}
-			className="h-full min-h-0 flex flex-col overflow-hidden bg-surface"
-			size="sm"
-			variant="underline"
-		>
-			<div className="flex items-center justify-between">
-    <label className="order-last shrink-0 px-2 text-2xs text-brand whitespace-nowrap" title="5 levels uses the fast feed; 10, 15, and 20 use the depth feed.">
-     <span className="sr-only">Order book depth per side</span>
-     <select aria-label="Order book depth per side" value={depth} onChange={event => setDepth(Number(event.target.value) as 5 | 10 | 15 | 20)} className="bg-surface cursor-pointer py-1 outline-none focus-visible:ring-1 focus-visible:ring-brand">
-      <option value={5}>Fast · 5</option><option value={10}>Depth · 10</option><option value={15}>Depth · 15</option><option value={20}>Depth · 20</option>
-     </select>
-    </label>
-				<TabsList className="w-full min-w-0">
-					<TabsTrigger value="book" aria-label={t`Order Book`} icon={<BookBookmarkIcon className="size-3.5" />}>
-						{t`Order Book`}
-					</TabsTrigger>
-					<TabsTrigger value="trades" aria-label={t`Recent Trades`} icon={<ListDashesIcon className="size-3.5" />}>
-						{t`Trades`}
-					</TabsTrigger>
-				</TabsList>
-			</div>
+	const depthItems = ORDERBOOK_DEPTH_OPTIONS.map((option) => ({
+		label: option.label,
+		active: option.value === depth,
+		onSelect: () => setDepth(option.value),
+	}));
+	const depthLabel = ORDERBOOK_DEPTH_OPTIONS.find((option) => option.value === depth)?.label;
 
-			<TabsContent value="book" className="flex-1 min-h-0 mt-0 pt-0 flex flex-col">
-				<div className="grid grid-cols-3 gap-1 px-2 py-1.5 items-center text-2xs text-fg-muted uppercase tracking-wider border-b border-stroke-weak shrink-0">
-					<div className="min-w-0 flex items-center gap-1">
-						{t`Price`}
-						<Dropdown
-							trigger={
-								<span className="text-2xs tabular-nums uppercase tracking-wider">
-									{selectedOption?.label ?? priceGroupingOptions[0]?.label ?? "—"}
-								</span>
-							}
-							items={dropdownItems}
-							size="xxs"
-							align="start"
-							triggerVariant="minimal"
-							triggerAriaLabel={t`Price grouping`}
-							popupClassName="min-w-0 w-max"
-						/>
-					</div>
-					<button
-						className="min-w-0 inline-flex items-center justify-end gap-0.5 hover:text-fg truncate"
-						type="button"
-						onClick={toggleAssetDisplay}
-					>
-						{t`Size`}
-						<span className="text-fg truncate">({displayAsset})</span>
-					</button>
-					<button
-						className="min-w-0 inline-flex items-center justify-end gap-0.5 hover:text-fg truncate"
-						type="button"
-						onClick={toggleAssetDisplay}
-					>
-						{t`Total`}
-						<span className="text-fg truncate">({displayAsset})</span>
-					</button>
+	return (
+		<Tabs value={tab} onValueChange={setTab} className="flex h-full min-h-0 flex-col overflow-hidden">
+			<TabsList className="shrink-0 gap-4 px-3">
+				<TabsTrigger value="book" className={TEXT_TAB}>
+					{t`Order Book`}
+				</TabsTrigger>
+				<TabsTrigger value="trades" className={TEXT_TAB}>
+					{t`Trades`}
+				</TabsTrigger>
+			</TabsList>
+
+			<TabsContent value="book" className="flex min-h-0 flex-1 flex-col pt-0">
+				<div className="flex h-6 shrink-0 items-center justify-between gap-2 px-3">
+					<Dropdown
+						triggerVariant="minimal"
+						triggerAriaLabel={t`Price grouping`}
+						trigger={<span className="tabular-nums">{selectedOption?.label ?? "—"}</span>}
+						items={groupingItems}
+						disabled={groupingItems.length === 0}
+						align="start"
+						triggerClassName="-ml-1 text-fg"
+						popupClassName="min-w-28"
+					/>
+					<Dropdown
+						triggerVariant="minimal"
+						triggerAriaLabel={t`Size and total unit`}
+						trigger={<span className="max-w-24 truncate">{displayAsset || "—"}</span>}
+						items={unitItems}
+						disabled={!baseToken}
+						align="center"
+						triggerClassName="text-fg"
+						popupClassName="min-w-28"
+					/>
+					<Tooltip content={t`Live fast top of book with refreshed depth at every size.`} side="bottom">
+						<span className="inline-flex">
+							<Dropdown
+								triggerVariant="minimal"
+								triggerAriaLabel={t`Order book depth per side`}
+								trigger={<span className={`tabular-nums ${tooltipUnderlineClass}`}>{depthLabel}</span>}
+								items={depthItems}
+								align="end"
+								triggerClassName="-mr-1 text-fg"
+								popupClassName="min-w-28"
+							/>
+						</span>
+					</Tooltip>
 				</div>
 
-				<div className="flex-1 min-h-0 flex flex-col overflow-hidden">
-					<div className="flex-1 min-h-0 flex flex-col-reverse overflow-y-auto" aria-label="Ask levels">
-      <div className="flex flex-col shrink-0">
-						{hasData && asks.length > 0 ? (
-							asksReversed.map((level) => (
-								<OrderbookRow
-									key={`ask-${level.price}`}
-									level={level}
-									side="ask"
-									maxTotal={maxTotal}
-									priceDecimals={priceDecimals}
-									showInQuote={showOrderbookInQuote}
-									szDecimals={szDecimals}
-								/>
-							))
-						) : (
-							<div className="flex items-center justify-center px-2 py-6 text-xs text-fg">
-								{orderbookStatus === "error" ? t`Failed to load order book.` : t`Waiting for order book...`}
-							</div>
-						)}
-      </div>
-					</div>
+				<div className={HEADER_ROW_CLASS}>
+					<span className="min-w-0 truncate">{t`Price`}</span>
+					<span className="min-w-0 truncate text-right">{t`Size`}</span>
+					<span className="min-w-0 truncate text-right">{t`Total`}</span>
+				</div>
+
+				<section
+					ref={bookRef}
+					aria-label={t`Order book levels`}
+					onMouseMove={(e) => handleBookHover(e.target)}
+					onMouseLeave={() => setHover(null)}
+					className="flex min-h-0 flex-1 flex-col overflow-hidden"
+				>
+					<section
+						className="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto [overflow-anchor:none]"
+						aria-label={t`Ask levels`}
+					>
+						<div className="flex shrink-0 flex-col">
+							{asksReversed.map((level, index) =>
+								level ? (
+									<OrderbookRow
+										key={`ask-${level.price}`}
+										level={level}
+										side="ask"
+										inHover={isLevelInHover(hover, "ask", level.price)}
+										maxTotal={maxTotal}
+										priceDecimals={priceDecimals}
+										showInQuote={showOrderbookInQuote}
+										szDecimals={szDecimals}
+									/>
+								) : (
+									<div
+										key={`ask-${BOOK_SLOTS[index]}`}
+										data-book-placeholder="ask"
+										className="h-5 shrink-0"
+										aria-hidden="true"
+									/>
+								),
+							)}
+						</div>
+					</section>
 
 					<div
 						data-slot="orderbook-spread"
-						className="shrink-0 px-2 py-1.5 border-y border-stroke-weak flex items-center justify-between text-xs text-fg"
+						className="flex h-6 shrink-0 items-center justify-between gap-2 bg-band px-3 text-xs"
 					>
-						<span>{t`Spread`}</span>
-						<span className="tabular-nums font-medium text-fg-muted">
+						<span className="text-fg-muted">{t`Spread`}</span>
+						<span className="tabular-nums text-fg-secondary">
 							{`${formatNumber(spread, 2)} (${formatNumber(spreadPct, 3)}%)`}
 						</span>
 					</div>
 
-					<div className="flex-1 min-h-0 flex flex-col overflow-y-auto" aria-label="Bid levels">
-						{hasData &&
-							bids.map((level) => (
+					<section
+						className="flex min-h-0 flex-1 flex-col overflow-y-auto [overflow-anchor:none]"
+						aria-label={t`Bid levels`}
+					>
+						{Array.from({ length: depth }, (_, index) => {
+							const level = bids[index];
+							return level ? (
 								<OrderbookRow
 									key={`bid-${level.price}`}
 									level={level}
 									side="bid"
+									inHover={isLevelInHover(hover, "bid", level.price)}
 									maxTotal={maxTotal}
 									priceDecimals={priceDecimals}
 									showInQuote={showOrderbookInQuote}
 									szDecimals={szDecimals}
 								/>
-							))}
-					</div>
-				</div>
+							) : (
+								<div
+									key={`bid-${BOOK_SLOTS[index]}`}
+									data-book-placeholder="bid"
+									className="h-5 shrink-0"
+									aria-hidden="true"
+								/>
+							);
+						})}
+					</section>
+				</section>
+				{hover &&
+					hoverStats &&
+					createPortal(
+						<div
+							className="pointer-events-none fixed z-50 w-max max-w-[100vw] max-h-[100vh] overflow-hidden"
+							ref={placeCard}
+						>
+							<OrderbookHoverCard
+								stats={hoverStats}
+								baseToken={baseToken}
+								quoteToken={quoteToken}
+								priceDecimals={priceDecimals}
+								szDecimals={szDecimals}
+							/>
+						</div>,
+						document.body,
+					)}
 			</TabsContent>
 
-			<TabsContent value="trades" className="flex-1 min-h-0 mt-0 pt-0 flex flex-col">
-				<TradesPanel key={selectedMarket?.name} />
+			<TabsContent value="trades" className="flex min-h-0 flex-1 flex-col pt-0">
+				<TradesPanel key={selectedMarket?.name} priceDecimals={priceDecimals} />
 			</TabsContent>
 		</Tabs>
 	);

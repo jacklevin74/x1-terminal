@@ -7,6 +7,7 @@ export interface TriggerContext {
 	usesTriggerPrice: boolean;
 	triggerPriceNum: number | null;
 	markPx: number;
+	triggerReference?: number;
 	side: Side;
 	stopOrder: boolean;
 	takeProfitOrder: boolean;
@@ -17,12 +18,13 @@ export const stopTriggerAboveMarkValidator: Validator<TriggerContext> = createVa
 	code: "TRG_001",
 	category: "trigger",
 	priority: 300,
-	getMessage: () => t`Stop trigger must be above mark`,
+	getMessage: () => t`Stop trigger must be above mid`,
 	validate: (ctx) => {
-		if (!ctx.usesTriggerPrice || !isPositive(ctx.triggerPriceNum) || ctx.markPx <= 0) return true;
+		if (!ctx.usesTriggerPrice || !isPositive(ctx.triggerPriceNum)) return true;
+		const reference = ctx.triggerReference ?? ctx.markPx;
 		if (!ctx.stopOrder) return true;
 		if (ctx.side !== "buy") return true;
-		return ctx.triggerPriceNum > ctx.markPx;
+		return reference > 0 && ctx.triggerPriceNum > reference;
 	},
 });
 
@@ -31,12 +33,13 @@ export const stopTriggerBelowMarkValidator: Validator<TriggerContext> = createVa
 	code: "TRG_002",
 	category: "trigger",
 	priority: 301,
-	getMessage: () => t`Stop trigger must be below mark`,
+	getMessage: () => t`Stop trigger must be below mid`,
 	validate: (ctx) => {
-		if (!ctx.usesTriggerPrice || !isPositive(ctx.triggerPriceNum) || ctx.markPx <= 0) return true;
+		if (!ctx.usesTriggerPrice || !isPositive(ctx.triggerPriceNum)) return true;
+		const reference = ctx.triggerReference ?? ctx.markPx;
 		if (!ctx.stopOrder) return true;
 		if (ctx.side !== "sell") return true;
-		return ctx.triggerPriceNum < ctx.markPx;
+		return reference > 0 && ctx.triggerPriceNum < reference;
 	},
 });
 
@@ -45,12 +48,13 @@ export const tpTriggerAboveMarkValidator: Validator<TriggerContext> = createVali
 	code: "TRG_003",
 	category: "trigger",
 	priority: 302,
-	getMessage: () => t`Take profit trigger must be above mark`,
+	getMessage: () => t`Take profit trigger must be above mid`,
 	validate: (ctx) => {
-		if (!ctx.usesTriggerPrice || !isPositive(ctx.triggerPriceNum) || ctx.markPx <= 0) return true;
+		if (!ctx.usesTriggerPrice || !isPositive(ctx.triggerPriceNum)) return true;
+		const reference = ctx.triggerReference ?? ctx.markPx;
 		if (!ctx.takeProfitOrder) return true;
 		if (ctx.side !== "sell") return true;
-		return ctx.triggerPriceNum > ctx.markPx;
+		return reference > 0 && ctx.triggerPriceNum > reference;
 	},
 });
 
@@ -59,12 +63,13 @@ export const tpTriggerBelowMarkValidator: Validator<TriggerContext> = createVali
 	code: "TRG_004",
 	category: "trigger",
 	priority: 303,
-	getMessage: () => t`Take profit trigger must be below mark`,
+	getMessage: () => t`Take profit trigger must be below mid`,
 	validate: (ctx) => {
-		if (!ctx.usesTriggerPrice || !isPositive(ctx.triggerPriceNum) || ctx.markPx <= 0) return true;
+		if (!ctx.usesTriggerPrice || !isPositive(ctx.triggerPriceNum)) return true;
+		const reference = ctx.triggerReference ?? ctx.markPx;
 		if (!ctx.takeProfitOrder) return true;
 		if (ctx.side !== "buy") return true;
-		return ctx.triggerPriceNum < ctx.markPx;
+		return reference > 0 && ctx.triggerPriceNum < reference;
 	},
 });
 

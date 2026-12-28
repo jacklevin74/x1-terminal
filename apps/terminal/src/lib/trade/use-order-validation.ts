@@ -25,11 +25,12 @@ export interface SpotOrderFields {
 }
 
 export interface PerpOrderFields {
- reduceOnly?: boolean;
+	reduceOnly?: boolean;
 	orderType: string;
 	markPx: number;
 	maxSize: number;
 	usesTriggerPrice: boolean;
+	triggerReference?: number;
 	triggerPriceNum: number | null;
 	stopOrder: boolean;
 	takeProfitOrder: boolean;
@@ -59,13 +60,14 @@ export function perpInput(base: BaseOrderInput, perp: PerpOrderFields): PerpVali
 
 function toResult(result: {
 	valid: boolean;
-	errors: { message: string }[];
+	errors: { message: string; severity: string }[];
 	canSubmit: boolean;
 	needsApproval: boolean;
 }): FormValidationResult {
 	return {
 		valid: result.valid,
 		errors: result.errors.map((e) => e.message),
+		blockingError: result.errors.find((e) => e.severity !== "info")?.message ?? null,
 		canSubmit: result.canSubmit,
 		needsApproval: result.needsApproval,
 	};

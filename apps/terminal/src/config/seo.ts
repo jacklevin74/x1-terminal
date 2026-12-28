@@ -41,6 +41,20 @@ export const ROUTE_SEO = {
 		path: "/builders-perp",
 		keywords: ["builders", "hip-3", "perpetuals", "community"],
 	},
+	TOURNAMENT: {
+		title: "Tournament",
+		description:
+			"Weekly trading tournament on X1 Terminal. Ranked by dollar PNL. The top 3 at each table split the pot.",
+		path: "/tournament",
+		keywords: ["tournament", "leaderboard", "competition", "pnl"],
+	},
+	PORTFOLIO: {
+		title: "Portfolio",
+		description:
+			"Account value, PNL history, positions, orders, trades, funding, deposits and withdrawals for your Hyperliquid account on X1 Terminal.",
+		path: "/portfolio",
+		keywords: ["portfolio", "pnl", "account", "positions"],
+	},
 	COMPONENTS: {
 		title: "Components",
 		description:

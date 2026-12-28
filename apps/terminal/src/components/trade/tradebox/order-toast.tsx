@@ -1,14 +1,11 @@
-import { Button } from "@hypeterminal/ui";
 import { t } from "@lingui/core/macro";
-import { CheckIcon, LightningIcon, SpinnerGapIcon, XIcon } from "@phosphor-icons/react";
+import { CheckIcon, SpinnerGapIcon, XIcon } from "@phosphor-icons/react";
 import { useEffect } from "react";
 import { ORDER_TOAST_SUCCESS_DURATION_MS } from "@/config/time";
 import { cn } from "@/lib/cn";
-import type { OrderOutcome } from "@/lib/trade/extract-order-status";
 import { type OrderQueueItem, useOrderQueue, useOrderQueueActions } from "@/stores/use-order-queue-store";
 
-const ORDER_TOAST_WIDTH = "w-80";
-const ORDER_TOAST_LIST_MAX_HEIGHT = "max-h-72";
+const RING = 2 * Math.PI * 13;
 
 function useAutoRemove(order: OrderQueueItem, onRemove: () => void) {
 	useEffect(() => {
@@ -27,12 +24,12 @@ function useAutoRemove(order: OrderQueueItem, onRemove: () => void) {
 	}, [order.status, order.completedAt, onRemove]);
 }
 
-function getOrderTypeLabel(orderType: OrderQueueItem["orderType"]): string | null {
-	switch (orderType) {
+function typeLabel(o: OrderQueueItem): string | null {
+	switch (o.orderType) {
 		case "trigger":
-			return "Trigger";
+			return t`Trigger`;
 		case "scale":
-			return "Scale";
+			return t`Scale`;
 		case "twap":
 			return "TWAP";
 		default:
@@ -40,8 +37,10 @@ function getOrderTypeLabel(orderType: OrderQueueItem["orderType"]): string | nul
 	}
 }
 
-function getOutcomeLabel(outcome: OrderOutcome): string {
-	switch (outcome) {
+function outcomeWord(o: OrderQueueItem): string {
+	if (o.status === "pending") return t`Sending`;
+	if (o.status === "failed") return t`Failed`;
+	switch (o.outcome) {
 		case "filled":
 			return t`Filled`;
 		case "resting":
@@ -50,105 +49,97 @@ function getOutcomeLabel(outcome: OrderOutcome): string {
 			return t`Set`;
 		case "twapStarted":
 			return t`Running`;
+		default:
+			return t`Done`;
 	}
 }
 
-function OrderItem({ order, onRemove }: { order: OrderQueueItem; onRemove: () => void }) {
-	useAutoRemove(order, onRemove);
+function verb(o: OrderQueueItem) {
+	const buy = o.side === "buy";
+	if (o.status === "pending") return buy ? t`Buying` : t`Selling`;
+	if (o.status === "failed") return buy ? t`Buy` : t`Sell`;
+	if (o.outcome === "filled") return buy ? t`Bought` : t`Sold`;
+	return buy ? t`Buy` : t`Sell`;
+}
 
-	const sideColor = order.side === "buy" ? "text-success" : "text-error";
-	const sideBg = order.side === "buy" ? "bg-success-soft" : "bg-error-soft";
-	const orderTypeLabel = getOrderTypeLabel(order.orderType);
-	const hasTpSl = order.tpPrice || order.slPrice;
-
+function StatusRing({ o }: { o: OrderQueueItem }) {
+	const done = o.status === "success";
 	return (
-		<div
-			className={cn(
-				"flex gap-3 py-2.5 px-3 transition-[opacity,transform] duration-300",
-				order.status === "pending" && "animate-pulse",
-			)}
-		>
-			<div
-				className={cn(
-					"flex items-center justify-center size-7 rounded-8 shrink-0",
-					order.status === "pending" && "bg-brand-soft border border-stroke-brand-strong/30",
-					order.status === "success" && "bg-success-soft border border-stroke-success-strong/30",
-					order.status === "failed" && "bg-error-soft border border-stroke-error-strong/30",
+		<span className="relative flex size-8 shrink-0 items-center justify-center">
+			<svg viewBox="0 0 32 32" className="absolute inset-0 -rotate-90" aria-hidden="true">
+				<circle cx="16" cy="16" r="13" fill="none" strokeWidth="2" className="stroke-control" />
+				{done && (
+					<circle
+						cx="16"
+						cy="16"
+						r="13"
+						fill="none"
+						strokeWidth="2"
+						strokeLinecap="round"
+						strokeDasharray={RING}
+						className="stroke-market-up animate-ring-drain"
+						style={{ animationDuration: `${ORDER_TOAST_SUCCESS_DURATION_MS}ms`, ["--ring" as string]: RING }}
+					/>
 				)}
-			>
-				{order.status === "pending" && <SpinnerGapIcon className="size-4 animate-spin text-brand" />}
-				{order.status === "success" && <CheckIcon className="size-4 text-success" />}
-				{order.status === "failed" && <XIcon className="size-4 text-error" />}
-			</div>
-
-			<div className="flex-1 min-w-0 space-y-0.5">
-				<div className="flex items-center gap-2">
-					{orderTypeLabel && (
-						<span className="px-1.5 py-0.5 rounded text-xs font-bold uppercase tracking-wide bg-surface text-fg-muted">
-							{orderTypeLabel}
-						</span>
-					)}
-					<span className={cn("px-1.5 py-0.5 rounded text-xs font-bold uppercase tracking-wide", sideBg, sideColor)}>
-						{order.side}
-					</span>
-					<span className="text-xs font-medium text-fg">{order.market}</span>
-					{order.status === "success" && order.outcome && (
-						<span className={cn("text-xs font-medium", order.outcome === "filled" ? "text-success" : "text-fg-muted")}>
-							{getOutcomeLabel(order.outcome)}
-						</span>
-					)}
-				</div>
-				<div className="text-xs text-fg-muted flex items-center gap-2 flex-wrap">
-					<span>
-						{t`Size`}: <span className="text-fg font-medium">{order.size}</span>
-					</span>
-					{order.price && (
-						<span>
-							@ <span className="text-fg font-medium">{order.price}</span>
-						</span>
-					)}
-				</div>
-				{hasTpSl && (
-					<div className="text-xs text-fg-muted flex items-center gap-2">
-						{order.tpPrice && (
-							<span>
-								TP: <span className="text-success font-medium">{order.tpPrice}</span>
-							</span>
-						)}
-						{order.slPrice && (
-							<span>
-								SL: <span className="text-error font-medium">{order.slPrice}</span>
-							</span>
-						)}
-					</div>
-				)}
-				{order.error && <div className="text-xs text-error">{order.error}</div>}
-			</div>
-
-			{order.status === "failed" && (
-				<Button
-					variant="ghost"
-					intent="neutral"
-					onClick={onRemove}
-					className="p-1.5 rounded-8 text-fg-muted hover:text-fg hover:bg-fill-hover transition-colors shrink-0 self-start"
-					aria-label={t`Dismiss`}
-				>
-					<XIcon className="size-4" />
-				</Button>
-			)}
-		</div>
+			</svg>
+			{o.status === "pending" && <SpinnerGapIcon className="size-4 animate-spin text-fg-muted" />}
+			{o.status === "success" && <CheckIcon className="size-4 text-market-up" weight="bold" />}
+			{o.status === "failed" && <XIcon className="size-4 text-market-down" weight="bold" />}
+		</span>
 	);
 }
 
-function CountdownBar({ order }: { order: OrderQueueItem }) {
-	if (order.status !== "success") return null;
-
+function Pill({ o, onRemove }: { o: OrderQueueItem; onRemove: () => void }) {
+	useAutoRemove(o, onRemove);
+	const type = typeLabel(o);
+	const failed = o.status === "failed";
 	return (
-		<div className="absolute bottom-0 left-0 right-0 h-0.5 bg-success-soft overflow-hidden">
-			<div
-				className="h-full bg-success/60 animate-countdown"
-				style={{ animationDuration: `${ORDER_TOAST_SUCCESS_DURATION_MS}ms` }}
-			/>
+		<div
+			className={cn(
+				"flex w-fit max-w-[min(360px,calc(100vw-48px))] items-center gap-3 rounded-full bg-black py-2 pr-5 pl-2 shadow-menu",
+				failed && "rounded-[22px]",
+			)}
+		>
+			<StatusRing o={o} />
+			<div className="flex min-w-0 flex-col">
+				<span className="truncate text-sm text-fg tabular-nums">
+					{type && <span className="text-fg-muted">{type} </span>}
+					{verb(o)} {o.size} {o.market}
+					{o.price && (
+						<span className="text-fg-muted">
+							{" "}
+							{t`at`} {o.price}
+						</span>
+					)}
+				</span>
+				{(o.tpPrice || o.slPrice) && (
+					<span className="text-xs text-fg-muted tabular-nums">
+						{o.tpPrice && <>TP {o.tpPrice} </>}
+						{o.slPrice && <>SL {o.slPrice}</>}
+					</span>
+				)}
+				{o.error && <span className="text-xs text-market-down">{o.error}</span>}
+			</div>
+			<span
+				className={cn(
+					"ml-2 shrink-0 text-xs",
+					o.outcome === "filled" && "text-market-up",
+					failed && "text-market-down",
+					!failed && o.outcome !== "filled" && "text-fg-muted",
+				)}
+			>
+				{outcomeWord(o)}
+			</span>
+			{failed && (
+				<button
+					type="button"
+					onClick={onRemove}
+					aria-label={t`Dismiss`}
+					className="-mr-2 flex size-6 shrink-0 items-center justify-center rounded-full text-fg-muted transition-colors hover:bg-control hover:text-fg"
+				>
+					<XIcon className="size-3.5" />
+				</button>
+			)}
 		</div>
 	);
 }
@@ -158,52 +149,11 @@ export function OrderToast() {
 	const { removeOrder } = useOrderQueueActions();
 	if (orders.length === 0) return null;
 
-	const pendingCount = orders.filter((o) => o.status === "pending").length;
-	const successCount = orders.filter((o) => o.status === "success").length;
-	const failedCount = orders.filter((o) => o.status === "failed").length;
-
 	return (
-		<div
-			className={cn(
-				ORDER_TOAST_WIDTH,
-				"fixed bottom-6 right-6 z-50",
-				"bg-surface/95 backdrop-blur-sm",
-				"border border-stroke-weak/60 rounded-8 overflow-hidden",
-				"shadow-overlay shadow-black/20 dark:shadow-black/50",
-				"font-sans",
-
-				pendingCount > 0 && "ring-1 ring-stroke-brand-strong/30",
-				failedCount > 0 && pendingCount === 0 && "ring-1 ring-stroke-error-strong/30",
-				successCount > 0 && pendingCount === 0 && failedCount === 0 && "ring-1 ring-stroke-success-strong/30",
-			)}
-		>
-			<div className="px-3 py-2 border-b border-stroke-weak/40 bg-surface flex items-center justify-between">
-				<div className="flex items-center gap-2">
-					<LightningIcon className="size-4 text-brand" />
-					<span className="text-xs font-semibold uppercase tracking-wider text-fg">{t`Order Queue`}</span>
-				</div>
-				<div className="flex items-center gap-1.5">
-					{pendingCount > 0 && (
-						<span className="px-1.5 py-0.5 rounded text-xs font-medium bg-brand-soft text-brand border border-stroke-brand-strong/30">
-							{pendingCount} {t`pending`}
-						</span>
-					)}
-					{failedCount > 0 && (
-						<span className="px-1.5 py-0.5 rounded text-xs font-medium bg-error-soft text-error border border-stroke-error-strong/30">
-							{failedCount} {t`failed`}
-						</span>
-					)}
-				</div>
-			</div>
-
-			<div className={cn("divide-y divide-stroke-weak/30 overflow-y-auto", ORDER_TOAST_LIST_MAX_HEIGHT)}>
-				{orders.map((order) => (
-					<div key={order.id} className="relative">
-						<OrderItem order={order} onRemove={() => removeOrder(order.id)} />
-						<CountdownBar order={order} />
-					</div>
-				))}
-			</div>
+		<div className="fixed right-6 bottom-6 z-50 flex flex-col items-end gap-2 font-sans" aria-live="polite">
+			{orders.map((o) => (
+				<Pill key={o.id} o={o} onRemove={() => removeOrder(o.id)} />
+			))}
 		</div>
 	);
 }

@@ -92,7 +92,7 @@ test('management rejects altered bodies, reused nonces, wrong action and expired
  const f=fixture(t),id=await f.created();
  const r=await f.envelope('disable',{id,owner:f.owner});
  await assert.rejects(f.service.manage('enable',f.owner,r.raw,r.auth),e=>e.status===403||e.status===401); // signed for disable
- await assert.rejects(f.service.manage('disable',f.owner,r.raw.replace(id,id.replace(/^./,'2')),r.auth),e=>[401,403,404].includes(e.status));
+ await assert.rejects(f.service.manage('disable',f.owner,r.raw.replace(id,id.replace(/^./,c=>c==='2'?'3':'2')),r.auth),e=>[401,403,404].includes(e.status));
  await f.service.manage('disable',f.owner,r.raw,r.auth);
  await assert.rejects(f.service.manage('disable',f.owner,r.raw,r.auth),/Nonce expired or already used/);
  const old=await f.envelope('enable',{id,owner:f.owner},{timestamp:Date.now()-300000});

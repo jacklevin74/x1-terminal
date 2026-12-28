@@ -63,6 +63,8 @@ export function buildOrders(params: EntryOrderParams): OrderBuildResult {
 		slPriceNum,
 	} = params;
 
+	if (orderType === "chase" || orderType === "trailingStop")
+		throw new Error("This order requires live price tracking.");
 	const isScaleOrder = isScaleOrderType(orderType);
 	const isTriggerOrder = isTriggerOrderType(orderType);
 	const isStopOrder = isStopOrderType(orderType);
@@ -88,6 +90,7 @@ export function buildOrders(params: EntryOrderParams): OrderBuildResult {
 		});
 	} else if (isTriggerOrder) {
 		buildTriggerOrder(orders, {
+			reduceOnly,
 			assetId,
 			isBuy,
 			formattedSize,
@@ -153,6 +156,7 @@ function buildScaleOrders(orders: ExchangeOrder[], params: ScaleOrderParams): vo
 }
 
 interface TriggerOrderParams {
+	reduceOnly: boolean;
 	assetId: number;
 	isBuy: boolean;
 	formattedSize: string;
@@ -171,7 +175,7 @@ function buildTriggerOrder(orders: ExchangeOrder[], params: TriggerOrderParams):
 		b: params.isBuy,
 		p: params.usesLimitPriceForOrder ? limitPx : triggerPx,
 		s: params.formattedSize,
-		r: true,
+		r: params.reduceOnly,
 		t: {
 			trigger: {
 				isMarket: !params.usesLimitPriceForOrder,

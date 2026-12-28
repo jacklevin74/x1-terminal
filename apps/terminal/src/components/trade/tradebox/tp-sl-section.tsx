@@ -1,5 +1,4 @@
 import { t } from "@lingui/core/macro";
-import { TrendDownIcon, TrendUpIcon } from "@phosphor-icons/react";
 import { useMemo } from "react";
 import { NumberInput } from "@/components/ui/number-input";
 import { SL_QUICK_PERCENT_OPTIONS, TP_QUICK_PERCENT_OPTIONS } from "@/config/trade";
@@ -23,6 +22,8 @@ interface Props {
 	slError?: string | null;
 	disabled?: boolean;
 	compact?: boolean;
+	hideTp?: boolean;
+	hideSl?: boolean;
 }
 
 export function TpSlSection({
@@ -38,6 +39,8 @@ export function TpSlSection({
 	slError,
 	disabled,
 	compact,
+	hideTp,
+	hideSl,
 }: Props) {
 	const tpPriceNum = toNumber(tpPrice);
 	const slPriceNum = toNumber(slPrice);
@@ -75,106 +78,96 @@ export function TpSlSection({
 
 	if (compact) {
 		return (
-			<div className="rounded-8 border border-stroke-weak/50 bg-surface p-2.5">
-				<div className="grid grid-cols-2 gap-2">
-					<div>
-						<NumberInput
-							label={t`Take Profit`}
-							placeholder={t`TP Price`}
-							value={tpPrice}
-							onChange={(e) => onTpPriceChange(e.target.value)}
-							className={cn(
-								"text-xs bg-background tabular-nums",
-								!!tpError && "border-stroke-error-strong focus:border-stroke-error-strong",
-							)}
-							disabled={disabled}
-						/>
-						{tpError && <div className="text-xs text-error mt-1">{tpError}</div>}
-					</div>
-					<div>
-						<NumberInput
-							label={t`Stop Loss`}
-							placeholder={t`SL Price`}
-							value={slPrice}
-							onChange={(e) => onSlPriceChange(e.target.value)}
-							className={cn(
-								"text-xs bg-background tabular-nums",
-								!!slError && "border-stroke-error-strong focus:border-stroke-error-strong",
-							)}
-							disabled={disabled}
-						/>
-						{slError && <div className="text-xs text-error mt-1">{slError}</div>}
-					</div>
-				</div>
+			<div className="grid grid-cols-2 gap-2">
+				<NumberInput
+					inlineLabel={t`TP Price`}
+					placeholder="0.00"
+					aria-label={t`Take Profit`}
+					value={tpPrice}
+					onChange={(e) => onTpPriceChange(e.target.value)}
+					invalid={!!tpError}
+					error={tpError || undefined}
+					disabled={disabled}
+				/>
+				<NumberInput
+					inlineLabel={t`SL Price`}
+					placeholder="0.00"
+					aria-label={t`Stop Loss`}
+					value={slPrice}
+					onChange={(e) => onSlPriceChange(e.target.value)}
+					invalid={!!slError}
+					error={slError || undefined}
+					disabled={disabled}
+				/>
 			</div>
 		);
 	}
 
 	return (
-		<div className="space-y-4 py-1">
-			<PriceInputWithPercent
-				label={t`Take Profit`}
-				icon={TrendUpIcon}
-				value={tpPrice}
-				onChange={onTpPriceChange}
-				percentOptions={TP_QUICK_PERCENT_OPTIONS}
-				onPercentClick={handleTpPercentClick}
-				pnlValue={tpPnl}
-				error={tpError}
-				disabled={disabled}
-				referencePrice={referencePrice}
-			/>
-
-			<PriceInputWithPercent
-				label={t`Stop Loss`}
-				icon={TrendDownIcon}
-				value={slPrice}
-				onChange={onSlPriceChange}
-				percentOptions={SL_QUICK_PERCENT_OPTIONS}
-				onPercentClick={handleSlPercentClick}
-				pnlValue={slPnl}
-				error={slError}
-				disabled={disabled}
-				referencePrice={referencePrice}
-			/>
-
-			{riskRewardDisplay && (
-				<div className="rounded-8 border border-stroke-weak/40 bg-surface p-2.5 space-y-2">
-					<div className="flex items-center justify-between">
-						<span className="text-xs text-fg">{t`Risk/Reward`}</span>
-						<span
-							className={cn(
-								"text-xs font-semibold tabular-nums",
-								riskRewardDisplay.rrDisplay.isFavorable ? "text-success" : "text-warning",
-							)}
-						>
-							{riskRewardDisplay.rrDisplay.label}
-						</span>
-					</div>
-					<div className="flex h-1.5 rounded-full overflow-hidden bg-surface">
-						<div
-							className="bg-error"
-							style={{
-								width: `${(riskRewardDisplay.rrDisplay.risk / (riskRewardDisplay.rrDisplay.risk + riskRewardDisplay.rrDisplay.reward)) * 100}%`,
-							}}
-						/>
-						<div
-							className="bg-success-soft"
-							style={{
-								width: `${(riskRewardDisplay.rrDisplay.reward / (riskRewardDisplay.rrDisplay.risk + riskRewardDisplay.rrDisplay.reward)) * 100}%`,
-							}}
-						/>
-					</div>
-					<div className="flex items-center justify-between text-xs">
-						<span className="tabular-nums text-error">
-							{formatUSD(riskRewardDisplay.slPnl, { signDisplay: "exceptZero" })}
-						</span>
-						<span className="tabular-nums text-success">
-							{formatUSD(riskRewardDisplay.tpPnl, { signDisplay: "exceptZero" })}
-						</span>
-					</div>
-				</div>
+		<div className="flex min-w-0 flex-col gap-3">
+			{!hideTp && (
+				<PriceInputWithPercent
+					label={t`TP Price`}
+					value={tpPrice}
+					onChange={onTpPriceChange}
+					percentOptions={TP_QUICK_PERCENT_OPTIONS}
+					onPercentClick={handleTpPercentClick}
+					pnlValue={tpPnl}
+					error={tpError}
+					disabled={disabled}
+					referencePrice={referencePrice}
+				/>
 			)}
+
+			{!hideSl && (
+				<PriceInputWithPercent
+					label={t`SL Price`}
+					value={slPrice}
+					onChange={onSlPriceChange}
+					percentOptions={SL_QUICK_PERCENT_OPTIONS}
+					onPercentClick={handleSlPercentClick}
+					pnlValue={slPnl}
+					error={slError}
+					disabled={disabled}
+					referencePrice={referencePrice}
+				/>
+			)}
+
+			<div className="flex flex-col gap-1">
+				<div className="flex min-h-6 items-center justify-between text-xs">
+					<span className="text-fg-muted">{t`Risk/Reward`}</span>
+					<span
+						className={cn(
+							"font-medium tabular-nums",
+							!riskRewardDisplay && "text-fg-disabled",
+							riskRewardDisplay && (riskRewardDisplay.rrDisplay.isFavorable ? "text-market-up" : "text-fg"),
+						)}
+					>
+						{riskRewardDisplay ? riskRewardDisplay.rrDisplay.label : "-"}
+					</span>
+				</div>
+				<div className="flex h-1 gap-0.5 overflow-hidden rounded-full bg-control">
+					{riskRewardDisplay && (
+						<>
+							<div
+								className="rounded-full bg-market-down"
+								style={{
+									width: `${(riskRewardDisplay.rrDisplay.risk / (riskRewardDisplay.rrDisplay.risk + riskRewardDisplay.rrDisplay.reward)) * 100}%`,
+								}}
+							/>
+							<div className="flex-1 rounded-full bg-market-up" />
+						</>
+					)}
+				</div>
+				<div className="flex min-h-6 items-center justify-between text-xs tabular-nums">
+					<span className="text-market-down">
+						{riskRewardDisplay ? formatUSD(riskRewardDisplay.slPnl, { signDisplay: "exceptZero" }) : ""}
+					</span>
+					<span className="text-market-up">
+						{riskRewardDisplay ? formatUSD(riskRewardDisplay.tpPnl, { signDisplay: "exceptZero" }) : ""}
+					</span>
+				</div>
+			</div>
 		</div>
 	);
 }

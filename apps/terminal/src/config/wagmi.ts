@@ -1,4 +1,3 @@
-import { getRabbyProvider } from "@/lib/wallet/rabby-provider";
 import type { Chain } from "viem";
 import { createConfig, http } from "wagmi";
 import {
@@ -22,8 +21,10 @@ import {
 	scroll,
 	zkSync,
 } from "wagmi/chains";
-import { injected } from "wagmi/connectors";
+import { injected, mock } from "wagmi/connectors";
+import { getDemoAddress } from "@/lib/demo/demo-mode";
 import { getPhantomProvider } from "@/lib/wallet/phantom-provider";
+import { getRabbyProvider } from "@/lib/wallet/rabby-provider";
 import type { MockWalletConfig } from "@/lib/wallet-utils";
 
 // All chains supported for LiFi bridging — wagmi requires these upfront
@@ -63,17 +64,28 @@ const BRIDGE_TRANSPORTS = Object.fromEntries(
 	BRIDGE_CHAINS.map((chain) => [chain.id, http(getBridgeRpcUrl(chain))]),
 ) as Record<(typeof BRIDGE_CHAINS)[number]["id"], ReturnType<typeof http>>;
 
-export function createWagmiConfig(_options: { mockWallets?: MockWalletConfig[]; env?: Record<string, string | undefined> } = {}) {
- return createConfig({
-  chains: BRIDGE_CHAINS,
-  multiInjectedProviderDiscovery: false,
-  connectors: [
-   injected({ target: () => ({ id: "rabby", name: "Rabby Wallet", provider: () => getRabbyProvider() }), shimDisconnect: true }),
-   injected({ target: () => ({ id: "phantom", name: "Phantom", provider: () => getPhantomProvider() }), shimDisconnect: true }),
-  ],
-  transports: BRIDGE_TRANSPORTS,
-  ssr: true,
- });
+export const DEMO_ADDRESS = getDemoAddress();
+
+export function createWagmiConfig(
+	_options: { mockWallets?: MockWalletConfig[]; env?: Record<string, string | undefined> } = {},
+) {
+	return createConfig({
+		chains: BRIDGE_CHAINS,
+		multiInjectedProviderDiscovery: false,
+		connectors: [
+			injected({
+				target: () => ({ id: "rabby", name: "Rabby Wallet", provider: () => getRabbyProvider() }),
+				shimDisconnect: true,
+			}),
+			injected({
+				target: () => ({ id: "phantom", name: "Phantom", provider: () => getPhantomProvider() }),
+				shimDisconnect: true,
+			}),
+			...(DEMO_ADDRESS ? [mock({ accounts: [DEMO_ADDRESS], features: { reconnect: true } })] : []),
+		],
+		transports: BRIDGE_TRANSPORTS,
+		ssr: true,
+	});
 }
 export const MOCK_WALLETS: MockWalletConfig[] = [];
 export const config = createWagmiConfig();

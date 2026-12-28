@@ -1,123 +1,105 @@
-import { useTerminalBrand } from "./terminal-brand";
-import { Button, ButtonIcon, Divider, Dropdown } from "@hypeterminal/ui";
+import { Button, ButtonIcon, Dropdown } from "@hypeterminal/ui";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { DownloadSimpleIcon, GearIcon, TerminalIcon } from "@phosphor-icons/react";
-import { Link } from "@tanstack/react-router";
+import { DownloadSimpleIcon, GearIcon } from "@phosphor-icons/react";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Suspense } from "react";
 import { useConnection } from "wagmi";
 import { APP_BAR_BUTTON_HEIGHT_CLASS, APP_HEADER_HEIGHT_CLASS } from "@/config/layout";
-import { SCOPE_NAV_ITEMS, STATIC_NAV_ITEMS } from "@/config/nav";
+import {
+	getNavSection,
+	PORTFOLIO_NAV_LABEL,
+	PORTFOLIO_PATH,
+	TOURNAMENT_NAV_LABEL,
+	TOURNAMENT_PATH,
+} from "@/config/nav";
 import { cn } from "@/lib/cn";
 import { createLazyComponent } from "@/lib/lazy";
-import { useExchangeScope } from "@/providers/exchange-scope";
 import { useDepositModalActions, useSettingsDialogActions } from "@/stores/use-global-modal-store";
 import { useIsTestnet } from "@/stores/use-global-settings-store";
+import X1TerminalLogo from "./x1-terminal-logo";
 
 const UserMenu = createLazyComponent(() => import("./user-menu"), "UserMenu");
 
-function getScopeAccentClass(scope: string): string {
-	switch (scope) {
-		case "perp":
-			return "border-scope-perp/40";
-		case "spot":
-			return "border-scope-spot/40";
-		case "builders-perp":
-			return "border-scope-builders/40";
-		default:
-			return "border-stroke-weak";
-	}
-}
+const NAV_LINK_CLASS = "flex h-7 items-center text-xs font-medium transition-colors duration-150";
 
 export function TopNav() {
- const brand = useTerminalBrand();
 	const { open: openDepositModal } = useDepositModalActions();
 	const { open: openSettingsDialog } = useSettingsDialogActions();
 	const { isConnected } = useConnection();
-	const { scope } = useExchangeScope();
 	const isTestnet = useIsTestnet();
-
-	const accentClass = getScopeAccentClass(scope);
+	const pathname = useLocation().pathname;
+	const section = getNavSection(pathname);
+	const onTournament = section === "tournament";
+	const onPortfolio = section === "portfolio";
+	const onTrade = section === "trade";
 
 	return (
 		<header
 			className={cn(
 				APP_HEADER_HEIGHT_CLASS,
-				"fixed left-0 right-0 z-40 border-b border-stroke-weak px-3 flex items-center justify-between bg-background transition-colors duration-300 ease-in-out",
+				"fixed left-0 right-0 z-40 flex items-center justify-between border-b border-stroke-weak bg-surface px-4",
 				isTestnet ? "top-8" : "top-0",
-				accentClass,
 			)}
 		>
-			<div className="flex items-center gap-3 min-w-0">
-				{brand ?? <div className="flex items-center gap-1.5">
-					<div className="size-5 rounded-8 bg-brand/10 border border-stroke-brand-strong/30 flex items-center justify-center">
-						<TerminalIcon className="size-3 text-brand" />
-					</div>
-					<span className="text-xs font-bold tracking-tight">
-						<span className="text-brand">X1 </span>
-						<span className="text-fg">TERMINAL</span>
-					</span>
-				</div>}
-				<Divider orientation="vertical" className="my-2 hidden lg:block" />
-				<nav className="hidden lg:flex items-center text-xs tracking-wide">
-					{SCOPE_NAV_ITEMS.map((item) => (
-						<Link
-							key={item.scope}
-							to={brand ? "/newtheme" : item.to}
-       search={brand ? { scope: item.scope } : {}}
-							className={cn(
-								"px-2.5 py-1 rounded-8 transition-colors duration-150",
-								scope === item.scope ? item.activeClass : "text-fg-muted hover:text-fg",
-							)}
-						>
-							{item.label}
-						</Link>
-					))}
-					<Divider orientation="vertical" className="my-2 mx-1" />
-					{STATIC_NAV_ITEMS.map((item) => item.key === "auto-trader" ? <a key={item.key} href="/API#auto-trader" className="px-2.5 py-1.5 text-fg-muted hover:text-fg">{item.label}</a> : (
-						<button
-							key={item.key}
-							type="button"
-							disabled
-							className="px-2.5 py-1.5 text-fg-disabled cursor-not-allowed"
-							tabIndex={-1}
-						>
-							{item.label}
-						</button>
-					))}
+			<div className="flex min-w-0 items-center gap-6">
+				<X1TerminalLogo />
+				<nav className="hidden items-center gap-7 lg:flex">
+					<Link
+						to="/"
+						aria-current={onTrade ? "page" : undefined}
+						className={cn(NAV_LINK_CLASS, onTrade ? "text-fg" : "text-fg-muted hover:text-fg")}
+					>
+						<Trans>Trade</Trans>
+					</Link>
+					<Link
+						to={TOURNAMENT_PATH}
+						aria-current={onTournament ? "page" : undefined}
+						className={cn(NAV_LINK_CLASS, onTournament ? "text-fg" : "text-fg-muted hover:text-fg")}
+					>
+						{TOURNAMENT_NAV_LABEL}
+					</Link>
+					<Link
+						to={PORTFOLIO_PATH}
+						aria-current={onPortfolio ? "page" : undefined}
+						className={cn(NAV_LINK_CLASS, onPortfolio ? "text-fg" : "text-fg-muted hover:text-fg")}
+					>
+						{PORTFOLIO_NAV_LABEL}
+					</Link>
 				</nav>
 			</div>
 
-			<div className="flex items-center gap-2 min-h-8">
+			<div className="flex shrink-0 items-center gap-2">
 				{isConnected && (
-     <div className="flex items-center gap-0.5">
-					<Button
-						variant="filled"
-						intent="brand"
-						size="sm"
-						onClick={() => openDepositModal("deposit")}
-						iconLeft={<DownloadSimpleIcon className="size-3.5" />}
-						className={cn(APP_BAR_BUTTON_HEIGHT_CLASS, "shrink-0 px-3")}
-					>
-						<Trans>Deposit</Trans>
-					</Button>
-      <Dropdown align="end" size="sm" triggerAriaLabel="More deposit options" trigger={<span className="sr-only">More deposit options</span>} triggerClassName="h-8 !px-2" items={[
-       { label: "Deposit from wallet", onSelect: () => openDepositModal("wallet") },
-       { label: "Deposit USDC from Arbitrum", onSelect: () => openDepositModal("usdc") },
-       { label: "Bridge from other chains", onSelect: () => openDepositModal("bridge") },
-      ]} />
-     </div>
+					<div className="flex items-center gap-px">
+						<Button
+							variant="secondary"
+							intent="neutral"
+							size="sm"
+							onClick={() => openDepositModal("deposit")}
+							iconLeft={<DownloadSimpleIcon className="size-4" />}
+							className={cn(APP_BAR_BUTTON_HEIGHT_CLASS, "rounded-r-none")}
+						>
+							<Trans>Deposit</Trans>
+						</Button>
+						<Dropdown
+							align="end"
+							size="sm"
+							triggerAriaLabel="More deposit options"
+							trigger={<span className="sr-only">More deposit options</span>}
+							triggerClassName="h-8 max-md:h-8 rounded-l-none px-2"
+							items={[
+								{ label: "Deposit from wallet", onSelect: () => openDepositModal("wallet") },
+								{ label: "Deposit USDC from Arbitrum", onSelect: () => openDepositModal("usdc") },
+								{ label: "Bridge from other chains", onSelect: () => openDepositModal("bridge") },
+							]}
+						/>
+					</div>
 				)}
 				<Suspense fallback={<UserMenuSkeleton />}>
 					<UserMenu />
 				</Suspense>
-				<ButtonIcon
-					variant="ghost"
-					intent="neutral"
-					className="size-8 shrink-0"
-					onClick={openSettingsDialog}
-					aria-label={t`Settings`}
-				>
+				<ButtonIcon variant="ghost" intent="neutral" size="sm" onClick={openSettingsDialog} aria-label={t`Settings`}>
 					<GearIcon className="size-4" />
 				</ButtonIcon>
 			</div>
@@ -126,5 +108,5 @@ export function TopNav() {
 }
 
 function UserMenuSkeleton() {
-	return <div className={cn(APP_BAR_BUTTON_HEIGHT_CLASS, "h-8 w-32 shrink-0 rounded-8 bg-surface animate-pulse")} />;
+	return <div className={cn(APP_BAR_BUTTON_HEIGHT_CLASS, "w-32 shrink-0 animate-pulse rounded-8 bg-control")} />;
 }

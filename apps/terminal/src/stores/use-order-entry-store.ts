@@ -105,17 +105,11 @@ const useOrderEntryStore = create<OrderEntryStore>()(
 						const isTrigger = isTriggerOrderType(orderType);
 						const isScale = isScaleOrderType(orderType);
 						set((state) => {
-							const wasTrigger = isTriggerOrderType(state.orderType);
 							const needsTifReset = isScale && state.tif === "Ioc";
-							function nextReduceOnly() {
-								if (isTrigger) return true;
-								if (wasTrigger) return false;
-								return state.reduceOnly;
-							}
 							return {
 								orderType,
-								reduceOnly: nextReduceOnly(),
-								tpSlEnabled: isTrigger ? false : state.tpSlEnabled,
+								tpSlEnabled:
+									isTrigger || orderType === "trailingStop" || orderType === "chase" ? false : state.tpSlEnabled,
 								tif: needsTifReset ? "Gtc" : state.tif,
 							};
 						});

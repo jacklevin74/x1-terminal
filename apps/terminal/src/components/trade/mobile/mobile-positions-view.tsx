@@ -1,17 +1,17 @@
-import {useTradingAccount} from "@/hooks/use-trading-account";
 import { Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@hypeterminal/ui";
-import { WalletIcon } from "@phosphor-icons/react";
+import { t } from "@lingui/core/macro";
 import { useState, useTransition } from "react";
 import { Spinner } from "@/components/ui/spinner";
 import { HL_ALL_DEXS } from "@/config/app";
 import { MOBILE_POSITIONS_TABS, type MobilePositionsTabValue } from "@/config/trade";
+import { useTradingAccount } from "@/hooks/use-trading-account";
 import { cn } from "@/lib/cn";
 import { useSubscription, useUserPositions } from "@/lib/hyperliquid";
 import { toNumber } from "@/lib/trade/numbers";
 import { useGlobalSettingsActions, usePositionsActiveTab } from "@/stores/use-global-settings-store";
 import { WalletModal } from "../components/wallet-modal";
+import { MobileAccountView } from "./mobile-account-view";
 import { MobileBalancesTab } from "./mobile-balances-tab";
-import { MobileBottomNavSpacer } from "./mobile-bottom-nav";
 import { MobileFundingTab } from "./mobile-funding-tab";
 import { MobileHistoryTab } from "./mobile-history-tab";
 import { MobileOrdersHistoryTab } from "./mobile-orders-history-tab";
@@ -66,31 +66,36 @@ export function MobilePositionsView({ className }: Props) {
 		return false;
 	}
 
-	const tabContentClass = cn("flex-1 min-h-0 flex flex-col mt-0", isPending && "opacity-70");
+	const tabContentClass = cn("flex-1 min-h-0 flex flex-col pt-0", isPending && "opacity-70");
 
 	return (
-		<div className={cn("flex-1 min-h-0 flex flex-col", className)}>
-			<Tabs value={activeTab} onValueChange={handleTabChange} className="flex-1 min-h-0 flex flex-col">
-				<div className="shrink-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-					<TabsList className="px-3 min-w-max">
+		<div className={cn("flex flex-col bg-surface", className)}>
+			<Tabs value={activeTab} onValueChange={handleTabChange} variant="underline" className="flex-1 flex flex-col">
+				<div
+					className={cn(
+						"h-10 shrink-0 overflow-x-auto overflow-y-hidden border-b border-stroke-weak [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+						"mask-r-from-[calc(100%-1.5rem)] mask-r-to-100%",
+					)}
+				>
+					<TabsList className="h-full w-max min-w-full border-b-0 pr-6 pl-3">
 						{MOBILE_POSITIONS_TABS.map((tab) => {
 							const count = getTabCount(tab.value);
 							const loading = isTabLoading(tab.value);
 
 							return (
-								<TabsTrigger key={tab.value} value={tab.value} className="inline-flex items-center gap-1">
-									<span>{tab.label}</span>
+								<TabsTrigger key={tab.value} value={tab.value} className="h-full py-0">
+									{tab.label}
 									{loading ? (
-										<Spinner className="size-3" />
+										<Spinner className="size-3 text-fg-muted" />
 									) : typeof count === "number" && count > 0 ? (
-										<span>({count})</span>
+										<span className="text-fg-muted tabular-nums">{count}</span>
 									) : null}
 								</TabsTrigger>
 							);
 						})}
 					</TabsList>
 				</div>
-				<div className="flex-1 min-h-0 overflow-y-auto">
+				<div className="flex-1 flex flex-col">
 					{!isConnected ? (
 						<EmptyState />
 					) : (
@@ -103,6 +108,9 @@ export function MobilePositionsView({ className }: Props) {
 							</TabsContent>
 							<TabsContent value="balances" className={tabContentClass}>
 								<MobileBalancesTab />
+							</TabsContent>
+							<TabsContent value="account" className={tabContentClass}>
+								<MobileAccountView />
 							</TabsContent>
 							<TabsContent value="twap" className={tabContentClass}>
 								<MobileTwapTab />
@@ -118,7 +126,6 @@ export function MobilePositionsView({ className }: Props) {
 							</TabsContent>
 						</>
 					)}
-					<MobileBottomNavSpacer />
 				</div>
 			</Tabs>
 		</div>
@@ -130,13 +137,10 @@ function EmptyState() {
 
 	return (
 		<>
-			<div className="h-full flex flex-col items-center justify-center gap-4 p-6 text-center">
-				<div className="size-16 rounded-full flex items-center justify-center bg-surface">
-					<WalletIcon className="size-8 text-fg-muted" />
-				</div>
-				<p className="text-sm text-fg-muted max-w-xs text-pretty">Connect wallet to view positions</p>
-				<Button variant="outline" intent="brand" size="sm" onClick={() => setWalletModalOpen(true)}>
-					Connect Wallet
+			<div className="flex-1 flex flex-col items-center justify-center gap-3 px-3 py-6 text-center">
+				<p className="text-xs text-fg-muted max-w-xs text-pretty">{t`Connect wallet to view positions`}</p>
+				<Button variant="secondary" intent="neutral" size="sm" onClick={() => setWalletModalOpen(true)}>
+					{t`Connect Wallet`}
 				</Button>
 			</div>
 			<WalletModal open={walletModalOpen} onOpenChange={setWalletModalOpen} />
