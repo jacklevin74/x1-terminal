@@ -1,4 +1,4 @@
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { ArrowSquareOutIcon } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import { get24hChange, getOiUsd } from "@/domain/market";
@@ -20,6 +20,7 @@ import { MoodSlot } from "./mood/mood-slot";
 const HOUR_MS = 3_600_000;
 
 function FundingTooltipContent({ fundingNum }: { fundingNum: number }) {
+	const { t } = useLingui();
 	const [remaining, setRemaining] = useState(() => HOUR_MS - (Date.now() % HOUR_MS));
 
 	useEffect(() => {
@@ -74,6 +75,7 @@ function getSpotSubscriptionCoin(market: UnifiedMarketInfo | undefined): string 
 }
 
 export function MarketOverview() {
+	const { t } = useLingui();
 	const { data: selectedMarketInfo } = useSelectedMarketInfo();
 
 	const isSpot = selectedMarketInfo?.kind === "spot";

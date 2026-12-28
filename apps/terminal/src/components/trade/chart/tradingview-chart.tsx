@@ -1,4 +1,5 @@
 import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
 import { CHART_MIN_HEIGHT_PX } from "@/config/chart";
 import { loadTradingViewScript } from "@/lib/chart/load-tradingview";
@@ -45,7 +46,9 @@ export function TradingViewChart({
 	theme = DEFAULT_CHART_THEME,
 	onSwitchToDefault,
 }: Props) {
-	const chartKey = `${symbol}:${interval}:${theme}`;
+	const { i18n } = useLingui();
+	const locale = i18n.locale === "pl" ? "pl" : CHART_LOCALE;
+	const chartKey = `${locale}:${symbol}:${interval}:${theme}`;
 	const [readyWidget, setReadyWidget] = useState<{ widget: IChartingLibraryWidget; key: string } | null>(null);
 	const activeWidget = readyWidget?.key === chartKey ? readyWidget.widget : null;
 	const lineTags = useTradingViewLines(activeWidget, symbol, positionDex);
@@ -106,7 +109,7 @@ export function TradingViewChart({
 					datafeed: createDatafeed(() => fillsRef.current),
 					symbol: symbol,
 					interval: (interval ?? useChartIntervalStore.getState().resolution) as ResolutionString,
-					locale: CHART_LOCALE,
+					locale,
 					fullscreen: CHART_WIDGET_DEFAULTS.FULLSCREEN,
 					autosize: CHART_WIDGET_DEFAULTS.AUTOSIZE,
 					theme: theme,
@@ -151,7 +154,7 @@ export function TradingViewChart({
 					stopIntervalTracking = () => chart.onIntervalChanged().unsubscribe(null, intervalChanged);
 					chart.clearMarks();
 					chart.refreshMarks();
-					setReadyWidget({ widget, key: `${symbol}:${interval}:${theme}` });
+					setReadyWidget({ widget, key: chartKey });
 				});
 
 				widget.headerReady().then(() => {
@@ -218,7 +221,7 @@ export function TradingViewChart({
 				cssUrlRef.current = null;
 			}
 		};
-	}, [symbol, interval, theme]);
+	}, [symbol, interval, theme, locale, chartKey]);
 
 	return (
 		<div className="relative w-full h-full" style={{ minHeight: CHART_MIN_HEIGHT_PX }}>

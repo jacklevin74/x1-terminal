@@ -9,6 +9,7 @@ import { chooseOption } from "./harness/ui-mock";
 vi.mock("@/components/trade/positions/trade-pnl-share", () => ({ TradePnlShare: () => null }));
 
 const hash = `0x${"ab".repeat(32)}`;
+vi.mock("@lingui/react/macro", () => ({ useLingui: () => ({ t: String.raw }) }));
 vi.mock("@lingui/core/macro", () => ({
 	t: (strings: TemplateStringsArray, ...values: unknown[]) =>
 		strings.reduce((s, part, i) => s + part + (values[i] ?? ""), ""),

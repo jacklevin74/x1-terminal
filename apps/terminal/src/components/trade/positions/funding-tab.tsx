@@ -1,5 +1,5 @@
 import { Button, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { useTradingAccount } from "@/hooks/use-trading-account";
@@ -31,15 +31,6 @@ import {
 } from "./positions-panel-table-styles";
 import { SortHeadButton } from "./sort-head-button";
 
-const headings = [
-	{ label: "Time", numeric: false },
-	{ label: "Market", numeric: false },
-	{ label: "Size", numeric: true },
-	{ label: "Side", numeric: false },
-	{ label: "Payment", numeric: true },
-	{ label: "Rate", numeric: true },
-];
-
 const dateTimeOptions: Intl.DateTimeFormatOptions = {
 	year: "numeric",
 	month: "numeric",
@@ -66,6 +57,16 @@ function getSideClass(side: "Long" | "Short" | "Flat"): string {
 }
 
 export function FundingTab() {
+	const { t } = useLingui();
+	const headings = [
+		{ label: t`Time`, numeric: false },
+		{ label: t`Market`, numeric: false },
+		{ label: t`Size`, numeric: true },
+		{ label: t`Side`, numeric: false },
+		{ label: t`Payment`, numeric: true },
+		{ label: t`Rate`, numeric: true },
+	];
+
 	const { address, isConnected } = useTradingAccount();
 	const { scope } = useExchangeScope();
 	const { setSelectedMarket } = useMarketActions();
@@ -112,7 +113,7 @@ export function FundingTab() {
 				`funding-history-${address}.csv`,
 			);
 		} catch {
-			setExportError("Could not export funding history. Try again.");
+			setExportError(t`Could not export funding history. Try again.`);
 		}
 	}
 
@@ -154,17 +155,17 @@ export function FundingTab() {
 			{isConnected && (
 				<AccountTableToolbar tab="funding">
 					<AccountFilterSelect
-						label="Side"
+						label={t`Side`}
 						ariaLabel="Funding history side filter"
 						value={side}
 						options={[
-							{ value: "Long", label: "Long" },
-							{ value: "Short", label: "Short" },
+							{ value: "Long", label: t`Long` },
+							{ value: "Short", label: t`Short` },
 						]}
 						onChange={handleSideChange}
 					/>
 					<AccountFilterSelect
-						label="Market"
+						label={t`Market`}
 						ariaLabel="Funding history market filter"
 						value={coin}
 						options={coins.map((c) => ({ value: c, label: markets.getMarket(c)?.shortName ?? c }))}
@@ -183,9 +184,9 @@ export function FundingTab() {
 											key={heading.label}
 											scope="col"
 											className={cn(accountHeadClass, heading.numeric && accountNumHeadClass)}
-											aria-sort={getAriaSort(heading.label === "Time", descending)}
+											aria-sort={getAriaSort(heading.label === t`Time`, descending)}
 										>
-											{heading.label === "Time" ? (
+											{heading.label === t`Time` ? (
 												<SortHeadButton
 													label={heading.label}
 													descending={descending}
@@ -247,7 +248,7 @@ export function FundingTab() {
 						title="Show all loaded funding records"
 						onClick={() => setViewAll((v) => !v)}
 					>
-						{viewAll ? "Show Less" : "View All"}
+						{viewAll ? t`Show Less` : t`View All`}
 					</Button>
 					<Button variant="ghost" intent="neutral" size="xxs" onClick={exportCsv}>
 						Export as CSV

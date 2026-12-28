@@ -12,6 +12,7 @@ const state = vi.hoisted(() => ({
 	send: vi.fn(),
 	refetch: vi.fn(),
 }));
+vi.mock("@lingui/react/macro", () => ({ useLingui: () => ({ t: String.raw }) }));
 vi.mock("sonner", () => ({ toast: { success: state.toastSuccess, error: state.toastError } }));
 vi.mock("wagmi", () => ({ useConnection: () => ({ address: state.address, isConnected: true }) }));
 vi.mock("@/stores/use-global-settings-store", () => ({ useIsTestnet: () => false }));

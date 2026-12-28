@@ -1,4 +1,5 @@
 import { Tooltip } from "@hypeterminal/ui";
+import { useLingui } from "@lingui/react/macro";
 import { useAutoTrader } from "@/hooks/use-auto-trader";
 import { isTrading } from "@/lib/auto-trader/phase";
 import { cn } from "@/lib/cn";
@@ -11,6 +12,7 @@ interface Props {
 type Phase = "active" | "paused" | null;
 
 export function TradeModeSwitch({ mode }: Props) {
+	const { t } = useLingui();
 	const auto = useAutoTrader();
 	let phase: Phase = null;
 	if (auto.available && auto.phase !== "setup") phase = isTrading(auto.phase) ? "active" : "paused";
@@ -21,7 +23,7 @@ export function TradeModeSwitch({ mode }: Props) {
 				const on = mode === m;
 				const blocked = locked && m === "manual";
 				return (
-					<Tooltip key={m} content={blocked ? "Pause Auto mode first" : null} side="bottom">
+					<Tooltip key={m} content={blocked ? t`Pause Auto mode first` : null} side="bottom">
 						<button
 							type="button"
 							aria-disabled={blocked || undefined}
@@ -35,7 +37,7 @@ export function TradeModeSwitch({ mode }: Props) {
 								blocked && "cursor-not-allowed opacity-50",
 							)}
 						>
-							{m === "manual" ? "Manual" : "Auto"}
+							{m === "manual" ? t`Manual` : t`Auto`}
 							{m === "auto" && phase && (
 								<span
 									className={cn(
@@ -43,7 +45,7 @@ export function TradeModeSwitch({ mode }: Props) {
 										phase === "active" ? "bg-success-soft text-market-up" : "bg-control text-fg-muted",
 									)}
 								>
-									{phase === "active" ? "Live" : "Paused"}
+									{phase === "active" ? t`Live` : t`Paused`}
 								</span>
 							)}
 						</button>

@@ -10,8 +10,7 @@ import {
 	Slider,
 	Toggle,
 } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react";
+import { useLingui } from "@lingui/react/macro";
 import type { ChangeEvent, ReactNode } from "react";
 import { useId, useState } from "react";
 import { useConnection } from "wagmi";
@@ -32,7 +31,7 @@ import { AccountModeControl } from "./account-mode-control";
 export function GlobalSettingsModal() {
 	const open = useSettingsDialogOpen();
 	const { close } = useSettingsDialogActions();
-	const { i18n } = useLingui();
+	const { i18n, t } = useLingui();
 	const slippagePercent = useMarketOrderSlippagePercent();
 	const { showOrderbookInQuote, numberFormatLocale } = useGlobalSettings();
 	const { setShowOrderbookInQuote, setNumberFormatLocale, setMarketOrderSlippagePercent, setNetwork } =
@@ -74,7 +73,16 @@ export function GlobalSettingsModal() {
 	}
 
 	const languageOptions = localeList.map(({ code, name }) => ({ value: code, label: name }));
-	const numberFormatOptions = numberFormatLocaleList.map(({ code, name }) => ({ value: code, label: name }));
+	const languageNames = i18n.locale === "pl" ? new Intl.DisplayNames(["pl"], { type: "language" }) : null;
+	const numberFormatOptions = numberFormatLocaleList.map(({ code, name }) => ({
+		value: code,
+		label:
+			code === "auto"
+				? t`Auto (Follow Language)`
+				: languageNames
+					? `${languageNames.of(code)} – ${new Intl.NumberFormat(code).format(12345.67)}`
+					: name,
+	}));
 
 	return (
 		<Modal open={open} onOpenChange={close}>

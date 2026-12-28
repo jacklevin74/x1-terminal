@@ -1,9 +1,9 @@
 import { Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { useState, useTransition } from "react";
 import { Spinner } from "@/components/ui/spinner";
 import { HL_ALL_DEXS } from "@/config/app";
-import { MOBILE_POSITIONS_TABS, type MobilePositionsTabValue } from "@/config/trade";
+import type { MobilePositionsTabValue } from "@/config/trade";
 import { useTradingAccount } from "@/hooks/use-trading-account";
 import { cn } from "@/lib/cn";
 import { useSubscription, useUserPositions } from "@/lib/hyperliquid";
@@ -26,6 +26,17 @@ interface Props {
 }
 
 export function MobilePositionsView({ className }: Props) {
+	const { t } = useLingui();
+	const tabs = [
+		{ value: "positions", label: t`Positions` },
+		{ value: "orders", label: t`Orders` },
+		{ value: "balances", label: t`Balances` },
+		{ value: "account", label: t`Account` },
+		{ value: "twap", label: t`TWAP` },
+		{ value: "history", label: t`Trades` },
+		{ value: "orders-history", label: t`Order Hist.` },
+		{ value: "funding", label: t`Funding` },
+	] as const;
 	const activeTab = usePositionsActiveTab() as TabValue;
 	const { setPositionsActiveTab } = useGlobalSettingsActions();
 	const [isPending, startTransition] = useTransition();
@@ -78,7 +89,7 @@ export function MobilePositionsView({ className }: Props) {
 					)}
 				>
 					<TabsList className="h-full w-max min-w-full border-b-0 pr-6 pl-3">
-						{MOBILE_POSITIONS_TABS.map((tab) => {
+						{tabs.map((tab) => {
 							const count = getTabCount(tab.value);
 							const loading = isTabLoading(tab.value);
 
@@ -133,6 +144,7 @@ export function MobilePositionsView({ className }: Props) {
 }
 
 function EmptyState() {
+	const { t } = useLingui();
 	const [walletModalOpen, setWalletModalOpen] = useState(false);
 
 	return (

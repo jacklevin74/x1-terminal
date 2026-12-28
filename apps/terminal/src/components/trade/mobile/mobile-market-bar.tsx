@@ -1,9 +1,8 @@
 import { ButtonIcon } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { CaretDownIcon, FireIcon } from "@phosphor-icons/react";
 import { Skeleton } from "boneyard-js/react";
 import { useState } from "react";
-import { UI_TEXT } from "@/config/ui-text";
 import { get24hChange, getOiUsd } from "@/domain/market";
 import { useTickFlash } from "@/hooks/ui/use-tick-flash";
 import { cn } from "@/lib/cn";
@@ -15,13 +14,12 @@ import { useExchangeScope } from "@/providers/exchange-scope";
 import { useMarketActions } from "@/stores/use-market-store";
 import { TokenSelector } from "../chart/token-selector";
 
-const overviewText = UI_TEXT.MARKET_OVERVIEW;
-
 interface Props {
 	className?: string;
 }
 
 export function MobileMarketBar({ className }: Props) {
+	const { t } = useLingui();
 	const [statsOpen, setStatsOpen] = useState(false);
 	const { data: selectedMarket, isLoading } = useSelectedMarketInfo();
 	const { scope } = useExchangeScope();
@@ -75,15 +73,12 @@ export function MobileMarketBar({ className }: Props) {
 			{statsOpen && (
 				<Skeleton name="market-stats" loading={isLoading}>
 					<div className="grid grid-cols-4 gap-3 px-3 pb-3">
-						<Stat label={overviewText.LABEL_ORACLE} value={formatUSD(selectedMarket?.oraclePx)} />
+						<Stat label={t`ORACLE`} value={formatUSD(selectedMarket?.oraclePx)} />
 						<Stat
-							label={overviewText.LABEL_VOLUME}
+							label={t`24H VOL`}
 							value={formatUSD(selectedMarket?.dayNtlVlm, { notation: "compact", compactDisplay: "short" })}
 						/>
-						<Stat
-							label={overviewText.LABEL_OPEN_INTEREST}
-							value={formatUSD(oiUsd, { notation: "compact", compactDisplay: "short" })}
-						/>
+						<Stat label={t`OPEN INT`} value={formatUSD(oiUsd, { notation: "compact", compactDisplay: "short" })} />
 						<div className="flex min-w-0 flex-col gap-1">
 							<span className="flex items-center gap-1 text-2xs uppercase tracking-micro text-fg-muted">
 								<FireIcon className={cn("size-3", getValueColorClass(fundingNum))} />

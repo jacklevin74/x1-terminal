@@ -1,4 +1,4 @@
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { ArrowSquareOutIcon } from "@phosphor-icons/react";
 import { memo, useMemo } from "react";
 import { getBaseQuoteFromPairName } from "@/domain/market";
@@ -50,6 +50,7 @@ interface Props {
 }
 
 export function TradesPanel({ priceDecimals }: Props) {
+	const { t } = useLingui();
 	const { data: selectedMarket } = useSelectedMarketInfo();
 	const subscriptionCoin = selectedMarket?.name ?? "";
 	const params = useMemo(() => ({ coin: subscriptionCoin }), [subscriptionCoin]);

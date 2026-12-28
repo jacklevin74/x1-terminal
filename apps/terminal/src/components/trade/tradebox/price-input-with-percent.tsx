@@ -1,5 +1,5 @@
 import { Button } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { NumberInput } from "@/components/ui/number-input";
 import { cn } from "@/lib/cn";
 import { formatUSD } from "@/lib/format";
@@ -29,6 +29,7 @@ export function PriceInputWithPercent({
 	disabled,
 	referencePrice,
 }: Props) {
+	const { t } = useLingui();
 	const hasReference = isPositive(referencePrice);
 
 	return (
