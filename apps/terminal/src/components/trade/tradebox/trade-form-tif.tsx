@@ -1,5 +1,5 @@
 import { Select } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { DefinitionTooltip } from "@/components/ui/definition-tooltip";
 import { type LimitTif, TIF_OPTIONS } from "@/config/trade";
 import { useOrderEntryActions, useTif } from "@/stores/use-order-entry-store";
@@ -10,6 +10,7 @@ interface Props {
 }
 
 export function TradeFormTif({ orderType, disabled }: Props) {
+	const { t } = useLingui();
 	const tif = useTif();
 	const { setTif } = useOrderEntryActions();
 

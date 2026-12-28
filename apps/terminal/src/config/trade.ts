@@ -43,28 +43,15 @@ export const MARKET_ORDER_SLIPPAGE_MIN_PERCENT = 0.1;
 export const MARKET_ORDER_SLIPPAGE_MAX_PERCENT = 5;
 export const DEFAULT_LEVERAGE_BY_MODE = { cross: 10, isolated: 10 } as const;
 
-export const POSITIONS_TABS = [
-	{ value: "balances", label: "Balances" },
-	{ value: "positions", label: "Positions" },
-	{ value: "orders", label: "Open Orders" },
-	{ value: "twap", label: "TWAP" },
-	{ value: "history", label: "Trade History" },
-	{ value: "funding", label: "Funding History" },
-	{ value: "orders-history", label: "Order History" },
-] as const;
-
-export const MOBILE_POSITIONS_TABS = [
-	{ value: "positions", label: "Positions" },
-	{ value: "orders", label: "Orders" },
-	{ value: "balances", label: "Balances" },
-	{ value: "account", label: "Account" },
-	{ value: "twap", label: "TWAP" },
-	{ value: "history", label: "Trades" },
-	{ value: "orders-history", label: "Order Hist." },
-	{ value: "funding", label: "Funding" },
-] as const;
-
-export type MobilePositionsTabValue = (typeof MOBILE_POSITIONS_TABS)[number]["value"];
+export type MobilePositionsTabValue =
+	| "positions"
+	| "orders"
+	| "balances"
+	| "account"
+	| "twap"
+	| "history"
+	| "orders-history"
+	| "funding";
 
 export const ORDER_TYPES = [
 	"market",

@@ -1,5 +1,5 @@
 import { Button, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { MAX_HISTORY_ROWS } from "@/config/trade";
@@ -32,6 +32,7 @@ import { SortHeadButton } from "./sort-head-button";
 import { TransferLinks, useTransferHistory } from "./withdrawal-history";
 
 export function OrdersHistoryTab() {
+	const { t } = useLingui();
 	const { address, isConnected } = useTradingAccount();
 	const { scope } = useExchangeScope();
 	const { setSelectedMarket } = useMarketActions();
@@ -66,14 +67,14 @@ export function OrdersHistoryTab() {
 		.slice(0, MAX_HISTORY_ROWS);
 	const filters = [
 		{
-			label: "Type",
+			label: t`Type`,
 			value: type,
 			set: setType,
 			values: [...new Set([...all.map((e) => e.order.orderType), "Withdrawal", "Deposit"])],
 		},
-		{ label: "Side", value: side, set: setSide, values: ["B", "A"] },
+		{ label: t`Side`, value: side, set: setSide, values: ["B", "A"] },
 		{
-			label: "Market",
+			label: t`Market`,
 			value: coin,
 			set: setCoin,
 			values: [...new Set([...all.map((e) => e.order.coin), ...transferHistory.rows.map((row) => row.asset)])],
@@ -96,8 +97,8 @@ export function OrdersHistoryTab() {
 			return (
 				<Placeholder>
 					{all.length || transferHistory.rows.length
-						? "No orders match these filters."
-						: "No order, deposit or withdrawal history found."}
+						? t`No orders match these filters.`
+						: t`No order, deposit or withdrawal history found.`}
 				</Placeholder>
 			);
 		}
@@ -105,26 +106,26 @@ export function OrdersHistoryTab() {
 	}
 
 	function getFilterOptionLabel(label: string, value: string): string {
-		if (label === "Side") return value === "B" ? "Buy" : "Sell";
-		if (label === "Market") return markets.getMarket(value)?.pairName ?? value;
+		if (label === t`Side`) return value === "B" ? t`Buy` : t`Sell`;
+		if (label === t`Market`) return markets.getMarket(value)?.pairName ?? value;
 		return value;
 	}
 
 	const placeholder = renderPlaceholder();
 	const headings = [
-		{ label: "Time", numeric: false },
-		{ label: "Type", numeric: false },
-		{ label: "Market", numeric: false },
-		{ label: "Direction", numeric: false },
-		{ label: "Size", numeric: true },
-		{ label: "Filled Size", numeric: true },
-		{ label: "Order Value", numeric: true },
-		{ label: "Price", numeric: true },
-		{ label: "Reduce Only", numeric: false },
-		{ label: "Trigger Conditions", numeric: false },
-		{ label: "TP/SL", numeric: false },
-		{ label: "Status", numeric: false },
-		{ label: "Order ID / Track", numeric: false },
+		{ label: t`Time`, numeric: false },
+		{ label: t`Type`, numeric: false },
+		{ label: t`Market`, numeric: false },
+		{ label: t`Direction`, numeric: false },
+		{ label: t`Size`, numeric: true },
+		{ label: t`Filled Size`, numeric: true },
+		{ label: t`Order Value`, numeric: true },
+		{ label: t`Price`, numeric: true },
+		{ label: t`Reduce Only`, numeric: false },
+		{ label: t`Trigger Conditions`, numeric: false },
+		{ label: t`TP/SL`, numeric: false },
+		{ label: t`Status`, numeric: false },
+		{ label: t`Order ID / Track`, numeric: false },
 	];
 
 	return (
@@ -180,7 +181,7 @@ export function OrdersHistoryTab() {
 												<TableCell className={cn(accountCellClass, "font-medium")}>{row.asset}</TableCell>
 												<TableCell className={accountCellClass}>
 													<span title={row.destination || undefined}>
-														{row.kind === "Deposit" ? "From" : "To"} {row.chain}
+														{row.kind === "Deposit" ? t`From` : t`To`} {row.chain}
 														{row.kind !== "Deposit" && row.destination
 															? ` (${row.destination.slice(0, 6)}…${row.destination.slice(-4)})`
 															: ""}
@@ -238,7 +239,7 @@ export function OrdersHistoryTab() {
 														title="Executes at the available market price."
 														className="underline decoration-fg-muted decoration-dashed underline-offset-4"
 													>
-														Market
+														{t`Market`}
 													</span>
 												) : (
 													formatPrice(order.limitPx, { szDecimals: decimals, style: "decimal", compact: false })
@@ -264,7 +265,7 @@ export function OrdersHistoryTab() {
 			</div>
 			{isConnected && transferHistory.error && (
 				<div className={accountFooterClass}>
-					<span className="text-fg-muted">Deposit and withdrawal history unavailable</span>
+					<span className="text-fg-muted">{t`Deposit and withdrawal history unavailable`}</span>
 					<Button
 						variant="ghost"
 						intent="neutral"
@@ -272,7 +273,7 @@ export function OrdersHistoryTab() {
 						className="max-md:h-8"
 						onClick={() => void transferHistory.refresh()}
 					>
-						Retry
+						{t`Retry`}
 					</Button>
 				</div>
 			)}

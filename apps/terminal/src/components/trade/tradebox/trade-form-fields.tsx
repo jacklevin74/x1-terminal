@@ -1,5 +1,5 @@
 import { Button, Checkbox, Slider, Tooltip } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { useId, useState } from "react";
 import { useConnection } from "wagmi";
 import { Collapse } from "@/components/ui/collapse";
@@ -57,6 +57,7 @@ export function TradeFormFields({
 	onDepositClick,
 	onSwapClick,
 }: Props) {
+	const { t } = useLingui();
 	const sizeFieldId = useId();
 	const [isDraggingSlider, setIsDraggingSlider] = useState(false);
 	const [dragSliderValue, setDragSliderValue] = useState(0);

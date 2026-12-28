@@ -1,5 +1,5 @@
 import { Button, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { ArrowSquareOutIcon } from "@phosphor-icons/react";
 import Big from "big.js";
 import { useState } from "react";
@@ -38,6 +38,7 @@ import { ToolbarCheckbox } from "./toolbar-checkbox";
 import { TradePnlShare } from "./trade-pnl-share";
 
 export function HistoryTab() {
+	const { t } = useLingui();
 	const { isConnected } = useTradingAccount();
 	const { scope } = useExchangeScope();
 	const { setSelectedMarket } = useMarketActions();
@@ -65,7 +66,7 @@ export function HistoryTab() {
 		if (!isConnected) return <ConnectPlaceholder message={t`Connect your wallet to view trade history.`} />;
 		if (status === "subscribing") return <LoadingRows label={t`Loading trade history...`} />;
 		if (!fills.length) {
-			return <Placeholder>{allFills.length ? "No trades match these filters." : t`No fills found.`}</Placeholder>;
+			return <Placeholder>{allFills.length ? t`No trades match these filters.` : t`No fills found.`}</Placeholder>;
 		}
 		return null;
 	}
@@ -83,7 +84,7 @@ export function HistoryTab() {
 	];
 	const filters = [
 		{
-			label: "Type",
+			label: t`Type`,
 			value: typeFilter,
 			set: setTypeFilter,
 			options: [...new Set(allFills.map((fill) => (fill.liquidation ? "Liquidated" : fill.dir)))].map((v) => ({
@@ -92,25 +93,25 @@ export function HistoryTab() {
 			})),
 		},
 		{
-			label: "Side",
+			label: t`Side`,
 			value: sideFilter,
 			set: setSideFilter,
 			options: [
-				{ value: "B", label: "Buy" },
-				{ value: "A", label: "Sell" },
+				{ value: "B", label: t`Buy` },
+				{ value: "A", label: t`Sell` },
 			],
 		},
 		{
-			label: "Role",
+			label: t`Role`,
 			value: roleFilter,
 			set: setRoleFilter,
 			options: [
-				{ value: "Maker", label: "Maker" },
-				{ value: "Taker", label: "Taker" },
+				{ value: "Maker", label: t`Maker` },
+				{ value: "Taker", label: t`Taker` },
 			],
 		},
 		{
-			label: "Market",
+			label: t`Market`,
 			value: marketFilter,
 			set: setMarketFilter,
 			options: [...new Set(allFills.map((fill) => fill.coin))].map((v) => ({
@@ -152,7 +153,7 @@ export function HistoryTab() {
 						/>
 					))}
 					<ToolbarCheckbox
-						label="Aggregate"
+						label={t`Aggregate`}
 						ariaLabel="Aggregate trade history"
 						checked={aggregate}
 						onCheckedChange={setAggregate}
@@ -267,7 +268,7 @@ export function HistoryTab() {
 									size="xxs"
 									onClick={() => setVisible((value) => value + MAX_HISTORY_ROWS)}
 								>
-									Show more trades
+									{t`Show more trades`}
 								</Button>
 							</div>
 						)}

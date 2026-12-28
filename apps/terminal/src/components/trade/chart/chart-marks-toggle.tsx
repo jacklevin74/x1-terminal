@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import { cn } from "@/lib/cn";
 import { toggleChartMarks, useChartMarksStore } from "@/stores/use-chart-marks-store";
 
@@ -6,6 +7,7 @@ interface Props {
 }
 
 export function ChartMarksToggle({ className }: Props) {
+	const { t } = useLingui();
 	const hidden = useChartMarksStore((state) => state.hidden);
 	const shown = !hidden;
 
@@ -14,8 +16,8 @@ export function ChartMarksToggle({ className }: Props) {
 			type="button"
 			role="switch"
 			aria-checked={shown}
-			aria-label="Buy and sell marks"
-			title={shown ? "Hide buy and sell marks" : "Show buy and sell marks"}
+			aria-label={t`Buy and sell marks`}
+			title={shown ? t`Hide buy and sell marks` : t`Show buy and sell marks`}
 			onClick={toggleChartMarks}
 			className={cn(
 				"inline-flex h-6 shrink-0 items-center gap-1.5 px-1 text-xs transition-colors max-md:h-8",
@@ -30,7 +32,7 @@ export function ChartMarksToggle({ className }: Props) {
 				</text>
 				{hidden && <line x1="3" y1="15" x2="15" y2="3" stroke="currentColor" strokeWidth="1.5" />}
 			</svg>
-			<span className="max-md:hidden">Buys/Sells</span>
+			<span className="max-md:hidden">{t`Buys/Sells`}</span>
 		</button>
 	);
 }

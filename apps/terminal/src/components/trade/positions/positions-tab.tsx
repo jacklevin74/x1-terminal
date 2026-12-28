@@ -13,7 +13,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { AutoLockedClose } from "@/components/trade/auto/auto-locked-close";
@@ -57,26 +57,27 @@ type CloseIntent = "close" | "reverse";
 
 const headClassName = "h-9 px-3";
 
-const SORT_FIELDS: Record<string, readonly { label: string; key: PositionSortKey }[]> = {
-	Asset: [{ label: "Asset", key: "market" }],
-	Size: [{ label: "Size", key: "size" }],
-	Value: [{ label: "Value", key: "value" }],
-	Entry: [{ label: "Entry", key: "entry" }],
-	Mark: [{ label: "Mark", key: "mark" }],
-	PNL: [
-		{ label: "PNL", key: "pnl" },
-		{ label: "ROE", key: "roe" },
-	],
-	Liquidation: [{ label: "Liquidation", key: "liquidation" }],
-	Margin: [{ label: "Margin", key: "margin" }],
-	Funding: [{ label: "Funding", key: "funding" }],
-	"TP / SL": [
-		{ label: "TP", key: "tp" },
-		{ label: "SL", key: "sl" },
-	],
-};
-
 export function PositionsTab() {
+	const { t } = useLingui();
+	const sortFields: Record<string, readonly { label: string; key: PositionSortKey }[]> = {
+		Asset: [{ label: t`Asset`, key: "market" }],
+		Size: [{ label: t`Size`, key: "size" }],
+		Value: [{ label: t`Value`, key: "value" }],
+		Entry: [{ label: t`Entry`, key: "entry" }],
+		Mark: [{ label: t`Mark`, key: "mark" }],
+		PNL: [
+			{ label: t`PNL`, key: "pnl" },
+			{ label: t`ROE`, key: "roe" },
+		],
+		Liquidation: [{ label: t`Liquidation`, key: "liquidation" }],
+		Margin: [{ label: t`Margin`, key: "margin" }],
+		Funding: [{ label: t`Funding`, key: "funding" }],
+		"TP / SL": [
+			{ label: t`TP`, key: "tp" },
+			{ label: t`SL`, key: "sl" },
+		],
+	};
+
 	const { address, isConnected } = useTradingAccount();
 	const auto = useAutoManaged();
 	const slippageBps = useMarketOrderSlippageBps();
@@ -252,7 +253,7 @@ export function PositionsTab() {
 	}
 
 	function renderHeadContent(label: string) {
-		const fields = SORT_FIELDS[label];
+		const fields = sortFields[label];
 		if (!fields) return label;
 		return (
 			<span className="inline-flex items-center gap-1">
@@ -291,7 +292,7 @@ export function PositionsTab() {
 												heading.className,
 											)}
 											aria-sort={getAriaSort(
-												!!SORT_FIELDS[heading.label]?.some((field) => field.key === sort.key),
+												!!sortFields[heading.label]?.some((field) => field.key === sort.key),
 												sort.descending,
 											)}
 										>

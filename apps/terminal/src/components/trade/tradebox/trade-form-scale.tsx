@@ -1,4 +1,4 @@
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { NumberInput } from "@/components/ui/number-input";
 import { PriceInput } from "@/components/ui/price-input";
 import { SCALE_LEVELS_MAX, SCALE_LEVELS_MIN } from "@/config/trade";
@@ -11,6 +11,7 @@ interface Props {
 }
 
 export function TradeFormScale({ markPx, szDecimals, disabled }: Props) {
+	const { t } = useLingui();
 	const scaleStartPriceInput = useScaleStart();
 	const scaleEndPriceInput = useScaleEnd();
 	const scaleLevelsNum = useScaleLevels();

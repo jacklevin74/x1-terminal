@@ -1,4 +1,4 @@
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { InfoRow, InfoRowGroup } from "@/components/ui/info-row";
 import { FALLBACK_VALUE_PLACEHOLDER } from "@/config/app";
 import { DEFAULT_BUILDER_CONFIG } from "@/config/hyperliquid";
@@ -32,6 +32,7 @@ export function ScaleOrderSummary({
 	szDecimals,
 	marketKind = "perp",
 }: Props) {
+	const { t } = useLingui();
 	const isLeveraged = marketKind !== "spot";
 
 	return (

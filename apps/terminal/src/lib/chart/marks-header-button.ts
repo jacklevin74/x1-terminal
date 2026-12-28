@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro";
 import { toggleChartMarks, useChartMarksStore } from "@/stores/use-chart-marks-store";
 import type { IChartingLibraryWidget } from "@/types/charting_library";
 
@@ -22,12 +23,13 @@ export function mountMarksHeaderButton(widget: IChartingLibraryWidget): () => vo
 
 	function render(hidden: boolean) {
 		const shown = !hidden;
-		button.innerHTML = `${iconSvg(shown)}${compact ? "" : "<span>Buys/Sells</span>"}`;
+		button.innerHTML = iconSvg(shown);
+		if (!compact) button.append(t`Buys/Sells`);
 		button.style.color = shown ? "var(--tv-fg)" : "var(--tv-muted-fg)";
 		button.setAttribute("aria-checked", String(shown));
 		button.setAttribute("aria-disabled", "false");
-		button.setAttribute("aria-label", "Buy and sell marks");
-		button.title = shown ? "Hide buy and sell marks" : "Show buy and sell marks";
+		button.setAttribute("aria-label", t`Buy and sell marks`);
+		button.title = shown ? t`Hide buy and sell marks` : t`Show buy and sell marks`;
 	}
 
 	render(useChartMarksStore.getState().hidden);

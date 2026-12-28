@@ -1,5 +1,5 @@
 import { Button } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
 import { SpinnerGapIcon } from "@phosphor-icons/react";
 import type { ComponentProps, ReactNode } from "react";
 import { useTradingGuard } from "@/lib/hyperliquid";
@@ -11,7 +11,8 @@ interface Props extends Omit<ButtonProps, "onClick"> {
 	children: ReactNode;
 }
 
-function getLabel(isEnabling: boolean, showEnableTrading: boolean, children: ReactNode) {
+function useLabel(isEnabling: boolean, showEnableTrading: boolean, children: ReactNode) {
+	const { t } = useLingui();
 	if (isEnabling) {
 		return (
 			<>
@@ -41,6 +42,7 @@ export function TradingActionButton({
 
 	const showEnableTrading = needsTrading && !isEnabling;
 
+	const label = useLabel(isEnabling, showEnableTrading, children);
 	return (
 		<div className="flex flex-col items-end gap-1">
 			<Button
@@ -51,7 +53,7 @@ export function TradingActionButton({
 				disabled={disabled || isEnabling || (!isReady && !needsTrading)}
 				className={className}
 			>
-				{getLabel(isEnabling, showEnableTrading, children)}
+				{label}
 			</Button>
 		</div>
 	);

@@ -5,6 +5,7 @@ import { expect, it, vi } from "vitest";
 import { BalancesTab } from "@/components/trade/positions/balances-tab";
 import { chooseOption } from "./harness/ui-mock";
 
+vi.mock("@lingui/react/macro", () => ({ useLingui: () => ({ t: String.raw }) }));
 vi.mock("@lingui/core/macro", () => ({
 	t: (strings: TemplateStringsArray, ...values: unknown[]) =>
 		strings.reduce((s, part, i) => s + part + (values[i] ?? ""), ""),

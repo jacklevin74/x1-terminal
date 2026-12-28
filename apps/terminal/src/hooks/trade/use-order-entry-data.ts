@@ -1,4 +1,6 @@
+import { useLingui } from "@lingui/react/macro";
 import { useConnection } from "wagmi";
+import type { SideLabels } from "@/config/ui-text";
 import { getPositionDex } from "@/domain/market";
 import { deriveOrderEntry, type OrderEntryDerived } from "@/domain/trade/order/derive";
 import { getSizeForPercent as getSizeForPercentCalc, getSizeValueForModeToggle } from "@/domain/trade/order/size";
@@ -9,6 +11,7 @@ import { useDefaultDexBalances } from "./use-account-balances";
 import { useAssetLeverage } from "./use-asset-leverage";
 
 interface OrderEntryData extends OrderEntryDerived {
+	sideLabels: SideLabels;
 	isConnected: boolean;
 
 	getSizeForPercent: (pct: number) => string;
@@ -74,6 +77,7 @@ export function useOrderEntryData({
 
 	const conversionPrice = markPx > 0 ? markPx : 0;
 
+	const { t } = useLingui();
 	const derived = deriveOrderEntry({
 		reduceOnly,
 		positionSize: position?.szi,
@@ -116,6 +120,9 @@ export function useOrderEntryData({
 	return {
 		isConnected,
 		...derived,
+		sideLabels: derived.isSpotMarket
+			? { buy: t`Buy`, sell: t`Sell`, buyAria: t`Buy`, sellAria: t`Sell` }
+			: { buy: t`Long`, sell: t`Short`, buyAria: t`Buy Long`, sellAria: t`Sell Short` },
 		getSizeForPercent,
 		convertSizeForModeToggle,
 		leverage,

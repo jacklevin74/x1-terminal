@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro";
 import "./orders-table.css";
 import { Button, Checkbox, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@hypeterminal/ui";
-import { t } from "@lingui/core/macro";
 import { PencilIcon } from "@phosphor-icons/react";
 import { type ReactNode, useState } from "react";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
@@ -44,6 +44,7 @@ import { SortHeadButton } from "./sort-head-button";
 type CancelScope = "row" | "selected" | "all";
 
 export function OrdersTab() {
+	const { t } = useLingui();
 	const { address, isConnected } = useTradingAccount();
 	const { scope } = useExchangeScope();
 	const { setSelectedMarket } = useMarketActions();
@@ -213,36 +214,36 @@ export function OrdersTab() {
 		);
 	const visibleOrders = viewAll ? filteredOrders : filteredOrders.slice(0, 15);
 	const headings = [
-		{ label: "Time", numeric: false },
-		{ label: "Type", numeric: false },
-		{ label: "Market", numeric: false },
-		{ label: "Direction", numeric: false },
-		{ label: "Size", numeric: true },
-		{ label: "Original Size", numeric: true },
-		{ label: "Order Value", numeric: true },
-		{ label: "Price", numeric: true },
-		{ label: "Reduce Only", numeric: false },
-		{ label: "Trigger Conditions", numeric: false },
-		{ label: "TP/SL", numeric: false },
+		{ label: t`Time`, numeric: false },
+		{ label: t`Type`, numeric: false },
+		{ label: t`Market`, numeric: false },
+		{ label: t`Direction`, numeric: false },
+		{ label: t`Size`, numeric: true },
+		{ label: t`Original Size`, numeric: true },
+		{ label: t`Order Value`, numeric: true },
+		{ label: t`Price`, numeric: true },
+		{ label: t`Reduce Only`, numeric: false },
+		{ label: t`Trigger Conditions`, numeric: false },
+		{ label: t`TP/SL`, numeric: false },
 	];
 	const filters = [
 		{
-			label: "Type",
+			label: t`Type`,
 			value: typeFilter,
 			set: setTypeFilter,
 			options: [...new Set(openOrders.map((o) => o.orderType))].map((v) => ({ value: v, label: v })),
 		},
 		{
-			label: "Side",
+			label: t`Side`,
 			value: sideFilter,
 			set: setSideFilter,
 			options: [
-				{ value: "B", label: "Buy" },
-				{ value: "A", label: "Sell" },
+				{ value: "B", label: t`Buy` },
+				{ value: "A", label: t`Sell` },
 			],
 		},
 		{
-			label: "Market",
+			label: t`Market`,
 			value: marketFilter,
 			set: setMarketFilter,
 			options: [...new Set(openOrders.map((o) => o.coin))].map((v) => ({
@@ -253,7 +254,7 @@ export function OrdersTab() {
 	];
 
 	function renderHeadContent(label: string) {
-		if (label === "Time") {
+		if (label === t`Time`) {
 			return (
 				<span className="inline-flex items-center gap-2">
 					<Checkbox
@@ -267,7 +268,7 @@ export function OrdersTab() {
 				</span>
 			);
 		}
-		if (label === "Order Value") {
+		if (label === t`Order Value`) {
 			return (
 				<SortHeadButton
 					label={label}
@@ -295,7 +296,7 @@ export function OrdersTab() {
 							disabled={disableCancelSelected}
 							onClick={handleCancelSelected}
 						>
-							{pendingScopes.has("selected") ? "Canceling…" : `Cancel selected (${selectedCount})`}
+							{pendingScopes.has("selected") ? t`Canceling...` : t`Cancel selected (${selectedCount})`}
 						</Button>
 					)}
 					{filters.map((f) => (
@@ -331,7 +332,7 @@ export function OrdersTab() {
 											key={heading.label}
 											scope="col"
 											className={cn(accountHeadClass, heading.numeric && accountNumHeadClass)}
-											aria-sort={getAriaSort(heading.label === "Order Value" && sortValue, descendingValue)}
+											aria-sort={getAriaSort(heading.label === t`Order Value` && sortValue, descendingValue)}
 										>
 											{renderHeadContent(heading.label)}
 										</TableHead>
@@ -344,7 +345,7 @@ export function OrdersTab() {
 											disabled={disableCancelAll}
 											className={accountHeadActionClass}
 										>
-											{pendingScopes.has("all") ? "Canceling…" : "Cancel All"}
+											{pendingScopes.has("all") ? t`Canceling...` : t`Cancel All`}
 										</button>
 									</TableHead>
 								</TableRow>
@@ -440,7 +441,7 @@ export function OrdersTab() {
 													onClick={() => handleCancelRow([order])}
 													disabled={cancelling}
 												>
-													{cancelling ? "Canceling…" : "Cancel"}
+													{cancelling ? t`Canceling...` : "Cancel"}
 												</Button>
 											</TableCell>
 										</TableRow>
@@ -453,12 +454,12 @@ export function OrdersTab() {
 				)}
 			</div>
 			{!placeholder && !filteredOrders.length && (
-				<p className={accountFilteredEmptyClass}>No open orders match these filters.</p>
+				<p className={accountFilteredEmptyClass}>{t`No open orders match these filters.`}</p>
 			)}
 			{!placeholder && filteredOrders.length > 15 && (
 				<div className={accountFooterClass}>
 					<Button variant="ghost" intent="neutral" size="xxs" onClick={() => setViewAll((v) => !v)}>
-						{viewAll ? "Show Less" : "View All"}
+						{viewAll ? t`Show Less` : t`View All`}
 					</Button>
 					<span className="text-fg-muted">
 						{visibleOrders.length} / {filteredOrders.length}
