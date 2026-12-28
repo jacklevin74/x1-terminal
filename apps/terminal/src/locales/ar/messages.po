@@ -115,7 +115,7 @@ msgstr ""
 msgid "A stop market order follows favorable mark price moves."
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:96
+#: src/components/trade/components/global-settings-modal.tsx:97
 #: src/components/trade/mobile/mobile-positions-view.tsx:35
 #: src/components/trade/tradebox/account-panel.tsx:50
 msgid "Account"
@@ -154,7 +154,7 @@ msgstr ""
 msgid "Account Summary"
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:97
+#: src/components/trade/components/global-settings-modal.tsx:98
 msgid "Account type"
 msgstr ""
 
@@ -258,7 +258,7 @@ msgstr ""
 msgid "Auto"
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:81
+#: src/components/trade/components/global-settings-modal.tsx:82
 msgid "Auto (Follow Language)"
 msgstr ""
 
@@ -849,11 +849,11 @@ msgstr ""
 msgid "Dismiss"
 msgstr "تجاهل"
 
-#: src/components/trade/components/global-settings-modal.tsx:141
+#: src/components/trade/components/global-settings-modal.tsx:142
 msgid "Display"
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:150
+#: src/components/trade/components/global-settings-modal.tsx:151
 msgid "Display language"
 msgstr ""
 
@@ -942,7 +942,7 @@ msgstr "الدخول"
 msgid "Entry Price"
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:173
+#: src/components/trade/components/global-settings-modal.tsx:174
 msgid "Environment"
 msgstr ""
 
@@ -1429,7 +1429,7 @@ msgstr ""
 msgid "M"
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:179
+#: src/components/trade/components/global-settings-modal.tsx:180
 msgid "Mainnet"
 msgstr ""
 
@@ -1625,7 +1625,7 @@ msgstr ""
 msgid "Move USDC between your Perp and Spot accounts."
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:172
+#: src/components/trade/components/global-settings-modal.tsx:173
 msgid "Network"
 msgstr ""
 
@@ -1739,7 +1739,7 @@ msgstr ""
 msgid "Not connected"
 msgstr "غير متصل"
 
-#: src/components/trade/components/global-settings-modal.tsx:160
+#: src/components/trade/components/global-settings-modal.tsx:161
 msgid "Number format"
 msgstr ""
 
@@ -1793,8 +1793,8 @@ msgstr "دفتر الأوامر"
 msgid "Order book depth per side"
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:142
-#: src/components/trade/components/global-settings-modal.tsx:147
+#: src/components/trade/components/global-settings-modal.tsx:143
+#: src/components/trade/components/global-settings-modal.tsx:148
 msgid "Order book in quote asset"
 msgstr ""
 
@@ -1880,7 +1880,7 @@ msgstr ""
 msgid "Page not found"
 msgstr "الصفحة غير موجودة"
 
-#: src/components/trade/components/global-settings-modal.tsx:173
+#: src/components/trade/components/global-settings-modal.tsx:174
 msgid "Page reloads when changed"
 msgstr ""
 
@@ -2334,7 +2334,7 @@ msgstr ""
 msgid "Set to {p}%"
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:91
+#: src/components/trade/components/global-settings-modal.tsx:92
 #: src/components/trade/header/top-nav.tsx:102
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:147
 msgid "Settings"
@@ -2472,8 +2472,8 @@ msgstr ""
 msgid "Slippage"
 msgstr "الانزلاق"
 
-#: src/components/trade/components/global-settings-modal.tsx:105
-#: src/components/trade/components/global-settings-modal.tsx:117
+#: src/components/trade/components/global-settings-modal.tsx:106
+#: src/components/trade/components/global-settings-modal.tsx:118
 msgid "Slippage tolerance"
 msgstr ""
 
@@ -2733,7 +2733,7 @@ msgstr ""
 msgid "Taking longer than expected"
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:180
+#: src/components/trade/components/global-settings-modal.tsx:181
 msgid "Testnet"
 msgstr ""
 
@@ -2932,7 +2932,7 @@ msgstr "Trade Value"
 msgid "Trades"
 msgstr "الصفقات"
 
-#: src/components/trade/components/global-settings-modal.tsx:102
+#: src/components/trade/components/global-settings-modal.tsx:103
 msgid "Trading"
 msgstr ""
 
@@ -3078,7 +3078,7 @@ msgstr ""
 msgid "Unified Account Summary"
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:97
+#: src/components/trade/components/global-settings-modal.tsx:98
 msgid "Unified shares one balance across spot and perps."
 msgstr ""
 

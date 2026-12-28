@@ -7,6 +7,6 @@ export default defineConfig({
       path: "<rootDir>/src/locales/{locale}/messages",
     },
   ],
-	locales: ["en", "zh", "hi", "es", "fr", "ar", "pl"],
+	locales: ["en", "zh", "hi", "es", "fr", "ar", "pl", "ru"],
 	sourceLocale: "en",
 })

@@ -6,6 +6,7 @@ export const locales = {
 	fr: "Français",
 	ar: "العربية",
 	pl: "Polski",
+	ru: "Русский",
 } as const;
 
 export type LocaleCode = keyof typeof locales;
@@ -46,6 +47,7 @@ export const languageToIntlLocale: Record<LocaleCode, string> = {
 	fr: "fr-FR",
 	ar: "ar-SA",
 	pl: "pl-PL",
+	ru: "ru-RU",
 };
 
 export const defaultLocale: LocaleCode = "en";

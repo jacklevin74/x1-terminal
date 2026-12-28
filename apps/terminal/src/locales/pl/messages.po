@@ -111,7 +111,7 @@ msgstr "Take Market sprzedaży wysyła zlecenie rynkowe, gdy cena mark wzrośnie
 msgid "A stop market order follows favorable mark price moves."
 msgstr "Zlecenie Stop Market podąża za korzystnymi zmianami ceny mark."
 
-#: src/components/trade/components/global-settings-modal.tsx:96
+#: src/components/trade/components/global-settings-modal.tsx:97
 #: src/components/trade/mobile/mobile-positions-view.tsx:35
 #: src/components/trade/tradebox/account-panel.tsx:50
 msgid "Account"
@@ -150,7 +150,7 @@ msgstr "Podsumowanie konta"
 msgid "Account Summary"
 msgstr "Podsumowanie konta"
 
-#: src/components/trade/components/global-settings-modal.tsx:97
+#: src/components/trade/components/global-settings-modal.tsx:98
 msgid "Account type"
 msgstr "Typ konta"
 
@@ -254,7 +254,7 @@ msgstr "po"
 msgid "Auto"
 msgstr "Auto"
 
-#: src/components/trade/components/global-settings-modal.tsx:81
+#: src/components/trade/components/global-settings-modal.tsx:82
 msgid "Auto (Follow Language)"
 msgstr "Automatyczny (wg języka)"
 
@@ -837,11 +837,11 @@ msgstr "Odłącz portfel"
 msgid "Dismiss"
 msgstr "Zamknij"
 
-#: src/components/trade/components/global-settings-modal.tsx:141
+#: src/components/trade/components/global-settings-modal.tsx:142
 msgid "Display"
 msgstr "Wyświetlanie"
 
-#: src/components/trade/components/global-settings-modal.tsx:150
+#: src/components/trade/components/global-settings-modal.tsx:151
 msgid "Display language"
 msgstr "Język interfejsu"
 
@@ -930,7 +930,7 @@ msgstr "Wejście"
 msgid "Entry Price"
 msgstr "Cena wejścia"
 
-#: src/components/trade/components/global-settings-modal.tsx:173
+#: src/components/trade/components/global-settings-modal.tsx:174
 msgid "Environment"
 msgstr "Środowisko"
 
@@ -1397,7 +1397,7 @@ msgstr "Niskie saldo"
 msgid "M"
 msgstr "min"
 
-#: src/components/trade/components/global-settings-modal.tsx:179
+#: src/components/trade/components/global-settings-modal.tsx:180
 msgid "Mainnet"
 msgstr "Sieć główna"
 
@@ -1584,7 +1584,7 @@ msgstr "Więcej interwałów"
 msgid "Move USDC between your Perp and Spot accounts."
 msgstr "Przenieś USDC między kontami Perp i Spot."
 
-#: src/components/trade/components/global-settings-modal.tsx:172
+#: src/components/trade/components/global-settings-modal.tsx:173
 msgid "Network"
 msgstr "Sieć"
 
@@ -1698,7 +1698,7 @@ msgstr "Brak transakcji pasujących do filtrów."
 msgid "Not connected"
 msgstr "Nie połączono"
 
-#: src/components/trade/components/global-settings-modal.tsx:160
+#: src/components/trade/components/global-settings-modal.tsx:161
 msgid "Number format"
 msgstr "Format liczb"
 
@@ -1752,8 +1752,8 @@ msgstr "Arkusz zleceń"
 msgid "Order book depth per side"
 msgstr "Głębokość arkusza po każdej stronie"
 
-#: src/components/trade/components/global-settings-modal.tsx:142
-#: src/components/trade/components/global-settings-modal.tsx:147
+#: src/components/trade/components/global-settings-modal.tsx:143
+#: src/components/trade/components/global-settings-modal.tsx:148
 msgid "Order book in quote asset"
 msgstr "Arkusz w walucie kwotowanej"
 
@@ -1835,7 +1835,7 @@ msgstr "Inne"
 msgid "Page not found"
 msgstr "Nie znaleziono strony"
 
-#: src/components/trade/components/global-settings-modal.tsx:173
+#: src/components/trade/components/global-settings-modal.tsx:174
 msgid "Page reloads when changed"
 msgstr "Po zmianie strona zostanie ponownie wczytana"
 
@@ -2268,7 +2268,7 @@ msgstr "Ustaw najwyższą cenę kupna lub najniższą cenę sprzedaży, którą 
 msgid "Set to {p}%"
 msgstr "Ustaw na {p}%"
 
-#: src/components/trade/components/global-settings-modal.tsx:91
+#: src/components/trade/components/global-settings-modal.tsx:92
 #: src/components/trade/header/top-nav.tsx:102
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:147
 msgid "Settings"
@@ -2402,8 +2402,8 @@ msgstr "Cena SL"
 msgid "Slippage"
 msgstr "Poślizg"
 
-#: src/components/trade/components/global-settings-modal.tsx:105
-#: src/components/trade/components/global-settings-modal.tsx:117
+#: src/components/trade/components/global-settings-modal.tsx:106
+#: src/components/trade/components/global-settings-modal.tsx:118
 msgid "Slippage tolerance"
 msgstr "Tolerancja poślizgu"
 
@@ -2631,7 +2631,7 @@ msgstr "Taker"
 msgid "Taking longer than expected"
 msgstr "Trwa to dłużej niż zwykle"
 
-#: src/components/trade/components/global-settings-modal.tsx:180
+#: src/components/trade/components/global-settings-modal.tsx:181
 msgid "Testnet"
 msgstr "Sieć testowa"
 
@@ -2822,7 +2822,7 @@ msgstr "Wartość transakcji"
 msgid "Trades"
 msgstr "Transakcje"
 
-#: src/components/trade/components/global-settings-modal.tsx:102
+#: src/components/trade/components/global-settings-modal.tsx:103
 msgid "Trading"
 msgstr "Handel"
 
@@ -2968,7 +2968,7 @@ msgstr "Wskaźnik konta zunifikowanego"
 msgid "Unified Account Summary"
 msgstr "Podsumowanie konta zunifikowanego"
 
-#: src/components/trade/components/global-settings-modal.tsx:97
+#: src/components/trade/components/global-settings-modal.tsx:98
 msgid "Unified shares one balance across spot and perps."
 msgstr "Konto zunifikowane ma wspólne saldo dla rynku spot i kontraktów bezterminowych."
 
