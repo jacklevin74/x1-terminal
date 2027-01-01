@@ -1,6 +1,6 @@
 import { Button, Dropdown, type DropdownItem, Tabs, TabsContent } from "@hypeterminal/ui";
-import { ArrowsClockwiseIcon, ArrowsLeftRightIcon, TrendDownIcon, TrendUpIcon } from "@phosphor-icons/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowsClockwiseIcon, ArrowsLeftRightIcon } from "@phosphor-icons/react";
+import { useMemo, useState } from "react";
 import { FALLBACK_VALUE_PLACEHOLDER } from "@/config/app";
 import { UI_TEXT } from "@/config/ui-text";
 import { getBaseQuoteFromPairName } from "@/domain/market";
@@ -10,6 +10,7 @@ import { useSelectedMarketInfo, useSubscription } from "@/lib/hyperliquid";
 import { toNumber } from "@/lib/trade/numbers";
 import { getPriceGroupingKey, getPriceGroupingOptions, processLevels } from "@/lib/trade/orderbook";
 import { useGlobalSettings, useGlobalSettingsActions } from "@/stores/use-global-settings-store";
+import { BookMidPrice } from "../orderbook/book-mid-price";
 import { OrderbookRow } from "../orderbook/orderbook-row";
 import { TradesPanel } from "../orderbook/trades-panel";
 import { useOrderbookRows } from "../orderbook/use-orderbook-rows";
@@ -69,20 +70,6 @@ export function MobileBookView({ view, className }: MobileBookViewProps) {
 		return (bestBid + bestAsk) / 2;
 	}, [bestBid, bestAsk]);
 
-	const [midDirection, setMidDirection] = useState<"up" | "down" | "flat">("flat");
-	const lastMidRef = useRef<number | undefined>(undefined);
-
-	useEffect(() => {
-		if (typeof mid !== "number" || !Number.isFinite(mid)) return;
-		const last = lastMidRef.current;
-		if (typeof last === "number" && Number.isFinite(last)) {
-			if (mid > last) setMidDirection("up");
-			else if (mid < last) setMidDirection("down");
-			else setMidDirection("flat");
-		}
-		lastMidRef.current = mid;
-	}, [mid]);
-
 	const spread = useMemo(() => {
 		if (!Number.isFinite(bestBid) || !Number.isFinite(bestAsk)) return undefined;
 		return bestAsk - bestBid;
@@ -106,7 +93,6 @@ export function MobileBookView({ view, className }: MobileBookViewProps) {
 		return getBaseQuoteFromPairName(selectedMarket.pairName, selectedMarket.kind);
 	}, [selectedMarket]);
 
-	const hasMid = typeof mid === "number" && Number.isFinite(mid);
 	const hasSpread =
 		typeof spread === "number" &&
 		Number.isFinite(spread) &&
@@ -195,15 +181,13 @@ export function MobileBookView({ view, className }: MobileBookViewProps) {
 						data-slot="orderbook-spread"
 						className="shrink-0 h-8 px-3 flex items-center justify-between gap-3 bg-band text-xs"
 					>
-						<span className={cn("flex items-center gap-1 font-medium tabular-nums", getMidColorClass(midDirection))}>
-							{hasMid ? formatNumber(mid, 2) : FALLBACK_VALUE_PLACEHOLDER}
-							{midDirection === "up" && <TrendUpIcon className="size-3" />}
-							{midDirection === "down" && <TrendDownIcon className="size-3" />}
-						</span>
+						<BookMidPrice price={mid} decimals={priceDecimals} />
 						<span className="flex items-center gap-2">
 							<span className="text-fg-muted">{ORDERBOOK_TEXT.SPREAD_LABEL}</span>
 							<span className="tabular-nums text-fg-secondary">
-								{hasSpread ? `${formatNumber(spread, 2)} (${formatNumber(spreadPct, 3)}%)` : FALLBACK_VALUE_PLACEHOLDER}
+								{hasSpread
+									? `${formatNumber(spread, priceDecimals)} (${formatNumber(spreadPct, 3)}%)`
+									: FALLBACK_VALUE_PLACEHOLDER}
 							</span>
 						</span>
 					</div>
@@ -233,10 +217,4 @@ export function MobileBookView({ view, className }: MobileBookViewProps) {
 			</TabsContent>
 		</Tabs>
 	);
-}
-
-function getMidColorClass(direction: "up" | "down" | "flat"): string {
-	if (direction === "up") return "text-market-up";
-	if (direction === "down") return "text-market-down";
-	return "text-fg";
 }

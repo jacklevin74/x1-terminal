@@ -28,6 +28,7 @@ import {
 	isTakerOrderType,
 	usesLimitPrice as usesLimitPriceForOrder,
 } from "@/lib/trade/order-types";
+import { getMarketPriceDecimals } from "@/lib/trade/price-decimals";
 import type { ButtonContent, Side, SizeMode } from "@/lib/trade/types";
 import { perpInput, spotInput, useOrderValidation } from "@/lib/trade/use-order-validation";
 import { getValueColorClass } from "@/lib/ui/value-color";
@@ -314,6 +315,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 		return formatToken(availableBalance, decimals);
 	}
 
+	const priceDecimals = getMarketPriceDecimals(markPx, market?.szDecimals, isSpotMarket);
 	const change24h = get24hChange(market?.prevDayPx, market?.markPx);
 	const priceColorClass = change24h !== null ? getValueColorClass(change24h) : "text-fg";
 
@@ -341,7 +343,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 				<TokenSelector selectedMarket={market} onValueChange={handleMarketChange} />
 				<div className="ml-auto text-right">
 					<div className={cn("text-base font-medium tabular-nums", priceColorClass)}>
-						{formatPrice(markPx || null, { szDecimals: market?.szDecimals })}
+						{formatPrice(markPx || null, { decimals: priceDecimals, trimZeros: false })}
 					</div>
 					{typeof change24h === "number" && (
 						<div className={cn("text-xs tabular-nums", getValueColorClass(change24h))}>

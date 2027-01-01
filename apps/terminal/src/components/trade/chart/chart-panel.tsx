@@ -7,6 +7,7 @@ import { TRADINGVIEW_SCRIPT_SRC } from "@/lib/chart/load-tradingview";
 import { useSelectedMarketInfo } from "@/lib/hyperliquid";
 import { createLazyComponent } from "@/lib/lazy";
 import { useRenderCommitTrack } from "@/lib/performance/render-profile";
+import { getMarketPriceDecimals } from "@/lib/trade/price-decimals";
 import { useTheme } from "@/stores/use-global-settings-store";
 import { ChartStatus } from "./chart-status";
 
@@ -36,6 +37,11 @@ export function ChartPanel({ yAxisInside = false }: { yAxisInside?: boolean } = 
 							yAxisInside={yAxisInside}
 							symbol={selectedMarket.name}
 							positionDex={getPositionDex(selectedMarket)}
+							priceDecimals={getMarketPriceDecimals(
+								selectedMarket.markPx,
+								selectedMarket.szDecimals,
+								selectedMarket.kind === "spot",
+							)}
 							theme={chartTheme}
 							onChartSourceChange={setChartType}
 							tradingViewIntentHandlers={tradingViewIntentHandlers}

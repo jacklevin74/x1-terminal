@@ -8,7 +8,13 @@ import { withRetry } from "@/lib/chart/retry";
 import { getCandleStore, streamKey } from "@/lib/chart/store";
 import { coinFromSymbolName, inferPriceScaleFromMids, symbolFromCoin } from "@/lib/chart/symbol";
 import { colorToHex, getChartColors } from "@/lib/chart/theme-colors";
-import { getDexFromName, getDisplayInfoClient, getInfoClient, getMarketKindFromName } from "@/lib/hyperliquid";
+import {
+	getDexFromName,
+	getDisplayInfoClient,
+	getInfoClient,
+	getMarketKindFromName,
+	type MarketKind,
+} from "@/lib/hyperliquid";
 import type {
 	Bar,
 	DatafeedConfiguration,
@@ -91,10 +97,21 @@ async function isKnownCoin(coin: string): Promise<boolean> {
 	}
 }
 
+async function getPerpSzDecimals(coin: string, kind: MarketKind): Promise<number | undefined> {
+	if (kind !== "perp") return undefined;
+	try {
+		const meta = await getMeta();
+		return meta.universe.find((asset) => asset.name === coin)?.szDecimals;
+	} catch {
+		return undefined;
+	}
+}
+
 async function inferPriceScale(coin: string): Promise<number> {
 	try {
-		const mids = await getAllMids(getDexFromName(coin));
-		return inferPriceScaleFromMids(coin, mids);
+		const kind = getMarketKindFromName(coin);
+		const [mids, szDecimals] = await Promise.all([getAllMids(getDexFromName(coin)), getPerpSzDecimals(coin, kind)]);
+		return inferPriceScaleFromMids(coin, mids, szDecimals, kind === "spot");
 	} catch {
 		return DEFAULT_PRICESCALE;
 	}

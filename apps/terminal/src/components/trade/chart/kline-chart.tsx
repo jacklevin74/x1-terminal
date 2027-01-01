@@ -23,6 +23,7 @@ import { useKlineTradingLines } from "./use-kline-trading-lines";
 interface Props {
 	symbol?: string;
 	positionDex?: string;
+	priceDecimals?: number;
 	theme?: "light" | "dark";
 	yAxisInside?: boolean;
 	onChartSourceChange?: (source: ChartSource) => void;
@@ -171,6 +172,7 @@ function createLiveCandleFeed(
 export function KlineChart({
 	symbol = "",
 	positionDex,
+	priceDecimals = 2,
 	theme,
 	yAxisInside = false,
 	onChartSourceChange,
@@ -313,6 +315,13 @@ export function KlineChart({
 	const isLoading = loadResult?.key !== loadKey;
 	const hasFailed = !isLoading && loadResult?.failed === true;
 	const dataKey = isLoading || hasFailed ? null : loadKey;
+
+	useEffect(() => {
+		const chart = chartRef.current;
+		if (!chart || !dataKey) return;
+		chart.setPriceVolumePrecision(priceDecimals, 0);
+		chart.resize();
+	}, [priceDecimals, dataKey]);
 
 	useKlineExecutions(chartRef, symbol, activeInterval.barMs, dataKey);
 	useKlineTradingLines({ chartRef, symbol, dex: positionDex, dataKey });

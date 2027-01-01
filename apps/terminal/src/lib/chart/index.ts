@@ -10,6 +10,5 @@ export { type CandleStore, type CandleStoreState, getCandleStore, streamKey } fr
 export {
 	coinFromSymbolName,
 	inferPriceScaleFromMids,
-	priceScaleFromMid,
 	symbolFromCoin,
 } from "./symbol";

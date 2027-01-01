@@ -49,3 +49,37 @@ export function getOiUsd(openInterest: Numeric, markPx: Numeric): number | null 
 	if (!oi || !px) return null;
 	return oi.times(px).toNumber();
 }
+
+export function getPriceChange(prevDayPx: Numeric, markPx: Numeric): string | null {
+	const prev = toBig(prevDayPx);
+	const mark = toBig(markPx);
+	if (!prev || !mark) return null;
+	return mark.minus(prev).toString();
+}
+
+export interface DayRange {
+	high: string;
+	low: string;
+}
+
+export function getDayRange(candles: readonly { h: string; l: string }[]): DayRange | null {
+	const [first, ...rest] = candles;
+	if (!first) return null;
+	return rest.reduce<DayRange>(
+		(range, candle) => ({
+			high: toSafeBig(candle.h).gt(range.high) ? candle.h : range.high,
+			low: toSafeBig(candle.l).lt(range.low) ? candle.l : range.low,
+		}),
+		{ high: first.h, low: first.l },
+	);
+}
+
+export function widenDayRange(range: DayRange | null | undefined, price: Numeric): DayRange | null {
+	if (!range) return null;
+	const current = toBig(price);
+	if (!current) return range;
+	return {
+		high: current.gt(range.high) ? current.toString() : range.high,
+		low: current.lt(range.low) ? current.toString() : range.low,
+	};
+}

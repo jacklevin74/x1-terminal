@@ -1,6 +1,6 @@
 import { Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@hypeterminal/ui";
 import { useLingui } from "@lingui/react/macro";
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { Spinner } from "@/components/ui/spinner";
 import { HL_ALL_DEXS } from "@/config/app";
 import type { MobilePositionsTabValue } from "@/config/trade";
@@ -40,6 +40,7 @@ export function MobilePositionsView({ className }: Props) {
 	const activeTab = usePositionsActiveTab() as TabValue;
 	const { setPositionsActiveTab } = useGlobalSettingsActions();
 	const [isPending, startTransition] = useTransition();
+	const viewRef = useRef<HTMLDivElement>(null);
 	const { address, isConnected } = useTradingAccount();
 	const { positions, isLoading: isLoadingState } = useUserPositions();
 
@@ -64,6 +65,11 @@ export function MobilePositionsView({ className }: Props) {
 		startTransition(() => setPositionsActiveTab(value));
 	}
 
+	function showPanel() {
+		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		viewRef.current?.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
+	}
+
 	function getTabCount(tabValue: TabValue): number | null {
 		if (tabValue === "positions") return positionsCount;
 		if (tabValue === "orders") return ordersCount;
@@ -80,7 +86,7 @@ export function MobilePositionsView({ className }: Props) {
 	const tabContentClass = cn("flex-1 min-h-0 flex flex-col pt-0", isPending && "opacity-70");
 
 	return (
-		<div className={cn("flex flex-col bg-canvas", className)}>
+		<div ref={viewRef} className={cn("flex flex-col bg-canvas", className)}>
 			<Tabs value={activeTab} onValueChange={handleTabChange} variant="underline" className="flex-1 flex flex-col">
 				<div
 					className={cn(
@@ -94,7 +100,7 @@ export function MobilePositionsView({ className }: Props) {
 							const loading = isTabLoading(tab.value);
 
 							return (
-								<TabsTrigger key={tab.value} value={tab.value} className="h-full py-0">
+								<TabsTrigger key={tab.value} value={tab.value} onClick={showPanel} className="h-full py-0">
 									{tab.label}
 									{loading ? (
 										<Spinner className="size-3 text-fg-muted" />

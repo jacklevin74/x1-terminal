@@ -2,10 +2,13 @@ export {
 	exceedsBalance,
 	get24hChange,
 	getAvgPrice,
+	getDayRange,
 	getOiUsd,
 	getPercent,
+	getPriceChange,
 	getRiskRewardRatio,
 	isAmountWithinBalance,
+	widenDayRange,
 } from "./calculations";
 export { getPositionDex } from "./dex";
 export {

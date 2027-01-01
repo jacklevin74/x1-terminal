@@ -9,6 +9,7 @@ import { cn } from "@/lib/cn";
 import { formatPercent, formatPrice, formatUSD } from "@/lib/format";
 import { useSelectedMarketInfo } from "@/lib/hyperliquid";
 import { toBig } from "@/lib/trade/numbers";
+import { getMarketPriceDecimals } from "@/lib/trade/price-decimals";
 import { getValueColorClass } from "@/lib/ui/value-color";
 import { useExchangeScope } from "@/providers/exchange-scope";
 import { useMarketActions } from "@/stores/use-market-store";
@@ -27,6 +28,7 @@ export function MobileMarketBar({ className }: Props) {
 
 	const fundingNum = toBig(selectedMarket?.funding)?.toNumber() ?? 0;
 	const markPx = selectedMarket?.markPx;
+	const priceDecimals = getMarketPriceDecimals(markPx, selectedMarket?.szDecimals, selectedMarket?.kind === "spot");
 	const change24h = get24hChange(selectedMarket?.prevDayPx, selectedMarket?.markPx);
 	const oiUsd = getOiUsd(selectedMarket?.openInterest, selectedMarket?.markPx);
 	const priceRef = useTickFlash<HTMLDivElement>(markPx, selectedMarket?.name ?? "");
@@ -42,7 +44,7 @@ export function MobileMarketBar({ className }: Props) {
 					<Skeleton name="market-price" loading={isLoading}>
 						<div className="flex items-baseline gap-2">
 							<div ref={priceRef} className="text-base font-medium tabular-nums text-fg">
-								{formatPrice(markPx ?? null, { szDecimals: selectedMarket?.szDecimals })}
+								{formatPrice(markPx ?? null, { decimals: priceDecimals, trimZeros: false })}
 							</div>
 							{typeof change24h === "number" && (
 								<div className={cn("text-xs tabular-nums", getValueColorClass(change24h))}>
@@ -73,12 +75,15 @@ export function MobileMarketBar({ className }: Props) {
 			{statsOpen && (
 				<Skeleton name="market-stats" loading={isLoading}>
 					<div className="grid grid-cols-4 gap-3 px-3 pb-3">
-						<Stat label={t`ORACLE`} value={formatUSD(selectedMarket?.oraclePx)} />
 						<Stat
-							label={t`24H VOL`}
+							label={t`Oracle`}
+							value={formatPrice(selectedMarket?.oraclePx, { decimals: priceDecimals, trimZeros: false })}
+						/>
+						<Stat
+							label={t`Volume`}
 							value={formatUSD(selectedMarket?.dayNtlVlm, { notation: "compact", compactDisplay: "short" })}
 						/>
-						<Stat label={t`OPEN INT`} value={formatUSD(oiUsd, { notation: "compact", compactDisplay: "short" })} />
+						<Stat label={t`Open Interest`} value={formatUSD(oiUsd, { notation: "compact", compactDisplay: "short" })} />
 						<div className="flex min-w-0 flex-col gap-1">
 							<span className="flex items-center gap-1 text-2xs text-fg-muted">
 								<FireIcon className={cn("size-3", getValueColorClass(fundingNum))} />
