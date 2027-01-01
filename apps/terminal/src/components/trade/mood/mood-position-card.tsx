@@ -21,7 +21,7 @@ function Row({ label, value, className }: { label: string; value: string; classN
 export function MoodPositionCard({ pos, name }: Props) {
 	const long = isLong(pos);
 	return (
-		<section className="flex flex-col rounded-12 bg-surface">
+		<section className="flex flex-col bg-overlay">
 			<div className="flex items-center gap-3 p-4">
 				<CoinIcon coin={pos.coin} className="size-8" />
 				<div className="flex min-w-0 flex-1 flex-col">
@@ -37,7 +37,7 @@ export function MoodPositionCard({ pos, name }: Props) {
 					<span className={cn("text-xs tabular-nums", pnlClass(pos.upnl))}>{pctText(roeOf(pos))}</span>
 				</div>
 			</div>
-			<div className="mx-2 mb-2 rounded-8 bg-control px-3 py-1">
+			<div className="mx-4 mb-4 rounded-8 bg-control px-3 py-1">
 				<Row label="Size" value={`${size(pos.szi)} ${name}`} />
 				<Row label="Position value" value={usdCompact(pos.ntl)} />
 				<Row label="Entry price" value={price(pos.entry)} />
