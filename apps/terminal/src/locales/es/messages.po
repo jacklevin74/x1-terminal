@@ -96,6 +96,10 @@ msgstr "Volumen 24 h"
 msgid "30 days"
 msgstr ""
 
+#: src/components/trade/chart/funding-chart.tsx:104
+msgid "30-day total"
+msgstr "Total 30 días"
+
 #: src/components/trade/orderbook/orderbook-panel.tsx:118
 #~ msgid "5 levels uses the fast feed. 10, 15 and 20 use the depth feed."
 #~ msgstr ""
@@ -469,6 +473,7 @@ msgstr ""
 msgid "Change leverage"
 msgstr ""
 
+#: src/components/trade/chart/chart-panel.tsx:44
 #: src/components/trade/mobile/mobile-market-panel.tsx:25
 msgid "Chart"
 msgstr "Gráfico"
@@ -702,6 +707,10 @@ msgstr ""
 #: src/components/trade/components/mobile-agent-sync-modal.tsx:180
 msgid "Could not link mobile device."
 msgstr ""
+
+#: src/components/trade/chart/funding-chart.tsx:181
+msgid "Could not load funding history"
+msgstr "No se pudo cargar el historial de financiamiento"
 
 #: src/components/trade/components/account-mode-control.tsx:183
 msgid "Could not read the account mode. Retry"
@@ -1156,6 +1165,7 @@ msgstr ""
 msgid "From"
 msgstr ""
 
+#: src/components/trade/chart/chart-panel.tsx:47
 #: src/components/trade/chart/token-selector-columns.ts:83
 #: src/components/trade/chart/token-selector-content.tsx:25
 #: src/components/trade/mobile/mobile-market-bar.tsx:90
@@ -1177,6 +1187,14 @@ msgstr "Financiamiento / Cuenta atrás"
 #: src/components/trade/positions/positions-panel.tsx:33
 msgid "Funding History"
 msgstr ""
+
+#: src/components/trade/chart/funding-chart.tsx:100
+msgid "Funding rate"
+msgstr "Tasa de financiamiento"
+
+#: src/components/trade/chart/funding-chart.tsx:132
+msgid "Funding rate chart"
+msgstr "Gráfico de la tasa de financiamiento"
 
 #: src/components/trade/tradebox/price-input-with-percent.tsx:52
 msgid "Gain"
@@ -1388,7 +1406,8 @@ msgid "Live fast top of book with refreshed depth at every size."
 msgstr ""
 
 #: src/components/portfolio/portfolio-chart.tsx:70
-#: src/components/trade/chart/chart-panel.tsx:71
+#: src/components/trade/chart/chart-panel.tsx:97
+#: src/components/trade/chart/funding-chart.tsx:175
 #: src/components/trade/chart/kline-chart.tsx:342
 #: src/components/ui/spinner.tsx:9
 msgid "Loading"
@@ -1742,6 +1761,10 @@ msgstr ""
 #: src/components/trade/positions/history-tab.tsx:81
 msgid "No fills found."
 msgstr "No se encontraron ejecuciones."
+
+#: src/components/trade/chart/funding-chart.tsx:182
+msgid "No funding history for this market"
+msgstr "Este mercado no tiene historial de financiamiento"
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:59
 #: src/components/trade/positions/funding-tab.tsx:145

@@ -96,6 +96,10 @@ msgstr "Wolumen 24 h"
 msgid "30 days"
 msgstr "30 dni"
 
+#: src/components/trade/chart/funding-chart.tsx:104
+msgid "30-day total"
+msgstr "Suma z 30 dni"
+
 #: src/components/trade/chart/funding-outlook.tsx:13
 msgid "7 days"
 msgstr "7 dni"
@@ -465,6 +469,7 @@ msgstr "Nie można przejść do trybu izolowanego przy otwartej pozycji. Najpier
 msgid "Change leverage"
 msgstr "Zmień dźwignię"
 
+#: src/components/trade/chart/chart-panel.tsx:44
 #: src/components/trade/mobile/mobile-market-panel.tsx:25
 msgid "Chart"
 msgstr "Wykres"
@@ -690,6 +695,10 @@ msgstr "Nie udało się pobrać sald tokenów"
 #: src/components/trade/components/mobile-agent-sync-modal.tsx:180
 msgid "Could not link mobile device."
 msgstr "Nie udało się połączyć urządzenia mobilnego."
+
+#: src/components/trade/chart/funding-chart.tsx:181
+msgid "Could not load funding history"
+msgstr "Nie udało się wczytać historii finansowania"
 
 #: src/components/trade/components/account-mode-control.tsx:183
 msgid "Could not read the account mode. Retry"
@@ -1128,6 +1137,7 @@ msgstr "Częstotliwość"
 msgid "From"
 msgstr "Z"
 
+#: src/components/trade/chart/chart-panel.tsx:47
 #: src/components/trade/chart/token-selector-columns.ts:83
 #: src/components/trade/chart/token-selector-content.tsx:25
 #: src/components/trade/mobile/mobile-market-bar.tsx:90
@@ -1149,6 +1159,14 @@ msgstr "Finansowanie / Odliczanie"
 #: src/components/trade/positions/positions-panel.tsx:33
 msgid "Funding History"
 msgstr "Historia finansowania"
+
+#: src/components/trade/chart/funding-chart.tsx:100
+msgid "Funding rate"
+msgstr "Stawka finansowania"
+
+#: src/components/trade/chart/funding-chart.tsx:132
+msgid "Funding rate chart"
+msgstr "Wykres stawki finansowania"
 
 #: src/components/trade/tradebox/price-input-with-percent.tsx:52
 msgid "Gain"
@@ -1356,7 +1374,8 @@ msgid "Live fast top of book with refreshed depth at every size."
 msgstr "Najlepsze oferty w czasie rzeczywistym i aktualna głębokość rynku dla każdej wielkości zlecenia."
 
 #: src/components/portfolio/portfolio-chart.tsx:70
-#: src/components/trade/chart/chart-panel.tsx:71
+#: src/components/trade/chart/chart-panel.tsx:97
+#: src/components/trade/chart/funding-chart.tsx:175
 #: src/components/trade/chart/kline-chart.tsx:342
 #: src/components/ui/spinner.tsx:9
 msgid "Loading"
@@ -1697,6 +1716,10 @@ msgstr "Brak sald pasujących do filtrów."
 #: src/components/trade/positions/history-tab.tsx:81
 msgid "No fills found."
 msgstr "Brak realizacji."
+
+#: src/components/trade/chart/funding-chart.tsx:182
+msgid "No funding history for this market"
+msgstr "Brak historii finansowania dla tego rynku"
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:59
 #: src/components/trade/positions/funding-tab.tsx:145
