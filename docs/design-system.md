@@ -169,7 +169,7 @@ Buttons, icon buttons and menu triggers use Geist (`font-display`) and radius 2,
 - Header: 24px, 11/400 muted. The unit uses the same color.
 - Rows: 20px, 12/400 tabular. The price is in the market color. Size and total are `text-fg-secondary`.
 - Depth bar: gradient, peak alpha 0.16.
-- Spread row: 32px `bg-band`, with no hairlines. The mid price is 16/500 on the left in `text-fg`, and flashes on a tick. The spread label is muted and its value is secondary.
+- Spread row: 32px `bg-band`, with no hairlines. The mid price is 16/500 on the left in `text-fg`, uses the same decimals as the rows, and flashes on a tick. The spread label is muted and its value is secondary.
 - Trades use the same row height, font and header as the book. Trade prices use the book's precision.
 - Precision and depth selects use the 24px text trigger and a custom menu.
 
