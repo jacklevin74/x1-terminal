@@ -242,7 +242,11 @@ export function NumberInput({
 			{inlineLabel != null && (
 				<label
 					htmlFor={inputId}
-					className={cn(inlineLabelTypographyClass, "shrink-0 whitespace-nowrap", disabled && "text-fg-disabled")}
+					className={cn(
+						inlineLabelTypographyClass,
+						"shrink-0 whitespace-nowrap font-sans",
+						disabled && "text-fg-disabled",
+					)}
 				>
 					{inlineLabel}
 				</label>

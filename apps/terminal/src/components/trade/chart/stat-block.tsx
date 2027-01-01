@@ -13,12 +13,8 @@ interface Props {
 export function StatBlock({ label, value, valueClass, icon, tooltip }: Props) {
 	const block = (
 		<div className="flex min-w-0 shrink-0 flex-col items-start gap-1 whitespace-nowrap">
-			<span
-				className={cn("text-2xs font-normal uppercase tracking-micro text-fg-muted", tooltip && tooltipUnderlineClass)}
-			>
-				{label}
-			</span>
-			<span className={cn("flex min-w-0 items-center gap-1 text-xs font-normal tabular-nums text-fg", valueClass)}>
+			<span className={cn("text-2xs font-normal text-fg-muted", tooltip && tooltipUnderlineClass)}>{label}</span>
+			<span className={cn("flex min-w-0 items-center gap-1 text-xs font-medium tabular-nums text-fg", valueClass)}>
 				{icon}
 				{value}
 			</span>

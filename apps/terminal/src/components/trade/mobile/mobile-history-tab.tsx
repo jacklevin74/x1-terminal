@@ -52,7 +52,7 @@ export function MobileHistoryTab({ className }: Props) {
 		<Skeleton name="history-tab" loading={status === "subscribing"}>
 			<div className={cn("flex-1 min-h-0 flex flex-col", className)}>
 				<div className="shrink-0 h-10 px-3 flex items-center justify-between gap-2">
-					<span className="text-2xs uppercase tracking-micro text-fg-muted">{t`Trade History`}</span>
+					<span className="text-2xs text-fg-muted">{t`Trade History`}</span>
 					<span className="text-xs tabular-nums text-fg">{headerCount}</span>
 				</div>
 				<output className="block shrink-0 px-3 pb-2 text-2xs text-fg-muted">

@@ -6,7 +6,7 @@ import { HelpTip } from "./help-tip";
 import { AutoTraderMarketLabel } from "./market-label";
 export const autoField = "w-full rounded-8 bg-control px-3 py-2 text-sm text-fg outline-none focus:border-brand";
 export const autoButton =
-	"rounded-8 bg-brand px-4 py-2 text-sm font-semibold text-fg-inverse transition-[filter] hover:brightness-110 disabled:bg-control disabled:text-fg-disabled disabled:hover:brightness-100";
+	"rounded-4 bg-brand px-4 py-2 font-display text-sm font-medium text-fg-inverse transition-[filter] hover:brightness-110 disabled:bg-control disabled:text-fg-disabled disabled:hover:brightness-100";
 export function SettingsCard({
 	value,
 	onChange,
@@ -92,7 +92,7 @@ export function SettingsCard({
 					<span className="text-brand">
 						Positions <strong>{100 - flowPct}%</strong>
 					</span>
-					<span className="text-success">
+					<span className="text-fg-secondary">
 						6h flow <strong>{flowPct}%</strong>
 					</span>
 				</div>
@@ -106,7 +106,7 @@ export function SettingsCard({
 					step={1}
 					value={flowPct}
 					onChange={(e) => onChange({ ...value, flowPct: Number(e.target.value) })}
-					className="w-full accent-success cursor-pointer disabled:cursor-default"
+					className="w-full accent-brand cursor-pointer disabled:cursor-default"
 				/>
 				<div className="flex justify-between text-2xs text-fg-muted">
 					<span>0%, Positions only</span>
@@ -134,11 +134,11 @@ export function SettingsCard({
 						aria-checked={value.closeRemovedPositions === true}
 						disabled={disabled || !closeRemovedSupported}
 						onClick={() => onChange({ ...value, closeRemovedPositions: !value.closeRemovedPositions })}
-						className={`inline-flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors disabled:opacity-40 ${value.closeRemovedPositions ? "bg-success" : "bg-fill-weak"}`}
+						className={`inline-flex h-5 w-9 shrink-0 items-center rounded-4 p-0.5 transition-colors disabled:opacity-40 ${value.closeRemovedPositions ? "bg-success" : "bg-fill-weak"}`}
 					>
 						<span
 							aria-hidden="true"
-							className={`size-4 rounded-full bg-fg transition-transform ${value.closeRemovedPositions ? "translate-x-4" : "translate-x-0"}`}
+							className={`size-4 rounded-4 bg-fg transition-transform ${value.closeRemovedPositions ? "translate-x-4" : "translate-x-0"}`}
 						/>
 					</button>
 				</div>

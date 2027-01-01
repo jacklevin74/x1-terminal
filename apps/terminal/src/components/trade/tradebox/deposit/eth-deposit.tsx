@@ -88,7 +88,7 @@ function EthDepositAccount({ recipient }: { recipient: `0x${string}` }) {
 			)}
 			{depositAddress.data && (
 				<>
-					<p className="text-2xs uppercase tracking-micro text-fg-muted">Ethereum ETH deposit address</p>
+					<p className="text-2xs text-fg-muted">Ethereum ETH deposit address</p>
 					<div className="break-all rounded-8 bg-control p-3 text-fg tabular-nums">{depositAddress.data}</div>
 					<Button
 						variant="secondary"

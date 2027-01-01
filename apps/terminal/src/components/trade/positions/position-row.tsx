@@ -25,7 +25,7 @@ export const POSITION_HEADINGS: readonly PositionHeading[] = [
 	{ label: "TP / SL", numeric: true },
 ];
 
-const cell = "h-8 whitespace-nowrap px-3 text-xs tabular-nums text-fg";
+const cell = "h-8 whitespace-nowrap px-1.5 text-xs first:pl-3 last:pr-3 2xl:px-3 tabular-nums text-fg";
 const num = cn(cell, "text-right");
 
 export function PositionRow(props: PositionRowProps) {
@@ -44,7 +44,7 @@ export function PositionRow(props: PositionRowProps) {
 			<TableCell className={cn(cell, "relative")}>
 				<span
 					aria-hidden="true"
-					className={cn("absolute inset-y-0.5 left-0 w-0.5 rounded-full", m.isLong ? "bg-market-up" : "bg-market-down")}
+					className={cn("absolute inset-y-0.5 left-0 w-0.5 rounded-4", m.isLong ? "bg-market-up" : "bg-market-down")}
 				/>
 				<span
 					aria-hidden="true"
@@ -111,7 +111,7 @@ export function PositionRow(props: PositionRowProps) {
 			<TableCell
 				className={cn(
 					num,
-					"sticky right-0 z-10 bg-surface transition-colors group-hover:bg-[color-mix(in_oklab,var(--color-control)_50%,var(--color-surface))]",
+					"sticky right-0 z-10 bg-canvas transition-colors group-hover:bg-[color-mix(in_oklab,var(--color-control)_50%,var(--color-canvas))]",
 				)}
 			>
 				<PositionRowActions

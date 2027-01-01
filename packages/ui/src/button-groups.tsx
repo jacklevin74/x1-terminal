@@ -21,10 +21,10 @@ const ButtonGroupContext = React.createContext<{
 const buttonGroupVariants = cva(
 	[
 		"inline-flex items-stretch",
-		"[&>*:first-child]:rounded-l-8 [&>*:first-child]:rounded-r-none",
-		"[&>*:last-child]:rounded-r-8 [&>*:last-child]:rounded-l-none",
+		"[&>*:first-child]:rounded-l-4 [&>*:first-child]:rounded-r-none",
+		"[&>*:last-child]:rounded-r-4 [&>*:last-child]:rounded-l-none",
 		"[&>*:not(:first-child):not(:last-child)]:rounded-none",
-		"[&>*:only-child]:rounded-8",
+		"[&>*:only-child]:rounded-4",
 	],
 	{
 		variants: {

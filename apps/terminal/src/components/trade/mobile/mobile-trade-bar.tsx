@@ -26,7 +26,7 @@ export function MobileTradeBar({ autoLive, className }: Props) {
 	return (
 		<div
 			className={cn(
-				"shrink-0 bg-surface px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-8px_16px_-8px_rgb(0_0_0/0.35)]",
+				"shrink-0 bg-canvas px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-8px_16px_-8px_rgb(0_0_0/0.35)]",
 				className,
 			)}
 		>

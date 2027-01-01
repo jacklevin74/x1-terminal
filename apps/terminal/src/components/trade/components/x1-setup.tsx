@@ -97,7 +97,7 @@ export function X1Setup() {
 						)}
 						{address && (
 							<div className="flex flex-col gap-1 rounded-8 bg-control px-3 py-2">
-								<span className="text-2xs uppercase tracking-micro text-fg-muted">Hyperliquid account</span>
+								<span className="text-2xs text-fg-muted">Hyperliquid account</span>
 								<span className="text-xs tabular-nums text-fg break-all">{address}</span>
 							</div>
 						)}

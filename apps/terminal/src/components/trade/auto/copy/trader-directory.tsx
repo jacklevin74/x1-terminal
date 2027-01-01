@@ -59,7 +59,7 @@ function sortText(t: DirTrader, key: SortKey, window: Window) {
 
 function SortHeader({ sort, window, onWindow }: { sort: SortKey; window: Window; onWindow: (w: Window) => void }) {
 	return (
-		<div className="flex h-7 shrink-0 items-center justify-between pr-2 pl-4 text-2xs tracking-micro text-fg-muted uppercase">
+		<div className="flex h-7 shrink-0 items-center justify-between pr-2 pl-4 text-2xs text-fg-muted">
 			<span>Trader</span>
 			{sort === "pnl" ? (
 				<Dropdown

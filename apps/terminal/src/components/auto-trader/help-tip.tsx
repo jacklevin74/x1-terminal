@@ -90,7 +90,7 @@ export function HelpTip({ label }: { label: string }) {
 				aria-label={`Help: ${label}`}
 				aria-describedby={open ? id : undefined}
 				onClick={() => requestAnimationFrame(() => setOpen(true))}
-				className="ml-1 inline-flex size-5 shrink-0 items-center justify-center rounded text-xs font-normal text-fg-muted hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
+				className="ml-1 inline-flex size-5 shrink-0 items-center justify-center rounded-4 text-xs font-normal text-fg-muted hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
 			>
 				<span aria-hidden="true">ⓘ</span>
 			</button>

@@ -55,7 +55,7 @@ import { SortHeadButton } from "./sort-head-button";
 
 type CloseIntent = "close" | "reverse";
 
-const headClassName = "h-9 px-3";
+const headClassName = "h-9 px-1.5 first:pl-3 last:pr-3 2xl:px-3";
 
 export function PositionsTab() {
 	const { t } = useLingui();
@@ -305,7 +305,7 @@ export function PositionsTab() {
 											accountHeadClass,
 											headClassName,
 											accountNumHeadClass,
-											"sticky right-0 z-10 bg-surface",
+											"sticky right-0 z-10 bg-canvas",
 										)}
 									>
 										{positions.some((p) => auto.isManaged(p.coin)) ? (

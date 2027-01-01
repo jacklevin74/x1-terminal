@@ -388,7 +388,7 @@ export function SpotSwapModalContent({
 										)}
 									/>
 								</SwapSide>
-								<div className="absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-overlay p-1">
+								<div className="absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-4 bg-overlay p-1">
 									<ButtonIcon
 										variant="secondary"
 										intent="neutral"
@@ -396,7 +396,7 @@ export function SpotSwapModalContent({
 										onClick={handleFlip}
 										disabled={isDisabled || fixedPair}
 										aria-label={t`Swap direction`}
-										className="rounded-full bg-control-hover"
+										className="rounded-4 bg-control-hover"
 									>
 										<ArrowsDownUpIcon className="size-4" />
 									</ButtonIcon>
@@ -530,7 +530,7 @@ function TokenPill({ token, label, disabled, onClick }: TokenPillProps) {
 			disabled={disabled}
 			onClick={onClick}
 			aria-label={`Select token: ${label}`}
-			className="flex h-9 shrink-0 items-center gap-2 rounded-full bg-control-hover pr-3 pl-1.5 text-sm font-medium transition-colors hover:bg-fill-hover disabled:cursor-default"
+			className="flex h-9 shrink-0 items-center gap-2 rounded-4 bg-control-hover pr-3 pl-1.5 text-sm font-medium transition-colors hover:bg-fill-hover disabled:cursor-default"
 		>
 			<AssetDisplay coin={token} hideName iconClassName="size-6" />
 			{label}

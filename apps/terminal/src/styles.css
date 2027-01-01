@@ -62,7 +62,7 @@
      12/16 → text-xs   (default UI text and data)
      14/20 → text-sm   (nav links, primary CTAs)
      16/24 → text-base (symbol, price, modal titles, mobile inputs)
-     20/28 → text-lg   (empty-state titles only)
+     20/28 → text-lg   (desktop symbol and price, empty-state titles)
      text-3xs is a deprecated alias of text-2xs: 10px is removed.
   */
   --text-3xs: 11px;
@@ -187,6 +187,11 @@
 
     /* Background */
     --bg-base: #eef0f4;
+    --bg-canvas: #ffffff;
+    --depth-mix: 16%;
+    --depth-ground: #ffffff;
+    --dot: #6b7480;
+    --dot-accent: #2f6fc0;
     --bg-raised: #ffffff;
     --bg-overlay: #ffffff;
     --bg-sunken: #f5f6fa;
@@ -282,7 +287,7 @@
     --market-up-fill: var(--market-up);
     --market-down-fill: var(--market-down);
     --market-up-on: var(--bg-base);
-    --market-up-deep: color-mix(in oklab, var(--market-up) 28%, var(--bg-raised));
+    --market-up-deep: color-mix(in oklab, var(--market-up) 28%, var(--bg-canvas));
     --market-down-on: var(--bg-base);
     --market-neutral: #8A919A;
     --scope-perp: #2563EB;
@@ -302,12 +307,17 @@
     color-scheme: dark;
 
     /* Background */
-    --bg-base: #0f1216;
-    --bg-raised: #191c21;
-    --bg-overlay: #21242b;
+    --bg-base: #000000;
+    --bg-canvas: #000000;
+    --depth-mix: 22%;
+    --depth-ground: #151517;
+    --dot: #c9d1dc;
+    --dot-accent: #4b8fd8;
+    --bg-raised: #0d0d0f;
+    --bg-overlay: #151517;
     --bg-sunken: #000000;
-    --bg-alternate: #191c21;
-    --bg-band: #ffffff0a;
+    --bg-alternate: #0d0d0f;
+    --bg-band: #ffffff0d;
     --bg-brand: #ececf1;
     --bg-inverse: #ffffff;
 
@@ -321,16 +331,16 @@
     --text-warning: #ffc23d;
     --text-success: #32a690;
     --text-info: #4cb8ff;
-    --text-inverse-strong: #000626e5;
+    --text-inverse-strong: #0a0a0b;
     --text-inverse-weak: #000933a6;
     --text-inverse-disabled: #0011661a;
 
     /* Fill */
-    --fill-strong: #ffffff;
+    --fill-strong: #ececf1;
     --fill-weak: #ffffff0f;
     --fill-weaker: #ffffff08;
-    --fill-control: oklch(0.285 0.012 266);
-    --fill-control-hover: oklch(0.325 0.013 266);
+    --fill-control: #1a1a1d;
+    --fill-control-hover: #27272b;
     --fill-hover: #ffffff0f;
     --fill-press: #ffffff1f;
     --fill-selected: #ececf1;
@@ -356,8 +366,8 @@
 
     /* Stroke */
     --stroke-strong: #ffffff99;
-    --stroke-weak: #ffffff14;
-    --stroke-faint: #ffffff0d;
+    --stroke-weak: #ffffff1f;
+    --stroke-faint: #ffffff12;
     --stroke-control-focus: #ffffff3d;
     --stroke-selected: #ececf1;
     --stroke-focus: #ececf1;
@@ -397,9 +407,9 @@
     --market-down-flash: color-mix(in oklab, var(--market-down) 55%, var(--text-strong));
     --market-up-fill: var(--market-up);
     --market-down-fill: var(--market-down);
-    --market-up-on: #ffffff;
-    --market-up-deep: color-mix(in oklab, var(--market-up) 28%, var(--bg-raised));
-    --market-down-on: #ffffff;
+    --market-up-on: var(--bg-base);
+    --market-up-deep: color-mix(in oklab, var(--market-up) 28%, var(--bg-canvas));
+    --market-down-on: var(--bg-base);
     --market-neutral: #6B7280;
     --scope-perp: #4F7DFF;
     /* X1 brand, from the logo "1" gradient */
@@ -422,6 +432,7 @@
 @theme inline {
   /* Surfaces */
   --color-background: var(--bg-base);
+  --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-raised);
   --color-overlay: var(--bg-overlay);
   --color-sunken: var(--bg-sunken);
@@ -664,10 +675,10 @@
   }
 
   .depth-bar-ask {
-    background: color-mix(in oklab, var(--market-down) 16%, var(--bg-raised));
+    background: color-mix(in oklab, var(--market-down) var(--depth-mix), var(--depth-ground));
   }
   .depth-bar-bid {
-    background: color-mix(in oklab, var(--market-up) 16%, var(--bg-raised));
+    background: color-mix(in oklab, var(--market-up) var(--depth-mix), var(--depth-ground));
   }
 
   .trade-row-buy,

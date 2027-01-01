@@ -12,7 +12,7 @@ const menuPopupClass = [
 ].join(" ");
 
 const menuItemClass = [
-	"flex h-7 max-md:h-8 items-center gap-2 rounded-8 px-2 text-xs font-normal text-fg tabular-nums",
+	"flex h-7 max-md:h-8 items-center gap-2 rounded-8 px-2 text-xs font-normal text-fg",
 	"cursor-pointer select-none outline-none",
 	"transition-colors duration-150 motion-reduce:transition-none",
 	"data-highlighted:bg-control",
@@ -20,13 +20,12 @@ const menuItemClass = [
 ].join(" ");
 
 const menuSeparatorClass = "my-1 h-px bg-stroke-weak";
-const menuGroupLabelClass =
-	"flex h-6 items-center px-2 text-2xs font-normal uppercase tracking-micro text-fg-muted select-none";
+const menuGroupLabelClass = "flex h-6 items-center px-2 text-2xs font-normal text-fg-muted select-none";
 
 const dropdownTriggerVariants = cva(
 	[
 		"inline-flex items-center justify-between gap-2 cursor-pointer select-none",
-		"rounded-8 bg-control text-fg font-normal",
+		"rounded-4 bg-control text-fg font-normal",
 		"transition-colors duration-150 motion-reduce:transition-none",
 		"hover:bg-control-hover data-popup-open:bg-control-hover",
 		"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stroke-focus",
@@ -50,7 +49,7 @@ const dropdownTriggerVariants = cva(
 
 const dropdownMinimalTriggerVariants = cva(
 	[
-		"group inline-flex items-center justify-center cursor-pointer select-none rounded-8",
+		"group inline-flex items-center justify-center cursor-pointer select-none rounded-4",
 		"border-0 bg-transparent shadow-none appearance-none font-normal",
 		"transition-colors duration-150 motion-reduce:transition-none hover:text-fg data-[popup-open]:text-fg",
 		"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stroke-focus",

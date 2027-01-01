@@ -24,7 +24,7 @@ export function ForecastAction({ label }: { label: string }) {
 		<span title={label} className="inline-flex min-w-0 max-w-full flex-nowrap items-center gap-2">
 			{side && (
 				<span
-					className={`inline-flex shrink-0 items-center rounded px-1.5 py-0.5 text-2xs font-semibold ${side === "BUY" ? "bg-success-soft text-success" : side === "SELL" ? "bg-error-soft text-error" : "bg-warning-soft text-warning"}`}
+					className={`inline-flex shrink-0 items-center rounded-4 px-1.5 py-0.5 text-2xs font-semibold ${side === "BUY" ? "bg-success-soft text-success" : side === "SELL" ? "bg-error-soft text-error" : "bg-warning-soft text-warning"}`}
 				>
 					{skipped ? "SKIP " : ""}
 					{side === "BUY" ? "↑ " : side === "SELL" ? "↓ " : "● "}

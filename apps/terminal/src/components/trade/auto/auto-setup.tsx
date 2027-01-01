@@ -21,7 +21,7 @@ function Step({ n, done, current, title, detail }: StepProps) {
 		<li className="flex gap-3">
 			<span
 				className={cn(
-					"grid size-5 shrink-0 place-items-center rounded-full text-2xs font-medium tabular-nums",
+					"grid size-5 shrink-0 place-items-center rounded-4 text-2xs font-medium tabular-nums",
 					done && "bg-success-soft text-market-up",
 					!done && current && "bg-fill text-fg-inverse",
 					!done && !current && "bg-control text-fg-muted",

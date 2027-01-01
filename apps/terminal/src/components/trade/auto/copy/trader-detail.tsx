@@ -122,7 +122,7 @@ export function TraderDetail({ t, actionLabel, actionDisabled, onAction }: Props
 }
 
 function Micro({ children }: { children: ReactNode }) {
-	return <span className="truncate text-2xs tracking-micro text-fg-muted uppercase">{children}</span>;
+	return <span className="truncate text-2xs text-fg-muted">{children}</span>;
 }
 
 function Line({ label, value }: { label: string; value: string }) {

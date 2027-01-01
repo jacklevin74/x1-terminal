@@ -1,7 +1,7 @@
 ## Design Tokens
 
 - **No hardcoded colors** - Never use hex values like `text-[#2b2e48]` or `bg-[#f1f3f4]`. Always use token utilities from `packages/ui/src/globals.css` + `apps/terminal/src/styles.css`.
-- **No arbitrary font sizes** - Never use `text-[10px]` etc. Use the named scale from `docs/design-system.md` §2: `text-2xs` (11/16, uppercase micro-labels only, with `tracking-micro` = 0.04em), `text-xs` (12/16, default), `text-sm` (14/20, nav links and primary CTAs), `text-base` (16/24, symbol, price, modal titles, mobile inputs), `text-lg` (20/28, empty-state titles only). 10px is removed: `text-3xs` is a deprecated alias of `text-2xs` (11px). Do not use it in new code.
+- **No arbitrary font sizes** - Never use `text-[10px]` etc. Use the named scale from `docs/design-system.md` §2: `text-2xs` (11/16, labels and table headers, sentence case), `text-xs` (12/16, default), `text-sm` (14/20, nav links and primary CTAs), `text-base` (16/24, market price, mobile symbol, book mid price, modal titles, mobile inputs), `text-lg` (20/28, desktop market symbol, empty-state titles). 10px is removed: `text-3xs` is a deprecated alias of `text-2xs` (11px). Do not use it in new code.
 
 ### Naming rule for NEW tokens
 
@@ -28,14 +28,15 @@ Never cause **literal doubling** of the Tailwind property prefix. If a token is 
 ### Surfaces — elevation (background → surface → control → overlay)
 | Utility | Dark | Light | Use |
 |---|---|---|---|
-| `bg-background` | `#07070a` | `#eef0f4` | Page ground. It shows in the 4px gaps between panels. |
-| `bg-surface` | `#121217` | `#ffffff` | Every panel and card. |
-| `bg-control` | `#22222a` | `#eceef3` | Inputs, buttons, toggles, tab pills, segmented tracks. |
-| `bg-control-hover` | `#2c2c36` | `#e1e4eb` | Hover, and the active segment inside a track. |
-| `bg-overlay` | `#1b1b22` | `#ffffff` | Menus, popovers, tooltips, modals, sheets. |
-| `bg-band` | white / 0.04 | `#0009330a` | Spread row and the table header band. |
+| `bg-background` | `#000000` | `#eef0f4` | Page ground. |
+| `bg-canvas` | `#000000` | `#ffffff` | Top nav, footer, chart and every trade-screen region. |
+| `bg-surface` | `#0d0d0f` | `#ffffff` | Cards. |
+| `bg-control` | `#1a1a1d` | `#eceef3` | Inputs, buttons, toggles, tabs, segmented tracks. |
+| `bg-control-hover` | `#27272b` | `#e1e4eb` | Hover, and the active segment inside a track. |
+| `bg-overlay` | `#151517` | `#ffffff` | Menus, popovers, tooltips, modals, sheets. |
+| `bg-band` | white / 0.05 | `#0009330a` | Spread row and the table header band. |
 | `bg-sunken` | `#000000` | `#f5f6fa` | Legacy recessed background. |
-| `bg-alternate` | `#121217` | `#f5f6fa` | Legacy alternating rows. |
+| `bg-alternate` | `#0d0d0f` | `#f5f6fa` | Legacy alternating rows. |
 | `bg-inverse-surface` | `#ffffff` | `#12131a` | Inverse background. |
 
 - Elevation: `shadow-menu` (`--elevation-menu`) on menus, popovers, tooltips, modals and sheets. Panels have no shadow.
@@ -52,7 +53,7 @@ Never cause **literal doubling** of the Tailwind property prefix. If a token is 
 
 ### Semantic — shared bg/text
 Each works as `bg-*` and `text-*`:
-- `brand` (`text-brand`, `bg-brand`)
+- `brand` (`text-brand`, `bg-brand`) neutral: near-white in dark, near-black in light
 - `error` / `warning` / `success` / `info`
 - `-soft` variants for subtle tinted backgrounds: `bg-brand-soft`, `bg-error-soft`, etc.
 
@@ -71,8 +72,8 @@ For **borders / rings / outlines / dividers** using these semantic colors, use t
 ### Strokes — borders, rings, outlines, dividers
 Use these with `border-*`, `ring-*`, `outline-*`, `divide-*` prefixes. The stroke tokens carry alpha variants (e.g. brand borders are 80% alpha; semantic soft borders are 20% alpha). Collapsing them into flat semantic tokens would lose those alphas, so they stay as `stroke-*`.
 
-- `border-stroke-weak` (dark white / 0.08, light `#0011661a`) tab baselines and region separators inside a panel (also applied globally via `*`)
-- `border-stroke-faint` (dark white / 0.05, light `#0011660f`) table rows and list rows
+- `border-stroke-weak` (dark white / 0.12, light `#0011661a`) tab baselines and region separators inside a panel (also applied globally via `*`)
+- `border-stroke-faint` (dark white / 0.07, light `#0011660f`) table rows and list rows
 - `ring-stroke-control-focus` (dark white / 0.24, light `#0011663d`) inset 1px focus ring on filled inputs
 - No other hairline alpha in new UI (see `docs/design-system.md` §1).
 - `border-stroke-strong` prominent border
@@ -102,4 +103,4 @@ All the above also work as `ring-stroke-*`, `outline-stroke-*`, `divide-stroke-*
 ### Border Radius
 - **Always use `rounded-xs`** as the default radius for buttons, inputs, cards, badges, and all interactive elements.
 - `rounded-4`, `rounded-6`, `rounded-8` etc. map to the radius scale (multiplied by `--radius-factor`).
-- Only deviate for pills/tags (`rounded-full`) or specific design exceptions.
+- `rounded-full` is only for token icons, status dots, radios and slider thumbs.

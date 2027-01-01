@@ -43,7 +43,7 @@ export function PoweredByLiFi() {
 			rel="noopener noreferrer"
 			className="flex min-h-6 items-center justify-center gap-1 text-fg-muted transition-colors hover:text-fg"
 		>
-			<span className="text-2xs uppercase tracking-micro">Powered by</span>
+			<span className="text-2xs">Powered by</span>
 			<LiFiLogo className="h-3" />
 		</a>
 	);

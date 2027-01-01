@@ -61,7 +61,7 @@ export function MobileTwapTab({ className }: Props) {
 		<Skeleton name="twap-tab" loading={twapStatesStatus === "loading"}>
 			<div className={cn("flex-1 min-h-0 flex flex-col", className)}>
 				<div className="shrink-0 h-10 px-3 flex items-center justify-between gap-2">
-					<span className="text-2xs uppercase tracking-micro text-fg-muted">{t`TWAP Orders`}</span>
+					<span className="text-2xs text-fg-muted">{t`TWAP Orders`}</span>
 					<span className="text-xs tabular-nums text-fg">{headerCount}</span>
 				</div>
 				<div className="flex-1 min-h-0 overflow-y-auto divide-y divide-stroke-faint border-t border-stroke-faint">

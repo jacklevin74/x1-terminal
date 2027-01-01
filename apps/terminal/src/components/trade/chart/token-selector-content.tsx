@@ -1,4 +1,4 @@
-import { Button, SearchInput, Tabs, TabsList, TabsTrigger } from "@hypeterminal/ui";
+import { SearchInput, Tabs, TabsList, TabsTrigger } from "@hypeterminal/ui";
 import { t } from "@lingui/core/macro";
 import { ArrowDownIcon, ArrowsDownUpIcon, ArrowUpIcon } from "@phosphor-icons/react";
 import { flexRender } from "@tanstack/react-table";
@@ -101,7 +101,7 @@ export function TokenSelectorContent({
 	const showScopeTabs = exchangeScope === "all";
 	const showSubcategoryTabs = !exchangeDex && subcategories.length > 0;
 
-	const headerCellClass = "h-6 shrink-0 pl-2 text-2xs font-normal uppercase tracking-micro text-fg-muted";
+	const headerCellClass = "h-6 shrink-0 pl-2 text-2xs font-normal text-fg-muted";
 
 	function handleScopeTabChange(value: unknown) {
 		handleScopeSelect(value as MarketScope);
@@ -127,9 +127,9 @@ export function TokenSelectorContent({
 
 			{showScopeTabs ? (
 				<Tabs value={scope} onValueChange={handleScopeTabChange} className="shrink-0">
-					<TabsList className="px-3">
+					<TabsList className="h-8 gap-4 px-3">
 						{marketScopes.map((s) => (
-							<TabsTrigger key={s.value} value={s.value}>
+							<TabsTrigger key={s.value} value={s.value} className="px-0 data-active:bg-transparent">
 								{s.label}
 							</TabsTrigger>
 						))}
@@ -138,22 +138,23 @@ export function TokenSelectorContent({
 			) : null}
 
 			{showSubcategoryTabs ? (
-				<div className="flex max-h-21 shrink-0 flex-wrap items-center gap-1 overflow-y-auto border-b border-stroke-weak px-3 py-2">
+				<div className="flex max-h-21 shrink-0 flex-wrap items-center gap-x-4 overflow-y-auto border-b border-stroke-weak px-3 py-1">
 					{subcategories.map((sub) => {
 						const isSelected = subcategory === sub.value;
 						return (
-							<Button
+							<button
 								key={sub.value}
-								variant={isSelected ? "secondary" : "ghost"}
-								intent="neutral"
-								size="xxs"
+								type="button"
 								onClick={() => handleSubcategorySelect(sub.value)}
-								className={isSelected ? "text-fg" : "text-fg-muted hover:text-fg"}
+								className={cn(
+									"h-6 cursor-pointer whitespace-nowrap font-display text-xs transition-colors duration-150 max-md:h-8 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stroke-focus motion-reduce:transition-none",
+									isSelected ? "text-fg" : "text-fg-muted",
+								)}
 								aria-label={t`Filter by ${sub.label}`}
 								aria-pressed={isSelected}
 							>
 								{sub.label}
-							</Button>
+							</button>
 						);
 					})}
 				</div>

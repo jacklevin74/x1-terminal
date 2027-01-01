@@ -31,20 +31,20 @@ function Summary({ c, data, mobile, readOnly }: SummaryProps) {
 				)}
 				<span className={cn("text-xs tabular-nums", pnlClass(stats.pnl))}>
 					{loading.chart ? "-" : signedUsd(stats.pnl)}{" "}
-					<span className="text-fg-muted">{RANGES.find((r) => r.id === c.range)?.long}</span>
+					<span className="font-sans text-fg-muted">{RANGES.find((r) => r.id === c.range)?.long}</span>
 				</span>
 			</div>
 			<dl className="mt-6 flex flex-col gap-2 text-xs tabular-nums">
 				<div className="flex justify-between">
-					<dt className="text-fg-muted">Perps</dt>
+					<dt className="font-sans text-fg-muted">Perps</dt>
 					<dd>{loading.summary ? "-" : usd(account.perpEquity)}</dd>
 				</div>
 				<div className="flex justify-between">
-					<dt className="text-fg-muted">Spot</dt>
+					<dt className="font-sans text-fg-muted">Spot</dt>
 					<dd>{loading.summary ? "-" : usd(account.spotEquity)}</dd>
 				</div>
 				<div className="flex justify-between">
-					<dt className="text-fg-muted">Withdrawable</dt>
+					<dt className="font-sans text-fg-muted">Withdrawable</dt>
 					<dd>{loading.summary ? "-" : usd(account.withdrawable)}</dd>
 				</div>
 			</dl>
@@ -62,7 +62,7 @@ interface ChartProps {
 
 function ChartCard({ c, data, height, mobile }: ChartProps) {
 	return (
-		<section className={cn("flex flex-col rounded-8 bg-surface", mobile ? "p-4" : "p-6")}>
+		<section className={cn("relative flex flex-col overflow-hidden rounded-8 bg-surface", mobile ? "p-4" : "p-6")}>
 			<div className="flex items-center justify-between">
 				<TextToggle items={SERIES} value={c.series} onChange={c.setSeries} />
 				<Dropdown items={RANGES.map((r) => ({ id: r.id, label: r.long }))} value={c.range} onChange={c.setRange} />

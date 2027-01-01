@@ -100,7 +100,7 @@ function MobileRow({ r, you }: RowProps) {
 			<span className="flex min-w-0 flex-1 flex-col">
 				<span className="flex items-center gap-2">
 					<span className="truncate">{traderName(r)}</span>
-					{you && <span className="rounded-full bg-fill px-2 text-2xs font-medium text-fg-inverse">Example</span>}
+					{you && <span className="rounded-4 bg-fill px-2 text-2xs font-medium text-fg-inverse">Example</span>}
 				</span>
 				<RankMove value={move(r)} className="text-2xs" />
 			</span>

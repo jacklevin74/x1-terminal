@@ -28,7 +28,7 @@ function TraderHeader({ address, mobile }: HeaderProps) {
 		<div className={cn("flex flex-col gap-4", mobile && "px-4 pt-6")}>
 			<Breadcrumb parent="Tournament" current={found ? traderName(found.trader) : short} to={TOURNAMENT_PATH} />
 			<div className="flex items-center gap-3">
-				<Identicon id={address} className="size-9 rounded-full" />
+				<Identicon id={address} className="size-9 rounded-4" />
 				<div className="flex min-w-0 flex-col">
 					<h1 className="truncate font-sans text-lg font-semibold">{found ? traderName(found.trader) : short}</h1>
 					<span className="truncate text-xs text-fg-muted tabular-nums">

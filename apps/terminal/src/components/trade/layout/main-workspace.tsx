@@ -2,13 +2,7 @@ import { ClientOnly } from "@tanstack/react-router";
 import { Suspense, useCallback, useState } from "react";
 import { useDefaultLayout } from "react-resizable-panels";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
-import {
-	APP_PANEL_CLASS,
-	APP_PANEL_GAP_CLASS,
-	APP_PANEL_INSET_CLASS,
-	APP_PANEL_PADDING_X_CLASS,
-	PANEL_LAYOUT,
-} from "@/config/layout";
+import { APP_PANEL_CLASS, APP_PANEL_PADDING_X_CLASS, PANEL_LAYOUT, PANEL_SIDE_MIN_WIDTH_CLASS } from "@/config/layout";
 import { cn } from "@/lib/cn";
 import { useSelectedMarketInfo } from "@/lib/hyperliquid";
 import { createLazyComponent } from "@/lib/lazy";
@@ -39,17 +33,17 @@ export function MainWorkspace() {
 	}
 
 	return (
-		<div className={cn("flex-1 flex flex-col bg-background", APP_PANEL_GAP_CLASS, APP_PANEL_INSET_CLASS)}>
-			<div className={cn(APP_PANEL_CLASS, APP_PANEL_PADDING_X_CLASS, "shrink-0")}>
-				<div className="flex h-12 min-w-0 items-center gap-6">
+		<div className="flex flex-1 flex-col bg-canvas">
+			<div className={cn(APP_PANEL_CLASS, APP_PANEL_PADDING_X_CLASS, "shrink-0 border-b border-stroke-weak")}>
+				<div className="flex h-14 min-w-0 items-center gap-6">
 					<TokenSelector selectedMarket={selectedMarket} onValueChange={handleMarketChange} />
-					<div className="min-w-0 flex-1 overflow-x-auto scrollbar-none">
+					<div className="min-w-0 overflow-x-auto scrollbar-none">
 						<MarketOverview />
 					</div>
 				</div>
 			</div>
 			<ResizablePanelGroup
-				className="h-auto flex-1 basis-0"
+				className={cn("h-auto flex-1 basis-0", PANEL_SIDE_MIN_WIDTH_CLASS)}
 				defaultLayout={defaultLayout}
 				onLayoutChanged={onLayoutChanged}
 				style={{ minHeight: sharedMinHeightPx }}

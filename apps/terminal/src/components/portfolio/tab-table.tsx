@@ -8,7 +8,7 @@ import { Coin, Empty, emptyText, FAILED_TEXT, SkeletonRows } from "./table-parts
 
 const LIMIT = 100;
 
-const head = "h-8 whitespace-nowrap px-3 text-2xs font-normal tracking-micro text-fg-muted uppercase";
+const head = "h-8 whitespace-nowrap px-3 text-2xs font-normal text-fg-muted";
 const numHead = cn(head, "text-right");
 const cell = "h-8 whitespace-nowrap px-3 text-xs tabular-nums text-fg";
 const num = cn(cell, "text-right");

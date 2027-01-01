@@ -124,8 +124,8 @@ export function AssetCard({ a, total }: { a: AssetRow; total: number }) {
 						<span>{Math.round((a.vlm / total) * 100)}% of their volume</span>
 						<span>{Math.round(a.long * 100)}% buys</span>
 					</div>
-					<div className="h-1 overflow-hidden rounded-full bg-fill-weak">
-						<div className="h-full rounded-full bg-fg" style={{ width: `${Math.max(2, (a.vlm / total) * 100)}%` }} />
+					<div className="h-1 overflow-hidden rounded-4 bg-fill-weak">
+						<div className="h-full rounded-4 bg-fg" style={{ width: `${Math.max(2, (a.vlm / total) * 100)}%` }} />
 					</div>
 				</div>
 			</div>

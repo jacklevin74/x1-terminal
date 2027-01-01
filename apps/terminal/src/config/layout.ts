@@ -19,6 +19,8 @@ export const PANEL_LAYOUT = {
 	},
 } as const;
 
+export const PANEL_SIDE_MIN_WIDTH_CLASS = "[&>[data-panel]:last-child]:min-w-60!";
+
 export const SIDEBAR_LAYOUT = {
 	WIDTH: "16rem",
 	WIDTH_MOBILE: "18rem",
@@ -38,7 +40,5 @@ export const APP_HEADER_PLUS_BANNER_OFFSET_CLASS = "pt-20";
 export const APP_FOOTER_OFFSET_CLASS = "pb-6";
 export const APP_BAR_BUTTON_HEIGHT_CLASS = "h-8 min-h-8";
 
-export const APP_PANEL_CLASS = "min-h-0 min-w-0 overflow-hidden rounded-8 bg-surface";
-export const APP_PANEL_GAP_CLASS = "gap-1";
-export const APP_PANEL_INSET_CLASS = "p-1";
+export const APP_PANEL_CLASS = "min-h-0 min-w-0 overflow-hidden bg-canvas";
 export const APP_PANEL_PADDING_X_CLASS = "px-3";

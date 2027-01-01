@@ -32,7 +32,7 @@ msgstr "Позиция по {coin} закрыта"
 msgid "{coin} position reversed"
 msgstr "Позиция по {coin} перевёрнута"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:146
+#: src/components/trade/orderbook/orderbook-panel.tsx:145
 msgid "{levels} levels"
 msgstr "{levels} уровней"
 
@@ -227,11 +227,11 @@ msgstr "Подтвердить комиссию 0,05%"
 msgid "Approve in wallet..."
 msgstr "Подтвердите в кошельке…"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:630
+#: src/components/trade/mobile/mobile-trade-view.tsx:627
 msgid "Approve trading"
 msgstr "Разрешить торговлю"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:215
+#: src/components/trade/orderbook/orderbook-panel.tsx:219
 msgid "Ask levels"
 msgstr "Уровни продажи"
 
@@ -279,7 +279,7 @@ msgid "Auto Trader settings"
 msgstr "Настройки автотрейдера"
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:148
-#: src/components/trade/mobile/mobile-trade-view.tsx:387
+#: src/components/trade/mobile/mobile-trade-view.tsx:386
 #: src/components/trade/positions/position-limit-close-modal.tsx:165
 #: src/components/trade/positions/send-modal.tsx:263
 #: src/components/trade/positions/transfer-modal.tsx:230
@@ -322,7 +322,7 @@ msgstr "Балансы"
 msgid "Bearish"
 msgstr "Медвежий"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:254
+#: src/components/trade/orderbook/orderbook-panel.tsx:258
 msgid "Bid levels"
 msgstr "Уровни покупки"
 
@@ -407,7 +407,7 @@ msgid "Cancel"
 msgstr "Отменить"
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:165
-#: src/components/trade/positions/orders-tab.tsx:348
+#: src/components/trade/positions/orders-tab.tsx:346
 msgid "Cancel All"
 msgstr "Отменить все"
 
@@ -421,8 +421,8 @@ msgstr "Отменить ордер TWAP"
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:165
 #: src/components/trade/positions/orders-tab.tsx:299
-#: src/components/trade/positions/orders-tab.tsx:348
-#: src/components/trade/positions/orders-tab.tsx:444
+#: src/components/trade/positions/orders-tab.tsx:346
+#: src/components/trade/positions/orders-tab.tsx:442
 msgid "Canceling..."
 msgstr "Отмена…"
 
@@ -468,7 +468,7 @@ msgstr "Выберите режим счёта"
 
 #: src/components/trade/mobile/mobile-position-card.tsx:241
 #: src/components/trade/mobile/mobile-position-card.tsx:271
-#: src/components/trade/mobile/mobile-trade-view.tsx:355
+#: src/components/trade/mobile/mobile-trade-view.tsx:354
 #: src/components/trade/positions/position-actions-dropdown.tsx:20
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:55
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:117
@@ -546,7 +546,7 @@ msgstr "Подключите кошелёк для настройки автот
 #: src/components/trade/mobile/mobile-account-view.tsx:73
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:176
 #: src/components/trade/mobile/mobile-positions-view.tsx:155
-#: src/components/trade/mobile/mobile-trade-view.tsx:590
+#: src/components/trade/mobile/mobile-trade-view.tsx:587
 #: src/components/trade/positions/connect-placeholder.tsx:18
 #: src/lib/trade/use-button-content.ts:46
 msgid "Connect Wallet"
@@ -706,7 +706,7 @@ msgstr "Создание отдельного API-кошелька не запу
 
 #: src/components/trade/tradebox/margin-mode-modal.tsx:33
 #: src/components/trade/tradebox/margin-mode-modal.tsx:78
-#: src/components/trade/tradebox/trade-header.tsx:64
+#: src/components/trade/tradebox/trade-header.tsx:63
 msgid "Cross"
 msgstr "Кросс"
 
@@ -759,7 +759,7 @@ msgstr "По умолчанию"
 
 #: src/components/trade/header/top-nav.tsx:83
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:165
-#: src/components/trade/mobile/mobile-trade-view.tsx:606
+#: src/components/trade/mobile/mobile-trade-view.tsx:603
 #: src/components/trade/tradebox/account-panel.tsx:132
 #: src/components/trade/tradebox/account-panel.tsx:135
 #: src/components/trade/tradebox/deposit-modal.tsx:99
@@ -858,7 +858,7 @@ msgstr "Изменить сумму"
 msgid "Edit price"
 msgstr "Изменить цену"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:507
+#: src/components/trade/mobile/mobile-trade-view.tsx:504
 msgid "Edit slippage"
 msgstr "Изменить проскальзывание"
 
@@ -871,7 +871,7 @@ msgid "Edit value"
 msgstr "Изменить значение"
 
 #: src/components/trade/components/trading-action-button.tsx:24
-#: src/components/trade/mobile/mobile-trade-view.tsx:631
+#: src/components/trade/mobile/mobile-trade-view.tsx:628
 #: src/lib/trade/use-button-content.ts:34
 msgid "Enable Trading"
 msgstr "Включить торговлю"
@@ -921,7 +921,7 @@ msgstr "Цена входа"
 msgid "Environment"
 msgstr "Среда"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:516
+#: src/components/trade/mobile/mobile-trade-view.tsx:513
 #: src/components/trade/tradebox/order-summary.tsx:84
 #: src/components/trade/tradebox/scale-order-summary.tsx:67
 msgid "Est. Fee"
@@ -982,7 +982,7 @@ msgstr "Не удалось отменить ордер"
 msgid "Failed to close position"
 msgstr "Не удалось закрыть позицию"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:233
+#: src/components/trade/mobile/mobile-trade-view.tsx:232
 msgid "Failed to enable trading"
 msgstr "Не удалось включить торговлю"
 
@@ -1061,7 +1061,7 @@ msgid "Filled Size"
 msgstr "Исполненный объём"
 
 #. placeholder {0}: sub.label
-#: src/components/trade/chart/token-selector-content.tsx:152
+#: src/components/trade/chart/token-selector-content.tsx:153
 msgid "Filter by {0}"
 msgstr "Фильтр по полю «{0}»"
 
@@ -1214,7 +1214,7 @@ msgstr "IOC (сразу или отменить)"
 
 #: src/components/trade/tradebox/margin-mode-modal.tsx:33
 #: src/components/trade/tradebox/margin-mode-modal.tsx:85
-#: src/components/trade/tradebox/trade-header.tsx:64
+#: src/components/trade/tradebox/trade-header.tsx:63
 msgid "Isolated"
 msgstr "Изолированная"
 
@@ -1230,7 +1230,7 @@ msgstr "Оставьте исходную форму ордера открыто
 msgid "Last 24 hours"
 msgstr "Последние 24 часа"
 
-#: src/components/trade/tradebox/trade-header.tsx:117
+#: src/components/trade/tradebox/trade-header.tsx:116
 msgid "Learn More"
 msgstr "Подробнее"
 
@@ -1248,7 +1248,7 @@ msgstr "Плечо"
 #: src/components/pages/order-guide.tsx:76
 #: src/components/trade/positions/position-row-actions.tsx:21
 #: src/components/trade/positions/position-row-actions.tsx:39
-#: src/components/trade/tradebox/trade-header.tsx:90
+#: src/components/trade/tradebox/trade-header.tsx:89
 msgid "Limit"
 msgstr "Лимит"
 
@@ -1263,7 +1263,7 @@ msgstr "Закрыть по лимиту"
 msgid "Limit close order placed"
 msgstr "Лимитный ордер на закрытие выставлен"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:448
+#: src/components/trade/mobile/mobile-trade-view.tsx:445
 #: src/components/trade/tradebox/trade-form-fields.tsx:209
 msgid "Limit Price"
 msgstr "Лимитная цена"
@@ -1276,7 +1276,7 @@ msgstr "Привязать мобильное устройство"
 msgid "Liq"
 msgstr "Ликв."
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:484
+#: src/components/trade/mobile/mobile-trade-view.tsx:481
 #: src/components/trade/tradebox/order-summary.tsx:51
 msgid "Liq. Price"
 msgstr "Цена ликв."
@@ -1294,7 +1294,7 @@ msgstr "Ликвидация"
 msgid "Live"
 msgstr "Активен"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:185
+#: src/components/trade/orderbook/orderbook-panel.tsx:189
 msgid "Live fast top of book with refreshed depth at every size."
 msgstr "Лучшие заявки в реальном времени с обновлением глубины стакана при любом размере."
 
@@ -1320,7 +1320,7 @@ msgstr "Загрузка балансов…"
 msgid "Loading funding history..."
 msgstr "Загрузка истории финансирования…"
 
-#: src/components/trade/chart/token-selector-content.tsx:205
+#: src/components/trade/chart/token-selector-content.tsx:206
 msgid "Loading markets..."
 msgstr "Загрузка рынков…"
 
@@ -1430,11 +1430,11 @@ msgstr "Маржа и плечо"
 msgid "Margin mode"
 msgstr "Режим маржи"
 
-#: src/components/trade/tradebox/trade-header.tsx:133
+#: src/components/trade/tradebox/trade-header.tsx:132
 msgid "Margin mode and leverage"
 msgstr "Режим маржи и плечо"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:497
+#: src/components/trade/mobile/mobile-trade-view.tsx:494
 #: src/components/trade/tradebox/order-summary.tsx:63
 #: src/components/trade/tradebox/scale-order-summary.tsx:61
 msgid "Margin Req."
@@ -1452,7 +1452,7 @@ msgstr "Цена маркировки"
 
 #: src/components/pages/order-guide.tsx:75
 #: src/components/trade/chart/token-selector-columns.ts:51
-#: src/components/trade/chart/token-selector-content.tsx:168
+#: src/components/trade/chart/token-selector-content.tsx:169
 #: src/components/trade/mobile/mobile-orders-tab.tsx:252
 #: src/components/trade/positions/funding-tab.tsx:63
 #: src/components/trade/positions/funding-tab.tsx:168
@@ -1466,7 +1466,7 @@ msgstr "Цена маркировки"
 #: src/components/trade/positions/orders-tab.tsx:246
 #: src/components/trade/positions/position-row-actions.tsx:21
 #: src/components/trade/positions/position-row-actions.tsx:42
-#: src/components/trade/tradebox/trade-header.tsx:84
+#: src/components/trade/tradebox/trade-header.tsx:83
 msgid "Market"
 msgstr "Рынок"
 
@@ -1478,12 +1478,12 @@ msgstr "Закрыть по рынку"
 msgid "Market not ready"
 msgstr "Рынок не готов"
 
-#: src/components/trade/chart/token-selector-content.tsx:251
+#: src/components/trade/chart/token-selector-content.tsx:252
 msgid "markets"
 msgstr "рынки"
 
 #: src/components/auto-trader/settings-card.tsx:159
-#: src/components/trade/chart/token-selector-content.tsx:219
+#: src/components/trade/chart/token-selector-content.tsx:220
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:79
 msgid "Markets"
 msgstr "Рынки"
@@ -1636,11 +1636,11 @@ msgstr "Нет цены маркировки"
 msgid "No market"
 msgstr "Рынок не выбран"
 
-#: src/components/trade/chart/token-selector-content.tsx:215
+#: src/components/trade/chart/token-selector-content.tsx:216
 msgid "No markets found."
 msgstr "Рынки не найдены."
 
-#: src/components/trade/positions/orders-tab.tsx:457
+#: src/components/trade/positions/orders-tab.tsx:455
 msgid "No open orders match these filters."
 msgstr "Нет открытых ордеров по выбранным фильтрам."
 
@@ -1727,11 +1727,11 @@ msgstr "Открытые ордера"
 msgid "ORACLE"
 msgstr "ОРАКУЛ"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:156
+#: src/components/trade/orderbook/orderbook-panel.tsx:160
 msgid "Order Book"
 msgstr "Стакан"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:189
+#: src/components/trade/orderbook/orderbook-panel.tsx:193
 msgid "Order book depth per side"
 msgstr "Глубина каждой стороны стакана"
 
@@ -1740,7 +1740,7 @@ msgstr "Глубина каждой стороны стакана"
 msgid "Order book in quote asset"
 msgstr "Стакан в валюте котировки"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:208
+#: src/components/trade/orderbook/orderbook-panel.tsx:212
 msgid "Order book levels"
 msgstr "Уровни стакана"
 
@@ -1770,7 +1770,7 @@ msgstr "ID ордера / Отследить"
 msgid "Order submitted"
 msgstr "Ордер отправлен"
 
-#: src/components/trade/tradebox/trade-header.tsx:126
+#: src/components/trade/tradebox/trade-header.tsx:125
 msgid "Order type"
 msgstr "Тип ордера"
 
@@ -1779,11 +1779,11 @@ msgstr "Тип ордера"
 msgid "Order types"
 msgstr "Типы ордеров"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:492
+#: src/components/trade/mobile/mobile-trade-view.tsx:489
 #: src/components/trade/positions/orders-history-tab.tsx:122
 #: src/components/trade/positions/orders-tab.tsx:223
 #: src/components/trade/positions/orders-tab.tsx:271
-#: src/components/trade/positions/orders-tab.tsx:335
+#: src/components/trade/positions/orders-tab.tsx:330
 #: src/components/trade/tradebox/order-summary.tsx:57
 #: src/components/trade/tradebox/scale-order-summary.tsx:55
 msgid "Order Value"
@@ -1845,7 +1845,7 @@ msgstr "Платёж"
 msgid "Perp"
 msgstr "Бесср."
 
-#: src/components/trade/mobile/mobile-balances-tab.tsx:214
+#: src/components/trade/mobile/mobile-balances-tab.tsx:213
 msgid "Perpetuals"
 msgstr "Бессрочные контракты"
 
@@ -1964,7 +1964,7 @@ msgstr "Подготовка котировки…"
 #: src/components/trade/chart/token-selector-content.tsx:17
 #: src/components/trade/mobile/mobile-history-tab.tsx:110
 #: src/components/trade/mobile/mobile-orders-tab.tsx:251
-#: src/components/trade/orderbook/orderbook-panel.tsx:201
+#: src/components/trade/orderbook/orderbook-panel.tsx:205
 #: src/components/trade/orderbook/trades-panel.tsx:105
 #: src/components/trade/positions/history-tab.tsx:79
 #: src/components/trade/positions/orders-history-tab.tsx:123
@@ -1995,12 +1995,12 @@ msgstr "Цена ниже {tpPriceInput}"
 msgid "Price crossed the proposed trigger before the update. Check the last exchange stop immediately."
 msgstr "Цена пересекла предложенный уровень до обновления. Немедленно проверьте последний стоп-ордер на бирже."
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:167
+#: src/components/trade/orderbook/orderbook-panel.tsx:171
 msgid "Price grouping"
 msgstr "Группировка цен"
 
+#: src/components/trade/tradebox/trade-header.tsx:52
 #: src/components/trade/tradebox/trade-header.tsx:53
-#: src/components/trade/tradebox/trade-header.tsx:54
 msgid "Pro"
 msgstr "Про"
 
@@ -2029,16 +2029,16 @@ msgstr "Случайные интервалы"
 msgid "Rate"
 msgstr "Ставка"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:467
+#: src/components/trade/mobile/mobile-trade-view.tsx:464
 #: src/components/trade/positions/orders-history-tab.tsx:124
 #: src/components/trade/positions/orders-tab.tsx:225
 #: src/components/trade/positions/twap-tab.tsx:73
-#: src/components/trade/tradebox/trade-form-fields.tsx:287
-#: src/components/trade/tradebox/trade-form-fields.tsx:291
+#: src/components/trade/tradebox/trade-form-fields.tsx:285
+#: src/components/trade/tradebox/trade-form-fields.tsx:289
 msgid "Reduce Only"
 msgstr "Только сокращение"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:387
+#: src/components/trade/mobile/mobile-trade-view.tsx:386
 #: src/components/trade/tradebox/trade-form-fields.tsx:155
 msgid "Reducible"
 msgstr "К сокращению"
@@ -2277,7 +2277,7 @@ msgid "Show buy and sell marks"
 msgstr "Показать метки покупок и продаж"
 
 #: src/components/trade/positions/funding-tab.tsx:251
-#: src/components/trade/positions/orders-tab.tsx:462
+#: src/components/trade/positions/orders-tab.tsx:460
 msgid "Show Less"
 msgstr "Свернуть"
 
@@ -2311,16 +2311,16 @@ msgstr "Подпишите в кошельке…"
 msgid "Signer not ready"
 msgstr "Средство подписи не готово"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:629
+#: src/components/trade/mobile/mobile-trade-view.tsx:626
 msgid "Signing..."
 msgstr "Подписание…"
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:111
 #: src/components/trade/mobile/mobile-orders-tab.tsx:255
 #: src/components/trade/mobile/mobile-position-card.tsx:166
-#: src/components/trade/mobile/mobile-trade-view.tsx:397
+#: src/components/trade/mobile/mobile-trade-view.tsx:396
 #: src/components/trade/mobile/mobile-twap-tab.tsx:116
-#: src/components/trade/orderbook/orderbook-panel.tsx:202
+#: src/components/trade/orderbook/orderbook-panel.tsx:206
 #: src/components/trade/orderbook/trades-panel.tsx:111
 #: src/components/trade/positions/funding-tab.tsx:64
 #: src/components/trade/positions/history-tab.tsx:80
@@ -2335,7 +2335,7 @@ msgstr "Подписание…"
 msgid "Size"
 msgstr "Размер"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:177
+#: src/components/trade/orderbook/orderbook-panel.tsx:181
 msgid "Size and total unit"
 msgstr "Единица размера и итога"
 
@@ -2347,10 +2347,10 @@ msgstr "Размер превышает позицию"
 msgid "Size per Suborder"
 msgstr "Размер части ордера"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:429
-#: src/components/trade/mobile/mobile-trade-view.tsx:441
-#: src/components/trade/tradebox/trade-form-fields.tsx:257
-#: src/components/trade/tradebox/trade-form-fields.tsx:269
+#: src/components/trade/mobile/mobile-trade-view.tsx:426
+#: src/components/trade/mobile/mobile-trade-view.tsx:438
+#: src/components/trade/tradebox/trade-form-fields.tsx:255
+#: src/components/trade/tradebox/trade-form-fields.tsx:267
 msgid "Size percentage"
 msgstr "Размер в процентах"
 
@@ -2379,7 +2379,7 @@ msgstr "SL должен быть ниже цены маркировки"
 msgid "SL Price"
 msgstr "Цена SL"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:502
+#: src/components/trade/mobile/mobile-trade-view.tsx:499
 #: src/components/trade/tradebox/order-summary.tsx:70
 #: src/components/trade/tradebox/order-summary.tsx:76
 msgid "Slippage"
@@ -2394,12 +2394,12 @@ msgstr "Допустимое проскальзывание"
 msgid "Sold"
 msgstr "Продано"
 
-#: src/components/trade/chart/token-selector-content.tsx:184
+#: src/components/trade/chart/token-selector-content.tsx:185
 msgid "Sort by {sortLabel}"
 msgstr "Сортировать по полю «{sortLabel}»"
 
 #. placeholder {0}: getColumnSortLabel(sorting[0].id)
-#: src/components/trade/chart/token-selector-content.tsx:254
+#: src/components/trade/chart/token-selector-content.tsx:255
 msgid "Sorted by {0}"
 msgstr "Сортировка по полю «{0}»"
 
@@ -2415,7 +2415,7 @@ msgstr "Разделите общий объём на 2–20 лимитных о
 
 #: src/components/trade/chart/token-selector-content.tsx:98
 #: src/components/trade/chart/token-selector-row.tsx:107
-#: src/components/trade/mobile/mobile-balances-tab.tsx:222
+#: src/components/trade/mobile/mobile-balances-tab.tsx:219
 #: src/components/trade/positions/transfer-modal.tsx:85
 #: src/components/trade/positions/transfer-modal.tsx:86
 #: src/config/nav.tsx:31
@@ -2431,7 +2431,7 @@ msgstr "Спотовый счёт"
 msgid "Spot and perpetuals"
 msgstr "Спот и бессрочные контракты"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:246
+#: src/components/trade/orderbook/orderbook-panel.tsx:250
 msgid "Spread"
 msgstr "Спред"
 
@@ -2527,7 +2527,7 @@ msgstr "Направление обмена"
 msgid "Swap failed"
 msgstr "Обмен не удался"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:404
+#: src/components/trade/mobile/mobile-trade-view.tsx:403
 msgid "Switch size unit"
 msgstr "Изменить единицу размера"
 
@@ -2560,7 +2560,7 @@ msgstr "Перейти на рынок {displayName}, шорт"
 msgid "Switch to {target}"
 msgstr "Переключиться на режим «{target}»"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:598
+#: src/components/trade/mobile/mobile-trade-view.tsx:595
 #: src/components/trade/tradebox/deposit/wrong-network-screen.tsx:65
 #: src/lib/trade/use-button-content.ts:54
 msgid "Switch to Arbitrum"
@@ -2571,7 +2571,7 @@ msgstr "Переключиться на Arbitrum"
 msgid "Switch to Mainnet"
 msgstr "Переключиться на основную сеть"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:598
+#: src/components/trade/mobile/mobile-trade-view.tsx:595
 #: src/components/trade/tradebox/deposit/wrong-network-screen.tsx:62
 #: src/lib/trade/use-button-content.ts:54
 msgid "Switching..."
@@ -2590,7 +2590,7 @@ msgstr "Рыночный TP"
 msgid "Take Profit"
 msgstr "Тейк-профит"
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:296
+#: src/components/trade/tradebox/trade-form-fields.tsx:294
 msgid "Take Profit / Stop Loss"
 msgstr "Тейк-профит / Стоп-лосс"
 
@@ -2710,7 +2710,7 @@ msgid "TOKEN"
 msgstr "ТОКЕН"
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:149
-#: src/components/trade/orderbook/orderbook-panel.tsx:203
+#: src/components/trade/orderbook/orderbook-panel.tsx:207
 msgid "Total"
 msgstr "Итого"
 
@@ -2768,10 +2768,10 @@ msgid "TP Price"
 msgstr "Цена TP"
 
 #: src/components/trade/mobile/mobile-position-card.tsx:237
-#: src/components/trade/mobile/mobile-trade-view.tsx:475
+#: src/components/trade/mobile/mobile-trade-view.tsx:472
 #: src/components/trade/positions/orders-history-tab.tsx:126
 #: src/components/trade/positions/orders-tab.tsx:227
-#: src/components/trade/tradebox/trade-form-fields.tsx:300
+#: src/components/trade/tradebox/trade-form-fields.tsx:298
 msgid "TP/SL"
 msgstr "TP/SL"
 
@@ -2801,7 +2801,7 @@ msgid "Trade Value"
 msgstr "Сумма сделки"
 
 #: src/components/trade/mobile/mobile-positions-view.tsx:36
-#: src/components/trade/orderbook/orderbook-panel.tsx:159
+#: src/components/trade/orderbook/orderbook-panel.tsx:163
 msgid "Trades"
 msgstr "Сделки"
 
@@ -2974,7 +2974,7 @@ msgstr "Не удалось обновить"
 msgid "Updated"
 msgstr "Обновлено"
 
-#: src/components/trade/chart/token-selector-content.tsx:254
+#: src/components/trade/chart/token-selector-content.tsx:255
 msgid "Updated live"
 msgstr "Обновляется в реальном времени"
 
@@ -3013,7 +3013,7 @@ msgid "Verifying..."
 msgstr "Проверка…"
 
 #: src/components/trade/positions/funding-tab.tsx:251
-#: src/components/trade/positions/orders-tab.tsx:462
+#: src/components/trade/positions/orders-tab.tsx:460
 msgid "View All"
 msgstr "Показать все"
 

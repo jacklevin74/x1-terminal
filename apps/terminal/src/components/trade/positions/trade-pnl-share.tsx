@@ -53,7 +53,7 @@ export function TradePnlShare({
 				type="button"
 				aria-label={`View ${symbol} trade PNL card`}
 				title="View and download trade PNL"
-				className="inline-flex shrink-0 items-center justify-center rounded p-0.5 text-brand hover:bg-fill-hover focus-visible:outline-2 focus-visible:outline-stroke-focus"
+				className="inline-flex shrink-0 items-center justify-center rounded-4 p-0.5 text-brand hover:bg-fill-hover focus-visible:outline-2 focus-visible:outline-stroke-focus"
 				onClick={() => {
 					setError(null);
 					setOpen(true);
@@ -71,7 +71,7 @@ export function TradePnlShare({
 							<img
 								src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`}
 								alt={`${symbol} realized trade PNL, fill price and size`}
-								className="w-full rounded-lg"
+								className="w-full rounded-4"
 							/>
 						)}
 						<p className="text-xs text-fg-muted">Realized PNL for this fill, before fees.</p>

@@ -5,7 +5,7 @@ import { cn } from "./utils";
 
 type BadgeTone = "error" | "warning" | "success" | "information" | "neutral" | "brand";
 
-const badgeVariants = cva(["inline-flex shrink-0 items-center whitespace-nowrap font-medium rounded-4 tabular-nums"], {
+const badgeVariants = cva(["inline-flex shrink-0 items-center whitespace-nowrap font-medium rounded-4"], {
 	variants: {
 		tone: {
 			error: "bg-error-soft text-error",

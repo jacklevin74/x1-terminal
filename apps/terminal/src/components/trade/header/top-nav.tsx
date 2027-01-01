@@ -20,7 +20,7 @@ import X1TerminalLogo from "./x1-terminal-logo";
 
 const UserMenu = createLazyComponent(() => import("./user-menu"), "UserMenu");
 
-const NAV_LINK_CLASS = "flex h-7 items-center text-xs font-medium transition-colors duration-150";
+const NAV_LINK_CLASS = "flex h-12 items-center font-display text-sm font-medium transition-colors duration-150";
 
 export function TopNav() {
 	const { t } = useLingui();
@@ -38,7 +38,7 @@ export function TopNav() {
 		<header
 			className={cn(
 				APP_HEADER_HEIGHT_CLASS,
-				"fixed left-0 right-0 z-40 flex items-center justify-between border-b border-stroke-weak bg-surface px-4",
+				"fixed left-0 right-0 z-40 flex items-center justify-between border-b border-stroke-weak bg-canvas px-4",
 				isTestnet ? "top-8" : "top-0",
 			)}
 		>
@@ -96,7 +96,7 @@ export function TopNav() {
 						/>
 					</div>
 				)}
-				<Suspense fallback={<UserMenuSkeleton />}>
+				<Suspense fallback={<UserMenuSkeleton connected={isConnected} />}>
 					<UserMenu />
 				</Suspense>
 				<ButtonIcon variant="ghost" intent="neutral" size="sm" onClick={openSettingsDialog} aria-label={t`Settings`}>
@@ -107,6 +107,13 @@ export function TopNav() {
 	);
 }
 
-function UserMenuSkeleton() {
-	return <div className={cn(APP_BAR_BUTTON_HEIGHT_CLASS, "w-32 shrink-0 animate-pulse rounded-8 bg-control")} />;
+function UserMenuSkeleton({ connected }: { connected: boolean }) {
+	return (
+		<div
+			className={cn(
+				"shrink-0 animate-pulse rounded-8 bg-control",
+				connected ? cn(APP_BAR_BUTTON_HEIGHT_CLASS, "w-32") : "h-7 w-18 max-md:h-8",
+			)}
+		/>
+	);
 }

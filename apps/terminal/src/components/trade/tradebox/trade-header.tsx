@@ -31,8 +31,7 @@ interface Props {
 
 const moreTriggerClass =
 	"relative h-full shrink-0 gap-1 whitespace-nowrap rounded-none bg-transparent px-3 text-fg-muted @max-[330px]/order-type:px-2 @max-[260px]/order-type:px-1.5 hover:bg-transparent hover:text-fg data-[popup-open]:text-fg focus-visible:outline-offset-2";
-const moreActiveClass =
-	"font-medium text-fg after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-fg after:content-['']";
+const moreActiveClass = "font-medium text-fg";
 
 export function TradeHeader({
 	orderType,
@@ -76,7 +75,7 @@ export function TradeHeader({
 				)}
 			>
 				<Tabs value={tabsOrderType} onValueChange={handleTabChange} variant="underline" className="h-full">
-					<TabsList className={cn("h-full border-b-0")} hideIndicator={isAdvanced}>
+					<TabsList className="h-full border-b-0">
 						<TabsTrigger
 							value="market"
 							className="h-full py-0 @max-[330px]/order-type:px-2 @max-[260px]/order-type:px-1.5"
@@ -131,10 +130,10 @@ export function TradeHeader({
 						type="button"
 						onClick={onMarginLeverageClick}
 						aria-label={t`Margin mode and leverage`}
-						className="my-auto ml-auto flex h-7 shrink-0 items-center gap-1.5 rounded-8 px-2 @max-[300px]/order-type:gap-1 @max-[300px]/order-type:px-1.5 text-xs text-fg-secondary tabular-nums transition-colors hover:bg-control hover:text-fg"
+						className="my-auto ml-auto flex h-7 shrink-0 items-center gap-1.5 rounded-4 px-2 @max-[300px]/order-type:gap-1 @max-[300px]/order-type:px-1.5 text-xs text-fg-secondary transition-colors hover:bg-control hover:text-fg"
 					>
 						<span className="@max-[260px]/order-type:hidden">{marginLabel}</span>
-						<span className="text-fg">{leverage ?? 1}x</span>
+						<span className="text-fg tabular-nums">{leverage ?? 1}x</span>
 						<CaretDownIcon weight="bold" className="size-3 text-fg-muted @max-[300px]/order-type:hidden" />
 					</button>
 				)}

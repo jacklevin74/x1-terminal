@@ -31,7 +31,7 @@ export function TradeModeSwitch({ mode }: Props) {
 								if (!blocked) setTradeMode(m);
 							}}
 							className={cn(
-								"flex h-9 items-center gap-1.5 text-xs transition-colors",
+								"flex h-9 items-center gap-1.5 font-display text-xs transition-colors",
 								on ? "font-medium text-fg" : "text-fg-muted",
 								!on && !blocked && "hover:text-fg",
 								blocked && "cursor-not-allowed opacity-50",
@@ -41,7 +41,7 @@ export function TradeModeSwitch({ mode }: Props) {
 							{m === "auto" && phase && (
 								<span
 									className={cn(
-										"rounded-full px-1.5 py-px text-2xs",
+										"rounded-4 px-1.5 py-px text-2xs",
 										phase === "active" ? "bg-success-soft text-market-up" : "bg-control text-fg-muted",
 									)}
 								>

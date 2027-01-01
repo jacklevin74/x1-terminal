@@ -204,7 +204,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(
 								{options.map((option) =>
 									isGroupOption(option) ? (
 										<BaseSelect.Group key={option.label}>
-											<BaseSelect.GroupLabel className="flex h-6 items-center px-2 text-2xs font-normal uppercase tracking-micro text-fg-muted select-none">
+											<BaseSelect.GroupLabel className="flex h-6 items-center px-2 text-2xs font-normal text-fg-muted select-none">
 												{option.label}
 											</BaseSelect.GroupLabel>
 											{option.options.map(renderItem)}

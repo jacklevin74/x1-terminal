@@ -191,7 +191,7 @@ export function LiveOrderTicket({
 	const label = chase ? (buy ? t`Maximum buy price` : t`Minimum sell price`) : t`Trail distance`;
 	return (
 		<div className="flex flex-col gap-2 text-xs">
-			<label className="flex items-center gap-2 rounded-lg bg-control px-3 py-2">
+			<label className="flex items-center gap-2 rounded-4 bg-control px-3 py-2">
 				{label}
 				<input
 					type="number"

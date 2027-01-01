@@ -16,7 +16,7 @@ import { useOrderbookRows } from "../orderbook/use-orderbook-rows";
 
 const ORDERBOOK_TEXT = UI_TEXT.ORDERBOOK;
 const HEADER_TOGGLE_CLASS =
-	"-my-2 min-w-0 cursor-pointer truncate py-2 text-right uppercase tracking-micro transition-colors duration-150 hover:text-fg focus-visible:text-fg focus-visible:outline-none motion-reduce:transition-none";
+	"-my-2 min-w-0 cursor-pointer truncate py-2 text-right transition-colors duration-150 hover:text-fg focus-visible:text-fg focus-visible:outline-none motion-reduce:transition-none";
 
 type View = "book" | "trades";
 
@@ -119,7 +119,7 @@ export function MobileBookView({ view, className }: MobileBookViewProps) {
 	}
 
 	return (
-		<Tabs value={view} className={cn("flex flex-col h-full min-h-0 bg-surface", className)}>
+		<Tabs value={view} className={cn("flex flex-col h-full min-h-0 bg-canvas", className)}>
 			<TabsContent value="book" className="flex-1 min-h-0 flex flex-col overflow-hidden pt-0">
 				<div className="shrink-0 h-8 px-3 flex items-center justify-between gap-2">
 					<Dropdown
@@ -150,7 +150,7 @@ export function MobileBookView({ view, className }: MobileBookViewProps) {
 					</Button>
 				</div>
 
-				<div className="shrink-0 grid h-6 grid-cols-3 items-center gap-2 px-3 text-2xs uppercase tracking-micro text-fg-muted">
+				<div className="shrink-0 grid h-6 grid-cols-[4fr_5fr_5fr] items-center gap-2 px-3 text-2xs text-fg-muted">
 					<span className="truncate">{ORDERBOOK_TEXT.HEADER_PRICE}</span>
 					<button type="button" onClick={toggleDisplayUnit} className={HEADER_TOGGLE_CLASS}>
 						{ORDERBOOK_TEXT.HEADER_SIZE} ({displayUnit})
@@ -193,7 +193,7 @@ export function MobileBookView({ view, className }: MobileBookViewProps) {
 
 					<div
 						data-slot="orderbook-spread"
-						className="shrink-0 h-6 px-3 flex items-center justify-between gap-3 bg-band text-xs"
+						className="shrink-0 h-8 px-3 flex items-center justify-between gap-3 bg-band text-xs"
 					>
 						<span className={cn("flex items-center gap-1 font-medium tabular-nums", getMidColorClass(midDirection))}>
 							{hasMid ? formatNumber(mid, 2) : FALLBACK_VALUE_PLACEHOLDER}

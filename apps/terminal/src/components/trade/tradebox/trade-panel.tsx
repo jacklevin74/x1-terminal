@@ -410,7 +410,7 @@ export function TradePanel() {
 			/>
 
 			<div className="flex flex-col gap-4 px-3 pt-3 pb-3">
-				<div className="flex min-h-[260px] flex-col">
+				<div className="flex min-h-44 flex-col">
 					<TradeFormFields
 						price={price}
 						positionSize={positionSize}

@@ -15,10 +15,7 @@ const tableVariants = cva(["w-full caption-bottom border-collapse"], {
 });
 
 const tableHeadVariants = cva(
-	[
-		"text-left align-middle text-2xs font-normal uppercase tracking-micro text-fg-muted whitespace-nowrap",
-		"first:pl-3 last:pr-3",
-	],
+	["text-left align-middle text-2xs font-normal text-fg-muted whitespace-nowrap", "first:pl-3 last:pr-3"],
 	{
 		variants: {
 			size: {

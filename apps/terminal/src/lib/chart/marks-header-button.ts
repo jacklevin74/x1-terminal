@@ -2,7 +2,7 @@ import { t } from "@lingui/core/macro";
 import { toggleChartMarks, useChartMarksStore } from "@/stores/use-chart-marks-store";
 import type { IChartingLibraryWidget } from "@/types/charting_library";
 
-const MOBILE_MAX_WIDTH_PX = 767;
+const LABEL_MIN_WIDTH_PX = 1200;
 
 function iconSvg(shown: boolean): string {
 	const slash = shown ? "" : '<line x1="3" y1="15" x2="15" y2="3" stroke="currentColor" stroke-width="1.5" />';
@@ -15,7 +15,7 @@ function iconSvg(shown: boolean): string {
  */
 export function mountMarksHeaderButton(widget: IChartingLibraryWidget): () => void {
 	const button = widget.createButton({ align: "left", useTradingViewStyle: false });
-	const compact = window.innerWidth <= MOBILE_MAX_WIDTH_PX;
+	const compact = window.innerWidth < LABEL_MIN_WIDTH_PX;
 	button.setAttribute("role", "switch");
 	button.tabIndex = 0;
 	button.style.cssText =

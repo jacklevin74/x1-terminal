@@ -163,7 +163,7 @@ function AdaptiveModal({ open, onOpenChange, size, showClose = true, children, c
 			<Drawer side="bottom" open={open} onOpenChange={onOpenChange}>
 				<DrawerContent className={cn("relative pb-[env(safe-area-inset-bottom)]", className)}>
 					<div
-						className="absolute top-2 left-1/2 -translate-x-1/2 w-8 h-1 rounded-full bg-control-hover"
+						className="absolute top-2 left-1/2 -translate-x-1/2 w-8 h-1 rounded-4 bg-control-hover"
 						aria-hidden="true"
 					/>
 					{showClose && (

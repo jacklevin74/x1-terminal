@@ -9,7 +9,6 @@ import { NumberInput } from "@/components/ui/number-input";
 import { PriceInput } from "@/components/ui/price-input";
 import { FALLBACK_VALUE_PLACEHOLDER } from "@/config/app";
 import { ARBITRUM_CHAIN_ID } from "@/config/contracts";
-import { SIZE_PERCENT_OPTIONS } from "@/config/trade";
 import { get24hChange } from "@/domain/market";
 import { getLiquidationInfo } from "@/domain/trade/order/metrics";
 import { getSliderValue } from "@/domain/trade/order/size";
@@ -319,7 +318,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 	const priceColorClass = change24h !== null ? getValueColorClass(change24h) : "text-fg";
 
 	return (
-		<div className={cn("flex flex-col min-h-0 bg-surface", className)}>
+		<div className={cn("flex flex-col min-h-0 bg-canvas", className)}>
 			<MarginModeModal
 				open={showMarginDialog}
 				onOpenChange={(open) => {
@@ -338,7 +337,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 				showLeverage={capabilities.isLeveraged}
 				onApply={async (mode: MarginMode, lev: number) => applyMarginAndLeverage(mode, lev)}
 			/>
-			<div className="shrink-0 h-12 pl-3 pr-1 flex items-center gap-3 border-b border-stroke-weak bg-surface">
+			<div className="shrink-0 h-12 pl-3 pr-1 flex items-center gap-3 border-b border-stroke-weak bg-canvas">
 				<TokenSelector selectedMarket={market} onValueChange={handleMarketChange} />
 				<div className="ml-auto text-right">
 					<div className={cn("text-base font-medium tabular-nums", priceColorClass)}>
@@ -359,16 +358,16 @@ export function MobileTradeView({ className, onClose }: Props) {
 			</div>
 			<TradeModeSwitch mode={mode} />
 			{mode === "auto" ? (
-				<div className="flex-1 min-h-0 overflow-y-auto bg-surface">
+				<div className="flex-1 min-h-0 overflow-y-auto bg-canvas">
 					<AutoTradePanel />
 				</div>
 			) : isAdvancedOrderType(orderType) ? (
-				<div className="flex-1 min-h-0 overflow-y-auto bg-surface">
+				<div className="flex-1 min-h-0 overflow-y-auto bg-canvas">
 					<TradePanel key={market?.name} />
 				</div>
 			) : (
 				<>
-					<div className="flex-1 min-h-0 overflow-y-auto bg-surface">
+					<div className="flex-1 min-h-0 overflow-y-auto bg-canvas">
 						<TradeHeader
 							orderType={orderType}
 							side={side}
@@ -423,8 +422,6 @@ export function MobileTradeView({ className, onClose }: Props) {
 									max={100}
 									step={0.1}
 									tone={side === "buy" ? "up" : "down"}
-									marks={SIZE_PERCENT_OPTIONS}
-									onMarkSelect={applySizeFromPercent}
 									disabled={isSliderDisabled}
 									aria-label={t`Size percentage`}
 								/>
@@ -520,7 +517,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 						</div>
 					</div>
 
-					<div className="shrink-0 px-3 pt-2 pb-2 border-t border-stroke-weak bg-surface">
+					<div className="shrink-0 px-3 pt-2 pb-2 border-t border-stroke-weak bg-canvas">
 						{approvalError && <p className="text-xs text-market-down mb-2">{approvalError}</p>}
 						<AutoMarketWarning
 							className="mb-2"

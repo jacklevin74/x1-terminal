@@ -24,7 +24,7 @@ export function Identicon({ id, className }: Props) {
 	}
 	return (
 		<span
-			className={cn("grid size-8 shrink-0 place-items-center overflow-hidden rounded-full", className)}
+			className={cn("grid size-8 shrink-0 place-items-center overflow-hidden rounded-4", className)}
 			style={{ backgroundColor: `oklch(0.3 0.05 ${hue})` }}
 		>
 			<svg viewBox="-1.5 -1.5 8 8" className="size-full" aria-hidden="true">

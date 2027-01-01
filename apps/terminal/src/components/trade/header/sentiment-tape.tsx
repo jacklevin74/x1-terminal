@@ -67,12 +67,12 @@ export function SentimentTape({ className }: { className?: string }) {
 			aria-label="Market sentiment tape"
 			title={title}
 			className={cn(
-				"sentiment-tape flex h-8 w-full min-w-0 shrink-0 items-center border-b border-stroke-weak bg-surface text-2xs",
+				"sentiment-tape flex h-8 w-full min-w-0 shrink-0 items-center border-b border-stroke-weak bg-canvas text-2xs",
 				className,
 			)}
 			data-paused={paused}
 		>
-			<div className="z-10 flex h-full shrink-0 items-center gap-2 border-r border-stroke-weak bg-surface px-3">
+			<div className="z-10 flex h-full shrink-0 items-center gap-2 border-r border-stroke-weak bg-canvas px-3">
 				<span className={cn("size-1.5 rounded-full", delayed ? "bg-warning" : "bg-brand")} aria-hidden="true" />
 				<span className="font-semibold tracking-widest text-brand">SENTIMENT</span>
 				{delayed && (

@@ -38,7 +38,7 @@ function CopyRunning({ settings, live, stateLabel, disabled, onPause, onApply, f
 				<div className="flex items-center gap-3">
 					<Identicon id={trader.id} />
 					<span className="flex min-w-0 flex-1 flex-col">
-						<span className="text-2xs tracking-micro text-fg-muted uppercase">Copying</span>
+						<span className="text-2xs text-fg-muted">Copying</span>
 						<span className="truncate text-sm font-medium">{trader.name}</span>
 					</span>
 					<StatePill live={live} label={stateLabel} />
@@ -93,7 +93,7 @@ function BasketRunning({ settings, live, stateLabel, disabled, onPause, onApply 
 			<div className="flex flex-col gap-4 rounded-12 bg-control p-4">
 				<div className="flex items-center justify-between gap-3">
 					<span className="flex min-w-0 flex-col">
-						<span className="text-2xs tracking-micro text-fg-muted uppercase">Basket</span>
+						<span className="text-2xs text-fg-muted">Basket</span>
 						<span className="text-sm font-medium">{count(ids.length)} traders</span>
 					</span>
 					<StatePill live={live} label={stateLabel} />
@@ -123,7 +123,7 @@ function StatePill({ live, label }: { live: boolean; label: string }) {
 	return (
 		<span
 			className={cn(
-				"flex shrink-0 items-center gap-1.5 rounded-full bg-control-hover px-2.5 py-1 text-xs",
+				"flex shrink-0 items-center gap-1.5 rounded-4 bg-control-hover px-2.5 py-1 text-xs",
 				live ? "text-market-up" : "text-fg-muted",
 			)}
 		>

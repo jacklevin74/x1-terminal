@@ -26,8 +26,8 @@ export function XntRewardsDrawer({ open, onOpenChange }: Props) {
 	const rewards = useXntRewards(open);
 	return (
 		<Drawer side="right" open={open} onOpenChange={onOpenChange}>
-			<DrawerContent className="w-[420px] max-w-full">
-				<div className="flex h-14 flex-none items-center gap-3 px-4">
+			<DrawerContent className="w-[420px] overflow-hidden bg-background">
+				<div className="flex h-14 flex-none items-center gap-3 bg-overlay px-4">
 					<div className="min-w-0 flex-1 text-sm font-medium">XNT rewards</div>
 					<DrawerClose
 						className="grid size-8 place-items-center rounded-8 text-fg-muted transition-colors hover:bg-fill-hover hover:text-fg"
@@ -36,7 +36,7 @@ export function XntRewardsDrawer({ open, onOpenChange }: Props) {
 						<XIcon className="size-4" />
 					</DrawerClose>
 				</div>
-				<div className="flex-1 overflow-x-hidden overflow-y-auto px-4 pb-4">
+				<div className="mt-0.5 flex-1 overflow-x-hidden overflow-y-auto">
 					{rewards.data ? (
 						<RewardsBody summary={rewards.data} limited={rewards.data.limited} />
 					) : (
@@ -50,7 +50,7 @@ export function XntRewardsDrawer({ open, onOpenChange }: Props) {
 
 function RewardsStatus({ error }: { error: boolean }) {
 	return (
-		<div className="mt-2 rounded-12 bg-surface p-5 text-center text-xs text-fg-muted">
+		<div className="bg-overlay p-5 text-center text-xs text-fg-muted">
 			{error ? "Could not load your fee history. Try again soon." : "Loading your fee history…"}
 		</div>
 	);
@@ -59,8 +59,8 @@ function RewardsStatus({ error }: { error: boolean }) {
 function RewardsBody({ summary, limited }: { summary: RewardSummary; limited: boolean }) {
 	const xnt = feesToXnt(summary.total);
 	return (
-		<div className="flex flex-col gap-2">
-			<div className="rounded-12 bg-surface p-5">
+		<div className="flex flex-col gap-0.5">
+			<div className="bg-overlay p-4">
 				<div className="flex items-center gap-2 text-xs text-fg-muted">
 					<XntMark size={20} />
 					{xnt ? "XNT earned (estimate)" : "Fees sent to XNT"}
@@ -76,24 +76,24 @@ function RewardsBody({ summary, limited }: { summary: RewardSummary; limited: bo
 				</div>
 				<DailyBars daily={summary.daily} />
 			</div>
-			<div className="grid grid-cols-3 gap-2">
+			<div className="grid grid-cols-3 gap-0.5">
 				<Stat label="Last 24h" value={formatUSD(summary.day, feeDecimals(summary.day))} />
 				<Stat label="Last 7 days" value={formatUSD(summary.week, feeDecimals(summary.week))} />
 				<Stat label="Trades" value={String(summary.trades)} />
 			</div>
-			<div className="rounded-12 bg-surface p-4">
+			<div className="bg-overlay p-4">
 				<div className="text-xs font-medium">How it works</div>
 				<p className="mt-1 text-xs text-fg-muted">
 					X1 takes a {FEE_RATE} builder fee on each trade. The fee buys XNT, and the XNT goes to your wallet.
 				</p>
 			</div>
-			<div className="rounded-12 bg-surface p-4">
+			<div className="bg-overlay p-4">
 				<div className="text-xs font-medium">Payouts</div>
 				<p className="mt-1 text-xs text-fg-muted">Each XNT payout shows here with a link to its transaction.</p>
 			</div>
 			<RecentFees fills={summary.recent} />
 			{limited && (
-				<p className="px-1 text-2xs text-fg-muted">
+				<p className="px-4 py-3 text-2xs text-fg-muted">
 					Hyperliquid returns your latest 10,000 trades only. Older fees are not counted.
 				</p>
 			)}
@@ -125,7 +125,7 @@ function DailyBars({ daily }: { daily: readonly string[] }) {
 
 function Stat({ label, value }: { label: string; value: string }) {
 	return (
-		<div className="rounded-12 bg-surface p-3">
+		<div className="bg-overlay p-4">
 			<div className="text-2xs text-fg-muted">{label}</div>
 			<div className="mt-1 text-sm font-medium tabular-nums">{value}</div>
 		</div>
@@ -134,7 +134,7 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 function RecentFees({ fills }: { fills: readonly RewardFill[] }) {
 	return (
-		<div className="rounded-12 bg-surface p-4">
+		<div className="bg-overlay p-4">
 			<div className="text-xs font-medium">Recent fees</div>
 			{fills.length === 0 ? (
 				<p className="mt-1 text-xs text-fg-muted">Your first trade starts your XNT rewards.</p>

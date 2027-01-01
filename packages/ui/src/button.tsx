@@ -8,7 +8,7 @@ const buttonVariants = cva(
 	[
 		"inline-flex shrink-0 items-center justify-center gap-2",
 		"select-none cursor-pointer whitespace-nowrap",
-		"rounded-8",
+		"rounded-4 font-display",
 		"transition-[color,background-color,filter,scale] duration-150 ease-out motion-reduce:transition-none motion-reduce:active:scale-100",
 		"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stroke-focus",
 		"data-disabled:cursor-not-allowed",
@@ -31,7 +31,7 @@ const buttonVariants = cva(
 				down: "",
 			},
 			size: {
-				xxs: "h-5 px-1.5 text-xs font-normal gap-1 rounded-4",
+				xxs: "h-5 px-1.5 text-xs font-normal gap-1",
 				xs: "h-7 px-3 text-xs font-medium gap-1",
 				sm: "h-8 px-3 text-xs font-medium gap-1.5",
 				md: "h-9 max-md:h-11 px-4 text-sm font-semibold",
