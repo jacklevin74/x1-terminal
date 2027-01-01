@@ -24,6 +24,11 @@ export type UseInfoOptions<TResponse, TData> = QueryParameter<TResponse, TData> 
 	 * will save this query's data to storage across reloads.
 	 */
 	persist?: boolean;
+	/**
+	 * Read through the display client, which may be proxied or delayed. The cache key is
+	 * separate so these results never reach trading code. Ignores `persist`.
+	 */
+	display?: boolean;
 };
 
 export function useInfo<M extends InfoMethod, TData = InfoResponse<M>>(
@@ -31,11 +36,13 @@ export function useInfo<M extends InfoMethod, TData = InfoResponse<M>>(
 	params: InfoParams<M>,
 	options: UseInfoOptions<InfoResponse<M>, TData> = {},
 ): UseQueryResult<TData, HyperliquidQueryError> {
-	const { info } = useHyperliquid();
+	const { info, displayInfo } = useHyperliquid();
 
-	const { persist, ...queryOptions } = options;
-	const queryKey = persist ? infoPersistedKey(method, params) : infoKey(method, params);
-	const queryFn = ({ signal }: { signal: AbortSignal }) => callInfoMethod(info, method, params, signal);
+	const { persist, display, ...queryOptions } = options;
+	const standardKey = persist ? infoPersistedKey(method, params) : infoKey(method, params);
+	const queryKey = display ? displayInfoKey(method, params) : standardKey;
+	const client = display ? displayInfo : info;
+	const queryFn = ({ signal }: { signal: AbortSignal }) => callInfoMethod(client, method, params, signal);
 
 	const hasUser = params != null && typeof params === "object" && "user" in params;
 	const userPresent = hasUser ? Boolean((params as { user?: string }).user) : true;
@@ -55,6 +62,21 @@ export function infoKey<M extends InfoMethod>(method: M, params?: InfoParams<M>)
 
 export function infoPersistedKey<M extends InfoMethod>(method: M, params?: InfoParams<M>) {
 	return [PERSISTED_QUERY_PREFIX, ...createKey("info", method, params)] as const;
+}
+
+export function displayInfoKey<M extends InfoMethod>(method: M, params?: InfoParams<M>) {
+	return createKey("display-info", method, params);
+}
+
+export function displayInfoQueryOptions<M extends InfoMethod>(
+	displayInfo: InfoClient,
+	method: M,
+	params: InfoParams<M>,
+) {
+	return {
+		queryKey: displayInfoKey(method, params),
+		queryFn: ({ signal }: { signal: AbortSignal }) => callInfoMethod(displayInfo, method, params, signal),
+	};
 }
 
 export function infoQueryOptions<M extends InfoMethod>(info: InfoClient, method: M, params: InfoParams<M>) {

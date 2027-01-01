@@ -14,7 +14,7 @@ import {
 /** Account fills for the last `windowMs` (24 hours by default), from history plus the live feed. */
 export function useTradeHistory(aggregate = false, windowMs = HISTORY_DAY_MS) {
 	const { address, isConnected } = useTradingAccount();
-	const { info } = useHyperliquid();
+	const { displayInfo } = useHyperliquid();
 	const network = getNetwork();
 	const enabled = isConnected && !!address;
 	const live = useSubscription("userFills", { user: address ?? "0x0", aggregateByTime: aggregate }, { enabled });
@@ -63,7 +63,7 @@ export function useTradeHistory(aggregate = false, windowMs = HISTORY_DAY_MS) {
 			const load = windowMs > HISTORY_DAY_MS ? loadFillsForward : loadDayFills;
 			const result = await load(
 				(startTime, endTime) =>
-					info.userFillsByTime({ user: address!, startTime, endTime, aggregateByTime: aggregate }, signal),
+					displayInfo.userFillsByTime({ user: address!, startTime, endTime, aggregateByTime: aggregate }, signal),
 				now,
 				start,
 			);

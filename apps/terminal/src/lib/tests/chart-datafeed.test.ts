@@ -58,6 +58,7 @@ vi.mock("@/lib/chart/store", () => ({
 
 vi.mock("@/lib/hyperliquid", () => ({
 	getInfoClient: vi.fn(() => ({})),
+	getDisplayInfoClient: vi.fn(() => ({})),
 }));
 
 vi.mock("@/lib/chart/resolution", () => ({
@@ -122,11 +123,13 @@ describe("datafeed subscribeBars – last-bar replay deduplication", () => {
 const candle = (t: number, c: string) => ({ t, o: "100", h: "110", l: "90", c, v: "500" });
 async function activeFeed(snapshot: () => Promise<ReturnType<typeof candle>[]>) {
 	const { getCandleStore } = await import("@/lib/chart/store");
-	const { getInfoClient } = await import("@/lib/hyperliquid");
+	const { getDisplayInfoClient } = await import("@/lib/hyperliquid");
 	const state = makeStore({ cachedBar: { ...LIVE_BAR, time: 60000 } }).getState();
 	vi.mocked(getCandleStore).mockReturnValue({ getState: () => state } as unknown as ReturnType<typeof getCandleStore>);
 	const candleSnapshot = vi.fn(snapshot);
-	vi.mocked(getInfoClient).mockReturnValue({ candleSnapshot } as unknown as ReturnType<typeof getInfoClient>);
+	vi.mocked(getDisplayInfoClient).mockReturnValue({ candleSnapshot } as unknown as ReturnType<
+		typeof getDisplayInfoClient
+	>);
 	const { createDatafeed } = await import("@/components/trade/chart/datafeed");
 	const feed = createDatafeed();
 	const tick = vi.fn(),
@@ -203,12 +206,12 @@ it("continues live updates if background history requests fail", async () => {
 
 it("returns older candles when the chart widens without rolling back the live cursor", async () => {
 	const { getCandleStore } = await import("@/lib/chart/store");
-	const { getInfoClient } = await import("@/lib/hyperliquid");
+	const { getDisplayInfoClient } = await import("@/lib/hyperliquid");
 	const state = makeStore({ cachedBar: LIVE_BAR }).getState();
 	vi.mocked(getCandleStore).mockReturnValue({ getState: () => state } as unknown as ReturnType<typeof getCandleStore>);
-	vi.mocked(getInfoClient).mockReturnValue({
+	vi.mocked(getDisplayInfoClient).mockReturnValue({
 		candleSnapshot: async () => [{ t: 60000, o: "100", h: "101", l: "98", c: "99", v: "10" }],
-	} as unknown as ReturnType<typeof getInfoClient>);
+	} as unknown as ReturnType<typeof getDisplayInfoClient>);
 	const { createDatafeed } = await import("@/components/trade/chart/datafeed");
 	const feed = createDatafeed();
 	const bars = await new Promise<Bar[]>((resolve, reject) =>
@@ -222,7 +225,7 @@ it.each([false, true])(
 	"replays the freshest price on same-candle return (tick during fetch: %s)",
 	async (tickDuringFetch) => {
 		const { getCandleStore } = await import("@/lib/chart/store");
-		const { getInfoClient } = await import("@/lib/hyperliquid");
+		const { getDisplayInfoClient } = await import("@/lib/hyperliquid");
 		const state = makeStore().getState();
 		const key = "ETH:1";
 		const cached: Bar = { ...LIVE_BAR, time: 60000, close: 100 };
@@ -234,12 +237,12 @@ it.each([false, true])(
 		vi.mocked(getCandleStore).mockReturnValue({ getState: () => state } as unknown as ReturnType<
 			typeof getCandleStore
 		>);
-		vi.mocked(getInfoClient).mockReturnValue({
+		vi.mocked(getDisplayInfoClient).mockReturnValue({
 			candleSnapshot: async () => {
 				if (tickDuringFetch) state.setLastBar(key, { ...cached, close: 109 });
 				return [{ t: 60000, o: "100", h: "110", l: "90", c: "105", v: "500" }];
 			},
-		} as unknown as ReturnType<typeof getInfoClient>);
+		} as unknown as ReturnType<typeof getDisplayInfoClient>);
 		const { createDatafeed } = await import("@/components/trade/chart/datafeed");
 		const feed = createDatafeed();
 		const bars = await new Promise<Bar[]>((resolve, reject) =>

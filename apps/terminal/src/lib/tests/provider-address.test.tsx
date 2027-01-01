@@ -16,6 +16,7 @@ vi.mock("@hypeterminal/hl-react/clients", () => ({
 	createWsReconnectTrigger: () => () => {},
 	getHttpTransport: () => ({}),
 	getInfoClient: () => ({}),
+	getDisplayInfoClient: () => ({}),
 	getSubscriptionClient: () => ({}),
 	getWsTransport: () => ({}),
 	initializeClients: vi.fn(),

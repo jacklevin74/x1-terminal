@@ -34,9 +34,9 @@ function createManualChunks(id: string) {
 }
 
 const config = defineConfig({
-  // Only embed the switch. QuickNode credentials stay on the server.
-  define: { __X1_INFO_PROXY__: JSON.stringify(process.env.X1_INFO_PROXY === 'true' ||
-    (process.env.X1_INFO_PROXY !== 'false' && !!process.env.VERCEL && !!(process.env.QUICKNODE_HL_INFO_URL || process.env.HYPERLIQUID_EVM_RPC_URL))) },
+  // Only embed the switch. Node addresses and provider credentials stay on the server.
+  // Routing is opt-in: a provider secret in the environment must not turn it on.
+  define: { __X1_INFO_PROXY__: JSON.stringify(process.env.X1_INFO_PROXY === 'true') },
   envDir: "../..",
   server: {
     strictPort: false,

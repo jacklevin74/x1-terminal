@@ -68,8 +68,14 @@ export function createWsReconnectTrigger(isTestnet: boolean): () => void {
 
 declare const __X1_INFO_PROXY__: boolean;
 
+// Reads that feed orders, prices, sizes, asset ids or approvals. Always Hyperliquid, never proxied, no backoff wait.
 export function getInfoClient(isTestnet: boolean): InfoClient {
-	return getOrCreate(`info:${isTestnet}`, () => {
+	return getOrCreate(`info:${isTestnet}`, () => new InfoClient({ transport: getHttpTransport(isTestnet) }));
+}
+
+// Charts, history and portfolio pages only. Never use this client for a value that reaches an order.
+export function getDisplayInfoClient(isTestnet: boolean): InfoClient {
+	return getOrCreate(`display-info:${isTestnet}`, () => {
 		const enabled =
 			typeof __X1_INFO_PROXY__ !== "undefined" && __X1_INFO_PROXY__ && !isTestnet && typeof window !== "undefined";
 		const proxy = enabled

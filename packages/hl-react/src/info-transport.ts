@@ -1,12 +1,6 @@
 import type { IRequestTransport } from "@nktkas/hyperliquid";
 
 const proxyReads = new Set([
-	"allMids",
-	"meta",
-	"spotMeta",
-	"perpDexs",
-	"allPerpMetas",
-	"metaAndAssetCtxs",
 	"spotMetaAndAssetCtxs",
 	"candleSnapshot",
 	"userFillsByTime",
@@ -18,8 +12,11 @@ const proxyReads = new Set([
 	"clearinghouseState",
 	"spotClearinghouseState",
 	"frontendOpenOrders",
-	"subAccounts",
 ]);
+
+// The longest one read may wait for rate limits, and the longest cooldown a server can impose.
+const MAX_WAIT_MS = 10_000;
+const MAX_COOLDOWN_MS = 60_000;
 
 function retryAfter(response: Response | undefined) {
 	const value = response?.headers?.get("retry-after");
@@ -41,12 +38,13 @@ function wait(ms: number, signal?: AbortSignal) {
 	});
 }
 
-// Each network has its own read budget. Exchange requests never enter this queue.
+// Display reads only. Each network has its own read budget. Exchange requests never enter this queue.
 export function infoTransport(direct: IRequestTransport, proxy?: IRequestTransport): IRequestTransport {
 	let proxyUntil = 0;
 	let directUntil = 0;
 	let failures = 0;
 	let nextSlot = 0;
+	let rateLimit: unknown;
 	return {
 		isTestnet: direct.isTestnet,
 		async request<T>(endpoint: "info" | "exchange" | "explorer", payload: unknown, signal?: AbortSignal): Promise<T> {
@@ -62,10 +60,12 @@ export function infoTransport(direct: IRequestTransport, proxy?: IRequestTranspo
 					proxyUntil = Math.max(proxyUntil, Date.now() + Math.max(30000, retryAfter(response)));
 				}
 			}
+			const deadline = Date.now() + MAX_WAIT_MS;
 			for (let attempt = 0; ; attempt++) {
 				// Space out the backlog when a rate limit expires. Recheck if another read extended it.
 				while (Date.now() < directUntil || Date.now() < nextSlot) {
 					const slot = Math.max(directUntil, nextSlot);
+					if (slot > deadline) throw rateLimit;
 					nextSlot = slot + 200;
 					await wait(Math.max(0, slot - Date.now()), signal);
 					signal?.throwIfAborted();
@@ -79,11 +79,12 @@ export function infoTransport(direct: IRequestTransport, proxy?: IRequestTranspo
 					signal?.throwIfAborted();
 					const response = (error as { response?: Response })?.response;
 					if (response?.status !== 429) throw error;
+					rateLimit = error;
 					const now = Date.now();
 					if (now >= directUntil) failures = Math.min(failures + 1, 5);
 					directUntil = Math.max(
 						directUntil,
-						now + Math.max(retryAfter(response), Math.min(60000, 5000 * 2 ** (failures - 1))),
+						now + Math.min(MAX_COOLDOWN_MS, Math.max(retryAfter(response), 5000 * 2 ** (failures - 1))),
 					);
 					if (attempt >= 1) throw error;
 				}

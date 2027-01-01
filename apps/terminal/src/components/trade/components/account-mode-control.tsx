@@ -53,7 +53,7 @@ function AccountModeContent({ address, testnet }: { address: `0x${string}`; test
 	const [selected, setSelected] = useState<Mode>("disabled");
 	const popup = useRef<HTMLDivElement>(null);
 	const stream = useSubscription("webData3", { user: address });
-	const liveMode = stream.status === "active" ? stream.data?.userState.abstraction : undefined;
+	const liveMode = stream.status === "active" && !stream.isStale ? stream.data?.userState.abstraction : undefined;
 	const snapshot = useQuery({
 		enabled: liveMode == null,
 		queryKey: ["account-mode", address, testnet],
@@ -62,8 +62,9 @@ function AccountModeContent({ address, testnet }: { address: `0x${string}`; test
 		refetchInterval: 60_000,
 		retry: 1,
 	});
+	const verified = snapshot.isFetching || snapshot.isError ? undefined : snapshot.data;
 	const mode = {
-		data: open ? (snapshot.data ?? liveMode) : (liveMode ?? snapshot.data),
+		data: open ? verified : (liveMode ?? snapshot.data),
 		isError: snapshot.isError && (open || liveMode == null),
 		refetch: snapshot.refetch,
 	};
@@ -73,7 +74,7 @@ function AccountModeContent({ address, testnet }: { address: `0x${string}`; test
 	const same = isCurrent(selected, mode.data);
 
 	async function submit() {
-		if (!mode.data || mode.isError || snapshot.isFetching || same || change.isPending) return;
+		if (!mode.data || same || change.isPending) return;
 		try {
 			await change.mutateAsync({ user: address, abstraction: selected });
 			await mode.refetch();
@@ -172,12 +173,7 @@ function AccountModeContent({ address, testnet }: { address: `0x${string}`; test
 								{t`Could not read the account mode. Retry`}
 							</button>
 						)}
-						<Button
-							size="md"
-							className="w-full"
-							disabled={!mode.data || mode.isError || snapshot.isFetching || same || change.isPending}
-							onClick={submit}
-						>
+						<Button size="md" className="w-full" disabled={!mode.data || same || change.isPending} onClick={submit}>
 							{submitLabel(change.isPending, same, target)}
 						</Button>
 					</ModalContent>

@@ -11,17 +11,29 @@ const state = vi.hoisted(() => ({
 	address: `0x${"cd".repeat(20)}`,
 	send: vi.fn(),
 	refetch: vi.fn(),
+	fetching: false,
+	failed: false,
+	stream: { status: "idle" } as {
+		status: string;
+		isStale?: boolean;
+		data?: { userState: { abstraction: string } };
+	},
 }));
 vi.mock("@lingui/react/macro", () => ({ useLingui: () => ({ t: String.raw }) }));
 vi.mock("sonner", () => ({ toast: { success: state.toastSuccess, error: state.toastError } }));
 vi.mock("wagmi", () => ({ useConnection: () => ({ address: state.address, isConnected: true }) }));
 vi.mock("@/stores/use-global-settings-store", () => ({ useIsTestnet: () => false }));
 vi.mock("@tanstack/react-query", () => ({
-	useQuery: () => ({ data: state.mode, isError: false, refetch: state.refetch }),
+	useQuery: () => ({
+		data: state.mode,
+		isError: state.failed,
+		isFetching: state.fetching,
+		refetch: state.refetch,
+	}),
 }));
 vi.mock("@/lib/hyperliquid", () => ({
 	getInfoClient: () => ({}),
-	useSubscription: () => ({ status: "idle" }),
+	useSubscription: () => state.stream,
 	useExchange: () => ({ mutateAsync: state.send, isPending: false }),
 }));
 vi.mock("@hypeterminal/ui", () => {
@@ -87,4 +99,38 @@ it("supports Manual to Unified and reports a rejected signature without changing
 	expect(node.querySelector('button[aria-label="Account mode: Manual"]')).not.toBeNull();
 	expect(state.toastSuccess).not.toHaveBeenCalled();
 	await act(async () => root.unmount());
+});
+it("labels from the live stream but signs only after a fresh verified read", async () => {
+	state.mode = "disabled";
+	state.send.mockReset();
+	state.stream = { status: "active", isStale: false, data: { userState: { abstraction: "unifiedAccount" } } };
+	const node = document.createElement("div");
+	const root = createRoot(node);
+	const render = () => act(async () => root.render(createElement(AccountModeControl)));
+	const submit = () => [...node.querySelectorAll("button")].find((b) => b.textContent === "Switch to Unified")!;
+	await render();
+	expect(node.querySelector('button[aria-label="Account mode: Unified"]')).not.toBeNull();
+	state.fetching = true;
+	await act(async () => node.querySelector<HTMLButtonElement>("button")!.click());
+	expect(submit().disabled).toBe(true);
+	state.fetching = false;
+	state.failed = true;
+	await render();
+	expect(submit().disabled).toBe(true);
+	state.failed = false;
+	await render();
+	expect(submit().disabled).toBe(false);
+	expect(state.send).not.toHaveBeenCalled();
+	await act(async () => root.unmount());
+	state.stream = { status: "idle" };
+});
+it("ignores a stale live mode", async () => {
+	state.mode = "disabled";
+	state.stream = { status: "active", isStale: true, data: { userState: { abstraction: "unifiedAccount" } } };
+	const node = document.createElement("div");
+	const root = createRoot(node);
+	await act(async () => root.render(createElement(AccountModeControl)));
+	expect(node.querySelector('button[aria-label="Account mode: Manual"]')).not.toBeNull();
+	await act(async () => root.unmount());
+	state.stream = { status: "idle" };
 });

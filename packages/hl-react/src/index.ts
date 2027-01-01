@@ -17,13 +17,21 @@ export {
 	parseAssetId,
 } from "./asset-id";
 export { getMarketCapabilities, type MarketCapabilities } from "./capabilities";
-export { createExchangeClient, getInfoClient, getSubscriptionClient, initializeClients } from "./clients";
+export {
+	createExchangeClient,
+	getDisplayInfoClient,
+	getInfoClient,
+	getSubscriptionClient,
+	initializeClients,
+} from "./clients";
 export { assertExchange, MissingTransportError, MissingWalletError, ProviderNotFoundError } from "./errors";
 export { getExplorerTokenUrl, getExplorerTxUrl } from "./explorer";
 export { type ApiStatus, type ApiStatusResult, useApiStatus } from "./hooks/useApiStatus";
 export { type HyperliquidClients, useHyperliquidClients } from "./hooks/useClients";
 export { useExchange } from "./hooks/useExchange";
 export {
+	displayInfoKey,
+	displayInfoQueryOptions,
 	infoKey,
 	infoPersistedKey,
 	infoQueryOptions,

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { zeroAddress } from "viem";
 import { HL_ALL_DEXS } from "@/config/app";
 import { useTradingAccount } from "@/hooks/use-trading-account";
-import { infoQueryOptions, useHyperliquid, useInfo, useSubscription } from "@/lib/hyperliquid";
+import { displayInfoQueryOptions, useHyperliquid, useInfo, useSubscription } from "@/lib/hyperliquid";
 import { mapAccount, mapHistory, mapRows } from "@/lib/portfolio/map";
 import type { PortfolioData } from "@/lib/portfolio/model";
 
@@ -16,10 +16,10 @@ export function usePortfolio(viewAddress?: `0x${string}`): { address: `0x${strin
 	const user = viewAddress ?? own;
 	const enabled = !!user;
 	const u = user ?? zeroAddress;
-	const live = { enabled, staleTime: 10_000, refetchInterval: REFRESH_MS };
-	const history = { enabled, staleTime: 45_000, refetchInterval: 60_000 };
+	const live = { enabled, display: true, staleTime: 10_000, refetchInterval: REFRESH_MS };
+	const history = { enabled, display: true, staleTime: 45_000, refetchInterval: 60_000 };
 	const [fundingStart] = useState(() => Date.now() - FUNDING_WINDOW_MS);
-	const { info } = useHyperliquid();
+	const { displayInfo } = useHyperliquid();
 
 	const portfolio = useInfo("portfolio", { user: u }, live);
 	const main = useInfo("clearinghouseState", { user: u }, live);
@@ -27,8 +27,10 @@ export function usePortfolio(viewAddress?: `0x${string}`): { address: `0x${strin
 	const builderDexs = (dexs.data ?? []).flatMap((d) => (d?.name ? [d.name] : []));
 	const builders = useQueries({
 		queries: builderDexs.map((dex) => ({
-			...infoQueryOptions(info, "clearinghouseState", { user: u, dex }),
-			...live,
+			...displayInfoQueryOptions(displayInfo, "clearinghouseState", { user: u, dex }),
+			enabled,
+			staleTime: 10_000,
+			refetchInterval: REFRESH_MS,
 		})),
 	});
 	const spot = useInfo("spotClearinghouseState", { user: u }, live);

@@ -37,12 +37,11 @@ export function AccountPanel() {
 			if (name !== undefined) collateral[name] = meta.collateralToken;
 		});
 	}
-	const prices =
+	const [universe, spotContexts] =
 		contexts && spotMeta.data
-			? spotUsdPrices(spotMeta.data.universe, contexts)
-			: spot.data
-				? spotUsdPrices(spot.data[0].universe, spot.data[1])
-				: { 0: 1 };
+			? [spotMeta.data.universe, contexts]
+			: [spot.data?.[0].universe ?? [], spot.data?.[1] ?? []];
+	const prices = spotUsdPrices(universe, spotContexts);
 
 	const summary = summarizeAccount({
 		states: state.clearinghouseStates,

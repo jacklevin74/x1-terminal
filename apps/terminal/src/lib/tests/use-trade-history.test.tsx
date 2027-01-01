@@ -12,7 +12,7 @@ vi.mock("@/hooks/use-trading-account", () => ({
 }));
 vi.mock("@/lib/network", () => ({ getNetwork: () => state.network }));
 vi.mock("@/lib/hyperliquid", () => ({
-	useHyperliquid: () => ({ info: { userFillsByTime: state.request } }),
+	useHyperliquid: () => ({ displayInfo: { userFillsByTime: state.request } }),
 	useSubscription: () => ({ data: state.live }),
 }));
 let root: ReturnType<typeof createRoot>;
