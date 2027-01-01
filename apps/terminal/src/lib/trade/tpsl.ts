@@ -80,6 +80,10 @@ export function validateSlPrice(referencePrice: Numeric, slPrice: Numeric, side:
 	return side === "buy" ? sl.lt(ref) : sl.gt(ref);
 }
 
+export function isInvalidLegEntry(price: string, invalidAmount: string | null): boolean {
+	return invalidAmount !== null || (price.trim() !== "" && !isPositive(price));
+}
+
 export function getTpSlValidationError(
 	referencePrice: Numeric,
 	tpPrice: Numeric,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getBookSizeInput } from "@/domain/trade/order/size";
+import { getBookSizeInput, getSizeValueFromInput } from "@/domain/trade/order/size";
 import { getTargetAmount, getTargetPrice } from "@/lib/trade/tpsl";
 
 describe("typed gain and loss", () => {
@@ -31,7 +31,7 @@ describe("typed gain and loss", () => {
 });
 
 describe("getBookSizeInput", () => {
-	const input = { size: 3.45678, maxSize: 0, sizeMode: "base", price: 100, szDecimals: 2 } as const;
+	const input = { size: 3.45678, maxSize: 0, sizeMode: "base", conversionPrice: 100, szDecimals: 2 } as const;
 
 	it("uses the clicked size, capped at what the account can trade", () => {
 		expect(getBookSizeInput(input)).toBe("3.45");
@@ -45,4 +45,22 @@ describe("getBookSizeInput", () => {
 	it("converts to the quote asset", () => {
 		expect(getBookSizeInput({ ...input, sizeMode: "quote" })).toBe("345.00");
 	});
+
+	it.each([
+		[250, 0, 0, 0.12345, 250],
+		[250, 0, 0, 0.13, 250],
+		[250, 0, 0, 0.00001234, 250],
+		[3.45678, 0, 2, 0.3337, 3.45],
+		[0.12345, 0, 5, 97_123.5, 0.12345],
+		[250, 199.9, 0, 0.12345, 199],
+		[1_000_000, 777_777, 0, 0.0000071, 777_777],
+	])(
+		"orders the clicked size %s in either size mode (max %s, %s decimals, mark %s)",
+		(size, maxSize, szDecimals, mark, expected) => {
+			for (const sizeMode of ["base", "quote"] as const) {
+				const sizeInput = getBookSizeInput({ size, maxSize, sizeMode, conversionPrice: mark, szDecimals });
+				expect(getSizeValueFromInput({ sizeInput, sizeMode, price: mark, szDecimals })).toBe(expected);
+			}
+		},
+	);
 });

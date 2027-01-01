@@ -153,11 +153,11 @@ export function MobileTradeView({ className, onClose }: Props) {
 			setLimitPriceInput(String(selectedPrice));
 			const { selectedSize } = getOrderbookActionsStore();
 			if (selectedSize !== null) {
-				setSizeInput(getBookSizeInput({ size: selectedSize, maxSize, sizeMode, price: selectedPrice, szDecimals }));
+				setSizeInput(getBookSizeInput({ size: selectedSize, maxSize, sizeMode, conversionPrice: markPx, szDecimals }));
 			}
 			getOrderbookActionsStore().actions.clearSelectedPrice();
 		}
-	}, [selectedPrice, setOrderType, maxSize, sizeMode, szDecimals]);
+	}, [selectedPrice, setOrderType, maxSize, sizeMode, markPx, szDecimals]);
 	const price = isMarketExecution ? markPx : toNumberOrZero(limitPriceInput);
 	const { getPosition } = useUserPositions();
 	const positionSize = toNumberOrZero(market ? getPosition(market.name, getPositionDex(market))?.szi : null);
@@ -211,6 +211,8 @@ export function MobileTradeView({ className, onClose }: Props) {
 					canUseTpSl: false,
 					tpPriceNum: null,
 					slPriceNum: null,
+					tpInvalid: false,
+					slInvalid: false,
 				}),
 	);
 

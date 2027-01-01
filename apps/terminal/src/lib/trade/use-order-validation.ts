@@ -44,6 +44,8 @@ export interface PerpOrderFields {
 	canUseTpSl: boolean;
 	tpPriceNum: number | null;
 	slPriceNum: number | null;
+	tpInvalid: boolean;
+	slInvalid: boolean;
 }
 
 type SpotValidationInput = BaseOrderInput & SpotOrderFields & { isSpotMarket: true };

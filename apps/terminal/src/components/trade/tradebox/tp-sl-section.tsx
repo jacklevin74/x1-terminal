@@ -24,6 +24,10 @@ interface Props {
 	slPrice: string;
 	onTpPriceChange: (value: string) => void;
 	onSlPriceChange: (value: string) => void;
+	tpInvalidAmount: string | null;
+	slInvalidAmount: string | null;
+	onTpInvalidAmount: (amount: string) => void;
+	onSlInvalidAmount: (amount: string) => void;
 	tpError?: string | null;
 	slError?: string | null;
 	disabled?: boolean;
@@ -41,6 +45,10 @@ export function TpSlSection({
 	slPrice,
 	onTpPriceChange,
 	onSlPriceChange,
+	tpInvalidAmount,
+	slInvalidAmount,
+	onTpInvalidAmount,
+	onSlInvalidAmount,
 	tpError,
 	slError,
 	disabled,
@@ -123,6 +131,8 @@ export function TpSlSection({
 					onUnitChange={setUnit}
 					value={tpPrice}
 					onChange={onTpPriceChange}
+					invalidAmount={tpInvalidAmount}
+					onInvalidAmount={onTpInvalidAmount}
 					percentOptions={TP_QUICK_PERCENT_OPTIONS}
 					onPercentClick={handleTpPercentClick}
 					pnlValue={tpPnl}
@@ -142,6 +152,8 @@ export function TpSlSection({
 					onUnitChange={setUnit}
 					value={slPrice}
 					onChange={onSlPriceChange}
+					invalidAmount={slInvalidAmount}
+					onInvalidAmount={onSlInvalidAmount}
 					percentOptions={SL_QUICK_PERCENT_OPTIONS}
 					onPercentClick={handleSlPercentClick}
 					pnlValue={slPnl}

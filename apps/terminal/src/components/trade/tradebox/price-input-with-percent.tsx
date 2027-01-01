@@ -13,6 +13,8 @@ interface Props {
 	type: "tp" | "sl";
 	value: string;
 	onChange: (value: string) => void;
+	invalidAmount: string | null;
+	onInvalidAmount: (amount: string) => void;
 	percentOptions: readonly number[];
 	onPercentClick: (percent: number) => void;
 	pnlValue: number | null;
@@ -30,6 +32,8 @@ export function PriceInputWithPercent({
 	type,
 	value,
 	onChange,
+	invalidAmount,
+	onInvalidAmount,
 	percentOptions,
 	onPercentClick,
 	pnlValue,
@@ -50,15 +54,27 @@ export function PriceInputWithPercent({
 	const target = { type, unit, referencePrice, side, size };
 	const distance = getSignedDistance(toNumber(value), referencePrice, pnlValue);
 	const amountLabel = type === "tp" ? t`Gain` : t`Loss`;
+	const invalidMessage = type === "tp" ? t`Enter a valid TP` : t`Enter a valid SL`;
+	const hasInvalidAmount = invalidAmount !== null;
+	const errorMessage = hasInvalidAmount ? invalidMessage : error;
 
-	function handleAmountChange(amount: string) {
+	function applyAmount(amount: string, amountUnit: TargetUnit) {
+		const isCleared = amount.trim() === "";
+		const price = getTargetPrice({ ...target, unit: amountUnit, amount, decimals: priceDecimals });
+		if (price === null && !isCleared) {
+			setDraft(null);
+			onInvalidAmount(amount);
+			return;
+		}
 		setDraft(amount);
-		onChange(getTargetPrice({ ...target, amount, decimals: priceDecimals }) ?? "");
+		onChange(price ?? "");
 	}
 
 	function toggleUnit() {
+		const nextUnit = unit === "percent" ? "usd" : "percent";
 		setDraft(null);
-		onUnitChange(unit === "percent" ? "usd" : "percent");
+		onUnitChange(nextUnit);
+		if (hasInvalidAmount) applyAmount(invalidAmount, nextUnit);
 	}
 
 	return (
@@ -69,23 +85,24 @@ export function PriceInputWithPercent({
 					placeholder={t`Price`}
 					value={value}
 					onChange={(e) => onChange(e.target.value)}
-					invalid={!!error}
+					invalid={!!error && !hasInvalidAmount}
 					disabled={disabled}
 				/>
 				<NumberInput
 					inlineLabel={amountLabel}
 					placeholder="0"
-					value={draft ?? getTargetAmount(target, value)}
-					onChange={(e) => handleAmountChange(e.target.value)}
+					value={invalidAmount ?? draft ?? getTargetAmount(target, value)}
+					onChange={(e) => applyAmount(e.target.value, unit)}
 					onBlur={() => setDraft(null)}
 					maxAllowedDecimals={2}
+					invalid={hasInvalidAmount}
 					suffix={unit === "percent" ? "%" : "$"}
 					onSuffixClick={hasSize ? toggleUnit : undefined}
 					suffixAriaLabel={unit === "percent" ? t`Switch to dollars` : t`Switch to percent`}
 					disabled={disabled || !hasReference}
 				/>
 			</div>
-			{error && <p className="text-xs text-market-down">{error}</p>}
+			{errorMessage && <p className="text-xs text-market-down">{errorMessage}</p>}
 			<div className="flex min-h-5 min-w-0 flex-wrap items-center gap-1">
 				{pnlValue !== null && (
 					<span className={cn("text-xs tabular-nums", getValueColorClass(pnlValue))}>

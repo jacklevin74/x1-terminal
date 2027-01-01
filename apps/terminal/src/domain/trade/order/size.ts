@@ -194,14 +194,17 @@ export function getBookSizeInput(input: {
 	size: number;
 	maxSize: number;
 	sizeMode: SizeMode;
-	price: number;
+	conversionPrice: number;
 	szDecimals: number;
 }): string {
-	const size = floorToDecimals(input.maxSize > 0 ? Math.min(input.size, input.maxSize) : input.size, input.szDecimals);
-	return getSizeValueForModeToggle({
-		sizeValue: size,
-		sizeMode: input.sizeMode === "quote" ? "base" : "quote",
-		price: input.price,
-		szDecimals: input.szDecimals,
-	});
+	const { sizeMode, conversionPrice: price, szDecimals } = input;
+	const size = floorToDecimals(input.maxSize > 0 ? Math.min(input.size, input.maxSize) : input.size, szDecimals);
+	if (size <= 0) return "";
+	if (sizeMode === "base") return formatSizeValue(size, szDecimals);
+	if (price <= 0) return "";
+
+	const exactValue = Big(size).times(price);
+	const centsValue = exactValue.toFixed(2);
+	const isCentsExact = getSizeValueFromInput({ sizeInput: centsValue, sizeMode, price, szDecimals }) === size;
+	return isCentsExact ? centsValue : exactValue.toFixed();
 }
