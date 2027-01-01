@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getDayRange, getPriceChange, widenDayRange } from "@/domain/market";
+import { getDayRange, getFundingSeries, getPriceChange, widenDayRange } from "@/domain/market";
 import { getEstimatedSlippage } from "@/lib/trade/slippage";
 import { getSignedDistance } from "@/lib/trade/tpsl";
 
@@ -24,6 +24,18 @@ describe("24h market stats", () => {
 	it("returns the price change as an exact string", () => {
 		expect(getPriceChange("0.3", "0.1")).toBe("-0.2");
 		expect(getPriceChange(null, "0.1")).toBeNull();
+	});
+});
+
+describe("getFundingSeries", () => {
+	const HOUR = 3_600_000;
+	const entries = [0, 1, 7, 8, 9].map((hour) => ({ time: hour * HOUR + 42, fundingRate: "0.0001" }));
+
+	it("sums each interval and keeps a running total", () => {
+		expect(getFundingSeries(entries, 8)).toEqual([
+			{ time: 0, rate: 0.0003, cumulative: 0.0003 },
+			{ time: 8 * HOUR, rate: 0.0002, cumulative: 0.0005 },
+		]);
 	});
 });
 
