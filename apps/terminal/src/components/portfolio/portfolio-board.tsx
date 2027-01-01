@@ -105,7 +105,7 @@ export function stats(data: PortfolioData, range: Parameters<typeof rangeStats>[
 export function StatRow({ stat }: { stat: Stat }) {
 	return (
 		<div className="flex h-8 items-center justify-between gap-3 px-3 text-xs tabular-nums transition-colors hover:bg-band">
-			<span className="shrink-0 text-fg-muted">{stat.label}</span>
+			<span className="shrink-0 font-sans text-fg-muted">{stat.label}</span>
 			<span className="flex min-w-0 items-center gap-2">
 				{stat.extra}
 				<span className={cn("truncate text-right", stat.tone)}>{stat.value}</span>
@@ -144,7 +144,7 @@ export function PortfolioBoard({ data, connected, header, readOnly }: Props) {
 	const list = stats(data, c.range);
 	const cols = [list.slice(0, 4), list.slice(4, 8), list.slice(8)];
 	return (
-		<div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2 px-8 pt-8 pb-10">
+		<div className="mx-auto flex w-full max-w-[1440px] flex-col gap-0.5 px-8 pt-8 pb-10">
 			<div className="flex flex-col">
 				{header ?? <h1 className="text-lg font-semibold">Portfolio</h1>}
 				{connected ? <PortfolioTop c={c} data={data} readOnly={readOnly} /> : <ConnectPrompt />}

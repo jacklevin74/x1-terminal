@@ -319,12 +319,7 @@ export function OrdersTab() {
 			<div className={accountTableShellClass}>
 				{placeholder ?? (
 					<ScrollArea className="min-h-0 w-full flex-1">
-						<Table className={cn(accountTableClass, "open-orders-table min-w-0 table-fixed")}>
-							<colgroup>
-								{ORDER_COLUMN_WIDTHS.map((width, column) => (
-									<col key={headings[column]?.label ?? "actions"} style={{ width: `${width}%` }} />
-								))}
-							</colgroup>
+						<Table className={cn(accountTableClass, "open-orders-table")}>
 							<TableHeader>
 								<TableRow>
 									{headings.map((heading) => (
@@ -337,7 +332,10 @@ export function OrdersTab() {
 											{renderHeadContent(heading.label)}
 										</TableHead>
 									))}
-									<TableHead scope="col" className={cn(accountHeadClass, accountNumHeadClass)}>
+									<TableHead
+										scope="col"
+										className={cn(accountHeadClass, accountNumHeadClass, "sticky right-0 z-10 bg-canvas")}
+									>
 										<button
 											type="button"
 											aria-label="Cancel all orders"
@@ -432,7 +430,7 @@ export function OrdersTab() {
 											<TableCell className={accountCellClass}>{getReduceOnlyText(spot, order.reduceOnly)}</TableCell>
 											<TableCell className={accountCellClass}>{detail.trigger}</TableCell>
 											<TableCell className={accountCellClass}>{detail.tpsl}</TableCell>
-											<TableCell className={numCellClass}>
+											<TableCell className={cn(numCellClass, "sticky right-0 z-10 bg-canvas")}>
 												<Button
 													variant="secondary"
 													intent="neutral"
@@ -492,8 +490,6 @@ function EditValueButton({ label, onClick, children }: { label: string; onClick:
 		</button>
 	);
 }
-
-const ORDER_COLUMN_WIDTHS = [12, 6, 10, 8, 7, 7, 12, 8, 7, 10, 5, 8];
 
 const numCellClass = cn(accountCellClass, accountNumCellClass);
 

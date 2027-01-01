@@ -53,36 +53,23 @@ const tabsListVariants = cva("relative flex items-center", {
 	},
 });
 
-interface TabsListProps extends React.ComponentPropsWithoutRef<typeof Tabs.List> {
-	hideIndicator?: boolean;
-}
+interface TabsListProps extends React.ComponentPropsWithoutRef<typeof Tabs.List> {}
 
-const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
-	({ className, children, hideIndicator, ...props }, ref) => {
-		const { variant, fullWidth } = React.useContext(TabsContext);
+const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(({ className, children, ...props }, ref) => {
+	const { variant, fullWidth } = React.useContext(TabsContext);
 
-		return (
-			<Tabs.List ref={ref} className={cn(tabsListVariants({ variant }), fullWidth && "w-full", className)} {...props}>
-				{!hideIndicator && variant === "underline" && (
-					<Tabs.Indicator
-						className="absolute -bottom-px h-0.5 bg-fg transition-[left,width] duration-200 ease-in-out motion-reduce:transition-none"
-						style={{
-							left: "var(--active-tab-left)",
-							width: "var(--active-tab-width)",
-						}}
-					/>
-				)}
-				{children}
-			</Tabs.List>
-		);
-	},
-);
+	return (
+		<Tabs.List ref={ref} className={cn(tabsListVariants({ variant }), fullWidth && "w-full", className)} {...props}>
+			{children}
+		</Tabs.List>
+	);
+});
 TabsList.displayName = "TabsList";
 
 const tabsTriggerVariants = cva(
 	[
 		"inline-flex items-center justify-center",
-		"font-normal text-fg-muted",
+		"font-display font-normal text-fg-muted",
 		"cursor-pointer select-none whitespace-nowrap",
 		"transition-colors duration-150 motion-reduce:transition-none",
 		"data-active:text-fg",
@@ -94,7 +81,7 @@ const tabsTriggerVariants = cva(
 		variants: {
 			variant: {
 				underline: "bg-transparent data-active:font-medium",
-				pills: "relative rounded-8 bg-transparent data-active:bg-control data-active:font-medium",
+				pills: "relative rounded-4 bg-transparent data-active:bg-control data-active:font-medium",
 			},
 			size: {
 				xxs: "",

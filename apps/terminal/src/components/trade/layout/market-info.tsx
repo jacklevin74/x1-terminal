@@ -1,6 +1,6 @@
 import { useDefaultLayout } from "react-resizable-panels";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
-import { APP_PANEL_CLASS, PANEL_LAYOUT } from "@/config/layout";
+import { APP_PANEL_CLASS, PANEL_LAYOUT, PANEL_SIDE_MIN_WIDTH_CLASS } from "@/config/layout";
 import { cn } from "@/lib/cn";
 import { useSelectedMarketInfo } from "@/lib/hyperliquid";
 import { ChartPanel } from "../chart/chart-panel";
@@ -17,7 +17,7 @@ export function MarketInfo() {
 		<div className="h-full min-h-0">
 			<ResizablePanelGroup
 				orientation="horizontal"
-				className="h-full min-h-0"
+				className={cn("h-full min-h-0", PANEL_SIDE_MIN_WIDTH_CLASS)}
 				defaultLayout={defaultLayout}
 				onLayoutChanged={onLayoutChanged}
 			>

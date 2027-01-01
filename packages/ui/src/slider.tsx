@@ -20,8 +20,6 @@ interface SliderProps
 	showValue?: boolean;
 	thumbSize?: SliderThumbSize;
 	tone?: SliderTone;
-	marks?: readonly number[];
-	onMarkSelect?: (value: number) => void;
 }
 
 const rangeToneClasses: Record<SliderTone, string> = {
@@ -30,25 +28,11 @@ const rangeToneClasses: Record<SliderTone, string> = {
 	down: "bg-market-down",
 };
 
-function getFirstValue(value: number | readonly number[] | undefined) {
-	if (value == null) return 0;
-	if (typeof value === "number") return value;
-	return value[0] ?? 0;
-}
-
-function getMarkPercent(mark: number, min: number, max: number) {
-	if (max <= min) return 0;
-	return ((mark - min) / (max - min)) * 100;
-}
-
 const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
-	({ className, label, showValue, thumbSize = "md", tone = "brand", marks, onMarkSelect, disabled, ...props }, ref) => {
+	({ className, label, showValue, thumbSize = "md", tone = "brand", disabled, ...props }, ref) => {
 		const val = props.value ?? props.defaultValue;
 		const thumbCount = Array.isArray(val) ? val.length : 1;
 		const thumbIndexes = Array.from({ length: thumbCount }, (_, thumbIndex) => thumbIndex);
-		const min = props.min ?? 0;
-		const max = props.max ?? 100;
-		const current = getFirstValue(val);
 
 		return (
 			<BaseSlider.Root
@@ -66,41 +50,10 @@ const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
 					</div>
 				)}
 				<BaseSlider.Control className="relative flex h-5 max-md:h-11 w-full items-center">
-					<BaseSlider.Track className="relative h-1 w-full rounded-full bg-control">
+					<BaseSlider.Track className="relative h-1 w-full rounded-4 bg-control">
 						<BaseSlider.Indicator
-							className={cn("absolute inset-y-0 rounded-full", disabled ? "bg-fg-disabled" : rangeToneClasses[tone])}
+							className={cn("absolute inset-y-0 rounded-4", disabled ? "bg-fg-disabled" : rangeToneClasses[tone])}
 						/>
-						{marks?.map((mark) => {
-							const percent = getMarkPercent(mark, min, max);
-							const isEnd = mark <= min || mark >= max;
-							const underThumb = Math.abs(mark - current) <= (max - min) * 0.03;
-							const dotClass = cn(
-								"absolute inset-y-0 w-0.5 -translate-x-1/2 bg-surface",
-								(isEnd || underThumb) && "opacity-0",
-							);
-							const style = {
-								left: `calc(var(--slider-thumb) / 2 + (100% - var(--slider-thumb)) * ${percent / 100})`,
-							};
-							if (!onMarkSelect) {
-								return <span key={mark} aria-hidden="true" className={dotClass} style={style} />;
-							}
-							return (
-								<button
-									key={mark}
-									type="button"
-									tabIndex={-1}
-									aria-label={`${mark}`}
-									disabled={disabled}
-									onPointerDown={(event) => event.stopPropagation()}
-									onClick={() => onMarkSelect(mark)}
-									className={cn(
-										dotClass,
-										"z-10 cursor-pointer after:absolute after:-inset-1.5 after:content-[''] disabled:cursor-not-allowed",
-									)}
-									style={style}
-								/>
-							);
-						})}
 					</BaseSlider.Track>
 					{thumbIndexes.map((thumbIndex) => (
 						<BaseSlider.Thumb

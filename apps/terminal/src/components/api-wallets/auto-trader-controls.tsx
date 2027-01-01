@@ -144,7 +144,7 @@ export function AutoTraderControls({
 						(!!selected && status.data.state === "active")
 					}
 					aria-label="Start Auto Trader"
-					className="inline-flex h-7 items-center rounded-8 bg-control px-3 text-xs font-medium text-fg transition-colors hover:bg-control-hover disabled:cursor-not-allowed disabled:text-fg-disabled disabled:hover:bg-control"
+					className="inline-flex h-7 items-center rounded-4 bg-control px-3 font-display text-xs font-medium text-fg transition-colors hover:bg-control-hover disabled:cursor-not-allowed disabled:text-fg-disabled disabled:hover:bg-control"
 					onClick={() => {
 						setMessage("");
 						setOpen(true);
@@ -156,7 +156,7 @@ export function AutoTraderControls({
 					type="button"
 					disabled={busy || !selected || status.isError || status.data?.state === "paused" || env !== "Mainnet"}
 					aria-label="Stop Auto Trader"
-					className="inline-flex h-7 items-center rounded-8 bg-control px-3 text-xs font-medium text-error transition-colors hover:bg-control-hover disabled:cursor-not-allowed disabled:text-fg-disabled disabled:hover:bg-control"
+					className="inline-flex h-7 items-center rounded-4 bg-control px-3 font-display text-xs font-medium text-error transition-colors hover:bg-control-hover disabled:cursor-not-allowed disabled:text-fg-disabled disabled:hover:bg-control"
 					onClick={() => void run(false)}
 				>
 					Stop
@@ -190,7 +190,7 @@ export function AutoTraderControls({
 						<button
 							type="button"
 							disabled={busy}
-							className="inline-flex h-7 items-center rounded-8 bg-brand px-3 text-xs font-medium text-fg-inverse transition-[filter] hover:brightness-110 disabled:cursor-not-allowed disabled:bg-control-hover disabled:text-fg-disabled"
+							className="inline-flex h-7 items-center rounded-4 bg-brand px-3 font-display text-xs font-medium text-fg-inverse transition-[filter] hover:brightness-110 disabled:cursor-not-allowed disabled:bg-control-hover disabled:text-fg-disabled"
 							onClick={() => void run(true)}
 						>
 							{busy ? "Confirm in wallet…" : "Confirm start"}
@@ -198,7 +198,7 @@ export function AutoTraderControls({
 						<button
 							type="button"
 							disabled={busy}
-							className="inline-flex h-7 items-center rounded-8 px-3 text-xs font-medium text-fg transition-colors hover:bg-control-hover disabled:text-fg-disabled"
+							className="inline-flex h-7 items-center rounded-4 px-3 font-display text-xs font-medium text-fg transition-colors hover:bg-control-hover disabled:text-fg-disabled"
 							onClick={() => {
 								setOpen(false);
 								setKey("");

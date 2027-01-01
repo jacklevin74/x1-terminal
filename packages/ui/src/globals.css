@@ -74,19 +74,18 @@
 	--spacing: 4px;
 
 	/* --- RADIUS:START --- */
-	/* Global radius control: set --radius-factor on :root
-       none = 0, sm = 0.5, md = 1 (default), lg = 1.5
-       For "full", set pill-able radii to 9999px directly */
+	/* One corner for every surface: 2px. The step names stay so classes do not change.
+       Use rounded-full only for tokens, status dots, radios and slider thumbs. */
 	--radius-factor: 1;
 	--radius-none: 0px;
-	--radius-4: calc(4px * var(--radius-factor));
-	--radius-6: calc(6px * var(--radius-factor));
-	--radius-8: calc(8px * var(--radius-factor));
-	--radius-12: calc(12px * var(--radius-factor));
-	--radius-16: calc(16px * var(--radius-factor));
-	--radius-20: calc(20px * var(--radius-factor));
-	--radius-24: calc(24px * var(--radius-factor));
-	--radius-32: calc(32px * var(--radius-factor));
+	--radius-4: calc(2px * var(--radius-factor));
+	--radius-6: calc(2px * var(--radius-factor));
+	--radius-8: calc(2px * var(--radius-factor));
+	--radius-12: calc(2px * var(--radius-factor));
+	--radius-16: calc(2px * var(--radius-factor));
+	--radius-20: calc(2px * var(--radius-factor));
+	--radius-24: calc(2px * var(--radius-factor));
+	--radius-32: calc(2px * var(--radius-factor));
 	--radius-full: 9999px;
 	/* --- RADIUS:END --- */
 
@@ -119,6 +118,7 @@
 
 		/* Background */
 		--bg-base: #eef0f4;
+		--bg-canvas: #ffffff;
 		--bg-raised: #ffffff;
 		--bg-overlay: #ffffff;
 		--bg-sunken: #f5f6fa;
@@ -214,12 +214,13 @@
 		color-scheme: dark;
 
 		/* Background */
-		--bg-base: #07070a;
-		--bg-raised: #121217;
-		--bg-overlay: #1b1b22;
+		--bg-base: #000000;
+		--bg-canvas: #000000;
+		--bg-raised: #0d0d0f;
+		--bg-overlay: #151517;
 		--bg-sunken: #000000;
-		--bg-alternate: #121217;
-		--bg-band: #ffffff0a;
+		--bg-alternate: #0d0d0f;
+		--bg-band: #ffffff0d;
 		--bg-brand: #ececf1;
 		--bg-inverse: #ffffff;
 
@@ -238,11 +239,11 @@
 		--text-inverse-disabled: #0011661a;
 
 		/* Fill */
-		--fill-strong: #ffffff;
+		--fill-strong: #ececf1;
 		--fill-weak: #ffffff0f;
 		--fill-weaker: #ffffff08;
-		--fill-control: #22222a;
-		--fill-control-hover: #2c2c36;
+		--fill-control: #1a1a1d;
+		--fill-control-hover: #27272b;
 		--fill-hover: #ffffff0f;
 		--fill-press: #ffffff1f;
 		--fill-selected: #ececf1;
@@ -268,8 +269,8 @@
 
 		/* Stroke */
 		--stroke-strong: #ffffff99;
-		--stroke-weak: #ffffff14;
-		--stroke-faint: #ffffff0d;
+		--stroke-weak: #ffffff1f;
+		--stroke-faint: #ffffff12;
 		--stroke-control-focus: #ffffff3d;
 		--stroke-selected: #ececf1;
 		--stroke-focus: #ececf1;
@@ -325,6 +326,7 @@
 @theme inline {
 	/* Surfaces */
 	--color-background: var(--bg-base);
+	--color-canvas: var(--bg-canvas);
 	--color-surface: var(--bg-raised);
 	--color-overlay: var(--bg-overlay);
 	--color-sunken: var(--bg-sunken);

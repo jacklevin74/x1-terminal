@@ -43,13 +43,13 @@ export function ChartMarksMenu({ children }: { children: ReactNode }) {
 						ref={menu}
 						role="menu"
 						aria-label="Chart options"
-						className="fixed z-50 min-w-52 rounded border border-stroke-weak bg-surface p-1 shadow-xl"
+						className="fixed z-50 min-w-52 rounded-4 border border-stroke-weak bg-surface p-1 shadow-xl"
 						style={{ left: point.x, top: point.y }}
 					>
 						<button
 							type="button"
 							role="menuitem"
-							className="w-full rounded px-3 py-2 text-left text-sm text-fg hover:bg-fill-hover focus:bg-fill-hover focus:outline-none"
+							className="w-full rounded-4 px-3 py-2 text-left text-sm text-fg hover:bg-fill-hover focus:bg-fill-hover focus:outline-none"
 							onClick={() => {
 								toggleChartMarks();
 								setPoint(null);

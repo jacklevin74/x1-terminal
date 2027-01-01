@@ -52,7 +52,7 @@ export function Dropdown<T extends string>({ items, value, onChange }: TogglePro
 
 	return (
 		<Popover open={open} onOpenChange={setOpen}>
-			<PopoverTrigger className="flex h-8 items-center gap-1.5 rounded-6 px-2 text-xs text-fg-secondary transition-colors hover:bg-control hover:text-fg">
+			<PopoverTrigger className="flex h-8 items-center gap-1.5 rounded-4 px-3 font-display text-xs text-fg-secondary transition-colors hover:bg-control hover:text-fg">
 				{current?.label}
 				<CaretDownIcon className="size-3.5 text-fg-muted" />
 			</PopoverTrigger>

@@ -51,7 +51,7 @@ export function AccountMenuDetail({
 				{active && <span className="ml-auto pr-1 text-xs text-fg-muted">Trading now</span>}
 			</div>
 			<div className="mt-2 flex flex-col gap-1 rounded-8 bg-control p-3">
-				<span className="text-2xs tracking-micro text-fg-muted uppercase">Balance</span>
+				<span className="text-2xs text-fg-muted">Balance</span>
 				<span className="text-base font-medium tabular-nums">{formatUSD(account.value, { compact: false })}</span>
 				<AccountModeLine address={account.address} />
 			</div>
@@ -83,7 +83,7 @@ export function AccountMenuDetail({
 					type="button"
 					disabled={switchDisabled}
 					onClick={onSwitch}
-					className="mt-3 h-9 rounded-8 bg-control text-xs font-medium hover:bg-control-hover disabled:text-fg-disabled"
+					className="mt-3 h-9 rounded-4 bg-control font-display text-xs font-medium hover:bg-control-hover disabled:text-fg-disabled"
 				>
 					Trade as {account.name}
 				</button>
@@ -98,7 +98,10 @@ function Choice({ label, on, onClick }: { label: string; on: boolean; onClick: (
 			type="button"
 			aria-pressed={on}
 			onClick={onClick}
-			className={cn("h-9 rounded-8 bg-control text-xs hover:bg-control-hover", on && "bg-control-hover font-medium")}
+			className={cn(
+				"h-9 rounded-4 bg-control font-display text-xs hover:bg-control-hover",
+				on && "bg-control-hover font-medium",
+			)}
 		>
 			{label}
 		</button>
@@ -147,7 +150,7 @@ function MoveForm({ sub, from, toSub, onMoved }: MoveProps) {
 					type="button"
 					disabled={actions.busy}
 					onClick={() => void submit()}
-					className="h-8 rounded-8 bg-fill px-3 text-xs font-medium text-fg-inverse hover:opacity-90 disabled:opacity-50"
+					className="h-8 rounded-4 bg-brand px-3 font-display text-xs font-medium text-fg-inverse hover:opacity-90 disabled:opacity-50"
 				>
 					Move
 				</button>

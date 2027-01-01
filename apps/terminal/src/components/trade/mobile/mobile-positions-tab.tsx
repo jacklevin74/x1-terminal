@@ -156,7 +156,7 @@ export function MobilePositionsTab() {
 		<Skeleton name="positions-tab" loading={positionsLoading}>
 			<div className="flex-1 min-h-0 flex flex-col">
 				<div className="shrink-0 h-8 px-3 flex items-center justify-between gap-2">
-					<span className="text-2xs uppercase tracking-micro text-fg-muted">{t`Active Positions`}</span>
+					<span className="text-2xs text-fg-muted">{t`Active Positions`}</span>
 					<span className="text-xs tabular-nums text-fg">{headerCount}</span>
 				</div>
 				<div className="flex-1 min-h-0 overflow-y-auto divide-y divide-stroke-faint border-t border-stroke-faint">

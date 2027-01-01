@@ -39,7 +39,7 @@ export function PositionPnlShare({
 				type="button"
 				aria-label={`View ${symbol} position PNL card`}
 				title="View and download position PNL"
-				className="inline-flex shrink-0 items-center justify-center rounded p-0.5 text-brand hover:bg-fill-hover focus-visible:outline-2 focus-visible:outline-stroke-focus"
+				className="inline-flex shrink-0 items-center justify-center rounded-4 p-0.5 text-brand hover:bg-fill-hover focus-visible:outline-2 focus-visible:outline-stroke-focus"
 				onClick={() => {
 					setError(null);
 					setOpen(true);
@@ -57,7 +57,7 @@ export function PositionPnlShare({
 							<img
 								src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`}
 								alt={`${symbol} position gain or loss, leverage, entry price and mark price`}
-								className="w-full rounded-lg"
+								className="w-full rounded-4"
 							/>
 						)}
 						{error && (

@@ -8,7 +8,7 @@ const buttonIconVariants = cva(
 	[
 		"inline-flex items-center justify-center",
 		"shrink-0 select-none cursor-pointer",
-		"rounded-8",
+		"rounded-4",
 		"transition-[color,background-color,filter,scale] duration-150 ease-out motion-reduce:transition-none motion-reduce:active:scale-100",
 		"active:not-data-disabled:scale-[0.97]",
 		"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stroke-focus",
@@ -29,7 +29,7 @@ const buttonIconVariants = cva(
 				inverse: "",
 			},
 			size: {
-				xxs: "size-5 rounded-4 relative before:absolute before:-inset-1.5 before:content-['']",
+				xxs: "size-5 relative before:absolute before:-inset-1.5 before:content-['']",
 				xs: "size-6 relative before:absolute before:-inset-1 before:content-['']",
 				sm: "size-8 max-md:size-10",
 				md: "size-10",

@@ -21,7 +21,7 @@ export function TraderRow({ r, className, inverse }: Props) {
 				className,
 			)}
 		>
-			<Identicon id={r.address} className="size-9 rounded-full" />
+			<Identicon id={r.address} className="size-9 rounded-4" />
 			<div className="flex min-w-0 flex-1 flex-col gap-0.5">
 				<span className="truncate text-sm font-medium">{traderName(r)}</span>
 				<span

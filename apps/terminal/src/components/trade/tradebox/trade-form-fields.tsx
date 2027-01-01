@@ -7,7 +7,7 @@ import { InfoRow, InfoRowGroup } from "@/components/ui/info-row";
 import { NumberInput } from "@/components/ui/number-input";
 import { PriceInput } from "@/components/ui/price-input";
 import { FALLBACK_VALUE_PLACEHOLDER } from "@/config/app";
-import { ORDER_MIN_NOTIONAL_USD, SIZE_PERCENT_OPTIONS } from "@/config/trade";
+import { ORDER_MIN_NOTIONAL_USD } from "@/config/trade";
 import { getSliderValue } from "@/domain/trade/order/size";
 import { getMidPx, useDefaultLimitPrice } from "@/hooks/trade/use-default-limit-price";
 import { useOrderEntryData } from "@/hooks/trade/use-order-entry-data";
@@ -251,8 +251,6 @@ export function TradeFormFields({
 					max={100}
 					step={0.1}
 					tone={side === "buy" ? "up" : "down"}
-					marks={SIZE_PERCENT_OPTIONS}
-					onMarkSelect={handleSizePercentApply}
 					disabled={sliderDisabled}
 					aria-label={t`Size percentage`}
 				/>

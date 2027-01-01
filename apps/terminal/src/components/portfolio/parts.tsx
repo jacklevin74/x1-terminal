@@ -83,7 +83,7 @@ export function WinDots({ outcomes, className }: DotsProps) {
 				<span
 					key={o.id}
 					title={o.win ? "Win" : "Loss"}
-					className={cn("h-full w-0.5 flex-none rounded-full", o.win ? "bg-market-up" : "bg-fg-disabled")}
+					className={cn("h-full w-0.5 flex-none rounded-4", o.win ? "bg-market-up" : "bg-fg-disabled")}
 				/>
 			))}
 		</div>
@@ -97,9 +97,9 @@ interface MeterProps {
 
 export function Meter({ value, className }: MeterProps) {
 	return (
-		<div className={cn("h-1.5 overflow-hidden rounded-full bg-control", className)}>
+		<div className={cn("h-1.5 overflow-hidden rounded-4 bg-control", className)}>
 			<div
-				className="h-full rounded-full"
+				className="h-full rounded-4"
 				style={{ width: `${Math.min(100, Math.max(1.5, value * 100))}%`, backgroundColor: "var(--color-fg-secondary)" }}
 			/>
 		</div>
@@ -115,10 +115,10 @@ export function BiasBar({ longShare, className }: BiasProps) {
 	return (
 		<div className={cn("flex h-1.5 gap-0.5", className)}>
 			<span
-				className="h-full rounded-l-full"
+				className="h-full rounded-l-4"
 				style={{ width: `${longShare * 100}%`, backgroundColor: "var(--color-fg-secondary)" }}
 			/>
-			<span className="h-full flex-1 rounded-r-full bg-fg-disabled" />
+			<span className="h-full flex-1 rounded-r-4 bg-fg-disabled" />
 		</div>
 	);
 }

@@ -72,7 +72,7 @@ export function colorToCss(cssColor: string): string {
 
 export function getChartColors(): ChartColors {
 	return {
-		background: getCssVar("--bg-raised"),
+		background: getCssVar("--bg-canvas"),
 		page: getCssVar("--bg-base"),
 		foreground: getCssVar("--text-strong"),
 		textSecondary: getCssVar("--text-secondary"),
@@ -86,7 +86,7 @@ export function getChartColors(): ChartColors {
 		lineDown: getCssVar("--market-down"),
 		warning: getCssVar("--text-warning"),
 		accent: getCssVar("--fill-brand-strong"),
-		surface: getCssVar("--bg-raised"),
+		surface: getCssVar("--bg-canvas"),
 		overlay: getCssVar("--bg-overlay"),
 		control: getCssVar("--fill-control"),
 		controlHover: getCssVar("--fill-control-hover"),

@@ -183,7 +183,7 @@ export function TradingViewChart({
 						const defaultLabel = document.createElement("span");
 						defaultLabel.textContent = t`Default`;
 						defaultLabel.style.cssText =
-							"display:inline-flex;align-items:center;height:20px;padding:0 4px;font-size:12px;font-weight:400;color:var(--tv-muted-fg);border-radius:4px;cursor:pointer;";
+							"display:inline-flex;align-items:center;height:20px;padding:0 4px;font-size:12px;font-weight:400;color:var(--tv-muted-fg);border-radius:2px;cursor:pointer;";
 						defaultLabel.onpointerover = () => {
 							defaultLabel.style.color = "var(--tv-fg)";
 						};

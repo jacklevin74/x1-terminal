@@ -226,7 +226,7 @@ function ForecastReason({ market, reason }: { market: string; reason: string }) 
 				type="button"
 				aria-label={`Why ${market}: ${reason}`}
 				onClick={() => requestAnimationFrame(() => setOpen(true))}
-				className="inline-flex size-5 shrink-0 items-center justify-center rounded text-fg-muted hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
+				className="inline-flex size-5 shrink-0 items-center justify-center rounded-4 text-fg-muted hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
 			>
 				ⓘ
 			</button>

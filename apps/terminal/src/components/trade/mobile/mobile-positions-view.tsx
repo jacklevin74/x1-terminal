@@ -80,7 +80,7 @@ export function MobilePositionsView({ className }: Props) {
 	const tabContentClass = cn("flex-1 min-h-0 flex flex-col pt-0", isPending && "opacity-70");
 
 	return (
-		<div className={cn("flex flex-col bg-surface", className)}>
+		<div className={cn("flex flex-col bg-canvas", className)}>
 			<Tabs value={activeTab} onValueChange={handleTabChange} variant="underline" className="flex-1 flex flex-col">
 				<div
 					className={cn(

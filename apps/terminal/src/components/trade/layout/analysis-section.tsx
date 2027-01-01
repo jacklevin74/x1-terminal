@@ -15,8 +15,7 @@ import { MarketInfo } from "./market-info";
 const { id, chart, positions } = PANEL_LAYOUT.ANALYSIS;
 const chartShareStorageKey = `${id}:chart-share`;
 const fallbackFooterHeightPx = 24;
-const outerInsetPx = 4;
-const resizeHandlePx = 4;
+const resizeHandlePx = 1;
 
 type AnalysisSectionProps = {
 	onDesiredHeightChange?: (heightPx: number) => void;
@@ -179,9 +178,9 @@ export function AnalysisSection({ onDesiredHeightChange }: AnalysisSectionProps)
 				tabIndex={0}
 				onPointerDown={handlePointerDown}
 				onKeyDown={handleKeyDown}
-				className="group relative z-10 flex h-1 w-full shrink-0 cursor-row-resize touch-none items-center justify-center rounded-full bg-transparent outline-none transition-colors duration-150 after:absolute after:left-0 after:top-1/2 after:h-2 after:w-full after:-translate-y-1/2 hover:bg-control-hover active:bg-control-hover focus-visible:bg-brand"
+				className="group relative z-10 flex h-px w-full shrink-0 cursor-row-resize touch-none items-center justify-center bg-stroke-weak outline-none transition-colors duration-150 after:absolute after:left-0 after:top-1/2 after:h-2 after:w-full after:-translate-y-1/2 hover:bg-control-hover active:bg-control-hover focus-visible:bg-brand"
 			>
-				<div className="z-10 hidden h-0.5 w-6 shrink-0 rounded-full bg-fg-muted group-hover:block group-active:block" />
+				<div className="z-10 hidden h-0.5 w-6 shrink-0 rounded-4 bg-fg-muted group-hover:block group-active:block" />
 			</div>
 			<div className={cn(APP_PANEL_CLASS, "flex-1")} style={{ minHeight: positionsMinHeightPx }}>
 				<PositionsPanel />
@@ -210,5 +209,5 @@ function getVisibleChartMaxHeight(root: HTMLElement | null) {
 
 	const footerHeight = document.querySelector("footer")?.getBoundingClientRect().height ?? fallbackFooterHeightPx;
 	const top = root.getBoundingClientRect().top;
-	return Math.max(chart.minHeightPx, Math.floor(window.innerHeight - top - footerHeight - outerInsetPx));
+	return Math.max(chart.minHeightPx, Math.floor(window.innerHeight - top - footerHeight));
 }

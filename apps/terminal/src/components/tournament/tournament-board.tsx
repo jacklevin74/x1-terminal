@@ -121,7 +121,7 @@ function Row({ r, you }: RowProps) {
 			<span className="flex min-w-0 items-center gap-2">
 				<Identicon id={r.address} className="size-5 rounded-4" />
 				<span className="truncate text-sm">{traderName(r)}</span>
-				{you && <span className="rounded-full bg-fill px-2 py-0.5 text-2xs font-medium text-fg-inverse">Example</span>}
+				{you && <span className="rounded-4 bg-fill px-2 py-0.5 text-2xs font-medium text-fg-inverse">Example</span>}
 			</span>
 			<span className="text-right text-fg-secondary">{usd(r.accountValue)}</span>
 			<span className={cn("text-right text-sm font-medium", pnlClass(r.pnl))}>{signedUsd(r.pnl)}</span>

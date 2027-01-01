@@ -10,7 +10,6 @@ interface Props {
 	onSave: (next: AutoTraderSettings) => void;
 }
 
-const LEVERAGE_MARKS = [1, 2, 3, 4, 5] as const;
 const DEFAULT_FLOW = 40;
 
 export function AutoSettingsForm({ saved, saving, disabled, onSave }: Props) {
@@ -46,8 +45,6 @@ export function AutoSettingsForm({ saved, saving, disabled, onSave }: Props) {
 					min={1}
 					max={5}
 					step={1}
-					marks={LEVERAGE_MARKS}
-					onMarkSelect={setLeverage}
 					disabled={disabled}
 				/>
 			</div>

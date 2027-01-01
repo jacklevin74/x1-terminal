@@ -31,10 +31,9 @@ import { TradesPanel } from "./trades-panel";
 
 const BOOK_SLOTS = Array.from({ length: 20 }, (_, slot) => `empty-${slot}`);
 
-const TEXT_TAB = "px-0 data-active:bg-transparent";
+const TEXT_TAB = "h-full px-0 py-0";
 
-const HEADER_ROW_CLASS =
-	"grid h-6 shrink-0 grid-cols-3 items-center gap-2 px-3 text-2xs uppercase tracking-micro text-fg-muted";
+const HEADER_ROW_CLASS = "grid h-6 shrink-0 grid-cols-[4fr_5fr_5fr] items-center gap-2 px-3 text-2xs text-fg-muted";
 
 export function OrderbookPanel() {
 	const { t } = useLingui();
@@ -150,8 +149,13 @@ export function OrderbookPanel() {
 	const depthLabel = depthItems.find((option) => option.active)?.label;
 
 	return (
-		<Tabs value={tab} onValueChange={setTab} className="flex h-full min-h-0 flex-col overflow-hidden">
-			<TabsList className="shrink-0 gap-4 px-3">
+		<Tabs
+			value={tab}
+			onValueChange={setTab}
+			variant="underline"
+			className="flex h-full min-h-0 flex-col overflow-hidden"
+		>
+			<TabsList className="h-9 shrink-0 gap-4 px-3">
 				<TabsTrigger value="book" className={TEXT_TAB}>
 					{t`Order Book`}
 				</TabsTrigger>
@@ -187,7 +191,7 @@ export function OrderbookPanel() {
 							<Dropdown
 								triggerVariant="minimal"
 								triggerAriaLabel={t`Order book depth per side`}
-								trigger={<span className={`tabular-nums ${tooltipUnderlineClass}`}>{depthLabel}</span>}
+								trigger={<span className={`whitespace-nowrap ${tooltipUnderlineClass}`}>{depthLabel}</span>}
 								items={depthItems}
 								align="end"
 								triggerClassName="-mr-1 text-fg"
@@ -208,10 +212,10 @@ export function OrderbookPanel() {
 					aria-label={t`Order book levels`}
 					onMouseMove={(e) => handleBookHover(e.target)}
 					onMouseLeave={() => setHover(null)}
-					className="flex min-h-0 flex-1 flex-col overflow-hidden"
+					className="@container-size flex min-h-0 flex-1 flex-col overflow-hidden"
 				>
 					<section
-						className="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto [overflow-anchor:none]"
+						className="flex min-h-0 max-h-[round(down,calc(50cqh-16px),20px)] flex-1 flex-col-reverse overflow-y-auto [overflow-anchor:none]"
 						aria-label={t`Ask levels`}
 					>
 						<div className="flex shrink-0 flex-col">
@@ -241,7 +245,7 @@ export function OrderbookPanel() {
 
 					<div
 						data-slot="orderbook-spread"
-						className="flex h-6 shrink-0 items-center justify-between gap-2 bg-band px-3 text-xs"
+						className="flex h-8 shrink-0 items-center justify-between gap-2 bg-band px-3 text-xs"
 					>
 						<span className="text-fg-muted">{t`Spread`}</span>
 						<span className="tabular-nums text-fg-secondary">
@@ -250,7 +254,7 @@ export function OrderbookPanel() {
 					</div>
 
 					<section
-						className="flex min-h-0 flex-1 flex-col overflow-y-auto [overflow-anchor:none]"
+						className="flex min-h-0 max-h-[round(down,calc(50cqh-16px),20px)] flex-1 flex-col overflow-y-auto [overflow-anchor:none]"
 						aria-label={t`Bid levels`}
 					>
 						{Array.from({ length: depth }, (_, index) => {

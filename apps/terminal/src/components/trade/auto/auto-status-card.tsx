@@ -18,7 +18,7 @@ interface Props {
 }
 
 function Label({ children }: { children: ReactNode }) {
-	return <span className="text-2xs tracking-micro text-fg-muted uppercase">{children}</span>;
+	return <span className="text-2xs text-fg-muted">{children}</span>;
 }
 
 export function AutoStatusCard({

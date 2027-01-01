@@ -44,7 +44,7 @@ export function AutoStartWarning({ open, positions, onCancel, onConfirm }: Props
 				<h2 className="text-base font-medium">Where should Auto Trader run?</h2>
 			</ModalHeader>
 			<div className="px-4">
-				<div className="grid grid-cols-2 rounded-full bg-control p-0.5 text-xs">
+				<div className="grid grid-cols-2 rounded-4 bg-control p-0.5 text-xs">
 					{TABS.map((t) => (
 						<button
 							key={t.id}
@@ -53,7 +53,7 @@ export function AutoStartWarning({ open, positions, onCancel, onConfirm }: Props
 							disabled={sub.busy}
 							onClick={() => setWhere(t.id)}
 							className={cn(
-								"h-8 rounded-full transition-colors",
+								"h-8 rounded-4 transition-colors",
 								where === t.id ? "bg-control-hover font-medium text-fg" : "text-fg-muted hover:text-fg",
 							)}
 						>

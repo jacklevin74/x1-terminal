@@ -6,11 +6,11 @@ import { cn } from "./utils";
 
 const toggleVariants = cva(
 	[
-		"relative inline-flex shrink-0 cursor-pointer items-center rounded-full p-0.5",
+		"relative inline-flex shrink-0 cursor-pointer items-center rounded-4 p-0.5",
 		"max-md:before:absolute max-md:before:-inset-y-1.5 max-md:before:inset-x-0 max-md:before:content-['']",
 		"transition-colors duration-150 motion-reduce:transition-none",
 		"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stroke-focus",
-		"data-unchecked:bg-control data-unchecked:hover:bg-control-hover",
+		"data-unchecked:bg-control-hover data-unchecked:hover:brightness-125",
 		"data-checked:bg-brand",
 		"data-disabled:cursor-not-allowed data-disabled:bg-control data-disabled:hover:bg-control",
 		"before:content-[''] before:absolute before:top-1/2 before:left-1/2 before:-translate-1/2 before:min-w-11 before:min-h-11",
@@ -41,7 +41,7 @@ const labelTextSizeClasses: Record<"xxs" | "xs" | "sm" | "md" | "lg", string> = 
 
 const thumbVariants = cva(
 	[
-		"pointer-events-none block rounded-full",
+		"pointer-events-none block rounded-4",
 		"data-unchecked:bg-fg-muted data-checked:bg-background data-disabled:bg-fg-disabled",
 		"transition-[translate,background-color] duration-150 motion-reduce:transition-none",
 	],

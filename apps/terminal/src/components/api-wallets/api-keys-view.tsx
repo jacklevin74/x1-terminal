@@ -159,12 +159,12 @@ export function ApiKeysView(props: Props) {
 								<col className="w-[8%]" />
 							</colgroup>
 							<thead>
-								<tr className="text-2xs uppercase tracking-micro text-fg-muted">
+								<tr className="text-2xs text-fg-muted">
 									<th className="py-2 pr-4 font-normal" aria-sort={ascending ? "ascending" : "descending"}>
 										<button
 											type="button"
 											onClick={() => setAscending((v) => !v)}
-											className="inline-flex items-center gap-2 uppercase"
+											className="inline-flex items-center gap-2"
 										>
 											API Wallet Name{" "}
 											{ascending ? (

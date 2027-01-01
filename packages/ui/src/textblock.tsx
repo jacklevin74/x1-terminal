@@ -28,7 +28,7 @@ const TextBlock = React.forwardRef<HTMLDivElement, TextBlockProps>(
 		return (
 			<div className={cn(textBlockVariants({ align, className }))} ref={ref} {...props}>
 				{icon && (
-					<div className="flex items-start p-3 rounded-full bg-brand-soft border border-stroke-brand-weak text-icon-brand">
+					<div className="flex items-start p-3 rounded-4 bg-brand-soft border border-stroke-brand-weak text-icon-brand">
 						{icon}
 					</div>
 				)}

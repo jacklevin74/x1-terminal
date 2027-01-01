@@ -152,7 +152,7 @@ export function MobileOrdersTab({ className }: Props) {
 		<Skeleton name="orders-tab" loading={status === "subscribing" || status === "idle"}>
 			<div className={cn("flex-1 min-h-0 flex flex-col", className)}>
 				<div className="shrink-0 h-10 px-3 flex items-center gap-2">
-					<span className="text-2xs uppercase tracking-micro text-fg-muted">{t`Open Orders`}</span>
+					<span className="text-2xs text-fg-muted">{t`Open Orders`}</span>
 					<span className="text-xs tabular-nums text-fg">{headerCount}</span>
 					<Button
 						variant="secondary"

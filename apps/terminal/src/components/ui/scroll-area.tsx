@@ -40,10 +40,7 @@ function ScrollBar({ className, orientation = "vertical", ref, ...props }: Scrol
 			)}
 			{...props}
 		>
-			<ScrollAreaPrimitive.Thumb
-				data-slot="scroll-area-thumb"
-				className="bg-stroke-weak relative flex-1 rounded-full"
-			/>
+			<ScrollAreaPrimitive.Thumb data-slot="scroll-area-thumb" className="bg-stroke-weak relative flex-1 rounded-4" />
 		</ScrollAreaPrimitive.Scrollbar>
 	);
 }

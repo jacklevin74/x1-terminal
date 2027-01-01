@@ -67,9 +67,9 @@ export function TokenSelectorRow({
 			tabIndex={-1}
 			className={cn(
 				"absolute top-0 left-0 flex w-full cursor-pointer items-center border-b border-stroke-faint pr-3 pl-1 text-xs font-normal tabular-nums text-fg",
-				"transition-colors hover:bg-control/50",
+				"transition-colors hover:bg-control-hover",
 				isSelected && !isHighlighted && "bg-control/50",
-				isHighlighted && "bg-control",
+				isHighlighted && "bg-control hover:bg-control-hover",
 			)}
 			style={{ height: `${height}px`, transform: `translateY(${top}px)` }}
 		>

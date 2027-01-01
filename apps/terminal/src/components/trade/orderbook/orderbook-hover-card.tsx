@@ -17,7 +17,7 @@ export function OrderbookHoverCard({ stats, baseToken, quoteToken, priceDecimals
 		[t`Total volume (${baseToken})`, formatNumber(stats.totalBase, szDecimals)],
 	];
 	return (
-		<div className="flex flex-col gap-0.5 rounded-xs bg-overlay px-2.5 py-2 text-xs whitespace-nowrap text-fg-muted shadow-menu">
+		<div className="flex flex-col gap-0.5 rounded-4 bg-overlay px-2.5 py-2 text-xs whitespace-nowrap text-fg-muted shadow-menu">
 			{rows.map(([label, value]) => (
 				<span key={label}>
 					{label}: <span className="text-fg-secondary tabular-nums">{value}</span>

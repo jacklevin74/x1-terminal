@@ -197,7 +197,7 @@ export function MobileBalancesTab({ className }: Props) {
 		<Skeleton name="balances-tab" loading={isLoading}>
 			<div className={cn("flex-1 min-h-0 flex flex-col", className)}>
 				<div className="shrink-0 h-10 px-3 flex items-center gap-2">
-					<span className="text-2xs uppercase tracking-micro text-fg-muted">{t`Account Balances`}</span>
+					<span className="text-2xs text-fg-muted">{t`Account Balances`}</span>
 					<span className="text-xs font-medium tabular-nums text-fg">{formatUSD(totalValue, { compact: true })}</span>
 					<span className="ml-auto inline-flex min-h-8 items-center">
 						<Checkbox
@@ -210,17 +210,13 @@ export function MobileBalancesTab({ className }: Props) {
 				<div className="flex-1 min-h-0 overflow-y-auto">
 					{filteredPerpBalances.length > 0 && (
 						<section>
-							<h3 className="h-6 px-3 flex items-center bg-band text-2xs font-normal uppercase tracking-micro text-fg-muted">
-								{t`Perpetuals`}
-							</h3>
+							<h3 className="h-6 px-3 flex items-center bg-band text-2xs font-normal text-fg-muted">{t`Perpetuals`}</h3>
 							<div className="divide-y divide-stroke-faint">{filteredPerpBalances.map(renderBalanceCard)}</div>
 						</section>
 					)}
 					{filteredSpotBalances.length > 0 && (
 						<section>
-							<h3 className="h-6 px-3 flex items-center bg-band text-2xs font-normal uppercase tracking-micro text-fg-muted">
-								{t`Spot`}
-							</h3>
+							<h3 className="h-6 px-3 flex items-center bg-band text-2xs font-normal text-fg-muted">{t`Spot`}</h3>
 							<div className="divide-y divide-stroke-faint">{filteredSpotBalances.map(renderBalanceCard)}</div>
 						</section>
 					)}

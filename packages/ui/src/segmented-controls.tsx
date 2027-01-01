@@ -31,7 +31,7 @@ const activeItemToneClasses: Record<SegmentedControlTone, string> = {
 	down: "data-active:text-market-down-on data-active:font-semibold",
 };
 
-const segmentedControlsVariants = cva(["inline-flex items-center", "bg-control rounded-8 p-0.5"], {
+const segmentedControlsVariants = cva(["inline-flex items-center", "bg-control rounded-4 p-0.5"], {
 	variants: {
 		fullWidth: {
 			true: "w-full",
@@ -45,7 +45,7 @@ const segmentedControlsVariants = cva(["inline-flex items-center", "bg-control r
 const segmentedControlItemVariants = cva(
 	[
 		"relative inline-flex items-center justify-center",
-		"rounded-6 font-normal text-fg-muted",
+		"rounded-4 font-display font-normal text-fg-muted",
 		"cursor-pointer select-none whitespace-nowrap",
 		"transition-colors duration-150 motion-reduce:transition-none",
 		"hover:text-fg",
@@ -127,7 +127,7 @@ const SegmentedControls = React.forwardRef<HTMLDivElement, SegmentedControlsProp
 					>
 						<Tabs.Indicator
 							className={cn(
-								"absolute inset-y-0.5 rounded-6 transition-[background-color] duration-200 ease-in-out motion-reduce:transition-none",
+								"absolute inset-y-0.5 rounded-4 transition-[background-color] duration-200 ease-in-out motion-reduce:transition-none",
 								moving && "transition-[left,width,background-color]",
 								indicatorToneClasses[tone],
 								indicatorClassName,

@@ -18,7 +18,7 @@ export function MobileMarketPanel({ className }: Props) {
 	const [view, setView] = useState<View>("chart");
 
 	return (
-		<div className={cn("flex min-h-0 flex-col bg-surface", className)}>
+		<div className={cn("flex min-h-0 flex-col bg-canvas", className)}>
 			<div className="flex h-10 shrink-0 items-stretch border-b border-stroke-weak px-3">
 				<Tabs value={view} onValueChange={(value) => setView(value as View)} variant="underline" className="h-full">
 					<TabsList className="h-full border-b-0">

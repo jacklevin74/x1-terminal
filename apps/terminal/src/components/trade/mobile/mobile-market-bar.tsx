@@ -32,7 +32,7 @@ export function MobileMarketBar({ className }: Props) {
 	const priceRef = useTickFlash<HTMLDivElement>(markPx, selectedMarket?.name ?? "");
 
 	return (
-		<div className={cn("shrink-0 bg-surface", className)}>
+		<div className={cn("shrink-0 bg-canvas", className)}>
 			<div className="h-12 pl-3 pr-1 flex items-center justify-between gap-2">
 				<TokenSelector
 					selectedMarket={selectedMarket}
@@ -80,7 +80,7 @@ export function MobileMarketBar({ className }: Props) {
 						/>
 						<Stat label={t`OPEN INT`} value={formatUSD(oiUsd, { notation: "compact", compactDisplay: "short" })} />
 						<div className="flex min-w-0 flex-col gap-1">
-							<span className="flex items-center gap-1 text-2xs uppercase tracking-micro text-fg-muted">
+							<span className="flex items-center gap-1 text-2xs text-fg-muted">
 								<FireIcon className={cn("size-3", getValueColorClass(fundingNum))} />
 								{t`Funding`}
 							</span>
@@ -98,7 +98,7 @@ export function MobileMarketBar({ className }: Props) {
 function Stat({ label, value }: { label: string; value: string }) {
 	return (
 		<div className="flex min-w-0 flex-col gap-1">
-			<span className="truncate text-2xs uppercase tracking-micro text-fg-muted">{label}</span>
+			<span className="truncate text-2xs text-fg-muted">{label}</span>
 			<span className="truncate text-xs tabular-nums text-fg">{value}</span>
 		</div>
 	);

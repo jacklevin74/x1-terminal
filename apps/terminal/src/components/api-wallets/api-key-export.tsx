@@ -47,7 +47,7 @@ export function ApiKeyExport({
 			throw new Error("API wallet changed. Close this dialog and try again.");
 		return value;
 	}
-	const control = "w-full rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-fg-inverse disabled:opacity-40";
+	const control = "w-full rounded-4 bg-brand px-4 py-2.5 text-sm font-medium text-fg-inverse disabled:opacity-40";
 	return (
 		<Modal
 			open
@@ -61,7 +61,7 @@ export function ApiKeyExport({
 				</ModalHeader>
 				<ModalContent className="space-y-4">
 					<p className="break-all font-mono text-xs">{agent}</p>
-					<p role="note" className="rounded-lg border border-error p-3 text-sm text-error">
+					<p role="note" className="rounded-4 border border-error p-3 text-sm text-error">
 						Anyone with this key can trade your account and cause losses. It cannot withdraw funds. Never share it or
 						send it to support. Store your backup securely.
 					</p>
@@ -95,7 +95,7 @@ export function ApiKeyExport({
 								readOnly
 								autoComplete="off"
 								spellCheck={false}
-								className="w-full resize-none rounded-lg border border-stroke-weak bg-background p-3 font-mono text-xs"
+								className="w-full resize-none rounded-4 border border-stroke-weak bg-background p-3 font-mono text-xs"
 							/>
 							<p className="text-xs text-fg-muted">
 								Hidden after 60 seconds or when you leave this tab. Copying places the key on your system clipboard.

@@ -75,7 +75,7 @@ export function MobileNavDrawer() {
 
 					<div className="flex-1 flex flex-col gap-2 overflow-y-auto overflow-x-hidden py-2">
 						<nav className="px-1 flex flex-col gap-1" aria-label="Markets">
-							<p className="h-6 px-2 flex items-center text-2xs font-normal uppercase tracking-micro text-fg-muted">
+							<p className="h-6 px-2 flex items-center text-2xs font-normal text-fg-muted">
 								<Trans>Markets</Trans>
 							</p>
 							{SCOPE_NAV_ITEMS.map((item) => {
@@ -103,7 +103,7 @@ export function MobileNavDrawer() {
 						<div className="mx-3 border-t border-stroke-weak" />
 
 						<nav className="px-1 flex flex-col gap-1" aria-label="Platform">
-							<p className="h-6 px-2 flex items-center text-2xs font-normal uppercase tracking-micro text-fg-muted">
+							<p className="h-6 px-2 flex items-center text-2xs font-normal text-fg-muted">
 								<Trans>Platform</Trans>
 							</p>
 							<Link

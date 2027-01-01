@@ -87,7 +87,7 @@ export function SubaccountsSection() {
 					type="button"
 					disabled={!address || busy}
 					onClick={() => void accounts.refetch()}
-					className="flex h-7 items-center rounded-8 px-3 text-xs font-medium text-fg transition-colors hover:bg-control disabled:cursor-not-allowed disabled:text-fg-disabled disabled:hover:bg-transparent"
+					className="flex h-7 items-center rounded-4 px-3 font-display text-xs font-medium text-fg transition-colors hover:bg-control disabled:cursor-not-allowed disabled:text-fg-disabled disabled:hover:bg-transparent"
 				>
 					Refresh accounts
 				</button>
@@ -129,7 +129,7 @@ export function SubaccountsSection() {
 				<button
 					type="submit"
 					disabled={busy || !address || !user || !name.trim()}
-					className="h-9 rounded-8 bg-brand px-4 text-sm font-semibold text-fg-inverse transition-[filter] hover:brightness-110 disabled:cursor-not-allowed disabled:bg-control disabled:text-fg-disabled disabled:hover:brightness-100 max-md:h-10"
+					className="h-9 rounded-4 bg-brand px-4 font-display text-sm font-medium text-fg-inverse transition-[filter] hover:brightness-110 disabled:cursor-not-allowed disabled:bg-control disabled:text-fg-disabled disabled:hover:brightness-100 max-md:h-10"
 				>
 					{busy ? "Confirm in wallet…" : "Create subaccount"}
 				</button>

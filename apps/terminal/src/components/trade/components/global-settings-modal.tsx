@@ -118,7 +118,7 @@ export function GlobalSettingsModal() {
 											aria-label={t`Slippage tolerance`}
 										/>
 									</div>
-									<div className="flex items-center justify-between text-2xs uppercase tracking-micro tabular-nums text-fg-muted">
+									<div className="flex items-center justify-between text-2xs tabular-nums text-fg-muted">
 										<span>{MARKET_ORDER_SLIPPAGE_MIN_PERCENT}%</span>
 										<span>{MARKET_ORDER_SLIPPAGE_MAX_PERCENT}%</span>
 									</div>
@@ -196,7 +196,7 @@ interface SettingsGroupProps {
 function SettingsGroup({ label, children }: SettingsGroupProps) {
 	return (
 		<section className="flex flex-col gap-3">
-			<h3 className="text-2xs font-normal uppercase tracking-micro text-fg-muted">{label}</h3>
+			<h3 className="text-2xs font-normal text-fg-muted">{label}</h3>
 			<div className="flex flex-col gap-2">{children}</div>
 		</section>
 	);

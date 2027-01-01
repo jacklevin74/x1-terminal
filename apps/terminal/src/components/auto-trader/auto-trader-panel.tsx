@@ -71,7 +71,7 @@ export function AutoTraderPanel({ page = false }: Props) {
 					</p>
 				</div>
 				<Popover>
-					<PopoverTrigger className="flex h-8 items-center gap-1.5 rounded-8 px-2 text-xs text-fg-muted transition-colors hover:bg-control hover:text-fg">
+					<PopoverTrigger className="flex h-8 items-center gap-1.5 rounded-4 px-3 font-display text-xs text-fg-muted transition-colors hover:bg-control hover:text-fg">
 						<InfoIcon className="size-4" />
 						<Trans>How it works</Trans>
 					</PopoverTrigger>
@@ -472,7 +472,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 					<button
 						type="button"
 						disabled={busy}
-						className="text-xs text-brand"
+						className="mr-3 font-display text-xs text-fg-secondary transition-colors hover:text-fg"
 						onClick={() => {
 							void Promise.all([
 								agents.refetch(),
@@ -736,7 +736,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 					<span className="inline-flex items-center">
 						<button
 							type="button"
-							className="rounded-8 bg-control px-4 py-2 text-sm transition-colors hover:bg-control-hover disabled:text-fg-disabled disabled:hover:bg-control"
+							className="rounded-4 bg-control px-4 py-2 font-display text-sm transition-colors hover:bg-control-hover disabled:text-fg-disabled disabled:hover:bg-control"
 							disabled={busy || !selectedMatches || status.isError || status.data?.state === "paused"}
 							onClick={() => void run(() => action("pause"))}
 						>
@@ -747,7 +747,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 					<span className="inline-flex items-center">
 						<button
 							type="button"
-							className="rounded-8 bg-control px-4 py-2 text-sm transition-colors hover:bg-control-hover disabled:text-fg-disabled disabled:hover:bg-control"
+							className="rounded-4 bg-control px-4 py-2 font-display text-sm transition-colors hover:bg-control-hover disabled:text-fg-disabled disabled:hover:bg-control"
 							disabled={busy || status.data?.state === "flatten-requested"}
 							onClick={() => setConfirm("flatten")}
 						>
@@ -835,7 +835,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 						<div className="flex gap-3">
 							<button
 								type="button"
-								className="flex-1 rounded-8 bg-control p-2 text-sm"
+								className="flex-1 rounded-4 bg-control p-2 font-display text-sm"
 								disabled={busy}
 								onClick={() => setConfirm(null)}
 							>

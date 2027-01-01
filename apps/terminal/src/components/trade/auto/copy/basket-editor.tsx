@@ -293,13 +293,13 @@ export function BasketEditor({ open, onOpenChange, members, onChange }: Props) {
 				</div>
 				<div className="flex flex-wrap items-stretch border-t border-stroke-weak">
 					<span className="flex flex-col justify-center gap-1 px-4 py-3">
-						<span className="text-2xs tracking-micro text-fg-muted uppercase">Counting</span>
+						<span className="text-2xs text-fg-muted">Counting</span>
 						<span className="text-sm font-medium tabular-nums">
 							{ids.length} of {shown.length}
 						</span>
 					</span>
 					<span className="flex min-w-[220px] flex-1 flex-col justify-center gap-1.5 border-l border-stroke-weak px-4 py-3">
-						<span className="flex justify-between text-2xs tracking-micro text-fg-muted uppercase">
+						<span className="flex justify-between text-2xs text-fg-muted">
 							<span>{MOOD_MARKET} mood</span>
 							<span className="text-xs tracking-normal text-fg normal-case tabular-nums">
 								{mood.score > 0 ? "+" : ""}

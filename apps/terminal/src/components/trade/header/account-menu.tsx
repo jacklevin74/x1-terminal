@@ -85,7 +85,7 @@ export function AccountMenu({
 	return (
 		<div key="list" className={cn("flex w-[300px] flex-col p-1", ENTER)}>
 			<div className="flex flex-col gap-0.5 px-2 pt-2 pb-2">
-				<span className="flex items-baseline justify-between gap-2 text-2xs tracking-micro text-fg-muted uppercase">
+				<span className="flex items-baseline justify-between gap-2 text-2xs text-fg-muted">
 					All accounts
 					<span className="truncate tracking-normal normal-case">{walletLabel}</span>
 				</span>
@@ -228,7 +228,7 @@ function CreateForm({ onDone }: { onDone: () => void }) {
 					type="button"
 					disabled={actions.busy}
 					onClick={() => void submit()}
-					className="h-8 rounded-8 bg-fill px-3 text-xs font-medium text-fg-inverse hover:opacity-90 disabled:opacity-50"
+					className="h-8 rounded-4 bg-brand px-3 font-display text-xs font-medium text-fg-inverse hover:opacity-90 disabled:opacity-50"
 				>
 					Create
 				</button>

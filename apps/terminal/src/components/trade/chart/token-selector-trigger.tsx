@@ -7,7 +7,7 @@ import { AssetDisplay } from "../components/asset-display";
 const LEVERAGE_BADGE = /^\d+x$/;
 
 export const MARKET_SELECTOR_TRIGGER_CLASSNAME =
-	"inline-flex h-8 max-w-full min-w-0 shrink-0 cursor-pointer items-center gap-2 rounded-8 px-2 transition-colors hover:bg-control aria-expanded:bg-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stroke-focus";
+	"inline-flex h-8 max-w-full min-w-0 shrink-0 cursor-pointer items-center gap-2 rounded-4 px-2 transition-colors hover:bg-control aria-expanded:bg-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stroke-focus";
 
 function getMarketBadges(market: UnifiedMarketInfo | undefined): string[] {
 	if (!market) return [];
@@ -29,7 +29,7 @@ export function TokenSelectorTriggerContent({ selectedMarket }: Props) {
 			{selectedMarket && (
 				<>
 					<AssetDisplay coin={selectedMarket.name} iconUrl={selectedMarket.iconUrl} hideName iconClassName="size-5" />
-					<span className="min-w-0 truncate font-display text-base font-medium text-fg">
+					<span className="min-w-0 truncate font-display text-base font-medium md:text-lg text-fg">
 						{selectedMarket.pairName ?? selectedMarket.name}
 					</span>
 					{badges.map((badge) => (

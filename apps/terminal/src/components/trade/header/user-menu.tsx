@@ -5,7 +5,6 @@ import { useState } from "react";
 import { zeroAddress } from "viem";
 import { useConnection, useDisconnect } from "wagmi";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { APP_BAR_BUTTON_HEIGHT_CLASS } from "@/config/layout";
 import { useTradingAccount } from "@/hooks/use-trading-account";
 import { cn } from "@/lib/cn";
 import { exitDemoMode } from "@/lib/demo/demo-mode";
@@ -47,11 +46,12 @@ export function UserMenu() {
 				<Button
 					variant="filled"
 					intent="brand"
-					size="sm"
+					size="xs"
 					onClick={() => setOpen(true)}
-					className={cn(APP_BAR_BUTTON_HEIGHT_CLASS, "text-sm font-semibold")}
+					aria-label="Connect wallet"
+					className="max-md:h-8"
 				>
-					Connect Wallet
+					Connect
 				</Button>
 				<WalletModal open={open} onOpenChange={setOpen} />
 			</>

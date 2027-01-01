@@ -58,9 +58,9 @@ export function MobileAccountView({ className }: MobileAccountViewProps) {
 
 	if (!isConnected) {
 		return (
-			<div className={cn("flex flex-col h-full min-h-0 bg-surface", className)}>
+			<div className={cn("flex flex-col h-full min-h-0 bg-canvas", className)}>
 				<div className="flex-1 flex flex-col items-center justify-center gap-4 px-3 py-6 text-center">
-					<div className="size-12 rounded-full bg-control flex items-center justify-center">
+					<div className="size-12 rounded-4 bg-control flex items-center justify-center">
 						<WalletIcon className="size-6 text-fg-muted" />
 					</div>
 					<div className="flex flex-col gap-2">
@@ -79,10 +79,10 @@ export function MobileAccountView({ className }: MobileAccountViewProps) {
 	}
 
 	return (
-		<div className={cn("flex flex-col h-full min-h-0 bg-surface", className)}>
+		<div className={cn("flex flex-col h-full min-h-0 bg-canvas", className)}>
 			<div className="shrink-0 h-14 px-3 flex items-center justify-between gap-3 border-b border-stroke-weak">
 				<div className="flex min-w-0 items-center gap-3">
-					<div className="size-8 shrink-0 rounded-full bg-control flex items-center justify-center">
+					<div className="size-8 shrink-0 rounded-4 bg-control flex items-center justify-center">
 						<span className="text-xs font-medium text-fg">{address?.slice(2, 4).toUpperCase()}</span>
 					</div>
 					<div className="flex min-w-0 flex-col gap-0.5">
@@ -120,7 +120,7 @@ export function MobileAccountView({ className }: MobileAccountViewProps) {
 				<div className="flex flex-col gap-4 px-3 py-4">
 					<Skeleton name="account-equity" loading={isLoading}>
 						<div className="flex flex-col gap-1">
-							<div className="text-2xs uppercase tracking-micro text-fg-muted">{ACCOUNT_TEXT.EQUITY_LABEL}</div>
+							<div className="text-2xs text-fg-muted">{ACCOUNT_TEXT.EQUITY_LABEL}</div>
 							<div className="text-base font-medium tabular-nums text-fg">
 								<RollingNumber value={formatUSD(accountValue)} />
 							</div>

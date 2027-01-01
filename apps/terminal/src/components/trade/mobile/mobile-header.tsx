@@ -11,7 +11,7 @@ interface Props {
 
 export function MobileHeader({ className }: Props) {
 	return (
-		<header className={cn("pt-[env(safe-area-inset-top)]", "sticky top-0 z-40 bg-surface", className)}>
+		<header className={cn("pt-[env(safe-area-inset-top)]", "sticky top-0 z-40 bg-canvas", className)}>
 			<TestnetBanner inline />
 			<div
 				className={cn(

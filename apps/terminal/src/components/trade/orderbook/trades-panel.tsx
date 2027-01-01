@@ -100,13 +100,13 @@ export function TradesPanel({ priceDecimals }: Props) {
 
 	return (
 		<div className="flex min-h-0 flex-1 flex-col">
-			<div className="grid h-6 shrink-0 grid-cols-[4fr_3fr_3fr] items-center gap-2 px-3 text-2xs uppercase tracking-micro text-fg-muted">
+			<div className="grid h-6 shrink-0 grid-cols-[4fr_3fr_3fr] items-center gap-2 px-3 text-2xs text-fg-muted">
 				<span className="min-w-0 truncate">{t`Time`}</span>
 				<span className="min-w-0 truncate text-right">{t`Price`}</span>
 				<button
 					type="button"
 					onClick={toggleAssetDisplay}
-					className="min-w-0 cursor-pointer truncate text-right uppercase tracking-micro transition-colors duration-150 hover:text-fg focus-visible:text-fg focus-visible:outline-none motion-reduce:transition-none"
+					className="min-w-0 cursor-pointer truncate text-right transition-colors duration-150 hover:text-fg focus-visible:text-fg focus-visible:outline-none motion-reduce:transition-none"
 				>
 					{t`Size`} ({displayAsset})
 				</button>

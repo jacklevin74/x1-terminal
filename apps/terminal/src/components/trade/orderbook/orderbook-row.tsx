@@ -66,7 +66,7 @@ function OrderbookRowComponent({
 				ref={flashRef}
 				className={cn("pointer-events-none absolute inset-0 opacity-0", isAsk ? "bg-market-down" : "bg-market-up")}
 			/>
-			<div className="relative z-10 grid h-full grid-cols-3 items-center gap-2 px-3 text-xs font-normal tabular-nums">
+			<div className="relative z-10 grid h-full grid-cols-[4fr_5fr_5fr] items-center gap-2 px-3 text-xs font-normal tabular-nums">
 				<button
 					type="button"
 					onClick={() => setSelectedPrice(level.price)}

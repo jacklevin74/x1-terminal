@@ -11,7 +11,7 @@ interface Props {
 export function RulesPopover({ tier }: Props) {
 	return (
 		<Popover>
-			<PopoverTrigger className="flex h-8 items-center gap-1.5 rounded-8 px-2 text-xs text-fg-muted transition-colors hover:bg-control hover:text-fg">
+			<PopoverTrigger className="flex h-8 items-center gap-1.5 rounded-4 px-3 font-display text-xs text-fg-muted transition-colors hover:bg-control hover:text-fg">
 				<InfoIcon className="size-4" />
 				How it works
 			</PopoverTrigger>

@@ -385,8 +385,6 @@ export function degenLabel(score: number) {
 	return "Steady";
 }
 
-export const LEVERAGE_MARKS = [1, 5, 10, 20, 30, 40] as const;
-
 function compact(a: number) {
 	if (a >= 1e9) return `${(a / 1e9).toFixed(2)}B`;
 	if (a >= 1e6) return `${(a / 1e6).toFixed(1)}M`;

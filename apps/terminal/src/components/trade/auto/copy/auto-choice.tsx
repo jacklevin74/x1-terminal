@@ -14,7 +14,7 @@ import {
 } from "@/stores/use-auto-choice-store";
 import { isDefault, membersOrDefault, onIds } from "./basket";
 import { BasketEditor } from "./basket-editor";
-import { basketMood, count, directory, LEVERAGE_MARKS, pastedTrader } from "./data";
+import { basketMood, count, directory, pastedTrader } from "./data";
 import { Identicon } from "./identicon";
 import { MemberStack } from "./member-stack";
 import { MoodLine } from "./mood-line";
@@ -109,8 +109,6 @@ export function AutoChoice({ onStart, startDisabled, status }: Props) {
 						min={FOLLOW_LEVERAGE_MIN}
 						max={FOLLOW_LEVERAGE_MAX}
 						step={1}
-						marks={LEVERAGE_MARKS}
-						onMarkSelect={setAutoLeverage}
 					/>
 				</div>
 			)}
@@ -157,5 +155,5 @@ const MODES: { id: AutoChoiceMode; label: string }[] = [
 ];
 
 function Label({ children }: { children: ReactNode }) {
-	return <span className="text-2xs tracking-micro text-fg-muted uppercase">{children}</span>;
+	return <span className="text-2xs text-fg-muted">{children}</span>;
 }
