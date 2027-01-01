@@ -132,7 +132,7 @@ msgstr ""
 msgid "A stop market order follows favorable mark price moves."
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:97
+#: src/components/trade/components/global-settings-modal.tsx:121
 #: src/components/trade/mobile/mobile-positions-view.tsx:34
 msgid "Account"
 msgstr "खाता"
@@ -170,7 +170,7 @@ msgstr ""
 msgid "Account Summary"
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:98
+#: src/components/trade/components/global-settings-modal.tsx:122
 msgid "Account type"
 msgstr ""
 
@@ -206,6 +206,10 @@ msgstr ""
 #: src/components/trade/positions/history-tab.tsx:158
 msgid "Aggregate"
 msgstr ""
+
+#: src/components/trade/components/global-settings-modal.tsx:166
+msgid "Alerts"
+msgstr "अलर्ट"
 
 #: src/components/trade/chart/token-selector-content.tsx:96
 #: src/config/nav.tsx:17
@@ -278,7 +282,7 @@ msgstr ""
 msgid "Auto"
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:82
+#: src/components/trade/components/global-settings-modal.tsx:106
 msgid "Auto (Follow Language)"
 msgstr ""
 
@@ -356,6 +360,10 @@ msgstr ""
 #: src/components/trade/tradebox/order-toast.tsx:61
 msgid "Bought"
 msgstr ""
+
+#: src/hooks/trade/use-fill-alerts.ts:39
+msgid "Bought {size} {name}"
+msgstr "{size} {name} खरीदा"
 
 #: src/components/trade/mobile/mobile-account-view.tsx:167
 #: src/components/trade/tradebox/account-panel.tsx:148
@@ -868,11 +876,11 @@ msgstr ""
 msgid "Dismiss"
 msgstr "खारिज करें"
 
-#: src/components/trade/components/global-settings-modal.tsx:142
+#: src/components/trade/components/global-settings-modal.tsx:188
 msgid "Display"
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:151
+#: src/components/trade/components/global-settings-modal.tsx:197
 msgid "Display language"
 msgstr ""
 
@@ -961,7 +969,7 @@ msgstr "प्रवेश"
 msgid "Entry Price"
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:174
+#: src/components/trade/components/global-settings-modal.tsx:220
 msgid "Environment"
 msgstr ""
 
@@ -1111,6 +1119,10 @@ msgstr ""
 #: src/components/trade/tradebox/order-toast.tsx:45
 msgid "Filled"
 msgstr "पूर्ण"
+
+#: src/hooks/trade/use-fill-alerts.ts:40
+msgid "Filled at {price}"
+msgstr "{price} पर पूरा हुआ"
 
 #: src/components/trade/positions/orders-history-tab.tsx:89
 msgid "Filled Size"
@@ -1466,7 +1478,7 @@ msgstr ""
 msgid "M"
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:180
+#: src/components/trade/components/global-settings-modal.tsx:226
 msgid "Mainnet"
 msgstr ""
 
@@ -1675,7 +1687,7 @@ msgstr ""
 #~ msgid "Move USDC between your Perp and Spot accounts."
 #~ msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:173
+#: src/components/trade/components/global-settings-modal.tsx:219
 msgid "Network"
 msgstr ""
 
@@ -1789,7 +1801,12 @@ msgstr ""
 msgid "Not connected"
 msgstr "कनेक्टेड नहीं"
 
-#: src/components/trade/components/global-settings-modal.tsx:161
+#: src/components/trade/components/global-settings-modal.tsx:176
+#: src/components/trade/components/global-settings-modal.tsx:183
+msgid "Notify me of fills in the background"
+msgstr "बैकग्राउंड में फ़िल की सूचना दें"
+
+#: src/components/trade/components/global-settings-modal.tsx:207
 msgid "Number format"
 msgstr ""
 
@@ -1850,8 +1867,8 @@ msgstr "ऑर्डर बुक"
 msgid "Order book depth per side"
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:143
-#: src/components/trade/components/global-settings-modal.tsx:148
+#: src/components/trade/components/global-settings-modal.tsx:189
+#: src/components/trade/components/global-settings-modal.tsx:194
 msgid "Order book in quote asset"
 msgstr ""
 
@@ -1936,7 +1953,7 @@ msgstr ""
 msgid "Page not found"
 msgstr "पृष्ठ नहीं मिला"
 
-#: src/components/trade/components/global-settings-modal.tsx:174
+#: src/components/trade/components/global-settings-modal.tsx:220
 msgid "Page reloads when changed"
 msgstr ""
 
@@ -2389,7 +2406,7 @@ msgstr ""
 msgid "Set to {p}%"
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:92
+#: src/components/trade/components/global-settings-modal.tsx:116
 #: src/components/trade/header/top-nav.tsx:102
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:147
 msgid "Settings"
@@ -2531,14 +2548,18 @@ msgstr ""
 msgid "Slippage"
 msgstr "स्लिपेज"
 
-#: src/components/trade/components/global-settings-modal.tsx:106
-#: src/components/trade/components/global-settings-modal.tsx:118
+#: src/components/trade/components/global-settings-modal.tsx:130
+#: src/components/trade/components/global-settings-modal.tsx:142
 msgid "Slippage tolerance"
 msgstr ""
 
 #: src/components/trade/tradebox/order-toast.tsx:61
 msgid "Sold"
 msgstr ""
+
+#: src/hooks/trade/use-fill-alerts.ts:39
+msgid "Sold {size} {name}"
+msgstr "{size} {name} बेचा"
 
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:103
 #~ msgid "Soon"
@@ -2552,6 +2573,11 @@ msgstr ""
 #: src/components/trade/chart/token-selector-content.tsx:255
 msgid "Sorted by {0}"
 msgstr "{0} से क्रमबद्ध"
+
+#: src/components/trade/components/global-settings-modal.tsx:167
+#: src/components/trade/components/global-settings-modal.tsx:172
+msgid "Sound when an order fills"
+msgstr "ऑर्डर पूरा होने पर ध्वनि"
 
 #: src/components/trade/tradebox/bridge/confirmation-screen.tsx:57
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:91
@@ -2805,7 +2831,7 @@ msgstr "टेकर / मेकर शुल्क"
 msgid "Taking longer than expected"
 msgstr ""
 
-#: src/components/trade/components/global-settings-modal.tsx:181
+#: src/components/trade/components/global-settings-modal.tsx:227
 msgid "Testnet"
 msgstr ""
 
@@ -3012,7 +3038,7 @@ msgstr "Trade Value"
 msgid "Trades"
 msgstr "ट्रेड्स"
 
-#: src/components/trade/components/global-settings-modal.tsx:103
+#: src/components/trade/components/global-settings-modal.tsx:127
 msgid "Trading"
 msgstr ""
 
@@ -3343,6 +3369,10 @@ msgstr ""
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:45
 msgid "Your bridge is still processing. Funds are safe."
 msgstr ""
+
+#: src/components/trade/components/global-settings-modal.tsx:177
+msgid "Your browser is blocking notifications for this site."
+msgstr "आपका ब्राउज़र इस साइट की सूचनाएं रोक रहा है।"
 
 #: src/components/trade/tradebox/trade-form-fields.tsx:181
 msgid "Your current open position on this market"

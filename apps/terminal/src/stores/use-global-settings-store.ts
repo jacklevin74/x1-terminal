@@ -22,6 +22,8 @@ const globalSettingsSchema = z.object({
 		hideSmallBalances: z.boolean().optional(),
 		showOrderbookInQuote: z.boolean().optional(),
 		showChartScanlines: z.boolean().optional(),
+		fillSounds: z.boolean().optional(),
+		fillNotifications: z.boolean().optional(),
 		numberFormatLocale: z.string().optional(),
 		marketOrderSlippagePercent: z.number().optional(),
 		marginMode: z.enum(["cross", "isolated"]).optional(),
@@ -37,6 +39,8 @@ const DEFAULT_GLOBAL_SETTINGS = {
 	hideSmallBalances: true,
 	showOrderbookInQuote: false,
 	showChartScanlines: false,
+	fillSounds: true,
+	fillNotifications: false,
 	numberFormatLocale: "auto" as NumberFormatLocale,
 	marketOrderSlippagePercent: DEFAULT_MARKET_ORDER_SLIPPAGE_PERCENT,
 	marginMode: "cross" as MarginMode,
@@ -49,6 +53,8 @@ interface GlobalSettingsStore {
 	hideSmallBalances: boolean;
 	showOrderbookInQuote: boolean;
 	showChartScanlines: boolean;
+	fillSounds: boolean;
+	fillNotifications: boolean;
 	numberFormatLocale: NumberFormatLocale;
 	marketOrderSlippagePercent: number;
 	marginMode: MarginMode;
@@ -59,6 +65,8 @@ interface GlobalSettingsStore {
 		setHideSmallBalances: (next: boolean) => void;
 		setShowOrderbookInQuote: (next: boolean) => void;
 		setShowChartScanlines: (next: boolean) => void;
+		setFillSounds: (next: boolean) => void;
+		setFillNotifications: (next: boolean) => void;
 		setNumberFormatLocale: (next: NumberFormatLocale) => void;
 		setMarketOrderSlippagePercent: (percent: number) => void;
 		setMarginMode: (mode: MarginMode) => void;
@@ -75,6 +83,8 @@ const useGlobalSettingsStore = create<GlobalSettingsStore>()(
 				setHideSmallBalances: (next) => set({ hideSmallBalances: next }),
 				setShowOrderbookInQuote: (next) => set({ showOrderbookInQuote: next }),
 				setShowChartScanlines: (next) => set({ showChartScanlines: next }),
+				setFillSounds: (next) => set({ fillSounds: next }),
+				setFillNotifications: (next) => set({ fillNotifications: next }),
 				setNumberFormatLocale: (next) => set({ numberFormatLocale: next }),
 				setMarketOrderSlippagePercent: (percent) => {
 					const next = Math.min(
@@ -100,6 +110,8 @@ const useGlobalSettingsStore = create<GlobalSettingsStore>()(
 				hideSmallBalances: state.hideSmallBalances,
 				showOrderbookInQuote: state.showOrderbookInQuote,
 				showChartScanlines: state.showChartScanlines,
+				fillSounds: state.fillSounds,
+				fillNotifications: state.fillNotifications,
 				numberFormatLocale: state.numberFormatLocale,
 				marketOrderSlippagePercent: state.marketOrderSlippagePercent,
 				marginMode: state.marginMode,
@@ -179,6 +191,14 @@ export function useResolvedFormatLocale(): string {
 
 export function getResolvedFormatLocale(): string {
 	return resolveNumberFormatLocale(useGlobalSettingsStore.getState().numberFormatLocale, i18n.locale as LocaleCode);
+}
+
+export function useFillSounds() {
+	return useGlobalSettingsStore((state) => state.fillSounds);
+}
+
+export function useFillNotifications() {
+	return useGlobalSettingsStore((state) => state.fillNotifications);
 }
 
 export function useHideSmallBalances() {

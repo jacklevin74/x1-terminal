@@ -19,8 +19,12 @@ import { type LocaleCode, localeList, type NumberFormatLocale, numberFormatLocal
 import { MARKET_ORDER_SLIPPAGE_MAX_PERCENT, MARKET_ORDER_SLIPPAGE_MIN_PERCENT } from "@/config/trade";
 import { useTradingAccount } from "@/hooks/use-trading-account";
 import { dynamicActivate } from "@/lib/i18n";
+import { requestNotificationPermission } from "@/lib/ui/browser-notification";
+import { playFillSound } from "@/lib/ui/fill-sound";
 import { useSettingsDialogActions, useSettingsDialogOpen } from "@/stores/use-global-modal-store";
 import {
+	useFillNotifications,
+	useFillSounds,
 	useGlobalSettings,
 	useGlobalSettingsActions,
 	useMarketOrderSlippagePercent,
@@ -34,8 +38,17 @@ export function GlobalSettingsModal() {
 	const { i18n, t } = useLingui();
 	const slippagePercent = useMarketOrderSlippagePercent();
 	const { showOrderbookInQuote, numberFormatLocale } = useGlobalSettings();
-	const { setShowOrderbookInQuote, setNumberFormatLocale, setMarketOrderSlippagePercent, setNetwork } =
-		useGlobalSettingsActions();
+	const {
+		setShowOrderbookInQuote,
+		setNumberFormatLocale,
+		setMarketOrderSlippagePercent,
+		setNetwork,
+		setFillSounds,
+		setFillNotifications,
+	} = useGlobalSettingsActions();
+	const fillSounds = useFillSounds();
+	const fillNotifications = useFillNotifications();
+	const [notificationsBlocked, setNotificationsBlocked] = useState(false);
 	const network = useNetwork();
 	const slippageInputId = useId();
 	const account = useTradingAccount();
@@ -62,6 +75,17 @@ export function GlobalSettingsModal() {
 		if (typeof nextValue === "number" && nextValue !== slippagePercent) {
 			setMarketOrderSlippagePercent(nextValue);
 		}
+	}
+
+	function handleFillSoundsChange(checked: boolean) {
+		setFillSounds(checked);
+		if (checked) void playFillSound("buy").catch(() => undefined);
+	}
+
+	async function handleFillNotificationsChange(checked: boolean) {
+		const allowed = checked && (await requestNotificationPermission());
+		setFillNotifications(allowed);
+		setNotificationsBlocked(checked && !allowed);
 	}
 
 	function handleLanguageChange(value: string | null) {
@@ -137,6 +161,28 @@ export function GlobalSettingsModal() {
 								/>
 							</div>
 						</div>
+					</SettingsGroup>
+
+					<SettingsGroup label={t`Alerts`}>
+						<SettingRow label={t`Sound when an order fills`}>
+							<Toggle
+								size="xs"
+								checked={fillSounds}
+								onCheckedChange={handleFillSoundsChange}
+								aria-label={t`Sound when an order fills`}
+							/>
+						</SettingRow>
+						<SettingRow
+							label={t`Notify me of fills in the background`}
+							hint={notificationsBlocked ? t`Your browser is blocking notifications for this site.` : undefined}
+						>
+							<Toggle
+								size="xs"
+								checked={fillNotifications}
+								onCheckedChange={handleFillNotificationsChange}
+								aria-label={t`Notify me of fills in the background`}
+							/>
+						</SettingRow>
 					</SettingsGroup>
 
 					<SettingsGroup label={t`Display`}>
