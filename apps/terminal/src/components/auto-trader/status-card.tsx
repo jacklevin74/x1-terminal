@@ -91,11 +91,7 @@ export function StatusCard({ status }: { status: AutoTraderStatus }) {
 						<span className="ml-2 text-xs text-fg-muted">around {new Date(next.at).toLocaleTimeString()}</span>
 					)}
 				</div>
-				<p className="max-w-lg text-xs text-fg-muted">
-					The executor waits five minutes after each cycle finishes. This estimate uses the last reported cycle
-					timestamp; execution time can delay it. A cycle checks signals and may send no trades. Status refreshes every
-					30 seconds.
-				</p>
+				<p className="max-w-lg text-xs text-fg-muted">Estimated from the last cycle. A cycle may send no trades.</p>
 			</section>
 			{status.state === "flatten-requested" && (
 				<output className="block rounded-8 bg-control p-3 text-sm text-warning">
@@ -135,8 +131,8 @@ export function StatusCard({ status }: { status: AutoTraderStatus }) {
 			)}
 			<p className="text-xs text-fg-muted">
 				<Trans>
-					Plans run about every five minutes. Active does not guarantee live trading: execution also requires the
-					operator's live gate. Paused and dry-run plans send no orders.
+					Active does not guarantee live trading: execution also requires the operator's live gate. Paused and dry-run
+					plans send no orders.
 				</Trans>
 			</p>
 			<details className="text-xs">

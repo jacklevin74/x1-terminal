@@ -20,7 +20,7 @@ export function AutoExistingWallet({ setup, onCancel }: Props) {
 	const needsKey = !!selected && !setup.hasLocalKey(selected);
 	return (
 		<div className="flex flex-col gap-3">
-			<p className="text-xs text-fg-muted">Choose an approved API wallet. Auto Trader stores its key encrypted.</p>
+			<p className="text-xs text-fg-muted">Auto Trader stores this key encrypted.</p>
 			{setup.apiWallets.length === 0 && (
 				<p className="text-xs text-fg-muted">No approved API wallets on this account.</p>
 			)}

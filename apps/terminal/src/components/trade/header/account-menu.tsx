@@ -233,7 +233,6 @@ function CreateForm({ onDone }: { onDone: () => void }) {
 					Create
 				</button>
 			</div>
-			<span className="text-xs text-fg-muted">Starts empty and manual. Move funds in after.</span>
 		</div>
 	);
 }

@@ -112,10 +112,7 @@ export function SettingsCard({
 					<span>0%, Positions only</span>
 					<span>40%, Default flow weight</span>
 				</div>
-				<p className="text-2xs text-fg-muted">
-					Changes this bot’s score blend. Save settings to apply on the next eligible cycle. The forecast uses the saved
-					blend.
-				</p>
+				<p className="text-2xs text-fg-muted">Applies on the next cycle after you save.</p>
 			</div>
 			<div className="rounded-8 bg-control p-3 space-y-2">
 				<div className="flex items-center justify-between gap-4">

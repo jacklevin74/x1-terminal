@@ -142,10 +142,6 @@ export function ForecastPreview({
 				Live forecast using saved settings, current scores and positions. Neutral holds, leverage caps and minimum
 				orders are included; fills and safety checks can change the next trade.
 			</p>
-			<p className="text-xs text-fg-muted">
-				Score Δ compares the previous distinct signal update seen in this tab. Hover over the change to see the previous
-				score.
-			</p>
 			<output className="block h-5 overflow-hidden text-xs text-warning" title={notices}>
 				<span className="block truncate">{notices || "\u00a0"}</span>
 			</output>

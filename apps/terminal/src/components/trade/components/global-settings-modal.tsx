@@ -95,7 +95,7 @@ export function GlobalSettingsModal() {
 				<ModalContent className="flex flex-col gap-6">
 					{showAccountMode && (
 						<SettingsGroup label={t`Account`}>
-							<SettingRow label={t`Account type`} hint={t`Unified shares one balance across spot and perps.`}>
+							<SettingRow label={t`Account type`}>
 								<AccountModeControl />
 							</SettingRow>
 						</SettingsGroup>

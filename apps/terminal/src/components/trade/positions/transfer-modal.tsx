@@ -1,13 +1,4 @@
-import {
-	Button,
-	ButtonIcon,
-	Modal,
-	ModalContent,
-	ModalDescription,
-	ModalHeader,
-	ModalPopup,
-	ModalTitle,
-} from "@hypeterminal/ui";
+import { Button, ButtonIcon, Modal, ModalContent, ModalHeader, ModalPopup, ModalTitle } from "@hypeterminal/ui";
 import { t } from "@lingui/core/macro";
 import { ArrowsLeftRightIcon, SpinnerGapIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
@@ -200,7 +191,6 @@ export function TransferModalBody({ onOpenChange, initialDirection, embedded = f
 		<>
 			<ModalHeader>
 				<ModalTitle>{t`Transfer USDC`}</ModalTitle>
-				<ModalDescription>{t`Move USDC between your Perp and Spot accounts.`}</ModalDescription>
 			</ModalHeader>
 
 			<ModalContent className="space-y-3">
