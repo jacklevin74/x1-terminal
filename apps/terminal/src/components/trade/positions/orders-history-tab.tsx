@@ -80,8 +80,25 @@ export function OrdersHistoryTab() {
 			values: [...new Set([...all.map((e) => e.order.coin), ...transferHistory.rows.map((row) => row.asset)])],
 		},
 	];
+	const headings = [
+		{ label: t`Time`, numeric: false },
+		{ label: t`Type`, numeric: false },
+		{ label: t`Market`, numeric: false },
+		{ label: t`Direction`, numeric: false },
+		{ label: t`Size`, numeric: true },
+		{ label: t`Filled Size`, numeric: true },
+		{ label: t`Order Value`, numeric: true },
+		{ label: t`Price`, numeric: true },
+		{ label: t`Reduce Only`, numeric: false },
+		{ label: t`Trigger Conditions`, numeric: false },
+		{ label: t`TP/SL`, numeric: false },
+		{ label: t`Status`, numeric: false },
+		{ label: t`Order ID / Track`, numeric: false },
+	];
+
 	function renderPlaceholder() {
-		if (!isConnected) return <ConnectPlaceholder message={t`Connect your wallet to view order history.`} />;
+		if (!isConnected)
+			return <ConnectPlaceholder headings={headings} message={t`Connect your wallet to view order history.`} />;
 		if (!timeline.length && (status === "subscribing" || status === "idle" || transferHistory.loading)) {
 			return <LoadingRows label={t`Loading order history...`} />;
 		}
@@ -112,21 +129,6 @@ export function OrdersHistoryTab() {
 	}
 
 	const placeholder = renderPlaceholder();
-	const headings = [
-		{ label: t`Time`, numeric: false },
-		{ label: t`Type`, numeric: false },
-		{ label: t`Market`, numeric: false },
-		{ label: t`Direction`, numeric: false },
-		{ label: t`Size`, numeric: true },
-		{ label: t`Filled Size`, numeric: true },
-		{ label: t`Order Value`, numeric: true },
-		{ label: t`Price`, numeric: true },
-		{ label: t`Reduce Only`, numeric: false },
-		{ label: t`Trigger Conditions`, numeric: false },
-		{ label: t`TP/SL`, numeric: false },
-		{ label: t`Status`, numeric: false },
-		{ label: t`Order ID / Track`, numeric: false },
-	];
 
 	return (
 		<div className={accountTabRootClass}>

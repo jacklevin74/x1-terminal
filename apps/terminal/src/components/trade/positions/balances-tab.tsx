@@ -234,17 +234,6 @@ export function BalancesTab() {
 		);
 	}
 
-	function renderPlaceholder() {
-		if (!isConnected) return <ConnectPlaceholder message={t`Connect your wallet to view balances.`} />;
-		if (isLoading) return <LoadingRows label={t`Loading balances...`} />;
-		if (hasError) return <Placeholder variant="error">{t`Failed to load balances.`}</Placeholder>;
-		if (balances.length === 0)
-			return <Placeholder>{t`No balances found. Deposit funds to start trading.`}</Placeholder>;
-		return null;
-	}
-
-	const placeholder = renderPlaceholder();
-
 	const headings = [
 		{ label: t`Asset`, numeric: false },
 		{ label: t`Total Balance`, numeric: true },
@@ -256,6 +245,18 @@ export function BalancesTab() {
 		{ label: t`Contract`, numeric: false },
 		{ label: t`Swap`, numeric: true },
 	];
+
+	function renderPlaceholder() {
+		if (!isConnected)
+			return <ConnectPlaceholder headings={headings} message={t`Connect your wallet to view balances.`} />;
+		if (isLoading) return <LoadingRows label={t`Loading balances...`} />;
+		if (hasError) return <Placeholder variant="error">{t`Failed to load balances.`}</Placeholder>;
+		if (balances.length === 0)
+			return <Placeholder>{t`No balances found. Deposit funds to start trading.`}</Placeholder>;
+		return null;
+	}
+
+	const placeholder = renderPlaceholder();
 
 	function renderHeadContent(label: string) {
 		if (label === t`USDC Value`) {

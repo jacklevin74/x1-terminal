@@ -182,8 +182,23 @@ export function OrdersTab() {
 	const disableCancelAll = pendingScopes.has("all") || openOrders.length === 0;
 	const actionError = cancelError?.message;
 
+	const headings = [
+		{ label: t`Time`, numeric: false },
+		{ label: t`Type`, numeric: false },
+		{ label: t`Market`, numeric: false },
+		{ label: t`Direction`, numeric: false },
+		{ label: t`Size`, numeric: true },
+		{ label: t`Original Size`, numeric: true },
+		{ label: t`Order Value`, numeric: true },
+		{ label: t`Price`, numeric: true },
+		{ label: t`Reduce Only`, numeric: false },
+		{ label: t`Trigger Conditions`, numeric: false },
+		{ label: t`TP/SL`, numeric: false },
+	];
+
 	function renderPlaceholder() {
-		if (!isConnected) return <ConnectPlaceholder message={t`Connect your wallet to view open orders.`} />;
+		if (!isConnected)
+			return <ConnectPlaceholder headings={headings} message={t`Connect your wallet to view open orders.`} />;
 		if (status === "subscribing" || status === "idle") return <LoadingRows label={t`Loading open orders...`} />;
 		if (status === "error") {
 			return (
@@ -213,19 +228,6 @@ export function OrdersTab() {
 				: b.timestamp - a.timestamp,
 		);
 	const visibleOrders = viewAll ? filteredOrders : filteredOrders.slice(0, 15);
-	const headings = [
-		{ label: t`Time`, numeric: false },
-		{ label: t`Type`, numeric: false },
-		{ label: t`Market`, numeric: false },
-		{ label: t`Direction`, numeric: false },
-		{ label: t`Size`, numeric: true },
-		{ label: t`Original Size`, numeric: true },
-		{ label: t`Order Value`, numeric: true },
-		{ label: t`Price`, numeric: true },
-		{ label: t`Reduce Only`, numeric: false },
-		{ label: t`Trigger Conditions`, numeric: false },
-		{ label: t`TP/SL`, numeric: false },
-	];
 	const filters = [
 		{
 			label: t`Type`,

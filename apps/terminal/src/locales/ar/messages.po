@@ -87,27 +87,27 @@ msgstr ""
 msgid "7 days"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:63
+#: src/components/pages/order-guide.tsx:62
 msgid "A fast reversal can outrun an update. Only the last trigger confirmed by the exchange is active, and the fill price can differ from it."
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:13
+#: src/components/pages/order-guide.tsx:12
 msgid "A market order takes the best prices available immediately. A buy starts at the lowest ask and a sell starts at the highest bid."
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:37
+#: src/components/pages/order-guide.tsx:36
 msgid "A sell stop activates when the mark price falls to your trigger. A buy stop activates when it rises to your trigger. At that point, a limit order sets the worst price you will accept."
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:43
+#: src/components/pages/order-guide.tsx:42
 msgid "A sell stop sends a market order when the mark price falls to your trigger. A buy stop sends one when the mark rises to your trigger."
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:49
+#: src/components/pages/order-guide.tsx:48
 msgid "A sell Take Limit submits a limit order when the mark price rises to your target. A buy Take Limit submits one when the mark falls to your target."
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:55
+#: src/components/pages/order-guide.tsx:54
 msgid "A sell Take Market sends a market order when the mark price rises to your target. A buy Take Market sends one when the mark falls to your target."
 msgstr ""
 
@@ -158,7 +158,7 @@ msgstr ""
 msgid "Account type"
 msgstr ""
 
-#: src/components/trade/positions/twap-tab.tsx:75
+#: src/components/trade/positions/twap-tab.tsx:66
 msgid "Actions"
 msgstr "إجراءات"
 
@@ -183,7 +183,7 @@ msgstr ""
 msgid "Address copied"
 msgstr ""
 
-#: src/components/trade/positions/history-tab.tsx:156
+#: src/components/trade/positions/history-tab.tsx:158
 msgid "Aggregate"
 msgstr ""
 
@@ -239,10 +239,10 @@ msgstr ""
 msgid "Ask levels"
 msgstr ""
 
-#: src/components/trade/positions/balances-tab.tsx:249
-#: src/components/trade/positions/balances-tab.tsx:281
+#: src/components/trade/positions/balances-tab.tsx:238
+#: src/components/trade/positions/balances-tab.tsx:282
 #: src/components/trade/positions/positions-tab.tsx:63
-#: src/components/trade/positions/twap-tab.tsx:68
+#: src/components/trade/positions/twap-tab.tsx:59
 msgid "Asset"
 msgstr "الأصل"
 
@@ -292,12 +292,12 @@ msgstr ""
 msgid "Available"
 msgstr "متاح"
 
-#: src/components/trade/positions/balances-tab.tsx:251
+#: src/components/trade/positions/balances-tab.tsx:240
 msgid "Available Balance"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-twap-tab.tsx:122
-#: src/components/trade/positions/twap-tab.tsx:71
+#: src/components/trade/positions/twap-tab.tsx:62
 msgid "Avg Price"
 msgstr "متوسط السعر"
 
@@ -364,9 +364,9 @@ msgstr ""
 
 #: src/components/trade/mobile/mobile-trade-bar.tsx:41
 #: src/components/trade/mobile/mobile-twap-tab.tsx:90
-#: src/components/trade/positions/history-tab.tsx:100
-#: src/components/trade/positions/orders-history-tab.tsx:109
-#: src/components/trade/positions/orders-tab.tsx:241
+#: src/components/trade/positions/history-tab.tsx:102
+#: src/components/trade/positions/orders-history-tab.tsx:126
+#: src/components/trade/positions/orders-tab.tsx:243
 #: src/components/trade/tradebox/order-toast.tsx:60
 #: src/components/trade/tradebox/order-toast.tsx:62
 #: src/hooks/trade/use-order-entry-data.ts:124
@@ -402,8 +402,8 @@ msgstr ""
 #: src/components/trade/mobile/mobile-twap-tab.tsx:110
 #: src/components/trade/positions/position-limit-close-modal.tsx:191
 #: src/components/trade/positions/position-tpsl-modal.tsx:235
-#: src/components/trade/positions/positions-tab.tsx:383
-#: src/components/trade/positions/twap-tab.tsx:159
+#: src/components/trade/positions/positions-tab.tsx:384
+#: src/components/trade/positions/twap-tab.tsx:160
 #: src/components/trade/tradebox/deposit-modal.tsx:129
 #: src/components/trade/tradebox/leverage-control.tsx:181
 #: src/components/trade/tradebox/margin-mode-modal.tsx:224
@@ -411,22 +411,22 @@ msgid "Cancel"
 msgstr "إلغاء"
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:165
-#: src/components/trade/positions/orders-tab.tsx:346
+#: src/components/trade/positions/orders-tab.tsx:348
 msgid "Cancel All"
 msgstr ""
 
-#: src/components/trade/positions/orders-tab.tsx:299
+#: src/components/trade/positions/orders-tab.tsx:301
 msgid "Cancel selected ({selectedCount})"
 msgstr ""
 
-#: src/components/trade/positions/twap-tab.tsx:151
+#: src/components/trade/positions/twap-tab.tsx:152
 msgid "Cancel TWAP order"
 msgstr "إلغاء أمر TWAP"
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:165
-#: src/components/trade/positions/orders-tab.tsx:299
-#: src/components/trade/positions/orders-tab.tsx:346
-#: src/components/trade/positions/orders-tab.tsx:442
+#: src/components/trade/positions/orders-tab.tsx:301
+#: src/components/trade/positions/orders-tab.tsx:348
+#: src/components/trade/positions/orders-tab.tsx:444
 msgid "Canceling..."
 msgstr "جارٍ الإلغاء..."
 
@@ -450,7 +450,7 @@ msgstr ""
 msgid "Chase"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:25
+#: src/components/pages/order-guide.tsx:24
 msgid "Chase moves a Post Only limit order with the best bid or ask. It tries to improve the price by one tick when there is room between them. Set a maximum buy price or a minimum sell price."
 msgstr ""
 
@@ -462,7 +462,7 @@ msgstr ""
 msgid "Choose a deposit route"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:61
+#: src/components/pages/order-guide.tsx:60
 msgid "Choose a fixed distance or percentage. A sell stop follows the highest mark price observed and only moves up. A buy stop follows the lowest mark and only moves down. A reversal to the confirmed trigger sends a market order."
 msgstr ""
 
@@ -484,16 +484,16 @@ msgstr "إغلاق"
 msgid "Close & pause"
 msgstr ""
 
-#: src/components/trade/positions/positions-tab.tsx:313
-#: src/components/trade/positions/positions-tab.tsx:329
+#: src/components/trade/positions/positions-tab.tsx:314
+#: src/components/trade/positions/positions-tab.tsx:330
 msgid "Close All"
 msgstr ""
 
-#: src/components/trade/positions/positions-tab.tsx:393
+#: src/components/trade/positions/positions-tab.tsx:394
 msgid "Close all at market"
 msgstr ""
 
-#: src/components/trade/positions/positions-tab.tsx:365
+#: src/components/trade/positions/positions-tab.tsx:366
 msgid "Close all positions?"
 msgstr ""
 
@@ -501,13 +501,13 @@ msgstr ""
 msgid "Close Position"
 msgstr ""
 
-#: src/components/trade/positions/history-tab.tsx:83
+#: src/components/trade/positions/history-tab.tsx:73
 msgid "Closed PNL"
 msgstr "Closed PNL"
 
 #: src/components/trade/positions/position-actions-dropdown.tsx:20
 #: src/components/trade/positions/position-row-actions.tsx:42
-#: src/components/trade/positions/positions-tab.tsx:329
+#: src/components/trade/positions/positions-tab.tsx:330
 msgid "Closing..."
 msgstr "جاري الإغلاق..."
 
@@ -555,7 +555,7 @@ msgstr ""
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:176
 #: src/components/trade/mobile/mobile-positions-view.tsx:155
 #: src/components/trade/mobile/mobile-trade-view.tsx:587
-#: src/components/trade/positions/connect-placeholder.tsx:18
+#: src/components/trade/positions/connect-placeholder.tsx:39
 #: src/lib/trade/use-button-content.ts:46
 msgid "Connect Wallet"
 msgstr "ربط المحفظة"
@@ -581,36 +581,36 @@ msgid "Connect your wallet to bridge funds"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:101
-#: src/components/trade/positions/balances-tab.tsx:238
+#: src/components/trade/positions/balances-tab.tsx:251
 msgid "Connect your wallet to view balances."
 msgstr "اربط محفظتك لعرض الأرصدة."
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:42
-#: src/components/trade/positions/funding-tab.tsx:131
+#: src/components/trade/positions/funding-tab.tsx:132
 msgid "Connect your wallet to view funding payments."
 msgstr "اربط محفظتك لعرض مدفوعات التمويل."
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:129
-#: src/components/trade/positions/orders-tab.tsx:186
+#: src/components/trade/positions/orders-tab.tsx:201
 msgid "Connect your wallet to view open orders."
 msgstr "اربط محفظتك لعرض الأوامر المفتوحة."
 
-#: src/components/trade/positions/orders-history-tab.tsx:84
+#: src/components/trade/positions/orders-history-tab.tsx:101
 msgid "Connect your wallet to view order history."
 msgstr ""
 
 #: src/components/trade/mobile/mobile-positions-tab.tsx:125
-#: src/components/trade/positions/positions-tab.tsx:240
+#: src/components/trade/positions/positions-tab.tsx:241
 msgid "Connect your wallet to view positions."
 msgstr "قم بتوصيل محفظتك لعرض المراكز."
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:40
-#: src/components/trade/positions/history-tab.tsx:66
+#: src/components/trade/positions/history-tab.tsx:78
 msgid "Connect your wallet to view trade history."
 msgstr "اربط محفظتك لعرض سجل التداول."
 
 #: src/components/trade/mobile/mobile-twap-tab.tsx:47
-#: src/components/trade/positions/twap-tab.tsx:59
+#: src/components/trade/positions/twap-tab.tsx:71
 msgid "Connect your wallet to view TWAP orders."
 msgstr "اربط محفظتك لعرض أوامر TWAP."
 
@@ -634,7 +634,7 @@ msgstr ""
 msgid "Continue"
 msgstr ""
 
-#: src/components/trade/positions/balances-tab.tsx:256
+#: src/components/trade/positions/balances-tab.tsx:245
 msgid "Contract"
 msgstr ""
 
@@ -704,7 +704,7 @@ msgstr ""
 msgid "Create secure phone access for trading from this account."
 msgstr ""
 
-#: src/components/trade/positions/twap-tab.tsx:74
+#: src/components/trade/positions/twap-tab.tsx:65
 msgid "Created"
 msgstr ""
 
@@ -783,7 +783,7 @@ msgstr ""
 msgid "Deposit"
 msgstr "إيداع"
 
-#: src/components/trade/positions/orders-history-tab.tsx:268
+#: src/components/trade/positions/orders-history-tab.tsx:270
 msgid "Deposit and withdrawal history unavailable"
 msgstr ""
 
@@ -821,9 +821,9 @@ msgstr ""
 msgid "Direct USDC deposits use Arbitrum. To deposit native ETH from Ethereum, choose the ETH deposit route."
 msgstr ""
 
-#: src/components/trade/positions/history-tab.tsx:78
-#: src/components/trade/positions/orders-history-tab.tsx:119
-#: src/components/trade/positions/orders-tab.tsx:220
+#: src/components/trade/positions/history-tab.tsx:68
+#: src/components/trade/positions/orders-history-tab.tsx:87
+#: src/components/trade/positions/orders-tab.tsx:189
 msgid "Direction"
 msgstr "Direction"
 
@@ -853,7 +853,7 @@ msgstr ""
 msgid "Done"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:33
+#: src/components/pages/order-guide.tsx:32
 msgid "Each level fills independently. If only the $100 order fills, you hold 1 unit and the other orders can still fill later."
 msgstr ""
 
@@ -952,7 +952,7 @@ msgstr ""
 msgid "Estimated time"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:121
+#: src/components/pages/order-guide.tsx:111
 msgid "Example"
 msgstr ""
 
@@ -965,7 +965,7 @@ msgid "Exceeds max size"
 msgstr "يتجاوز الحد الأقصى"
 
 #: src/components/trade/mobile/mobile-twap-tab.tsx:118
-#: src/components/trade/positions/twap-tab.tsx:70
+#: src/components/trade/positions/twap-tab.tsx:61
 msgid "Executed"
 msgstr "منفذ"
 
@@ -1011,7 +1011,7 @@ msgid "Failed to load balances"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:109
-#: src/components/trade/positions/balances-tab.tsx:240
+#: src/components/trade/positions/balances-tab.tsx:253
 msgid "Failed to load balances."
 msgstr "فشل في تحميل الأرصدة."
 
@@ -1020,12 +1020,12 @@ msgid "Failed to load chart."
 msgstr ""
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:50
-#: src/components/trade/positions/funding-tab.tsx:136
+#: src/components/trade/positions/funding-tab.tsx:137
 msgid "Failed to load funding history."
 msgstr "فشل في تحميل سجل التمويل."
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:137
-#: src/components/trade/positions/orders-tab.tsx:191
+#: src/components/trade/positions/orders-tab.tsx:206
 msgid "Failed to load open orders."
 msgstr "فشل في تحميل الأوامر المفتوحة."
 
@@ -1033,12 +1033,12 @@ msgstr "فشل في تحميل الأوامر المفتوحة."
 #~ msgid "Failed to load order book."
 #~ msgstr "فشل في تحميل دفتر الأوامر."
 
-#: src/components/trade/positions/orders-history-tab.tsx:91
+#: src/components/trade/positions/orders-history-tab.tsx:108
 msgid "Failed to load order history."
 msgstr ""
 
 #: src/components/trade/mobile/mobile-positions-tab.tsx:133
-#: src/components/trade/positions/positions-tab.tsx:242
+#: src/components/trade/positions/positions-tab.tsx:243
 msgid "Failed to load positions."
 msgstr "فشل تحميل المراكز."
 
@@ -1063,7 +1063,7 @@ msgid "Failed to reverse position"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:113
-#: src/components/trade/positions/history-tab.tsx:82
+#: src/components/trade/positions/history-tab.tsx:72
 msgid "Fee"
 msgstr "الرسوم"
 
@@ -1080,7 +1080,7 @@ msgstr ""
 msgid "Filled"
 msgstr "منفذ"
 
-#: src/components/trade/positions/orders-history-tab.tsx:121
+#: src/components/trade/positions/orders-history-tab.tsx:89
 msgid "Filled Size"
 msgstr ""
 
@@ -1097,7 +1097,7 @@ msgstr ""
 #~ msgid "Follow the Mood Ring signal with a trading-only API wallet. You control leverage, markets, minimum order size and the daily loss stop. Loss controls do not guarantee a maximum loss. No returns are promised."
 #~ msgstr ""
 
-#: src/components/pages/order-guide.tsx:68
+#: src/components/pages/order-guide.tsx:67
 msgid "For a 6-unit order over 30 minutes, the schedule targets about 60 trades of 0.1 units each with Randomize off."
 msgstr ""
 
@@ -1105,7 +1105,7 @@ msgstr ""
 msgid "Frequency"
 msgstr ""
 
-#: src/components/trade/positions/orders-history-tab.tsx:184
+#: src/components/trade/positions/orders-history-tab.tsx:186
 #: src/components/trade/positions/send-modal.tsx:296
 #: src/components/trade/positions/transfer-modal.tsx:209
 #: src/components/trade/tradebox/deposit/deposit-form.tsx:26
@@ -1148,7 +1148,7 @@ msgstr "الذهاب إلى منصة التداول"
 msgid "GTC (Good Til Cancel)"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:21
+#: src/components/pages/order-guide.tsx:20
 msgid "GTC keeps the unfilled quantity open until filled or canceled. IOC cancels whatever cannot fill immediately. Post Only cancels an order that would match immediately."
 msgstr ""
 
@@ -1169,7 +1169,7 @@ msgstr ""
 msgid "Hide small"
 msgstr ""
 
-#: src/components/trade/positions/balances-tab.tsx:291
+#: src/components/trade/positions/balances-tab.tsx:292
 msgid "Hide Small Balances"
 msgstr ""
 
@@ -1193,15 +1193,15 @@ msgstr ""
 msgid "How it works"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:144
+#: src/components/pages/order-guide.tsx:134
 msgid "Hyperliquid order reference"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:39
+#: src/components/pages/order-guide.tsx:38
 msgid "If the best bid drops straight to $92, the order cannot sell there. Your position can remain open even after the stop triggers."
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:128
+#: src/components/pages/order-guide.tsx:118
 msgid "If you only want to close part or all of a position, select Reduce Only. This prevents the order from opening a position in the opposite direction."
 msgstr ""
 
@@ -1250,7 +1250,7 @@ msgstr "معزول"
 msgid "Isolated margin"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:134
+#: src/components/pages/order-guide.tsx:124
 msgid "Keep the original ticket open and connected. X1 updates this order in your browser. Leaving the ticket or choosing “Stop updating and keep order” stops tracking. The last confirmed order can still fill. Check Open Orders to cancel it."
 msgstr ""
 
@@ -1277,7 +1277,7 @@ msgstr ""
 msgid "Leverage"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:76
+#: src/components/pages/order-guide.tsx:75
 #: src/components/trade/positions/position-row-actions.tsx:21
 #: src/components/trade/positions/position-row-actions.tsx:39
 #: src/components/trade/tradebox/trade-header.tsx:89
@@ -1314,7 +1314,7 @@ msgid "Liq. Price"
 msgstr "سعر التصفية"
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:91
-#: src/components/trade/positions/history-tab.tsx:223
+#: src/components/trade/positions/history-tab.tsx:225
 msgid "Liquidated"
 msgstr ""
 
@@ -1330,6 +1330,7 @@ msgstr ""
 msgid "Live fast top of book with refreshed depth at every size."
 msgstr ""
 
+#: src/components/portfolio/portfolio-chart.tsx:70
 #: src/components/trade/chart/chart-panel.tsx:65
 #: src/components/trade/chart/kline-chart.tsx:333
 #: src/components/ui/spinner.tsx:9
@@ -1344,11 +1345,11 @@ msgstr ""
 msgid "Loading balances across all chains..."
 msgstr ""
 
-#: src/components/trade/positions/balances-tab.tsx:239
+#: src/components/trade/positions/balances-tab.tsx:252
 msgid "Loading balances..."
 msgstr "جارٍ تحميل الأرصدة..."
 
-#: src/components/trade/positions/funding-tab.tsx:132
+#: src/components/trade/positions/funding-tab.tsx:133
 msgid "Loading funding history..."
 msgstr "جارٍ تحميل سجل التمويل..."
 
@@ -1356,23 +1357,23 @@ msgstr "جارٍ تحميل سجل التمويل..."
 msgid "Loading markets..."
 msgstr "جارٍ تحميل الأسواق..."
 
-#: src/components/trade/positions/orders-tab.tsx:187
+#: src/components/trade/positions/orders-tab.tsx:202
 msgid "Loading open orders..."
 msgstr "جارٍ تحميل الأوامر المفتوحة..."
 
-#: src/components/trade/positions/orders-history-tab.tsx:86
+#: src/components/trade/positions/orders-history-tab.tsx:103
 msgid "Loading order history..."
 msgstr ""
 
-#: src/components/trade/positions/positions-tab.tsx:241
+#: src/components/trade/positions/positions-tab.tsx:242
 msgid "Loading positions..."
 msgstr "جاري تحميل المراكز..."
 
-#: src/components/trade/positions/history-tab.tsx:67
+#: src/components/trade/positions/history-tab.tsx:79
 msgid "Loading trade history..."
 msgstr "جارٍ تحميل سجل التداول..."
 
-#: src/components/trade/positions/twap-tab.tsx:60
+#: src/components/trade/positions/twap-tab.tsx:72
 msgid "Loading TWAP orders..."
 msgstr "جارٍ تحميل أوامر TWAP..."
 
@@ -1391,7 +1392,7 @@ msgid "Loading…"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-position-card.tsx:147
-#: src/components/trade/positions/funding-tab.tsx:162
+#: src/components/trade/positions/funding-tab.tsx:163
 #: src/hooks/trade/use-order-entry-data.ts:125
 msgid "Long"
 msgstr "شراء"
@@ -1424,7 +1425,7 @@ msgstr ""
 msgid "Maintenance Margin"
 msgstr ""
 
-#: src/components/trade/positions/history-tab.tsx:109
+#: src/components/trade/positions/history-tab.tsx:111
 msgid "Maker"
 msgstr ""
 
@@ -1490,20 +1491,20 @@ msgstr "السعر المرجعي"
 msgid "Mark Price"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:75
+#: src/components/pages/order-guide.tsx:74
 #: src/components/trade/chart/token-selector-columns.ts:51
 #: src/components/trade/chart/token-selector-content.tsx:169
 #: src/components/trade/mobile/mobile-orders-tab.tsx:252
 #: src/components/trade/positions/funding-tab.tsx:63
-#: src/components/trade/positions/funding-tab.tsx:168
-#: src/components/trade/positions/history-tab.tsx:77
-#: src/components/trade/positions/history-tab.tsx:114
+#: src/components/trade/positions/funding-tab.tsx:169
+#: src/components/trade/positions/history-tab.tsx:67
+#: src/components/trade/positions/history-tab.tsx:116
 #: src/components/trade/positions/orders-history-tab.tsx:77
-#: src/components/trade/positions/orders-history-tab.tsx:110
-#: src/components/trade/positions/orders-history-tab.tsx:118
-#: src/components/trade/positions/orders-history-tab.tsx:242
-#: src/components/trade/positions/orders-tab.tsx:219
-#: src/components/trade/positions/orders-tab.tsx:246
+#: src/components/trade/positions/orders-history-tab.tsx:86
+#: src/components/trade/positions/orders-history-tab.tsx:127
+#: src/components/trade/positions/orders-history-tab.tsx:244
+#: src/components/trade/positions/orders-tab.tsx:188
+#: src/components/trade/positions/orders-tab.tsx:248
 #: src/components/trade/positions/position-row-actions.tsx:21
 #: src/components/trade/positions/position-row-actions.tsx:42
 #: src/components/trade/tradebox/trade-header.tsx:83
@@ -1628,17 +1629,17 @@ msgstr "جديد"
 msgid "New deposit"
 msgstr ""
 
-#: src/components/trade/positions/twap-tab.tsx:134
+#: src/components/trade/positions/twap-tab.tsx:135
 msgid "No"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-positions-tab.tsx:141
-#: src/components/trade/positions/positions-tab.tsx:243
+#: src/components/trade/positions/positions-tab.tsx:244
 msgid "No active positions."
 msgstr "لا توجد مراكز نشطة."
 
 #: src/components/trade/mobile/mobile-twap-tab.tsx:55
-#: src/components/trade/positions/twap-tab.tsx:61
+#: src/components/trade/positions/twap-tab.tsx:73
 msgid "No active TWAP orders."
 msgstr ""
 
@@ -1655,21 +1656,21 @@ msgid "No balances found"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:117
-#: src/components/trade/positions/balances-tab.tsx:242
+#: src/components/trade/positions/balances-tab.tsx:255
 msgid "No balances found. Deposit funds to start trading."
 msgstr "لم يتم العثور على أرصدة. أودع أموالاً لبدء التداول."
 
-#: src/components/trade/positions/balances-tab.tsx:329
+#: src/components/trade/positions/balances-tab.tsx:330
 msgid "No balances match these filters."
 msgstr ""
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:47
-#: src/components/trade/positions/history-tab.tsx:69
+#: src/components/trade/positions/history-tab.tsx:81
 msgid "No fills found."
 msgstr "لم يتم العثور على تنفيذات."
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:59
-#: src/components/trade/positions/funding-tab.tsx:144
+#: src/components/trade/positions/funding-tab.tsx:145
 msgid "No funding payments found."
 msgstr "لم يتم العثور على مدفوعات تمويل."
 
@@ -1685,20 +1686,20 @@ msgstr "لا يوجد سوق"
 msgid "No markets found."
 msgstr "لم يتم العثور على أسواق."
 
-#: src/components/trade/positions/orders-tab.tsx:455
+#: src/components/trade/positions/orders-tab.tsx:457
 msgid "No open orders match these filters."
 msgstr ""
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:146
-#: src/components/trade/positions/orders-tab.tsx:196
+#: src/components/trade/positions/orders-tab.tsx:211
 msgid "No open orders."
 msgstr "لا توجد أوامر مفتوحة."
 
-#: src/components/trade/positions/orders-history-tab.tsx:101
+#: src/components/trade/positions/orders-history-tab.tsx:118
 msgid "No order, deposit or withdrawal history found."
 msgstr ""
 
-#: src/components/trade/positions/orders-history-tab.tsx:100
+#: src/components/trade/positions/orders-history-tab.tsx:117
 msgid "No orders match these filters."
 msgstr ""
 
@@ -1718,7 +1719,7 @@ msgstr ""
 msgid "No tokens with value found across supported chains"
 msgstr ""
 
-#: src/components/trade/positions/history-tab.tsx:69
+#: src/components/trade/positions/history-tab.tsx:81
 msgid "No trades match these filters."
 msgstr ""
 
@@ -1807,7 +1808,7 @@ msgstr ""
 msgid "Order History"
 msgstr ""
 
-#: src/components/trade/positions/orders-history-tab.tsx:128
+#: src/components/trade/positions/orders-history-tab.tsx:96
 msgid "Order ID / Track"
 msgstr ""
 
@@ -1823,16 +1824,15 @@ msgstr ""
 msgid "Order type"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:93
-#: src/components/pages/order-guide.tsx:97
+#: src/components/pages/order-guide.tsx:87
 msgid "Order types"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-trade-view.tsx:489
-#: src/components/trade/positions/orders-history-tab.tsx:122
-#: src/components/trade/positions/orders-tab.tsx:223
-#: src/components/trade/positions/orders-tab.tsx:271
-#: src/components/trade/positions/orders-tab.tsx:330
+#: src/components/trade/positions/orders-history-tab.tsx:90
+#: src/components/trade/positions/orders-tab.tsx:192
+#: src/components/trade/positions/orders-tab.tsx:273
+#: src/components/trade/positions/orders-tab.tsx:332
 #: src/components/trade/tradebox/order-summary.tsx:57
 #: src/components/trade/tradebox/scale-order-summary.tsx:55
 msgid "Order Value"
@@ -1850,11 +1850,11 @@ msgstr ""
 msgid "Orders"
 msgstr ""
 
-#: src/components/trade/positions/positions-tab.tsx:372
+#: src/components/trade/positions/positions-tab.tsx:373
 msgid "Orders are sent one at a time. If an order fails or the wallet changes, remaining orders are stopped."
 msgstr ""
 
-#: src/components/trade/positions/orders-tab.tsx:222
+#: src/components/trade/positions/orders-tab.tsx:191
 msgid "Original Size"
 msgstr ""
 
@@ -1902,7 +1902,7 @@ msgstr ""
 msgid "Perpetuals"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:116
+#: src/components/pages/order-guide.tsx:106
 msgid "Perpetuals only"
 msgstr ""
 
@@ -1964,8 +1964,8 @@ msgstr ""
 msgid "PNL"
 msgstr ""
 
-#: src/components/trade/positions/balances-tab.tsx:253
-#: src/components/trade/positions/balances-tab.tsx:264
+#: src/components/trade/positions/balances-tab.tsx:242
+#: src/components/trade/positions/balances-tab.tsx:265
 msgid "PNL (ROE %)"
 msgstr ""
 
@@ -2028,9 +2028,9 @@ msgstr ""
 #: src/components/trade/mobile/mobile-orders-tab.tsx:251
 #: src/components/trade/orderbook/orderbook-panel.tsx:205
 #: src/components/trade/orderbook/trades-panel.tsx:105
-#: src/components/trade/positions/history-tab.tsx:79
-#: src/components/trade/positions/orders-history-tab.tsx:123
-#: src/components/trade/positions/orders-tab.tsx:224
+#: src/components/trade/positions/history-tab.tsx:69
+#: src/components/trade/positions/orders-history-tab.tsx:91
+#: src/components/trade/positions/orders-tab.tsx:193
 #: src/components/trade/positions/position-limit-close-modal.tsx:140
 #: src/components/trade/tradebox/live-order-ticket.tsx:217
 #: src/components/trade/tradebox/price-input-with-percent.tsx:39
@@ -2092,9 +2092,9 @@ msgid "Rate"
 msgstr "المعدل"
 
 #: src/components/trade/mobile/mobile-trade-view.tsx:464
-#: src/components/trade/positions/orders-history-tab.tsx:124
-#: src/components/trade/positions/orders-tab.tsx:225
-#: src/components/trade/positions/twap-tab.tsx:73
+#: src/components/trade/positions/orders-history-tab.tsx:92
+#: src/components/trade/positions/orders-tab.tsx:194
+#: src/components/trade/positions/twap-tab.tsx:64
 #: src/components/trade/tradebox/trade-form-fields.tsx:285
 #: src/components/trade/tradebox/trade-form-fields.tsx:289
 msgid "Reduce Only"
@@ -2160,7 +2160,7 @@ msgstr ""
 
 #: src/components/trade/components/account-mode-control.tsx:104
 #: src/components/trade/mobile/offline-banner.tsx:80
-#: src/components/trade/positions/orders-history-tab.tsx:276
+#: src/components/trade/positions/orders-history-tab.tsx:278
 #: src/components/trade/tradebox/deposit-modal.tsx:132
 #: src/components/trade/tradebox/leverage-control.tsx:192
 msgid "Retry"
@@ -2193,7 +2193,7 @@ msgstr ""
 msgid "ROE"
 msgstr ""
 
-#: src/components/trade/positions/history-tab.tsx:105
+#: src/components/trade/positions/history-tab.tsx:107
 msgid "Role"
 msgstr ""
 
@@ -2255,9 +2255,9 @@ msgstr "اختر الرمز"
 
 #: src/components/trade/mobile/mobile-trade-bar.tsx:44
 #: src/components/trade/mobile/mobile-twap-tab.tsx:90
-#: src/components/trade/positions/history-tab.tsx:101
-#: src/components/trade/positions/orders-history-tab.tsx:109
-#: src/components/trade/positions/orders-tab.tsx:242
+#: src/components/trade/positions/history-tab.tsx:103
+#: src/components/trade/positions/orders-history-tab.tsx:126
+#: src/components/trade/positions/orders-tab.tsx:244
 #: src/components/trade/tradebox/order-toast.tsx:60
 #: src/components/trade/tradebox/order-toast.tsx:62
 #: src/hooks/trade/use-order-entry-data.ts:124
@@ -2313,7 +2313,7 @@ msgstr ""
 msgid "Set"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:19
+#: src/components/pages/order-guide.tsx:18
 msgid "Set the most you will pay to buy or the least you will accept to sell. The order can fill immediately if a matching price is already available."
 msgstr ""
 
@@ -2332,7 +2332,7 @@ msgid "Shared balance"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-position-card.tsx:147
-#: src/components/trade/positions/funding-tab.tsx:163
+#: src/components/trade/positions/funding-tab.tsx:164
 #: src/hooks/trade/use-order-entry-data.ts:125
 msgid "Short"
 msgstr "بيع"
@@ -2350,8 +2350,8 @@ msgstr ""
 msgid "Show buy and sell marks"
 msgstr ""
 
-#: src/components/trade/positions/funding-tab.tsx:251
-#: src/components/trade/positions/orders-tab.tsx:460
+#: src/components/trade/positions/funding-tab.tsx:252
+#: src/components/trade/positions/orders-tab.tsx:462
 msgid "Show Less"
 msgstr ""
 
@@ -2360,7 +2360,7 @@ msgid "Show market stats"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:146
-#: src/components/trade/positions/history-tab.tsx:271
+#: src/components/trade/positions/history-tab.tsx:273
 msgid "Show more trades"
 msgstr ""
 
@@ -2369,11 +2369,11 @@ msgid "Show QR"
 msgstr ""
 
 #: src/components/trade/positions/funding-tab.tsx:65
-#: src/components/trade/positions/funding-tab.tsx:158
-#: src/components/trade/positions/history-tab.tsx:96
+#: src/components/trade/positions/funding-tab.tsx:159
+#: src/components/trade/positions/history-tab.tsx:98
 #: src/components/trade/positions/orders-history-tab.tsx:75
-#: src/components/trade/positions/orders-history-tab.tsx:109
-#: src/components/trade/positions/orders-tab.tsx:237
+#: src/components/trade/positions/orders-history-tab.tsx:126
+#: src/components/trade/positions/orders-tab.tsx:239
 msgid "Side"
 msgstr ""
 
@@ -2397,14 +2397,14 @@ msgstr ""
 #: src/components/trade/orderbook/orderbook-panel.tsx:206
 #: src/components/trade/orderbook/trades-panel.tsx:111
 #: src/components/trade/positions/funding-tab.tsx:64
-#: src/components/trade/positions/history-tab.tsx:80
-#: src/components/trade/positions/orders-history-tab.tsx:120
-#: src/components/trade/positions/orders-tab.tsx:221
+#: src/components/trade/positions/history-tab.tsx:70
+#: src/components/trade/positions/orders-history-tab.tsx:88
+#: src/components/trade/positions/orders-tab.tsx:190
 #: src/components/trade/positions/position-limit-close-modal.tsx:123
 #: src/components/trade/positions/position-limit-close-modal.tsx:151
 #: src/components/trade/positions/position-tpsl-modal.tsx:166
 #: src/components/trade/positions/positions-tab.tsx:64
-#: src/components/trade/positions/twap-tab.tsx:69
+#: src/components/trade/positions/twap-tab.tsx:60
 #: src/components/trade/tradebox/trade-form-fields.tsx:224
 msgid "Size"
 msgstr "الحجم"
@@ -2487,7 +2487,7 @@ msgstr "مرتب حسب {0}"
 msgid "Source"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:31
+#: src/components/pages/order-guide.tsx:30
 msgid "Split a total size across 2 to 20 limit orders. X1 spaces the prices evenly between your start and end prices and divides the size equally, subject to rounding."
 msgstr ""
 
@@ -2505,7 +2505,7 @@ msgstr "فوري"
 msgid "Spot Account"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:116
+#: src/components/pages/order-guide.tsx:106
 msgid "Spot and perpetuals"
 msgstr ""
 
@@ -2526,7 +2526,7 @@ msgstr ""
 msgid "Start Price"
 msgstr ""
 
-#: src/components/trade/positions/orders-history-tab.tsx:127
+#: src/components/trade/positions/orders-history-tab.tsx:95
 msgid "Status"
 msgstr ""
 
@@ -2584,7 +2584,7 @@ msgid "Strong bullish"
 msgstr ""
 
 #. placeholder {0}: positions.length
-#: src/components/trade/positions/positions-tab.tsx:367
+#: src/components/trade/positions/positions-tab.tsx:368
 msgid "Submit market orders to close all {0} positions shown here. Market slippage and trading fees apply."
 msgstr ""
 
@@ -2604,7 +2604,7 @@ msgstr ""
 #: src/components/trade/components/spot-swap-modal.tsx:338
 #: src/components/trade/mobile/mobile-balances-tab.tsx:175
 #: src/components/trade/positions/balances-tab.tsx:229
-#: src/components/trade/positions/balances-tab.tsx:257
+#: src/components/trade/positions/balances-tab.tsx:246
 #: src/components/trade/tradebox/trade-form-fields.tsx:163
 msgid "Swap"
 msgstr ""
@@ -2624,17 +2624,17 @@ msgstr ""
 #. placeholder {0}: fill.coin
 #. placeholder {0}: update.coin
 #: src/components/trade/mobile/mobile-funding-tab.tsx:85
-#: src/components/trade/positions/history-tab.tsx:219
+#: src/components/trade/positions/history-tab.tsx:221
 msgid "Switch to {0} market"
 msgstr ""
 
 #. placeholder {0}: state.coin
-#: src/components/trade/positions/twap-tab.tsx:120
+#: src/components/trade/positions/twap-tab.tsx:121
 msgid "Switch to {0} market, buy TWAP"
 msgstr ""
 
 #. placeholder {0}: state.coin
-#: src/components/trade/positions/twap-tab.tsx:121
+#: src/components/trade/positions/twap-tab.tsx:122
 msgid "Switch to {0} market, sell TWAP"
 msgstr ""
 
@@ -2712,7 +2712,7 @@ msgstr ""
 msgid "Take profit trigger must be below mid"
 msgstr ""
 
-#: src/components/trade/positions/history-tab.tsx:110
+#: src/components/trade/positions/history-tab.tsx:112
 msgid "Taker"
 msgstr ""
 
@@ -2724,7 +2724,7 @@ msgstr ""
 msgid "Testnet"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:57
+#: src/components/pages/order-guide.tsx:56
 msgid "The execution price can differ from your target. A partial fill leaves some of the position open."
 msgstr ""
 
@@ -2736,15 +2736,15 @@ msgstr ""
 #~ msgid "The hosted Auto Trader service supports Mainnet only. Switch the terminal to Mainnet to configure it."
 #~ msgstr ""
 
-#: src/components/pages/order-guide.tsx:15
+#: src/components/pages/order-guide.tsx:14
 msgid "The last trade is only a reference. The book can change before your order arrives. Any amount that cannot fill within your slippage limit is canceled."
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:51
+#: src/components/pages/order-guide.tsx:50
 msgid "The mark can reach your target while buyers are bidding below your limit. The position stays open until a trade actually fills."
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:27
+#: src/components/pages/order-guide.tsx:26
 msgid "The market can move past your bound without filling your order. Each price change can put you behind other orders already waiting at that price."
 msgstr ""
 
@@ -2752,11 +2752,11 @@ msgstr ""
 #~ msgid "The page you are looking for does not exist."
 #~ msgstr "الصفحة التي تبحث عنها غير موجودة."
 
-#: src/components/pages/order-guide.tsx:45
+#: src/components/pages/order-guide.tsx:44
 msgid "The trigger starts execution. Fast moves or thin liquidity can lead to a worse fill price or a partial fill."
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:69
+#: src/components/pages/order-guide.tsx:68
 msgid "Thin liquidity can leave some of the order unfilled. Canceling a TWAP stops future slices and preserves trades that already filled."
 msgstr ""
 
@@ -2775,16 +2775,16 @@ msgstr ""
 #: src/components/trade/mobile/mobile-funding-tab.tsx:105
 #: src/components/trade/orderbook/trades-panel.tsx:104
 #: src/components/trade/positions/funding-tab.tsx:62
-#: src/components/trade/positions/funding-tab.tsx:187
-#: src/components/trade/positions/funding-tab.tsx:189
-#: src/components/trade/positions/history-tab.tsx:76
-#: src/components/trade/positions/orders-history-tab.tsx:116
-#: src/components/trade/positions/orders-tab.tsx:217
-#: src/components/trade/positions/orders-tab.tsx:257
+#: src/components/trade/positions/funding-tab.tsx:188
+#: src/components/trade/positions/funding-tab.tsx:190
+#: src/components/trade/positions/history-tab.tsx:66
+#: src/components/trade/positions/orders-history-tab.tsx:84
+#: src/components/trade/positions/orders-tab.tsx:186
+#: src/components/trade/positions/orders-tab.tsx:259
 msgid "Time"
 msgstr "الوقت"
 
-#: src/components/trade/positions/twap-tab.tsx:72
+#: src/components/trade/positions/twap-tab.tsx:63
 msgid "Time / Total"
 msgstr ""
 
@@ -2792,11 +2792,11 @@ msgstr ""
 msgid "Time In Force"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:67
+#: src/components/pages/order-guide.tsx:66
 msgid "Time-weighted average price (TWAP) spreads a trade over a period you choose, from 5 minutes to 24 hours. The exchange attempts smaller trades roughly every 30 seconds. Randomize varies the size of each slice."
 msgstr ""
 
-#: src/components/trade/positions/orders-history-tab.tsx:184
+#: src/components/trade/positions/orders-history-tab.tsx:186
 #: src/components/trade/positions/send-modal.tsx:300
 #: src/components/trade/positions/transfer-modal.tsx:223
 msgid "To"
@@ -2832,7 +2832,7 @@ msgstr "الإجمالي"
 msgid "Total absolute perpetual position value across DEXs divided by portfolio value. This is account exposure, not an individual order’s leverage setting."
 msgstr ""
 
-#: src/components/trade/positions/balances-tab.tsx:250
+#: src/components/trade/positions/balances-tab.tsx:239
 msgid "Total Balance"
 msgstr ""
 
@@ -2883,8 +2883,8 @@ msgstr ""
 
 #: src/components/trade/mobile/mobile-position-card.tsx:237
 #: src/components/trade/mobile/mobile-trade-view.tsx:472
-#: src/components/trade/positions/orders-history-tab.tsx:126
-#: src/components/trade/positions/orders-tab.tsx:227
+#: src/components/trade/positions/orders-history-tab.tsx:94
+#: src/components/trade/positions/orders-tab.tsx:196
 #: src/components/trade/tradebox/trade-form-fields.tsx:298
 msgid "TP/SL"
 msgstr "TP/SL"
@@ -2910,7 +2910,7 @@ msgstr ""
 msgid "Trade History"
 msgstr "سجل التداول"
 
-#: src/components/trade/positions/history-tab.tsx:81
+#: src/components/trade/positions/history-tab.tsx:71
 msgid "Trade Value"
 msgstr "Trade Value"
 
@@ -2956,7 +2956,7 @@ msgstr ""
 msgid "Transaction was rejected"
 msgstr ""
 
-#: src/components/trade/positions/balances-tab.tsx:255
+#: src/components/trade/positions/balances-tab.tsx:244
 #: src/components/trade/positions/transfer-modal.tsx:269
 #: src/components/trade/tradebox/deposit/wrong-network-screen.tsx:20
 msgid "Transfer"
@@ -2980,8 +2980,8 @@ msgstr ""
 msgid "Trigger"
 msgstr ""
 
-#: src/components/trade/positions/orders-history-tab.tsx:125
-#: src/components/trade/positions/orders-tab.tsx:226
+#: src/components/trade/positions/orders-history-tab.tsx:93
+#: src/components/trade/positions/orders-tab.tsx:195
 msgid "Trigger Conditions"
 msgstr ""
 
@@ -3016,11 +3016,11 @@ msgstr ""
 msgid "TWAP Orders"
 msgstr "أوامر TWAP"
 
-#: src/components/trade/positions/history-tab.tsx:87
+#: src/components/trade/positions/history-tab.tsx:89
 #: src/components/trade/positions/orders-history-tab.tsx:70
-#: src/components/trade/positions/orders-history-tab.tsx:117
-#: src/components/trade/positions/orders-tab.tsx:218
-#: src/components/trade/positions/orders-tab.tsx:231
+#: src/components/trade/positions/orders-history-tab.tsx:85
+#: src/components/trade/positions/orders-tab.tsx:187
+#: src/components/trade/positions/orders-tab.tsx:233
 msgid "Type"
 msgstr ""
 
@@ -3108,9 +3108,9 @@ msgstr ""
 msgid "USDC deposits use the mainnet bridge. Switch to mainnet to deposit."
 msgstr ""
 
-#: src/components/trade/positions/balances-tab.tsx:252
-#: src/components/trade/positions/balances-tab.tsx:261
-#: src/components/trade/positions/balances-tab.tsx:315
+#: src/components/trade/positions/balances-tab.tsx:241
+#: src/components/trade/positions/balances-tab.tsx:262
+#: src/components/trade/positions/balances-tab.tsx:316
 msgid "USDC Value"
 msgstr ""
 
@@ -3130,8 +3130,8 @@ msgstr ""
 msgid "Verifying..."
 msgstr "جارٍ التحقق..."
 
-#: src/components/trade/positions/funding-tab.tsx:251
-#: src/components/trade/positions/orders-tab.tsx:460
+#: src/components/trade/positions/funding-tab.tsx:252
+#: src/components/trade/positions/orders-tab.tsx:462
 msgid "View All"
 msgstr ""
 
@@ -3171,30 +3171,30 @@ msgstr ""
 msgid "Wallet not connected"
 msgstr "المحفظة غير متصلة"
 
-#: src/components/pages/order-guide.tsx:125
+#: src/components/pages/order-guide.tsx:115
 msgid "What to watch for"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:62
+#: src/components/pages/order-guide.tsx:61
 msgid "With a $5 trail on a long position, a $100 mark sets a sell stop at $95. If the mark climbs to $112 and the update succeeds, the stop rises to $107. It stays there as the mark falls to $109."
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:38
+#: src/components/pages/order-guide.tsx:37
 msgid "With the mark at $100, you set a sell stop at $95 and a limit of $94. At the trigger, the exchange submits a sell order that can fill at $94 or higher."
 msgstr ""
 
 #: src/components/trade/positions/balances-tab.tsx:182
-#: src/components/trade/positions/balances-tab.tsx:254
+#: src/components/trade/positions/balances-tab.tsx:243
 #: src/components/trade/tradebox/account-panel.tsx:122
 #: src/components/trade/tradebox/account-panel.tsx:125
 msgid "Withdraw"
 msgstr "سحب"
 
-#: src/components/trade/positions/twap-tab.tsx:134
+#: src/components/trade/positions/twap-tab.tsx:135
 msgid "Yes"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:50
+#: src/components/pages/order-guide.tsx:49
 msgid "You are long with the mark at $100. Set a sell target of $110 and a limit of $109.50. When the mark reaches $110, the order can sell at $109.50 or higher."
 msgstr ""
 
@@ -3202,23 +3202,23 @@ msgstr ""
 msgid "You are on Testnet"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:44
+#: src/components/pages/order-guide.tsx:43
 msgid "You are short with the mark at $100. You set a buy stop at $105. When the mark reaches $105, the order may buy at $105.20 if that is the best available ask."
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:56
+#: src/components/pages/order-guide.tsx:55
 msgid "You are short with the mark at $100. You set a buy target at $90. When the mark reaches $90, the exchange tries to buy at the available asks, which might start at $90.15."
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:32
+#: src/components/pages/order-guide.tsx:31
 msgid "You buy 3 units over 3 levels from $100 to $96. X1 submits a buy for 1 unit at each of $100, $98 and $96. If all three fill at those prices, the average is $98 before fees."
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:14
+#: src/components/pages/order-guide.tsx:13
 msgid "You buy 3 units. There are 2 for sale at $100 and 1 at $103. If both prices are within your slippage limit, you pay $303 in total, or $101 per unit before fees."
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:20
+#: src/components/pages/order-guide.tsx:19
 msgid "You place a buy limit at $98 while sellers are asking $100. With GTC selected, the order waits. If a seller offers 1 unit at $98 and you are first in line, you buy that unit and the remaining quantity stays open."
 msgstr ""
 
@@ -3234,7 +3234,7 @@ msgstr ""
 msgid "You send"
 msgstr ""
 
-#: src/components/pages/order-guide.tsx:26
+#: src/components/pages/order-guide.tsx:25
 msgid "You set a buy cap of $101. With a $100 bid, a $100.05 ask and a $0.01 tick, Chase bids $100.01. If the best bid rises to $102, your order stays at or below $101."
 msgstr ""
 

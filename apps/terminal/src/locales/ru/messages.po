@@ -83,27 +83,27 @@ msgstr "30 дней"
 msgid "7 days"
 msgstr "7 дней"
 
-#: src/components/pages/order-guide.tsx:63
+#: src/components/pages/order-guide.tsx:62
 msgid "A fast reversal can outrun an update. Only the last trigger confirmed by the exchange is active, and the fill price can differ from it."
 msgstr "При резком развороте цены обновление может запоздать. Действует только последний подтверждённый биржей уровень срабатывания. Цена исполнения может отличаться от него."
 
-#: src/components/pages/order-guide.tsx:13
+#: src/components/pages/order-guide.tsx:12
 msgid "A market order takes the best prices available immediately. A buy starts at the lowest ask and a sell starts at the highest bid."
 msgstr "Рыночный ордер исполняется сразу по лучшим доступным ценам. Покупка начинается с самой низкой цены продажи, а продажа — с самой высокой цены покупки."
 
-#: src/components/pages/order-guide.tsx:37
+#: src/components/pages/order-guide.tsx:36
 msgid "A sell stop activates when the mark price falls to your trigger. A buy stop activates when it rises to your trigger. At that point, a limit order sets the worst price you will accept."
 msgstr "Стоп на продажу срабатывает при снижении цены маркировки до заданного уровня, а стоп на покупку — при росте до него. Затем выставляется лимитный ордер с худшей допустимой для вас ценой."
 
-#: src/components/pages/order-guide.tsx:43
+#: src/components/pages/order-guide.tsx:42
 msgid "A sell stop sends a market order when the mark price falls to your trigger. A buy stop sends one when the mark rises to your trigger."
 msgstr "Когда цена маркировки падает до заданного уровня, стоп на продажу отправляет рыночный ордер. Стоп на покупку делает это при росте до заданного уровня."
 
-#: src/components/pages/order-guide.tsx:49
+#: src/components/pages/order-guide.tsx:48
 msgid "A sell Take Limit submits a limit order when the mark price rises to your target. A buy Take Limit submits one when the mark falls to your target."
 msgstr "Лимитный тейк-профит на продажу выставляет лимитный ордер, когда цена маркировки растёт до цели. Для покупки он срабатывает при падении цены до цели."
 
-#: src/components/pages/order-guide.tsx:55
+#: src/components/pages/order-guide.tsx:54
 msgid "A sell Take Market sends a market order when the mark price rises to your target. A buy Take Market sends one when the mark falls to your target."
 msgstr "Рыночный тейк-профит на продажу отправляет рыночный ордер, когда цена маркировки растёт до цели. Для покупки он срабатывает при падении цены до цели."
 
@@ -154,7 +154,7 @@ msgstr "Сводка по аккаунту"
 msgid "Account type"
 msgstr "Тип аккаунта"
 
-#: src/components/trade/positions/twap-tab.tsx:75
+#: src/components/trade/positions/twap-tab.tsx:66
 msgid "Actions"
 msgstr "Действия"
 
@@ -179,7 +179,7 @@ msgstr "Добавить TP/SL"
 msgid "Address copied"
 msgstr "Адрес скопирован"
 
-#: src/components/trade/positions/history-tab.tsx:156
+#: src/components/trade/positions/history-tab.tsx:158
 msgid "Aggregate"
 msgstr "Объединять"
 
@@ -235,10 +235,10 @@ msgstr "Разрешить торговлю"
 msgid "Ask levels"
 msgstr "Уровни продажи"
 
-#: src/components/trade/positions/balances-tab.tsx:249
-#: src/components/trade/positions/balances-tab.tsx:281
+#: src/components/trade/positions/balances-tab.tsx:238
+#: src/components/trade/positions/balances-tab.tsx:282
 #: src/components/trade/positions/positions-tab.tsx:63
-#: src/components/trade/positions/twap-tab.tsx:68
+#: src/components/trade/positions/twap-tab.tsx:59
 msgid "Asset"
 msgstr "Актив"
 
@@ -288,12 +288,12 @@ msgstr "Настройки автотрейдера"
 msgid "Available"
 msgstr "Доступно"
 
-#: src/components/trade/positions/balances-tab.tsx:251
+#: src/components/trade/positions/balances-tab.tsx:240
 msgid "Available Balance"
 msgstr "Доступный баланс"
 
 #: src/components/trade/mobile/mobile-twap-tab.tsx:122
-#: src/components/trade/positions/twap-tab.tsx:71
+#: src/components/trade/positions/twap-tab.tsx:62
 msgid "Avg Price"
 msgstr "Ср. цена"
 
@@ -360,9 +360,9 @@ msgstr "Бычий"
 
 #: src/components/trade/mobile/mobile-trade-bar.tsx:41
 #: src/components/trade/mobile/mobile-twap-tab.tsx:90
-#: src/components/trade/positions/history-tab.tsx:100
-#: src/components/trade/positions/orders-history-tab.tsx:109
-#: src/components/trade/positions/orders-tab.tsx:241
+#: src/components/trade/positions/history-tab.tsx:102
+#: src/components/trade/positions/orders-history-tab.tsx:126
+#: src/components/trade/positions/orders-tab.tsx:243
 #: src/components/trade/tradebox/order-toast.tsx:60
 #: src/components/trade/tradebox/order-toast.tsx:62
 #: src/hooks/trade/use-order-entry-data.ts:124
@@ -398,8 +398,8 @@ msgstr "Покупки/продажи"
 #: src/components/trade/mobile/mobile-twap-tab.tsx:110
 #: src/components/trade/positions/position-limit-close-modal.tsx:191
 #: src/components/trade/positions/position-tpsl-modal.tsx:235
-#: src/components/trade/positions/positions-tab.tsx:383
-#: src/components/trade/positions/twap-tab.tsx:159
+#: src/components/trade/positions/positions-tab.tsx:384
+#: src/components/trade/positions/twap-tab.tsx:160
 #: src/components/trade/tradebox/deposit-modal.tsx:129
 #: src/components/trade/tradebox/leverage-control.tsx:181
 #: src/components/trade/tradebox/margin-mode-modal.tsx:224
@@ -407,22 +407,22 @@ msgid "Cancel"
 msgstr "Отменить"
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:165
-#: src/components/trade/positions/orders-tab.tsx:346
+#: src/components/trade/positions/orders-tab.tsx:348
 msgid "Cancel All"
 msgstr "Отменить все"
 
-#: src/components/trade/positions/orders-tab.tsx:299
+#: src/components/trade/positions/orders-tab.tsx:301
 msgid "Cancel selected ({selectedCount})"
 msgstr "Отменить выбранные ({selectedCount})"
 
-#: src/components/trade/positions/twap-tab.tsx:151
+#: src/components/trade/positions/twap-tab.tsx:152
 msgid "Cancel TWAP order"
 msgstr "Отменить ордер TWAP"
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:165
-#: src/components/trade/positions/orders-tab.tsx:299
-#: src/components/trade/positions/orders-tab.tsx:346
-#: src/components/trade/positions/orders-tab.tsx:442
+#: src/components/trade/positions/orders-tab.tsx:301
+#: src/components/trade/positions/orders-tab.tsx:348
+#: src/components/trade/positions/orders-tab.tsx:444
 msgid "Canceling..."
 msgstr "Отмена…"
 
@@ -446,7 +446,7 @@ msgstr "Тип графика"
 msgid "Chase"
 msgstr "Чейз"
 
-#: src/components/pages/order-guide.tsx:25
+#: src/components/pages/order-guide.tsx:24
 msgid "Chase moves a Post Only limit order with the best bid or ask. It tries to improve the price by one tick when there is room between them. Set a maximum buy price or a minimum sell price."
 msgstr "Чейз перемещает лимитный ордер Post Only вслед за лучшей заявкой на покупку или продажу. Если спред позволяет, цена улучшается на один шаг. Укажите максимальную цену покупки или минимальную цену продажи."
 
@@ -458,7 +458,7 @@ msgstr "Перед повторной попыткой проверьте отк
 msgid "Choose a deposit route"
 msgstr "Выберите способ пополнения"
 
-#: src/components/pages/order-guide.tsx:61
+#: src/components/pages/order-guide.tsx:60
 msgid "Choose a fixed distance or percentage. A sell stop follows the highest mark price observed and only moves up. A buy stop follows the lowest mark and only moves down. A reversal to the confirmed trigger sends a market order."
 msgstr "Задайте отступ в единицах цены или процентах. Стоп на продажу следует за максимальной наблюдаемой ценой маркировки и движется только вверх. Стоп на покупку следует за минимальной ценой и движется только вниз. При возврате цены к подтверждённому уровню отправляется рыночный ордер."
 
@@ -480,16 +480,16 @@ msgstr "Закрыть"
 msgid "Close & pause"
 msgstr "Закрыть и приостановить"
 
-#: src/components/trade/positions/positions-tab.tsx:313
-#: src/components/trade/positions/positions-tab.tsx:329
+#: src/components/trade/positions/positions-tab.tsx:314
+#: src/components/trade/positions/positions-tab.tsx:330
 msgid "Close All"
 msgstr "Закрыть все"
 
-#: src/components/trade/positions/positions-tab.tsx:393
+#: src/components/trade/positions/positions-tab.tsx:394
 msgid "Close all at market"
 msgstr "Закрыть все по рынку"
 
-#: src/components/trade/positions/positions-tab.tsx:365
+#: src/components/trade/positions/positions-tab.tsx:366
 msgid "Close all positions?"
 msgstr "Закрыть все позиции?"
 
@@ -497,13 +497,13 @@ msgstr "Закрыть все позиции?"
 msgid "Close Position"
 msgstr "Закрыть позицию"
 
-#: src/components/trade/positions/history-tab.tsx:83
+#: src/components/trade/positions/history-tab.tsx:73
 msgid "Closed PNL"
 msgstr "Реализованный PnL"
 
 #: src/components/trade/positions/position-actions-dropdown.tsx:20
 #: src/components/trade/positions/position-row-actions.tsx:42
-#: src/components/trade/positions/positions-tab.tsx:329
+#: src/components/trade/positions/positions-tab.tsx:330
 msgid "Closing..."
 msgstr "Закрытие…"
 
@@ -547,7 +547,7 @@ msgstr "Подключите кошелёк для настройки автот
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:176
 #: src/components/trade/mobile/mobile-positions-view.tsx:155
 #: src/components/trade/mobile/mobile-trade-view.tsx:587
-#: src/components/trade/positions/connect-placeholder.tsx:18
+#: src/components/trade/positions/connect-placeholder.tsx:39
 #: src/lib/trade/use-button-content.ts:46
 msgid "Connect Wallet"
 msgstr "Подключить кошелёк"
@@ -573,36 +573,36 @@ msgid "Connect your wallet to bridge funds"
 msgstr "Подключите кошелёк для перевода через мост"
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:101
-#: src/components/trade/positions/balances-tab.tsx:238
+#: src/components/trade/positions/balances-tab.tsx:251
 msgid "Connect your wallet to view balances."
 msgstr "Подключите кошелёк для просмотра балансов."
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:42
-#: src/components/trade/positions/funding-tab.tsx:131
+#: src/components/trade/positions/funding-tab.tsx:132
 msgid "Connect your wallet to view funding payments."
 msgstr "Подключите кошелёк для просмотра платежей по финансированию."
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:129
-#: src/components/trade/positions/orders-tab.tsx:186
+#: src/components/trade/positions/orders-tab.tsx:201
 msgid "Connect your wallet to view open orders."
 msgstr "Подключите кошелёк для просмотра открытых ордеров."
 
-#: src/components/trade/positions/orders-history-tab.tsx:84
+#: src/components/trade/positions/orders-history-tab.tsx:101
 msgid "Connect your wallet to view order history."
 msgstr "Подключите кошелёк для просмотра истории ордеров."
 
 #: src/components/trade/mobile/mobile-positions-tab.tsx:125
-#: src/components/trade/positions/positions-tab.tsx:240
+#: src/components/trade/positions/positions-tab.tsx:241
 msgid "Connect your wallet to view positions."
 msgstr "Подключите кошелёк для просмотра позиций."
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:40
-#: src/components/trade/positions/history-tab.tsx:66
+#: src/components/trade/positions/history-tab.tsx:78
 msgid "Connect your wallet to view trade history."
 msgstr "Подключите кошелёк для просмотра истории сделок."
 
 #: src/components/trade/mobile/mobile-twap-tab.tsx:47
-#: src/components/trade/positions/twap-tab.tsx:59
+#: src/components/trade/positions/twap-tab.tsx:71
 msgid "Connect your wallet to view TWAP orders."
 msgstr "Подключите кошелёк для просмотра ордеров TWAP."
 
@@ -622,7 +622,7 @@ msgstr "Подключение"
 msgid "Continue"
 msgstr "Продолжить"
 
-#: src/components/trade/positions/balances-tab.tsx:256
+#: src/components/trade/positions/balances-tab.tsx:245
 msgid "Contract"
 msgstr "Контракт"
 
@@ -692,7 +692,7 @@ msgstr "Создать ссылку для телефона"
 msgid "Create secure phone access for trading from this account."
 msgstr "Настройте безопасный доступ с телефона для торговли на этом счёте."
 
-#: src/components/trade/positions/twap-tab.tsx:74
+#: src/components/trade/positions/twap-tab.tsx:65
 msgid "Created"
 msgstr "Создано"
 
@@ -771,7 +771,7 @@ msgstr "По умолчанию"
 msgid "Deposit"
 msgstr "Пополнить"
 
-#: src/components/trade/positions/orders-history-tab.tsx:268
+#: src/components/trade/positions/orders-history-tab.tsx:270
 msgid "Deposit and withdrawal history unavailable"
 msgstr "История пополнений и вывода недоступна"
 
@@ -809,9 +809,9 @@ msgstr "Адрес получателя"
 msgid "Direct USDC deposits use Arbitrum. To deposit native ETH from Ethereum, choose the ETH deposit route."
 msgstr "Прямые пополнения в USDC проходят через Arbitrum. Чтобы внести нативный ETH из сети Ethereum, выберите пополнение в ETH."
 
-#: src/components/trade/positions/history-tab.tsx:78
-#: src/components/trade/positions/orders-history-tab.tsx:119
-#: src/components/trade/positions/orders-tab.tsx:220
+#: src/components/trade/positions/history-tab.tsx:68
+#: src/components/trade/positions/orders-history-tab.tsx:87
+#: src/components/trade/positions/orders-tab.tsx:189
 msgid "Direction"
 msgstr "Направление"
 
@@ -837,7 +837,7 @@ msgstr "Язык интерфейса"
 msgid "Done"
 msgstr "Готово"
 
-#: src/components/pages/order-guide.tsx:33
+#: src/components/pages/order-guide.tsx:32
 msgid "Each level fills independently. If only the $100 order fills, you hold 1 unit and the other orders can still fill later."
 msgstr "Каждый уровень исполняется независимо. Если исполнится только ордер по 100 $, у вас будет 1 единица актива. Остальные ордера могут исполниться позже."
 
@@ -936,7 +936,7 @@ msgstr "Ожид. PnL по лимитной цене"
 msgid "Estimated time"
 msgstr "Расчётное время"
 
-#: src/components/pages/order-guide.tsx:121
+#: src/components/pages/order-guide.tsx:111
 msgid "Example"
 msgstr "Пример"
 
@@ -949,7 +949,7 @@ msgid "Exceeds max size"
 msgstr "Превышает максимальный размер"
 
 #: src/components/trade/mobile/mobile-twap-tab.tsx:118
-#: src/components/trade/positions/twap-tab.tsx:70
+#: src/components/trade/positions/twap-tab.tsx:61
 msgid "Executed"
 msgstr "Исполнено"
 
@@ -991,7 +991,7 @@ msgid "Failed to load balances"
 msgstr "Не удалось загрузить балансы"
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:109
-#: src/components/trade/positions/balances-tab.tsx:240
+#: src/components/trade/positions/balances-tab.tsx:253
 msgid "Failed to load balances."
 msgstr "Не удалось загрузить балансы."
 
@@ -1000,21 +1000,21 @@ msgid "Failed to load chart."
 msgstr "Не удалось загрузить график."
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:50
-#: src/components/trade/positions/funding-tab.tsx:136
+#: src/components/trade/positions/funding-tab.tsx:137
 msgid "Failed to load funding history."
 msgstr "Не удалось загрузить историю финансирования."
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:137
-#: src/components/trade/positions/orders-tab.tsx:191
+#: src/components/trade/positions/orders-tab.tsx:206
 msgid "Failed to load open orders."
 msgstr "Не удалось загрузить открытые ордера."
 
-#: src/components/trade/positions/orders-history-tab.tsx:91
+#: src/components/trade/positions/orders-history-tab.tsx:108
 msgid "Failed to load order history."
 msgstr "Не удалось загрузить историю ордеров."
 
 #: src/components/trade/mobile/mobile-positions-tab.tsx:133
-#: src/components/trade/positions/positions-tab.tsx:242
+#: src/components/trade/positions/positions-tab.tsx:243
 msgid "Failed to load positions."
 msgstr "Не удалось загрузить позиции."
 
@@ -1039,7 +1039,7 @@ msgid "Failed to reverse position"
 msgstr "Не удалось перевернуть позицию"
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:113
-#: src/components/trade/positions/history-tab.tsx:82
+#: src/components/trade/positions/history-tab.tsx:72
 msgid "Fee"
 msgstr "Комиссия"
 
@@ -1056,7 +1056,7 @@ msgstr "Статус исполнения"
 msgid "Filled"
 msgstr "Исполнено"
 
-#: src/components/trade/positions/orders-history-tab.tsx:121
+#: src/components/trade/positions/orders-history-tab.tsx:89
 msgid "Filled Size"
 msgstr "Исполненный объём"
 
@@ -1069,7 +1069,7 @@ msgstr "Фильтр по полю «{0}»"
 msgid "Flip transfer direction"
 msgstr "Изменить направление перевода"
 
-#: src/components/pages/order-guide.tsx:68
+#: src/components/pages/order-guide.tsx:67
 msgid "For a 6-unit order over 30 minutes, the schedule targets about 60 trades of 0.1 units each with Randomize off."
 msgstr "При размере ордера 6 единиц и длительности 30 минут без рандомизации запланировано около 60 сделок по 0,1 единицы."
 
@@ -1077,7 +1077,7 @@ msgstr "При размере ордера 6 единиц и длительно�
 msgid "Frequency"
 msgstr "Частота"
 
-#: src/components/trade/positions/orders-history-tab.tsx:184
+#: src/components/trade/positions/orders-history-tab.tsx:186
 #: src/components/trade/positions/send-modal.tsx:296
 #: src/components/trade/positions/transfer-modal.tsx:209
 #: src/components/trade/tradebox/deposit/deposit-form.tsx:26
@@ -1120,7 +1120,7 @@ msgstr "Перейти в торговый терминал"
 msgid "GTC (Good Til Cancel)"
 msgstr "GTC (до отмены)"
 
-#: src/components/pages/order-guide.tsx:21
+#: src/components/pages/order-guide.tsx:20
 msgid "GTC keeps the unfilled quantity open until filled or canceled. IOC cancels whatever cannot fill immediately. Post Only cancels an order that would match immediately."
 msgstr "В режиме GTC неисполненный остаток остаётся в стакане до исполнения или отмены. IOC отменяет остаток, который нельзя исполнить сразу. Post Only отменяет ордер, если он мог бы исполниться немедленно."
 
@@ -1141,7 +1141,7 @@ msgstr "Скрыть статистику рынка"
 msgid "Hide small"
 msgstr "Скрыть мелкие"
 
-#: src/components/trade/positions/balances-tab.tsx:291
+#: src/components/trade/positions/balances-tab.tsx:292
 msgid "Hide Small Balances"
 msgstr "Скрыть мелкие балансы"
 
@@ -1165,15 +1165,15 @@ msgstr "Часы"
 msgid "How it works"
 msgstr "Как это работает"
 
-#: src/components/pages/order-guide.tsx:144
+#: src/components/pages/order-guide.tsx:134
 msgid "Hyperliquid order reference"
 msgstr "Справка по ордерам Hyperliquid"
 
-#: src/components/pages/order-guide.tsx:39
+#: src/components/pages/order-guide.tsx:38
 msgid "If the best bid drops straight to $92, the order cannot sell there. Your position can remain open even after the stop triggers."
 msgstr "Если лучшая цена покупки сразу упадёт до 92 $, продать по ней не получится. Даже после срабатывания стопа позиция может остаться открытой."
 
-#: src/components/pages/order-guide.tsx:128
+#: src/components/pages/order-guide.tsx:118
 msgid "If you only want to close part or all of a position, select Reduce Only. This prevents the order from opening a position in the opposite direction."
 msgstr "Если вы хотите только частично или полностью закрыть позицию, выберите «Только сокращение». Тогда ордер не откроет позицию в обратном направлении."
 
@@ -1222,7 +1222,7 @@ msgstr "Изолированная"
 msgid "Isolated margin"
 msgstr "Изолированная маржа"
 
-#: src/components/pages/order-guide.tsx:134
+#: src/components/pages/order-guide.tsx:124
 msgid "Keep the original ticket open and connected. X1 updates this order in your browser. Leaving the ticket or choosing “Stop updating and keep order” stops tracking. The last confirmed order can still fill. Check Open Orders to cancel it."
 msgstr "Оставьте исходную форму ордера открытой и сохраняйте подключение. X1 обновляет ордер в браузере. Выход из формы или выбор «Прекратить обновления и оставить ордер» останавливает отслеживание. Последний подтверждённый ордер всё ещё может исполниться. Для отмены откройте раздел «Открытые ордера»."
 
@@ -1245,7 +1245,7 @@ msgstr "Старый режим DEX"
 msgid "Leverage"
 msgstr "Плечо"
 
-#: src/components/pages/order-guide.tsx:76
+#: src/components/pages/order-guide.tsx:75
 #: src/components/trade/positions/position-row-actions.tsx:21
 #: src/components/trade/positions/position-row-actions.tsx:39
 #: src/components/trade/tradebox/trade-header.tsx:89
@@ -1282,7 +1282,7 @@ msgid "Liq. Price"
 msgstr "Цена ликв."
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:91
-#: src/components/trade/positions/history-tab.tsx:223
+#: src/components/trade/positions/history-tab.tsx:225
 msgid "Liquidated"
 msgstr "Ликвидировано"
 
@@ -1298,6 +1298,7 @@ msgstr "Активен"
 msgid "Live fast top of book with refreshed depth at every size."
 msgstr "Лучшие заявки в реальном времени с обновлением глубины стакана при любом размере."
 
+#: src/components/portfolio/portfolio-chart.tsx:70
 #: src/components/trade/chart/chart-panel.tsx:65
 #: src/components/trade/chart/kline-chart.tsx:333
 #: src/components/ui/spinner.tsx:9
@@ -1312,11 +1313,11 @@ msgstr "Загрузка статуса автотрейдера…"
 msgid "Loading balances across all chains..."
 msgstr "Загрузка балансов во всех сетях…"
 
-#: src/components/trade/positions/balances-tab.tsx:239
+#: src/components/trade/positions/balances-tab.tsx:252
 msgid "Loading balances..."
 msgstr "Загрузка балансов…"
 
-#: src/components/trade/positions/funding-tab.tsx:132
+#: src/components/trade/positions/funding-tab.tsx:133
 msgid "Loading funding history..."
 msgstr "Загрузка истории финансирования…"
 
@@ -1324,23 +1325,23 @@ msgstr "Загрузка истории финансирования…"
 msgid "Loading markets..."
 msgstr "Загрузка рынков…"
 
-#: src/components/trade/positions/orders-tab.tsx:187
+#: src/components/trade/positions/orders-tab.tsx:202
 msgid "Loading open orders..."
 msgstr "Загрузка открытых ордеров…"
 
-#: src/components/trade/positions/orders-history-tab.tsx:86
+#: src/components/trade/positions/orders-history-tab.tsx:103
 msgid "Loading order history..."
 msgstr "Загрузка истории ордеров…"
 
-#: src/components/trade/positions/positions-tab.tsx:241
+#: src/components/trade/positions/positions-tab.tsx:242
 msgid "Loading positions..."
 msgstr "Загрузка позиций…"
 
-#: src/components/trade/positions/history-tab.tsx:67
+#: src/components/trade/positions/history-tab.tsx:79
 msgid "Loading trade history..."
 msgstr "Загрузка истории сделок…"
 
-#: src/components/trade/positions/twap-tab.tsx:60
+#: src/components/trade/positions/twap-tab.tsx:72
 msgid "Loading TWAP orders..."
 msgstr "Загрузка ордеров TWAP…"
 
@@ -1359,7 +1360,7 @@ msgid "Loading…"
 msgstr "Загрузка…"
 
 #: src/components/trade/mobile/mobile-position-card.tsx:147
-#: src/components/trade/positions/funding-tab.tsx:162
+#: src/components/trade/positions/funding-tab.tsx:163
 #: src/hooks/trade/use-order-entry-data.ts:125
 msgid "Long"
 msgstr "Лонг"
@@ -1388,7 +1389,7 @@ msgstr "Основная сеть"
 msgid "Maintenance Margin"
 msgstr "Поддерживающая маржа"
 
-#: src/components/trade/positions/history-tab.tsx:109
+#: src/components/trade/positions/history-tab.tsx:111
 msgid "Maker"
 msgstr "Мейкер"
 
@@ -1450,20 +1451,20 @@ msgstr "Маркировка"
 msgid "Mark Price"
 msgstr "Цена маркировки"
 
-#: src/components/pages/order-guide.tsx:75
+#: src/components/pages/order-guide.tsx:74
 #: src/components/trade/chart/token-selector-columns.ts:51
 #: src/components/trade/chart/token-selector-content.tsx:169
 #: src/components/trade/mobile/mobile-orders-tab.tsx:252
 #: src/components/trade/positions/funding-tab.tsx:63
-#: src/components/trade/positions/funding-tab.tsx:168
-#: src/components/trade/positions/history-tab.tsx:77
-#: src/components/trade/positions/history-tab.tsx:114
+#: src/components/trade/positions/funding-tab.tsx:169
+#: src/components/trade/positions/history-tab.tsx:67
+#: src/components/trade/positions/history-tab.tsx:116
 #: src/components/trade/positions/orders-history-tab.tsx:77
-#: src/components/trade/positions/orders-history-tab.tsx:110
-#: src/components/trade/positions/orders-history-tab.tsx:118
-#: src/components/trade/positions/orders-history-tab.tsx:242
-#: src/components/trade/positions/orders-tab.tsx:219
-#: src/components/trade/positions/orders-tab.tsx:246
+#: src/components/trade/positions/orders-history-tab.tsx:86
+#: src/components/trade/positions/orders-history-tab.tsx:127
+#: src/components/trade/positions/orders-history-tab.tsx:244
+#: src/components/trade/positions/orders-tab.tsx:188
+#: src/components/trade/positions/orders-tab.tsx:248
 #: src/components/trade/positions/position-row-actions.tsx:21
 #: src/components/trade/positions/position-row-actions.tsx:42
 #: src/components/trade/tradebox/trade-header.tsx:83
@@ -1583,17 +1584,17 @@ msgstr "НОВОЕ"
 msgid "New deposit"
 msgstr "Новое пополнение"
 
-#: src/components/trade/positions/twap-tab.tsx:134
+#: src/components/trade/positions/twap-tab.tsx:135
 msgid "No"
 msgstr "Нет"
 
 #: src/components/trade/mobile/mobile-positions-tab.tsx:141
-#: src/components/trade/positions/positions-tab.tsx:243
+#: src/components/trade/positions/positions-tab.tsx:244
 msgid "No active positions."
 msgstr "Нет открытых позиций."
 
 #: src/components/trade/mobile/mobile-twap-tab.tsx:55
-#: src/components/trade/positions/twap-tab.tsx:61
+#: src/components/trade/positions/twap-tab.tsx:73
 msgid "No active TWAP orders."
 msgstr "Нет активных ордеров TWAP."
 
@@ -1610,21 +1611,21 @@ msgid "No balances found"
 msgstr "Балансы не найдены"
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:117
-#: src/components/trade/positions/balances-tab.tsx:242
+#: src/components/trade/positions/balances-tab.tsx:255
 msgid "No balances found. Deposit funds to start trading."
 msgstr "Нет средств. Пополните счёт, чтобы начать торговлю."
 
-#: src/components/trade/positions/balances-tab.tsx:329
+#: src/components/trade/positions/balances-tab.tsx:330
 msgid "No balances match these filters."
 msgstr "Нет балансов по выбранным фильтрам."
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:47
-#: src/components/trade/positions/history-tab.tsx:69
+#: src/components/trade/positions/history-tab.tsx:81
 msgid "No fills found."
 msgstr "Нет исполнений."
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:59
-#: src/components/trade/positions/funding-tab.tsx:144
+#: src/components/trade/positions/funding-tab.tsx:145
 msgid "No funding payments found."
 msgstr "Нет платежей по финансированию."
 
@@ -1640,20 +1641,20 @@ msgstr "Рынок не выбран"
 msgid "No markets found."
 msgstr "Рынки не найдены."
 
-#: src/components/trade/positions/orders-tab.tsx:455
+#: src/components/trade/positions/orders-tab.tsx:457
 msgid "No open orders match these filters."
 msgstr "Нет открытых ордеров по выбранным фильтрам."
 
 #: src/components/trade/mobile/mobile-orders-tab.tsx:146
-#: src/components/trade/positions/orders-tab.tsx:196
+#: src/components/trade/positions/orders-tab.tsx:211
 msgid "No open orders."
 msgstr "Нет открытых ордеров."
 
-#: src/components/trade/positions/orders-history-tab.tsx:101
+#: src/components/trade/positions/orders-history-tab.tsx:118
 msgid "No order, deposit or withdrawal history found."
 msgstr "Нет истории ордеров, пополнений или вывода."
 
-#: src/components/trade/positions/orders-history-tab.tsx:100
+#: src/components/trade/positions/orders-history-tab.tsx:117
 msgid "No orders match these filters."
 msgstr "Нет ордеров по выбранным фильтрам."
 
@@ -1673,7 +1674,7 @@ msgstr "Нет доступного маршрута. Попробуйте др�
 msgid "No tokens with value found across supported chains"
 msgstr "В поддерживаемых сетях не найдено токенов с ненулевой стоимостью"
 
-#: src/components/trade/positions/history-tab.tsx:69
+#: src/components/trade/positions/history-tab.tsx:81
 msgid "No trades match these filters."
 msgstr "Нет сделок по выбранным фильтрам."
 
@@ -1762,7 +1763,7 @@ msgstr "Ист. ордеров"
 msgid "Order History"
 msgstr "История ордеров"
 
-#: src/components/trade/positions/orders-history-tab.tsx:128
+#: src/components/trade/positions/orders-history-tab.tsx:96
 msgid "Order ID / Track"
 msgstr "ID ордера / Отследить"
 
@@ -1774,16 +1775,15 @@ msgstr "Ордер отправлен"
 msgid "Order type"
 msgstr "Тип ордера"
 
-#: src/components/pages/order-guide.tsx:93
-#: src/components/pages/order-guide.tsx:97
+#: src/components/pages/order-guide.tsx:87
 msgid "Order types"
 msgstr "Типы ордеров"
 
 #: src/components/trade/mobile/mobile-trade-view.tsx:489
-#: src/components/trade/positions/orders-history-tab.tsx:122
-#: src/components/trade/positions/orders-tab.tsx:223
-#: src/components/trade/positions/orders-tab.tsx:271
-#: src/components/trade/positions/orders-tab.tsx:330
+#: src/components/trade/positions/orders-history-tab.tsx:90
+#: src/components/trade/positions/orders-tab.tsx:192
+#: src/components/trade/positions/orders-tab.tsx:273
+#: src/components/trade/positions/orders-tab.tsx:332
 #: src/components/trade/tradebox/order-summary.tsx:57
 #: src/components/trade/tradebox/scale-order-summary.tsx:55
 msgid "Order Value"
@@ -1801,11 +1801,11 @@ msgstr "Ордер останется в стакане до исполнени�
 msgid "Orders"
 msgstr "Ордера"
 
-#: src/components/trade/positions/positions-tab.tsx:372
+#: src/components/trade/positions/positions-tab.tsx:373
 msgid "Orders are sent one at a time. If an order fails or the wallet changes, remaining orders are stopped."
 msgstr "Ордера отправляются по одному. При ошибке или смене кошелька отправка оставшихся ордеров прекращается."
 
-#: src/components/trade/positions/orders-tab.tsx:222
+#: src/components/trade/positions/orders-tab.tsx:191
 msgid "Original Size"
 msgstr "Исходный размер"
 
@@ -1849,7 +1849,7 @@ msgstr "Бесср."
 msgid "Perpetuals"
 msgstr "Бессрочные контракты"
 
-#: src/components/pages/order-guide.tsx:116
+#: src/components/pages/order-guide.tsx:106
 msgid "Perpetuals only"
 msgstr "Только бессрочные контракты"
 
@@ -1911,8 +1911,8 @@ msgstr "Платформа"
 msgid "PNL"
 msgstr "PnL"
 
-#: src/components/trade/positions/balances-tab.tsx:253
-#: src/components/trade/positions/balances-tab.tsx:264
+#: src/components/trade/positions/balances-tab.tsx:242
+#: src/components/trade/positions/balances-tab.tsx:265
 msgid "PNL (ROE %)"
 msgstr "PnL (ROE %)"
 
@@ -1966,9 +1966,9 @@ msgstr "Подготовка котировки…"
 #: src/components/trade/mobile/mobile-orders-tab.tsx:251
 #: src/components/trade/orderbook/orderbook-panel.tsx:205
 #: src/components/trade/orderbook/trades-panel.tsx:105
-#: src/components/trade/positions/history-tab.tsx:79
-#: src/components/trade/positions/orders-history-tab.tsx:123
-#: src/components/trade/positions/orders-tab.tsx:224
+#: src/components/trade/positions/history-tab.tsx:69
+#: src/components/trade/positions/orders-history-tab.tsx:91
+#: src/components/trade/positions/orders-tab.tsx:193
 #: src/components/trade/positions/position-limit-close-modal.tsx:140
 #: src/components/trade/tradebox/live-order-ticket.tsx:217
 #: src/components/trade/tradebox/price-input-with-percent.tsx:39
@@ -2030,9 +2030,9 @@ msgid "Rate"
 msgstr "Ставка"
 
 #: src/components/trade/mobile/mobile-trade-view.tsx:464
-#: src/components/trade/positions/orders-history-tab.tsx:124
-#: src/components/trade/positions/orders-tab.tsx:225
-#: src/components/trade/positions/twap-tab.tsx:73
+#: src/components/trade/positions/orders-history-tab.tsx:92
+#: src/components/trade/positions/orders-tab.tsx:194
+#: src/components/trade/positions/twap-tab.tsx:64
 #: src/components/trade/tradebox/trade-form-fields.tsx:285
 #: src/components/trade/tradebox/trade-form-fields.tsx:289
 msgid "Reduce Only"
@@ -2094,7 +2094,7 @@ msgstr "Сброс…"
 
 #: src/components/trade/components/account-mode-control.tsx:104
 #: src/components/trade/mobile/offline-banner.tsx:80
-#: src/components/trade/positions/orders-history-tab.tsx:276
+#: src/components/trade/positions/orders-history-tab.tsx:278
 #: src/components/trade/tradebox/deposit-modal.tsx:132
 #: src/components/trade/tradebox/leverage-control.tsx:192
 msgid "Retry"
@@ -2127,7 +2127,7 @@ msgstr "RO"
 msgid "ROE"
 msgstr "ROE"
 
-#: src/components/trade/positions/history-tab.tsx:105
+#: src/components/trade/positions/history-tab.tsx:107
 msgid "Role"
 msgstr "Роль"
 
@@ -2185,9 +2185,9 @@ msgstr "Выберите токен"
 
 #: src/components/trade/mobile/mobile-trade-bar.tsx:44
 #: src/components/trade/mobile/mobile-twap-tab.tsx:90
-#: src/components/trade/positions/history-tab.tsx:101
-#: src/components/trade/positions/orders-history-tab.tsx:109
-#: src/components/trade/positions/orders-tab.tsx:242
+#: src/components/trade/positions/history-tab.tsx:103
+#: src/components/trade/positions/orders-history-tab.tsx:126
+#: src/components/trade/positions/orders-tab.tsx:244
 #: src/components/trade/tradebox/order-toast.tsx:60
 #: src/components/trade/tradebox/order-toast.tsx:62
 #: src/hooks/trade/use-order-entry-data.ts:124
@@ -2243,7 +2243,7 @@ msgstr "Раздельные балансы спота и бессрочных �
 msgid "Set"
 msgstr "Установить"
 
-#: src/components/pages/order-guide.tsx:19
+#: src/components/pages/order-guide.tsx:18
 msgid "Set the most you will pay to buy or the least you will accept to sell. The order can fill immediately if a matching price is already available."
 msgstr "Укажите максимальную цену покупки или минимальную цену продажи. Ордер может исполниться сразу, если подходящая цена уже доступна."
 
@@ -2262,7 +2262,7 @@ msgid "Shared balance"
 msgstr "Общий баланс"
 
 #: src/components/trade/mobile/mobile-position-card.tsx:147
-#: src/components/trade/positions/funding-tab.tsx:163
+#: src/components/trade/positions/funding-tab.tsx:164
 #: src/hooks/trade/use-order-entry-data.ts:125
 msgid "Short"
 msgstr "Шорт"
@@ -2276,8 +2276,8 @@ msgstr "короткая позиция"
 msgid "Show buy and sell marks"
 msgstr "Показать метки покупок и продаж"
 
-#: src/components/trade/positions/funding-tab.tsx:251
-#: src/components/trade/positions/orders-tab.tsx:460
+#: src/components/trade/positions/funding-tab.tsx:252
+#: src/components/trade/positions/orders-tab.tsx:462
 msgid "Show Less"
 msgstr "Свернуть"
 
@@ -2286,7 +2286,7 @@ msgid "Show market stats"
 msgstr "Показать статистику рынка"
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:146
-#: src/components/trade/positions/history-tab.tsx:271
+#: src/components/trade/positions/history-tab.tsx:273
 msgid "Show more trades"
 msgstr "Показать больше сделок"
 
@@ -2295,11 +2295,11 @@ msgid "Show QR"
 msgstr "Показать QR-код"
 
 #: src/components/trade/positions/funding-tab.tsx:65
-#: src/components/trade/positions/funding-tab.tsx:158
-#: src/components/trade/positions/history-tab.tsx:96
+#: src/components/trade/positions/funding-tab.tsx:159
+#: src/components/trade/positions/history-tab.tsx:98
 #: src/components/trade/positions/orders-history-tab.tsx:75
-#: src/components/trade/positions/orders-history-tab.tsx:109
-#: src/components/trade/positions/orders-tab.tsx:237
+#: src/components/trade/positions/orders-history-tab.tsx:126
+#: src/components/trade/positions/orders-tab.tsx:239
 msgid "Side"
 msgstr "Сторона"
 
@@ -2323,14 +2323,14 @@ msgstr "Подписание…"
 #: src/components/trade/orderbook/orderbook-panel.tsx:206
 #: src/components/trade/orderbook/trades-panel.tsx:111
 #: src/components/trade/positions/funding-tab.tsx:64
-#: src/components/trade/positions/history-tab.tsx:80
-#: src/components/trade/positions/orders-history-tab.tsx:120
-#: src/components/trade/positions/orders-tab.tsx:221
+#: src/components/trade/positions/history-tab.tsx:70
+#: src/components/trade/positions/orders-history-tab.tsx:88
+#: src/components/trade/positions/orders-tab.tsx:190
 #: src/components/trade/positions/position-limit-close-modal.tsx:123
 #: src/components/trade/positions/position-limit-close-modal.tsx:151
 #: src/components/trade/positions/position-tpsl-modal.tsx:166
 #: src/components/trade/positions/positions-tab.tsx:64
-#: src/components/trade/positions/twap-tab.tsx:69
+#: src/components/trade/positions/twap-tab.tsx:60
 #: src/components/trade/tradebox/trade-form-fields.tsx:224
 msgid "Size"
 msgstr "Размер"
@@ -2409,7 +2409,7 @@ msgstr "Сортировка по полю «{0}»"
 msgid "Source"
 msgstr "Источник"
 
-#: src/components/pages/order-guide.tsx:31
+#: src/components/pages/order-guide.tsx:30
 msgid "Split a total size across 2 to 20 limit orders. X1 spaces the prices evenly between your start and end prices and divides the size equally, subject to rounding."
 msgstr "Разделите общий объём на 2–20 лимитных ордеров. X1 равномерно распределяет цены между начальной и конечной и делит объём поровну с учётом округления."
 
@@ -2427,7 +2427,7 @@ msgstr "Спот"
 msgid "Spot Account"
 msgstr "Спотовый счёт"
 
-#: src/components/pages/order-guide.tsx:116
+#: src/components/pages/order-guide.tsx:106
 msgid "Spot and perpetuals"
 msgstr "Спот и бессрочные контракты"
 
@@ -2444,7 +2444,7 @@ msgstr "Начало и конец должны отличаться"
 msgid "Start Price"
 msgstr "Начальная цена"
 
-#: src/components/trade/positions/orders-history-tab.tsx:127
+#: src/components/trade/positions/orders-history-tab.tsx:95
 msgid "Status"
 msgstr "Статус"
 
@@ -2494,7 +2494,7 @@ msgid "Strong bullish"
 msgstr "Сильно бычий"
 
 #. placeholder {0}: positions.length
-#: src/components/trade/positions/positions-tab.tsx:367
+#: src/components/trade/positions/positions-tab.tsx:368
 msgid "Submit market orders to close all {0} positions shown here. Market slippage and trading fees apply."
 msgstr "Отправить рыночные ордера для закрытия всех показанных позиций ({0}). Возможны проскальзывание и торговые комиссии."
 
@@ -2514,7 +2514,7 @@ msgstr "Сумма ({quoteToken})"
 #: src/components/trade/components/spot-swap-modal.tsx:338
 #: src/components/trade/mobile/mobile-balances-tab.tsx:175
 #: src/components/trade/positions/balances-tab.tsx:229
-#: src/components/trade/positions/balances-tab.tsx:257
+#: src/components/trade/positions/balances-tab.tsx:246
 #: src/components/trade/tradebox/trade-form-fields.tsx:163
 msgid "Swap"
 msgstr "Обмен"
@@ -2534,17 +2534,17 @@ msgstr "Изменить единицу размера"
 #. placeholder {0}: fill.coin
 #. placeholder {0}: update.coin
 #: src/components/trade/mobile/mobile-funding-tab.tsx:85
-#: src/components/trade/positions/history-tab.tsx:219
+#: src/components/trade/positions/history-tab.tsx:221
 msgid "Switch to {0} market"
 msgstr "Перейти на рынок {0}"
 
 #. placeholder {0}: state.coin
-#: src/components/trade/positions/twap-tab.tsx:120
+#: src/components/trade/positions/twap-tab.tsx:121
 msgid "Switch to {0} market, buy TWAP"
 msgstr "Перейти на рынок {0}, покупка TWAP"
 
 #. placeholder {0}: state.coin
-#: src/components/trade/positions/twap-tab.tsx:121
+#: src/components/trade/positions/twap-tab.tsx:122
 msgid "Switch to {0} market, sell TWAP"
 msgstr "Перейти на рынок {0}, продажа TWAP"
 
@@ -2606,7 +2606,7 @@ msgstr "Уровень тейк-профита должен быть выше с
 msgid "Take profit trigger must be below mid"
 msgstr "Уровень тейк-профита должен быть ниже середины спреда"
 
-#: src/components/trade/positions/history-tab.tsx:110
+#: src/components/trade/positions/history-tab.tsx:112
 msgid "Taker"
 msgstr "Тейкер"
 
@@ -2618,7 +2618,7 @@ msgstr "Занимает больше времени, чем ожидалось"
 msgid "Testnet"
 msgstr "Тестовая сеть"
 
-#: src/components/pages/order-guide.tsx:57
+#: src/components/pages/order-guide.tsx:56
 msgid "The execution price can differ from your target. A partial fill leaves some of the position open."
 msgstr "Цена исполнения может отличаться от цели. При частичном исполнении часть позиции остаётся открытой."
 
@@ -2626,23 +2626,23 @@ msgstr "Цена исполнения может отличаться от це�
 msgid "The hosted Auto Trader service supports Mainnet only."
 msgstr "Сервис автотрейдера работает только в основной сети."
 
-#: src/components/pages/order-guide.tsx:15
+#: src/components/pages/order-guide.tsx:14
 msgid "The last trade is only a reference. The book can change before your order arrives. Any amount that cannot fill within your slippage limit is canceled."
 msgstr "Цена последней сделки — лишь ориентир. До поступления ордера на биржу стакан может измениться. Остаток, который невозможно исполнить в пределах допустимого проскальзывания, отменяется."
 
-#: src/components/pages/order-guide.tsx:51
+#: src/components/pages/order-guide.tsx:50
 msgid "The mark can reach your target while buyers are bidding below your limit. The position stays open until a trade actually fills."
 msgstr "Цена маркировки может достичь цели, пока покупатели предлагают меньше вашего лимита. Позиция остаётся открытой до фактического исполнения сделки."
 
-#: src/components/pages/order-guide.tsx:27
+#: src/components/pages/order-guide.tsx:26
 msgid "The market can move past your bound without filling your order. Each price change can put you behind other orders already waiting at that price."
 msgstr "Рынок может выйти за заданную границу без исполнения ордера. Каждое изменение цены может переместить вас в конец очереди по этой цене."
 
-#: src/components/pages/order-guide.tsx:45
+#: src/components/pages/order-guide.tsx:44
 msgid "The trigger starts execution. Fast moves or thin liquidity can lead to a worse fill price or a partial fill."
 msgstr "Достижение указанного уровня запускает исполнение. Резкие движения или низкая ликвидность могут привести к худшей цене или частичному исполнению."
 
-#: src/components/pages/order-guide.tsx:69
+#: src/components/pages/order-guide.tsx:68
 msgid "Thin liquidity can leave some of the order unfilled. Canceling a TWAP stops future slices and preserves trades that already filled."
 msgstr "При низкой ликвидности часть ордера может остаться неисполненной. Отмена TWAP останавливает следующие части, сохраняя уже исполненные сделки."
 
@@ -2661,16 +2661,16 @@ msgstr "TIF"
 #: src/components/trade/mobile/mobile-funding-tab.tsx:105
 #: src/components/trade/orderbook/trades-panel.tsx:104
 #: src/components/trade/positions/funding-tab.tsx:62
-#: src/components/trade/positions/funding-tab.tsx:187
-#: src/components/trade/positions/funding-tab.tsx:189
-#: src/components/trade/positions/history-tab.tsx:76
-#: src/components/trade/positions/orders-history-tab.tsx:116
-#: src/components/trade/positions/orders-tab.tsx:217
-#: src/components/trade/positions/orders-tab.tsx:257
+#: src/components/trade/positions/funding-tab.tsx:188
+#: src/components/trade/positions/funding-tab.tsx:190
+#: src/components/trade/positions/history-tab.tsx:66
+#: src/components/trade/positions/orders-history-tab.tsx:84
+#: src/components/trade/positions/orders-tab.tsx:186
+#: src/components/trade/positions/orders-tab.tsx:259
 msgid "Time"
 msgstr "Время"
 
-#: src/components/trade/positions/twap-tab.tsx:72
+#: src/components/trade/positions/twap-tab.tsx:63
 msgid "Time / Total"
 msgstr "Время / Всего"
 
@@ -2678,11 +2678,11 @@ msgstr "Время / Всего"
 msgid "Time In Force"
 msgstr "Срок действия"
 
-#: src/components/pages/order-guide.tsx:67
+#: src/components/pages/order-guide.tsx:66
 msgid "Time-weighted average price (TWAP) spreads a trade over a period you choose, from 5 minutes to 24 hours. The exchange attempts smaller trades roughly every 30 seconds. Randomize varies the size of each slice."
 msgstr "TWAP (средневзвешенная по времени цена) распределяет сделку на выбранный период от 5 минут до 24 часов. Биржа пытается исполнить небольшие части примерно каждые 30 секунд. Рандомизация меняет размер каждой части."
 
-#: src/components/trade/positions/orders-history-tab.tsx:184
+#: src/components/trade/positions/orders-history-tab.tsx:186
 #: src/components/trade/positions/send-modal.tsx:300
 #: src/components/trade/positions/transfer-modal.tsx:223
 msgid "To"
@@ -2718,7 +2718,7 @@ msgstr "Итого"
 msgid "Total absolute perpetual position value across DEXs divided by portfolio value. This is account exposure, not an individual order’s leverage setting."
 msgstr "Сумма абсолютных стоимостей позиций по бессрочным контрактам на всех DEX, делённая на стоимость портфеля. Это общая нагрузка на счёт, а не настройка плеча отдельного ордера."
 
-#: src/components/trade/positions/balances-tab.tsx:250
+#: src/components/trade/positions/balances-tab.tsx:239
 msgid "Total Balance"
 msgstr "Общий баланс"
 
@@ -2769,8 +2769,8 @@ msgstr "Цена TP"
 
 #: src/components/trade/mobile/mobile-position-card.tsx:237
 #: src/components/trade/mobile/mobile-trade-view.tsx:472
-#: src/components/trade/positions/orders-history-tab.tsx:126
-#: src/components/trade/positions/orders-tab.tsx:227
+#: src/components/trade/positions/orders-history-tab.tsx:94
+#: src/components/trade/positions/orders-tab.tsx:196
 #: src/components/trade/tradebox/trade-form-fields.tsx:298
 msgid "TP/SL"
 msgstr "TP/SL"
@@ -2796,7 +2796,7 @@ msgstr "Торговля"
 msgid "Trade History"
 msgstr "История сделок"
 
-#: src/components/trade/positions/history-tab.tsx:81
+#: src/components/trade/positions/history-tab.tsx:71
 msgid "Trade Value"
 msgstr "Сумма сделки"
 
@@ -2842,7 +2842,7 @@ msgstr "Детали транзакции"
 msgid "Transaction was rejected"
 msgstr "Транзакция отклонена"
 
-#: src/components/trade/positions/balances-tab.tsx:255
+#: src/components/trade/positions/balances-tab.tsx:244
 #: src/components/trade/positions/transfer-modal.tsx:269
 #: src/components/trade/tradebox/deposit/wrong-network-screen.tsx:20
 msgid "Transfer"
@@ -2866,8 +2866,8 @@ msgstr "Перевод…"
 msgid "Trigger"
 msgstr "Условие"
 
-#: src/components/trade/positions/orders-history-tab.tsx:125
-#: src/components/trade/positions/orders-tab.tsx:226
+#: src/components/trade/positions/orders-history-tab.tsx:93
+#: src/components/trade/positions/orders-tab.tsx:195
 msgid "Trigger Conditions"
 msgstr "Условия срабатывания"
 
@@ -2902,11 +2902,11 @@ msgstr "Слишком малая сумма ордера TWAP. Минимум �
 msgid "TWAP Orders"
 msgstr "Ордера TWAP"
 
-#: src/components/trade/positions/history-tab.tsx:87
+#: src/components/trade/positions/history-tab.tsx:89
 #: src/components/trade/positions/orders-history-tab.tsx:70
-#: src/components/trade/positions/orders-history-tab.tsx:117
-#: src/components/trade/positions/orders-tab.tsx:218
-#: src/components/trade/positions/orders-tab.tsx:231
+#: src/components/trade/positions/orders-history-tab.tsx:85
+#: src/components/trade/positions/orders-tab.tsx:187
+#: src/components/trade/positions/orders-tab.tsx:233
 msgid "Type"
 msgstr "Тип"
 
@@ -2994,9 +2994,9 @@ msgstr "USDC"
 msgid "USDC deposits use the mainnet bridge. Switch to mainnet to deposit."
 msgstr "Для пополнения в USDC используется мост основной сети. Переключитесь на основную сеть."
 
-#: src/components/trade/positions/balances-tab.tsx:252
-#: src/components/trade/positions/balances-tab.tsx:261
-#: src/components/trade/positions/balances-tab.tsx:315
+#: src/components/trade/positions/balances-tab.tsx:241
+#: src/components/trade/positions/balances-tab.tsx:262
+#: src/components/trade/positions/balances-tab.tsx:316
 msgid "USDC Value"
 msgstr "Стоимость в USDC"
 
@@ -3012,8 +3012,8 @@ msgstr "Стоимость"
 msgid "Verifying..."
 msgstr "Проверка…"
 
-#: src/components/trade/positions/funding-tab.tsx:251
-#: src/components/trade/positions/orders-tab.tsx:460
+#: src/components/trade/positions/funding-tab.tsx:252
+#: src/components/trade/positions/orders-tab.tsx:462
 msgid "View All"
 msgstr "Показать все"
 
@@ -3049,30 +3049,30 @@ msgstr "Кошелёк ({0})"
 msgid "Wallet not connected"
 msgstr "Кошелёк не подключён"
 
-#: src/components/pages/order-guide.tsx:125
+#: src/components/pages/order-guide.tsx:115
 msgid "What to watch for"
 msgstr "На что обратить внимание"
 
-#: src/components/pages/order-guide.tsx:62
+#: src/components/pages/order-guide.tsx:61
 msgid "With a $5 trail on a long position, a $100 mark sets a sell stop at $95. If the mark climbs to $112 and the update succeeds, the stop rises to $107. It stays there as the mark falls to $109."
 msgstr "Для лонга с отступом 5 $ при цене маркировки 100 $ стоп на продажу устанавливается на 95 $. Если цена маркировки вырастет до 112 $ и обновление пройдёт успешно, стоп поднимется до 107 $. При снижении цены до 109 $ он останется на этом уровне."
 
-#: src/components/pages/order-guide.tsx:38
+#: src/components/pages/order-guide.tsx:37
 msgid "With the mark at $100, you set a sell stop at $95 and a limit of $94. At the trigger, the exchange submits a sell order that can fill at $94 or higher."
 msgstr "При цене маркировки 100 $ вы задаёте стоп на продажу на уровне 95 $ и лимит 94 $. После срабатывания биржа выставляет ордер на продажу по 94 $ или выше."
 
 #: src/components/trade/positions/balances-tab.tsx:182
-#: src/components/trade/positions/balances-tab.tsx:254
+#: src/components/trade/positions/balances-tab.tsx:243
 #: src/components/trade/tradebox/account-panel.tsx:122
 #: src/components/trade/tradebox/account-panel.tsx:125
 msgid "Withdraw"
 msgstr "Вывести"
 
-#: src/components/trade/positions/twap-tab.tsx:134
+#: src/components/trade/positions/twap-tab.tsx:135
 msgid "Yes"
 msgstr "Да"
 
-#: src/components/pages/order-guide.tsx:50
+#: src/components/pages/order-guide.tsx:49
 msgid "You are long with the mark at $100. Set a sell target of $110 and a limit of $109.50. When the mark reaches $110, the order can sell at $109.50 or higher."
 msgstr "У вас лонг при цене маркировки 100 $. Задайте цель продажи 110 $ и лимит 109,50 $. Когда цена маркировки достигнет 110 $, ордер может исполниться по 109,50 $ или выше."
 
@@ -3080,23 +3080,23 @@ msgstr "У вас лонг при цене маркировки 100 $. Зада�
 msgid "You are on Testnet"
 msgstr "Вы в тестовой сети"
 
-#: src/components/pages/order-guide.tsx:44
+#: src/components/pages/order-guide.tsx:43
 msgid "You are short with the mark at $100. You set a buy stop at $105. When the mark reaches $105, the order may buy at $105.20 if that is the best available ask."
 msgstr "У вас шорт при цене маркировки 100 $. Вы задаёте стоп на покупку на уровне 105 $. Когда цена маркировки достигнет 105 $, покупка может пройти по 105,20 $, если это лучшая цена продажи."
 
-#: src/components/pages/order-guide.tsx:56
+#: src/components/pages/order-guide.tsx:55
 msgid "You are short with the mark at $100. You set a buy target at $90. When the mark reaches $90, the exchange tries to buy at the available asks, which might start at $90.15."
 msgstr "У вас шорт при цене маркировки 100 $. Вы задаёте цель покупки 90 $. Когда цена маркировки достигнет 90 $, биржа попробует купить по доступным ценам продажи, начиная, например, с 90,15 $."
 
-#: src/components/pages/order-guide.tsx:32
+#: src/components/pages/order-guide.tsx:31
 msgid "You buy 3 units over 3 levels from $100 to $96. X1 submits a buy for 1 unit at each of $100, $98 and $96. If all three fill at those prices, the average is $98 before fees."
 msgstr "Вы покупаете 3 единицы на 3 уровнях от 100 $ до 96 $. X1 выставляет по одному ордеру на покупку 1 единицы по 100 $, 98 $ и 96 $. При полном исполнении по этим ценам средняя цена составит 98 $ без учёта комиссий."
 
-#: src/components/pages/order-guide.tsx:14
+#: src/components/pages/order-guide.tsx:13
 msgid "You buy 3 units. There are 2 for sale at $100 and 1 at $103. If both prices are within your slippage limit, you pay $303 in total, or $101 per unit before fees."
 msgstr "Вы покупаете 3 единицы. В продаже есть 2 единицы по 100 $ и 1 по 103 $. Если обе цены укладываются в допустимое проскальзывание, вы заплатите 303 $, то есть 101 $ за единицу без учёта комиссий."
 
-#: src/components/pages/order-guide.tsx:20
+#: src/components/pages/order-guide.tsx:19
 msgid "You place a buy limit at $98 while sellers are asking $100. With GTC selected, the order waits. If a seller offers 1 unit at $98 and you are first in line, you buy that unit and the remaining quantity stays open."
 msgstr "Вы выставляете лимитный ордер на покупку по 98 $, когда продавцы просят 100 $. В режиме GTC ордер ждёт исполнения. Если продавец предложит 1 единицу по 98 $ и ваша заявка первая в очереди, вы купите эту единицу, а остаток ордера останется открытым."
 
@@ -3112,7 +3112,7 @@ msgstr "Вы получите"
 msgid "You send"
 msgstr "Вы отправите"
 
-#: src/components/pages/order-guide.tsx:26
+#: src/components/pages/order-guide.tsx:25
 msgid "You set a buy cap of $101. With a $100 bid, a $100.05 ask and a $0.01 tick, Chase bids $100.01. If the best bid rises to $102, your order stays at or below $101."
 msgstr "Вы ограничиваете цену покупки суммой 101 $. При лучшей покупке по 100 $, продаже по 100,05 $ и шаге цены 0,01 $ чейз выставляет заявку по 100,01 $. Если лучшая цена покупки вырастет до 102 $, ваша цена останется не выше 101 $."
 

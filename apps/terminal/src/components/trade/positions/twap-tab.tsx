@@ -55,15 +55,6 @@ export function TwapTab() {
 
 	const twapStatesStatus = twapStatesEvent ? "active" : "loading";
 
-	function renderPlaceholder() {
-		if (!isConnected) return <ConnectPlaceholder message={t`Connect your wallet to view TWAP orders.`} />;
-		if (twapStatesStatus === "loading") return <LoadingRows label={t`Loading TWAP orders...`} />;
-		if (activeOrders.length === 0) return <Placeholder>{t`No active TWAP orders.`}</Placeholder>;
-		return null;
-	}
-
-	const placeholder = renderPlaceholder();
-
 	const headings = [
 		{ label: t`Asset`, numeric: false },
 		{ label: t`Size`, numeric: true },
@@ -74,6 +65,16 @@ export function TwapTab() {
 		{ label: t`Created`, numeric: false },
 		{ label: t`Actions`, numeric: true },
 	];
+
+	function renderPlaceholder() {
+		if (!isConnected)
+			return <ConnectPlaceholder headings={headings} message={t`Connect your wallet to view TWAP orders.`} />;
+		if (twapStatesStatus === "loading") return <LoadingRows label={t`Loading TWAP orders...`} />;
+		if (activeOrders.length === 0) return <Placeholder>{t`No active TWAP orders.`}</Placeholder>;
+		return null;
+	}
+
+	const placeholder = renderPlaceholder();
 
 	return (
 		<div className={accountTabRootClass}>

@@ -1,6 +1,7 @@
 import { ClientOnly } from "@tanstack/react-router";
 import { Suspense, useCallback, useState } from "react";
 import { useDefaultLayout } from "react-resizable-panels";
+import { DotField } from "@/components/ui/dot-field";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { APP_PANEL_CLASS, APP_PANEL_PADDING_X_CLASS, PANEL_LAYOUT, PANEL_SIDE_MIN_WIDTH_CLASS } from "@/config/layout";
 import { cn } from "@/lib/cn";
@@ -40,6 +41,7 @@ export function MainWorkspace() {
 					<div className="min-w-0 overflow-x-auto scrollbar-none">
 						<MarketOverview />
 					</div>
+					<DotField drift className="-mr-3 hidden min-w-0 flex-1 self-stretch xl:block" />
 				</div>
 			</div>
 			<ResizablePanelGroup
