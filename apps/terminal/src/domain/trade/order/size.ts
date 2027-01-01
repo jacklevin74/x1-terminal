@@ -189,3 +189,22 @@ export function getSliderValue(sizeValue: number, maxSize: number): number {
 	if (!sz || !max || sz.lte(0) || max.lte(0)) return 0;
 	return Math.min(100, sz.div(max).times(100).toNumber());
 }
+
+export function getBookSizeInput(input: {
+	size: number;
+	maxSize: number;
+	sizeMode: SizeMode;
+	conversionPrice: number;
+	szDecimals: number;
+}): string {
+	const { sizeMode, conversionPrice: price, szDecimals } = input;
+	const size = floorToDecimals(input.maxSize > 0 ? Math.min(input.size, input.maxSize) : input.size, szDecimals);
+	if (size <= 0) return "";
+	if (sizeMode === "base") return formatSizeValue(size, szDecimals);
+	if (price <= 0) return "";
+
+	const exactValue = Big(size).times(price);
+	const centsValue = exactValue.toFixed(2);
+	const isCentsExact = getSizeValueFromInput({ sizeInput: centsValue, sizeMode, price, szDecimals }) === size;
+	return isCentsExact ? centsValue : exactValue.toFixed();
+}

@@ -17,14 +17,24 @@ function isCurrent(option: Mode, mode: string | undefined) {
 	return mode === option;
 }
 
-export function AccountModeControl() {
+interface Props {
+	size?: "sm" | "xxs";
+}
+
+export function AccountModeControl({ size = "sm" }: Props) {
 	const { address, isConnected } = useConnection();
 	const testnet = useIsTestnet();
 	if (!isConnected || !address) return null;
-	return <AccountModeContent key={`${address}:${testnet}`} address={address} testnet={testnet} />;
+	return <AccountModeContent key={`${address}:${testnet}`} address={address} testnet={testnet} size={size} />;
 }
 
-function AccountModeContent({ address, testnet }: { address: `0x${string}`; testnet: boolean }) {
+interface ContentProps {
+	address: `0x${string}`;
+	testnet: boolean;
+	size: "sm" | "xxs";
+}
+
+function AccountModeContent({ address, testnet, size }: ContentProps) {
 	const { t } = useLingui();
 	const options = [
 		{ value: "unifiedAccount", label: t`Unified`, description: t`One shared balance for spot and perps.` },
@@ -96,7 +106,7 @@ function AccountModeContent({ address, testnet }: { address: `0x${string}`; test
 			<Button
 				variant="secondary"
 				intent="neutral"
-				size="sm"
+				size={size}
 				aria-label={t`Account mode: ${mode.isError ? t`Unavailable` : current}`}
 				className="gap-2 whitespace-nowrap"
 				onClick={openDialog}

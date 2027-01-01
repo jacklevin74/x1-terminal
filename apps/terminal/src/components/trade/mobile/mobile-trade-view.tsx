@@ -9,9 +9,9 @@ import { NumberInput } from "@/components/ui/number-input";
 import { PriceInput } from "@/components/ui/price-input";
 import { FALLBACK_VALUE_PLACEHOLDER } from "@/config/app";
 import { ARBITRUM_CHAIN_ID } from "@/config/contracts";
-import { get24hChange } from "@/domain/market";
+import { get24hChange, getPositionDex } from "@/domain/market";
 import { getLiquidationInfo } from "@/domain/trade/order/metrics";
-import { getSliderValue } from "@/domain/trade/order/size";
+import { getBookSizeInput, getSliderValue } from "@/domain/trade/order/size";
 import { getMidPx, useDefaultLimitPrice } from "@/hooks/trade/use-default-limit-price";
 import { useFeeRates } from "@/hooks/trade/use-fee-rates";
 import { useOrderEntryData } from "@/hooks/trade/use-order-entry-data";
@@ -19,9 +19,9 @@ import { useOrderSubmit } from "@/hooks/trade/use-order-submit";
 import { useTradeMode } from "@/hooks/use-trade-mode";
 import { cn } from "@/lib/cn";
 import { formatPrice, formatToken, formatUSD } from "@/lib/format";
-import { useAgentRegistration, useAgentWallet, useSelectedMarketInfo } from "@/lib/hyperliquid";
+import { useAgentRegistration, useAgentWallet, useSelectedMarketInfo, useUserPositions } from "@/lib/hyperliquid";
 import type { MarginMode } from "@/lib/trade/margin-mode";
-import { toNumberOrZero } from "@/lib/trade/numbers";
+import { formatDecimalFloor, toNumberOrZero } from "@/lib/trade/numbers";
 import {
 	canUseTpSl as canUseTpSlForOrder,
 	isAdvancedOrderType,
@@ -43,6 +43,7 @@ import { AutoTradePanel } from "../auto/auto-trade-panel";
 import { TradeModeSwitch } from "../auto/trade-mode-switch";
 import { TokenSelector } from "../chart/token-selector";
 import { WalletModal } from "../components/wallet-modal";
+import { EstimatedSlippage } from "../tradebox/estimated-slippage";
 import { MarginModeModal } from "../tradebox/margin-mode-modal";
 import { OrderToast } from "../tradebox/order-toast";
 import { TradeHeader } from "../tradebox/trade-header";
@@ -150,13 +151,18 @@ export function MobileTradeView({ className, onClose }: Props) {
 		if (selectedPrice !== null) {
 			setOrderType("limit");
 			setLimitPriceInput(String(selectedPrice));
+			const { selectedSize } = getOrderbookActionsStore();
+			if (selectedSize !== null) {
+				setSizeInput(getBookSizeInput({ size: selectedSize, maxSize, sizeMode, conversionPrice: markPx, szDecimals }));
+			}
 			getOrderbookActionsStore().actions.clearSelectedPrice();
 		}
-	}, [selectedPrice, setOrderType]);
+	}, [selectedPrice, setOrderType, maxSize, sizeMode, markPx, szDecimals]);
 	const price = isMarketExecution ? markPx : toNumberOrZero(limitPriceInput);
+	const { getPosition } = useUserPositions();
+	const positionSize = toNumberOrZero(market ? getPosition(market.name, getPositionDex(market))?.szi : null);
 	const { takerRate, makerRate } = useFeeRates(market?.kind);
 	const feeRate = isMarketExecution ? takerRate : makerRate;
-	const feeRatePercent = `${(feeRate * 100).toFixed(4)}%`;
 	const estimatedFee = orderValue * feeRate;
 	const marginRequired = !isReducing && capabilities.isLeveraged && leverage > 0 ? orderValue / leverage : 0;
 
@@ -205,6 +211,8 @@ export function MobileTradeView({ className, onClose }: Props) {
 					canUseTpSl: false,
 					tpPriceNum: null,
 					slPriceNum: null,
+					tpInvalid: false,
+					slInvalid: false,
 				}),
 	);
 
@@ -310,9 +318,8 @@ export function MobileTradeView({ className, onClose }: Props) {
 	const sizeUnit = (sizeMode === "base" ? baseToken : quoteToken) || FALLBACK_VALUE_PLACEHOLDER;
 
 	function formatAvailableBalance(): string {
-		if (!isConnected) return FALLBACK_VALUE_PLACEHOLDER;
 		const decimals = isReducing || (isSpotMarket && side === "sell") ? szDecimals : 2;
-		return formatToken(availableBalance, decimals);
+		return formatToken(isConnected ? availableBalance : 0, decimals);
 	}
 
 	const priceDecimals = getMarketPriceDecimals(markPx, market?.szDecimals, isSpotMarket);
@@ -385,7 +392,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 						/>
 						<div className="px-3 py-3 flex flex-col gap-3">
 							<InfoRow
-								label={isReducing ? t`Reducible` : t`Available`}
+								label={isReducing ? t`Reducible` : t`Available to Trade`}
 								value={
 									<>
 										{formatAvailableBalance()}
@@ -393,6 +400,15 @@ export function MobileTradeView({ className, onClose }: Props) {
 									</>
 								}
 							/>
+
+							{capabilities.isLeveraged && (
+								<InfoRow
+									className="-mt-3"
+									label={t`Current Position`}
+									value={`${positionSize > 0 ? "+" : ""}${formatDecimalFloor(positionSize, market?.szDecimals ?? 0)} ${baseToken}`}
+									valueClassName={positionSize === 0 ? "text-fg-muted" : getValueColorClass(positionSize)}
+								/>
+							)}
 
 							<NumberInput
 								inlineLabel={t`Size`}
@@ -480,7 +496,7 @@ export function MobileTradeView({ className, onClose }: Props) {
 							<InfoRowGroup className="border-t border-stroke-weak pt-2">
 								{capabilities.isLeveraged && (
 									<InfoRow
-										label={t`Liq. Price`}
+										label={t`Liquidation Price`}
 										value={
 											liqPrice ? formatPrice(liqPrice, { szDecimals: market?.szDecimals }) : FALLBACK_VALUE_PLACEHOLDER
 										}
@@ -489,12 +505,14 @@ export function MobileTradeView({ className, onClose }: Props) {
 								)}
 								<InfoRow
 									label={t`Order Value`}
-									value={orderValue > 0 ? formatUSD(orderValue) : FALLBACK_VALUE_PLACEHOLDER}
+									value={orderValue > 0 ? formatUSD(orderValue, { compact: false }) : FALLBACK_VALUE_PLACEHOLDER}
 								/>
 								{capabilities.isLeveraged && (
 									<InfoRow
-										label={t`Margin Req.`}
-										value={marginRequired > 0 ? formatUSD(marginRequired) : FALLBACK_VALUE_PLACEHOLDER}
+										label={t`Margin Required`}
+										value={
+											marginRequired > 0 ? formatUSD(marginRequired, { compact: false }) : FALLBACK_VALUE_PLACEHOLDER
+										}
 									/>
 								)}
 								<InfoRow
@@ -506,14 +524,21 @@ export function MobileTradeView({ className, onClose }: Props) {
 											aria-label={t`Edit slippage`}
 											className="relative -mr-1 inline-flex h-6 cursor-pointer items-center gap-1 rounded-8 px-1 before:absolute before:-inset-y-1 max-md:before:-inset-y-2 before:inset-x-0 before:content-[''] text-fg transition-colors duration-150 hover:text-fg-secondary motion-reduce:transition-none"
 										>
-											<span className="tabular-nums">{slippagePercent}%</span>
+											<span className="tabular-nums">
+												<EstimatedSlippage coin={market?.name ?? ""} side={side} size={sizeValue} />
+												{t`Max ${slippagePercent}%`}
+											</span>
 											<PencilIcon className="size-3 text-fg-muted" />
 										</button>
 									}
 								/>
 								<InfoRow
 									label={t`Est. Fee`}
-									value={orderValue > 0 ? `${feeRatePercent} (${formatUSD(estimatedFee)})` : feeRatePercent}
+									value={orderValue > 0 ? formatUSD(estimatedFee) : FALLBACK_VALUE_PLACEHOLDER}
+								/>
+								<InfoRow
+									label={t`Taker / Maker Fee`}
+									value={`${(takerRate * 100).toFixed(4)}% / ${(makerRate * 100).toFixed(4)}%`}
 								/>
 							</InfoRowGroup>
 						</div>

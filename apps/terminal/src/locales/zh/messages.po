@@ -40,11 +40,11 @@ msgstr ""
 msgid "{p}%"
 msgstr ""
 
-#: src/components/trade/components/account-mode-control.tsx:48
+#: src/components/trade/components/account-mode-control.tsx:58
 msgid "{target} mode active"
 msgstr ""
 
-#: src/components/trade/components/account-mode-control.tsx:81
+#: src/components/trade/components/account-mode-control.tsx:91
 msgid "{target} mode is active."
 msgstr ""
 
@@ -134,7 +134,6 @@ msgstr ""
 
 #: src/components/trade/components/global-settings-modal.tsx:97
 #: src/components/trade/mobile/mobile-positions-view.tsx:34
-#: src/components/trade/tradebox/account-panel.tsx:61
 msgid "Account"
 msgstr "账户"
 
@@ -146,16 +145,16 @@ msgstr "账户余额"
 msgid "Account changed. Review the send again."
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:229
+#: src/components/trade/tradebox/account-panel.tsx:217
 msgid "Account Leverage"
 msgstr ""
 
-#: src/components/trade/components/account-mode-control.tsx:115
+#: src/components/trade/components/account-mode-control.tsx:125
 msgid "Account mode"
 msgstr ""
 
 #. placeholder {0}: mode.isError ? t`Unavailable` : current
-#: src/components/trade/components/account-mode-control.tsx:100
+#: src/components/trade/components/account-mode-control.tsx:110
 msgid "Account mode: {0}"
 msgstr ""
 
@@ -163,11 +162,11 @@ msgstr ""
 msgid "Account readiness"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:66
+#: src/components/trade/tradebox/account-panel.tsx:62
 msgid "Account summary"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:241
+#: src/components/trade/tradebox/account-panel.tsx:229
 msgid "Account Summary"
 msgstr ""
 
@@ -236,11 +235,11 @@ msgstr ""
 
 #. placeholder {0}: address.slice(0, 6)
 #. placeholder {1}: address.slice(-4)
-#: src/components/trade/components/account-mode-control.tsx:165
+#: src/components/trade/components/account-mode-control.tsx:175
 msgid "Applies to {0}…{1}. A wallet signature is required."
 msgstr ""
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:203
+#: src/components/trade/positions/position-tpsl-modal.tsx:225
 msgid "Applies to the entire position."
 msgstr ""
 
@@ -252,7 +251,7 @@ msgstr ""
 msgid "Approve in wallet..."
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:629
+#: src/components/trade/mobile/mobile-trade-view.tsx:654
 msgid "Approve trading"
 msgstr ""
 
@@ -304,18 +303,21 @@ msgid "Auto Trader settings"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:148
-#: src/components/trade/mobile/mobile-trade-view.tsx:388
 #: src/components/trade/positions/position-limit-close-modal.tsx:165
 #: src/components/trade/positions/send-modal.tsx:252
 #: src/components/trade/positions/transfer-modal.tsx:220
 #: src/components/trade/tradebox/deposit/deposit-form.tsx:31
-#: src/components/trade/tradebox/trade-form-fields.tsx:155
 msgid "Available"
 msgstr "可用"
 
 #: src/components/trade/positions/balances-tab.tsx:240
 msgid "Available Balance"
 msgstr ""
+
+#: src/components/trade/mobile/mobile-trade-view.tsx:395
+#: src/components/trade/tradebox/trade-form-fields.tsx:153
+msgid "Available to Trade"
+msgstr "可用于交易"
 
 #: src/components/trade/mobile/mobile-twap-tab.tsx:122
 #: src/components/trade/positions/twap-tab.tsx:62
@@ -334,7 +336,7 @@ msgstr ""
 msgid "Back online"
 msgstr ""
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:151
+#: src/components/trade/tradebox/trade-form-fields.tsx:149
 msgid "Balance available to trade"
 msgstr ""
 
@@ -356,8 +358,8 @@ msgid "Bought"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-account-view.tsx:167
-#: src/components/trade/tradebox/account-panel.tsx:142
-#: src/components/trade/tradebox/account-panel.tsx:145
+#: src/components/trade/tradebox/account-panel.tsx:148
+#: src/components/trade/tradebox/account-panel.tsx:151
 msgid "Bridge"
 msgstr ""
 
@@ -369,7 +371,7 @@ msgstr ""
 msgid "Bridge from other chains"
 msgstr ""
 
-#: src/components/trade/tradebox/order-summary.tsx:90
+#: src/components/trade/tradebox/order-summary.tsx:102
 #: src/components/trade/tradebox/scale-order-summary.tsx:73
 #: src/components/trade/tradebox/twap-order-summary.tsx:64
 msgid "Builder Fee"
@@ -422,7 +424,7 @@ msgstr ""
 #: src/components/trade/mobile/mobile-position-card.tsx:200
 #: src/components/trade/mobile/mobile-twap-tab.tsx:110
 #: src/components/trade/positions/position-limit-close-modal.tsx:191
-#: src/components/trade/positions/position-tpsl-modal.tsx:235
+#: src/components/trade/positions/position-tpsl-modal.tsx:261
 #: src/components/trade/positions/positions-tab.tsx:384
 #: src/components/trade/positions/twap-tab.tsx:160
 #: src/components/trade/tradebox/deposit-modal.tsx:129
@@ -487,13 +489,13 @@ msgstr ""
 msgid "Choose a fixed distance or percentage. A sell stop follows the highest mark price observed and only moves up. A buy stop follows the lowest mark and only moves down. A reversal to the confirmed trigger sends a market order."
 msgstr ""
 
-#: src/components/trade/components/account-mode-control.tsx:120
+#: src/components/trade/components/account-mode-control.tsx:130
 msgid "Choose account mode"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-position-card.tsx:241
 #: src/components/trade/mobile/mobile-position-card.tsx:271
-#: src/components/trade/mobile/mobile-trade-view.tsx:356
+#: src/components/trade/mobile/mobile-trade-view.tsx:363
 #: src/components/trade/positions/position-actions-dropdown.tsx:20
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:55
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:117
@@ -533,7 +535,7 @@ msgid "Closing..."
 msgstr "平仓中..."
 
 #: src/components/auto-trader/auto-trader-panel.tsx:855
-#: src/components/trade/positions/position-tpsl-modal.tsx:244
+#: src/components/trade/positions/position-tpsl-modal.tsx:270
 #: src/components/trade/tradebox/bridge/confirmation-screen.tsx:49
 #: src/components/trade/tradebox/bridge/confirmation-screen.tsx:148
 #: src/components/trade/tradebox/leverage-control.tsx:207
@@ -550,7 +552,7 @@ msgstr ""
 msgid "Confirm in wallet"
 msgstr ""
 
-#: src/components/trade/components/account-mode-control.tsx:47
+#: src/components/trade/components/account-mode-control.tsx:57
 msgid "Confirm in wallet…"
 msgstr ""
 
@@ -575,15 +577,15 @@ msgstr ""
 #: src/components/trade/mobile/mobile-account-view.tsx:73
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:176
 #: src/components/trade/mobile/mobile-positions-view.tsx:161
-#: src/components/trade/mobile/mobile-trade-view.tsx:589
+#: src/components/trade/mobile/mobile-trade-view.tsx:614
 #: src/components/trade/positions/connect-placeholder.tsx:39
 #: src/lib/trade/use-button-content.ts:46
 msgid "Connect Wallet"
 msgstr "连接钱包"
 
 #: src/components/trade/tradebox/account-panel.tsx:62
-msgid "Connect wallet to view account"
-msgstr "连接钱包查看账户"
+#~ msgid "Connect wallet to view account"
+#~ msgstr "连接钱包查看账户"
 
 #: src/components/trade/mobile/mobile-positions-view.tsx:159
 msgid "Connect wallet to view positions"
@@ -693,7 +695,7 @@ msgstr ""
 msgid "Could not link mobile device."
 msgstr ""
 
-#: src/components/trade/components/account-mode-control.tsx:173
+#: src/components/trade/components/account-mode-control.tsx:183
 msgid "Could not read the account mode. Retry"
 msgstr ""
 
@@ -743,7 +745,7 @@ msgstr ""
 msgid "Cross"
 msgstr "全仓"
 
-#: src/components/trade/tradebox/account-panel.tsx:104
+#: src/components/trade/tradebox/account-panel.tsx:103
 msgid "Cross maintenance margin reported by Hyperliquid, summed across perpetual DEXs for the selected account."
 msgstr ""
 
@@ -751,25 +753,30 @@ msgstr ""
 msgid "Cross Margin"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:242
+#: src/components/trade/tradebox/account-panel.tsx:230
 msgid "Cross Margin Ratio"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:226
+#: src/components/trade/tradebox/account-panel.tsx:214
 msgid "Cross-perpetual exposure divided by the value of balances used as perpetual collateral. Other spot holdings are excluded."
 msgstr ""
 
-#: src/components/trade/components/account-mode-control.tsx:154
+#: src/components/trade/components/account-mode-control.tsx:164
 #: src/components/trade/tradebox/margin-mode-modal.tsx:174
 msgid "Current"
 msgstr ""
 
 #. placeholder {0}: mode.isError ? t`Unavailable` : current
-#: src/components/trade/components/account-mode-control.tsx:116
+#: src/components/trade/components/account-mode-control.tsx:126
 msgid "Current mode: {0}"
 msgstr ""
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:150
+#: src/components/trade/mobile/mobile-trade-view.tsx:407
+#: src/components/trade/tradebox/trade-form-fields.tsx:182
+msgid "Current Position"
+msgstr "当前持仓"
+
+#: src/components/trade/tradebox/trade-form-fields.tsx:148
 msgid "Current position available to close on this side; no additional opening margin is required."
 msgstr ""
 
@@ -792,14 +799,14 @@ msgstr ""
 
 #: src/components/trade/header/top-nav.tsx:83
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:165
-#: src/components/trade/mobile/mobile-trade-view.tsx:605
-#: src/components/trade/tradebox/account-panel.tsx:132
-#: src/components/trade/tradebox/account-panel.tsx:135
+#: src/components/trade/mobile/mobile-trade-view.tsx:630
+#: src/components/trade/tradebox/account-panel.tsx:137
+#: src/components/trade/tradebox/account-panel.tsx:140
 #: src/components/trade/tradebox/deposit-modal.tsx:99
 #: src/components/trade/tradebox/deposit-modal.tsx:121
 #: src/components/trade/tradebox/deposit-modal.tsx:142
 #: src/components/trade/tradebox/deposit/deposit-form.tsx:93
-#: src/components/trade/tradebox/trade-form-fields.tsx:174
+#: src/components/trade/tradebox/trade-form-fields.tsx:172
 #: src/lib/trade/use-button-content.ts:70
 msgid "Deposit"
 msgstr "存款"
@@ -882,7 +889,7 @@ msgstr ""
 msgid "Each position uses only its allocated margin. If the margin ratio reaches 100%, the position is liquidated. Margin can be added or removed individually."
 msgstr ""
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:268
+#: src/components/trade/positions/position-tpsl-modal.tsx:294
 #: src/components/trade/positions/send-modal.tsx:315
 msgid "Edit"
 msgstr ""
@@ -895,7 +902,7 @@ msgstr ""
 msgid "Edit price"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:506
+#: src/components/trade/mobile/mobile-trade-view.tsx:524
 msgid "Edit slippage"
 msgstr ""
 
@@ -908,7 +915,7 @@ msgid "Edit value"
 msgstr ""
 
 #: src/components/trade/components/trading-action-button.tsx:24
-#: src/components/trade/mobile/mobile-trade-view.tsx:630
+#: src/components/trade/mobile/mobile-trade-view.tsx:655
 #: src/lib/trade/use-button-content.ts:34
 msgid "Enable Trading"
 msgstr "启用交易"
@@ -920,6 +927,16 @@ msgstr ""
 #: src/components/trade/tradebox/scale-order-summary.tsx:45
 #: src/components/trade/tradebox/trade-form-scale.tsx:33
 msgid "End Price"
+msgstr ""
+
+#: src/components/trade/tradebox/price-input-with-percent.tsx:57
+#: src/lib/errors/definitions/tpsl.ts:75
+msgid "Enter a valid SL"
+msgstr ""
+
+#: src/components/trade/tradebox/price-input-with-percent.tsx:57
+#: src/lib/errors/definitions/tpsl.ts:66
+msgid "Enter a valid TP"
 msgstr ""
 
 #: src/lib/errors/definitions/order-input.ts:22
@@ -936,7 +953,7 @@ msgstr ""
 msgid "Enter size"
 msgstr "输入数量"
 
-#: src/lib/errors/definitions/tpsl.ts:22
+#: src/lib/errors/definitions/tpsl.ts:24
 msgid "Enter TP or SL price"
 msgstr ""
 
@@ -950,7 +967,7 @@ msgid "Entry"
 msgstr "开仓价"
 
 #: src/components/trade/positions/position-limit-close-modal.tsx:124
-#: src/components/trade/positions/position-tpsl-modal.tsx:167
+#: src/components/trade/positions/position-tpsl-modal.tsx:189
 msgid "Entry Price"
 msgstr ""
 
@@ -958,8 +975,12 @@ msgstr ""
 msgid "Environment"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:515
-#: src/components/trade/tradebox/order-summary.tsx:84
+#: src/components/trade/tradebox/estimated-slippage.tsx:23
+msgid "Est. {percent}"
+msgstr "预计 {percent}"
+
+#: src/components/trade/mobile/mobile-trade-view.tsx:536
+#: src/components/trade/tradebox/order-summary.tsx:95
 #: src/components/trade/tradebox/scale-order-summary.tsx:67
 msgid "Est. Fee"
 msgstr "预估费用"
@@ -977,7 +998,7 @@ msgstr ""
 msgid "Example"
 msgstr ""
 
-#: src/lib/errors/stacks/perp-order.ts:74
+#: src/lib/errors/stacks/perp-order.ts:81
 msgid "Exceeds held position size"
 msgstr ""
 
@@ -1023,7 +1044,7 @@ msgstr ""
 msgid "Failed to close position"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:233
+#: src/components/trade/mobile/mobile-trade-view.tsx:241
 msgid "Failed to enable trading"
 msgstr ""
 
@@ -1075,7 +1096,7 @@ msgstr ""
 msgid "Failed to place limit close order"
 msgstr ""
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:109
+#: src/components/trade/positions/position-tpsl-modal.tsx:131
 msgid "Failed to remove trigger"
 msgstr ""
 
@@ -1155,6 +1176,10 @@ msgstr "资金费率 / 倒计时"
 msgid "Funding History"
 msgstr ""
 
+#: src/components/trade/tradebox/price-input-with-percent.tsx:56
+msgid "Gain"
+msgstr "盈利"
+
 #. placeholder {0}: gas.token.symbol
 #: src/components/trade/tradebox/bridge/confirmation-screen.tsx:113
 msgid "Gas ({0})"
@@ -1198,11 +1223,11 @@ msgstr ""
 msgid "Hide Small Balances"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:224
+#: src/components/trade/tradebox/account-panel.tsx:212
 msgid "Highest collateral-token maintenance ratio across perpetual DEXs. Isolated margin is deducted from that token’s available balance. A higher ratio means less margin headroom."
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:243
+#: src/components/trade/tradebox/account-panel.tsx:231
 msgid "Highest cross maintenance margin divided by cross account equity across perpetual DEXs."
 msgstr ""
 
@@ -1291,7 +1316,7 @@ msgstr ""
 msgid "Learn More"
 msgstr ""
 
-#: src/components/trade/components/account-mode-control.tsx:41
+#: src/components/trade/components/account-mode-control.tsx:51
 msgid "Legacy DEX"
 msgstr ""
 
@@ -1320,8 +1345,8 @@ msgstr ""
 msgid "Limit close order placed"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:447
-#: src/components/trade/tradebox/trade-form-fields.tsx:209
+#: src/components/trade/mobile/mobile-trade-view.tsx:463
+#: src/components/trade/tradebox/trade-form-fields.tsx:207
 msgid "Limit Price"
 msgstr "限价"
 
@@ -1335,8 +1360,8 @@ msgstr "清算"
 
 #: src/components/trade/mobile/mobile-trade-view.tsx:483
 #: src/components/trade/tradebox/order-summary.tsx:51
-msgid "Liq. Price"
-msgstr "清算价"
+#~ msgid "Liq. Price"
+#~ msgstr "清算价"
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:91
 #: src/components/trade/positions/history-tab.tsx:225
@@ -1346,6 +1371,11 @@ msgstr ""
 #: src/components/trade/positions/positions-tab.tsx:72
 msgid "Liquidation"
 msgstr ""
+
+#: src/components/trade/mobile/mobile-trade-view.tsx:499
+#: src/components/trade/tradebox/order-summary.tsx:59
+msgid "Liquidation Price"
+msgstr "强平价格"
 
 #: src/components/trade/auto/trade-mode-switch.tsx:48
 msgid "Live"
@@ -1412,7 +1442,7 @@ msgstr "加载钱包中..."
 msgid "Loading..."
 msgstr "加载中..."
 
-#: src/components/trade/components/account-mode-control.tsx:43
+#: src/components/trade/components/account-mode-control.tsx:53
 msgid "Loading…"
 msgstr ""
 
@@ -1422,13 +1452,17 @@ msgstr ""
 msgid "Long"
 msgstr "多"
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:160
+#: src/components/trade/positions/position-tpsl-modal.tsx:182
 msgid "long position"
 msgstr ""
 
 #: src/components/trade/positions/position-tpsl-modal.tsx:130
 #~ msgid "Long position"
 #~ msgstr ""
+
+#: src/components/trade/tradebox/price-input-with-percent.tsx:56
+msgid "Loss"
+msgstr "亏损"
 
 #: src/components/auto-trader/auto-trader-panel.tsx:70
 msgid "Loss controls do not guarantee a maximum loss. No returns are promised."
@@ -1458,24 +1492,24 @@ msgstr ""
 msgid "Manage / revoke API wallets"
 msgstr ""
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:153
+#: src/components/trade/positions/position-tpsl-modal.tsx:175
 msgid "Manage TP/SL"
 msgstr ""
 
 #. placeholder {0}: position.coin
-#: src/components/trade/positions/position-tpsl-modal.tsx:280
+#: src/components/trade/positions/position-tpsl-modal.tsx:306
 msgid "Manage TP/SL for {0} long position"
 msgstr ""
 
 #. placeholder {0}: position.coin
-#: src/components/trade/positions/position-tpsl-modal.tsx:281
+#: src/components/trade/positions/position-tpsl-modal.tsx:307
 msgid "Manage TP/SL for {0} short position"
 msgstr ""
 
 #: src/components/trade/auto/trade-mode-switch.tsx:40
-#: src/components/trade/components/account-mode-control.tsx:33
-#: src/components/trade/components/account-mode-control.tsx:42
-#: src/components/trade/components/account-mode-control.tsx:73
+#: src/components/trade/components/account-mode-control.tsx:43
+#: src/components/trade/components/account-mode-control.tsx:52
+#: src/components/trade/components/account-mode-control.tsx:83
 msgid "Manual"
 msgstr ""
 
@@ -1500,11 +1534,14 @@ msgstr ""
 msgid "Margin mode and leverage"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:496
-#: src/components/trade/tradebox/order-summary.tsx:63
 #: src/components/trade/tradebox/scale-order-summary.tsx:61
 msgid "Margin Req."
 msgstr "保证金要求"
+
+#: src/components/trade/mobile/mobile-trade-view.tsx:512
+#: src/components/trade/tradebox/order-summary.tsx:71
+msgid "Margin Required"
+msgstr "所需保证金"
 
 #: src/components/trade/market-overview.tsx:86
 #: src/components/trade/mobile/mobile-position-card.tsx:177
@@ -1513,7 +1550,7 @@ msgid "Mark"
 msgstr "标记价"
 
 #: src/components/trade/positions/position-limit-close-modal.tsx:125
-#: src/components/trade/positions/position-tpsl-modal.tsx:168
+#: src/components/trade/positions/position-tpsl-modal.tsx:190
 msgid "Mark Price"
 msgstr ""
 
@@ -1562,6 +1599,11 @@ msgstr ""
 #: src/components/trade/tradebox/deposit/deposit-form.tsx:46
 msgid "Max"
 msgstr "最大"
+
+#: src/components/trade/mobile/mobile-trade-view.tsx:529
+#: src/components/trade/tradebox/order-summary.tsx:90
+msgid "Max {slippagePercent}%"
+msgstr "最大 {slippagePercent}%"
 
 #: src/components/trade/tradebox/live-order-ticket.tsx:191
 msgid "Maximum buy price"
@@ -1737,7 +1779,7 @@ msgstr ""
 msgid "No pool data"
 msgstr ""
 
-#: src/lib/errors/stacks/perp-order.ts:73
+#: src/lib/errors/stacks/perp-order.ts:80
 msgid "No position to reduce on this side"
 msgstr ""
 
@@ -1772,7 +1814,7 @@ msgstr ""
 msgid "Offline"
 msgstr ""
 
-#: src/components/trade/components/account-mode-control.tsx:30
+#: src/components/trade/components/account-mode-control.tsx:40
 msgid "One shared balance for spot and perps."
 msgstr ""
 
@@ -1865,12 +1907,12 @@ msgstr ""
 msgid "Order types"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:491
+#: src/components/trade/mobile/mobile-trade-view.tsx:507
 #: src/components/trade/positions/orders-history-tab.tsx:90
 #: src/components/trade/positions/orders-tab.tsx:192
 #: src/components/trade/positions/orders-tab.tsx:273
 #: src/components/trade/positions/orders-tab.tsx:332
-#: src/components/trade/tradebox/order-summary.tsx:57
+#: src/components/trade/tradebox/order-summary.tsx:65
 #: src/components/trade/tradebox/scale-order-summary.tsx:55
 msgid "Order Value"
 msgstr "订单价值"
@@ -1948,7 +1990,7 @@ msgstr ""
 msgid "Perps Account"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:103
+#: src/components/trade/tradebox/account-panel.tsx:102
 msgid "Perps Maintenance Margin"
 msgstr ""
 
@@ -2006,30 +2048,29 @@ msgstr ""
 msgid "PNL (ROE %)"
 msgstr ""
 
-#: src/components/trade/components/account-mode-control.tsx:40
+#: src/components/trade/components/account-mode-control.tsx:50
 #: src/components/trade/positions/balances-tab.tsx:129
 #: src/config/nav.tsx:51
 msgid "Portfolio"
 msgstr "投资组合"
 
-#: src/components/trade/tradebox/account-panel.tsx:234
+#: src/components/trade/tradebox/account-panel.tsx:222
 msgid "Portfolio Margin Ratio"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:235
+#: src/components/trade/tradebox/account-panel.tsx:223
 msgid "Portfolio margin risk requires portfolio-specific collateral and borrowing data. It is unavailable in this summary."
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:233
+#: src/components/trade/tradebox/account-panel.tsx:221
 msgid "Portfolio Margin Summary"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:84
+#: src/components/trade/tradebox/account-panel.tsx:83
 msgid "Portfolio Value"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:97
-#: src/components/trade/tradebox/trade-form-fields.tsx:184
 msgid "Position"
 msgstr "仓位"
 
@@ -2070,23 +2111,23 @@ msgstr ""
 #: src/components/trade/positions/orders-tab.tsx:193
 #: src/components/trade/positions/position-limit-close-modal.tsx:140
 #: src/components/trade/tradebox/live-order-ticket.tsx:217
-#: src/components/trade/tradebox/price-input-with-percent.tsx:39
+#: src/components/trade/tradebox/price-input-with-percent.tsx:85
 msgid "Price"
 msgstr "价格"
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:195
+#: src/components/trade/positions/position-tpsl-modal.tsx:217
 msgid "Price above {slPriceInput}"
 msgstr ""
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:186
+#: src/components/trade/positions/position-tpsl-modal.tsx:208
 msgid "Price above {tpPriceInput}"
 msgstr ""
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:195
+#: src/components/trade/positions/position-tpsl-modal.tsx:217
 msgid "Price below {slPriceInput}"
 msgstr ""
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:186
+#: src/components/trade/positions/position-tpsl-modal.tsx:208
 msgid "Price below {tpPriceInput}"
 msgstr ""
 
@@ -2128,17 +2169,17 @@ msgstr ""
 msgid "Rate"
 msgstr "费率"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:466
+#: src/components/trade/mobile/mobile-trade-view.tsx:482
 #: src/components/trade/positions/orders-history-tab.tsx:92
 #: src/components/trade/positions/orders-tab.tsx:194
 #: src/components/trade/positions/twap-tab.tsx:64
-#: src/components/trade/tradebox/trade-form-fields.tsx:285
-#: src/components/trade/tradebox/trade-form-fields.tsx:289
+#: src/components/trade/tradebox/trade-form-fields.tsx:283
+#: src/components/trade/tradebox/trade-form-fields.tsx:287
 msgid "Reduce Only"
 msgstr "只减仓"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:388
-#: src/components/trade/tradebox/trade-form-fields.tsx:155
+#: src/components/trade/mobile/mobile-trade-view.tsx:395
+#: src/components/trade/tradebox/trade-form-fields.tsx:153
 msgid "Reducible"
 msgstr ""
 
@@ -2150,7 +2191,7 @@ msgstr ""
 msgid "Register Auto Trader"
 msgstr ""
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:271
+#: src/components/trade/positions/position-tpsl-modal.tsx:297
 msgid "Remove"
 msgstr ""
 
@@ -2195,7 +2236,7 @@ msgstr ""
 msgid "Resetting..."
 msgstr ""
 
-#: src/components/trade/components/account-mode-control.tsx:104
+#: src/components/trade/components/account-mode-control.tsx:114
 #: src/components/trade/mobile/offline-banner.tsx:80
 #: src/components/trade/positions/orders-history-tab.tsx:278
 #: src/components/trade/tradebox/deposit-modal.tsx:132
@@ -2217,7 +2258,7 @@ msgstr ""
 msgid "Review send"
 msgstr ""
 
-#: src/components/trade/tradebox/tp-sl-section.tsx:139
+#: src/components/trade/tradebox/tp-sl-section.tsx:168
 msgid "Risk/Reward"
 msgstr ""
 
@@ -2342,7 +2383,7 @@ msgstr ""
 msgid "sent to Hyperliquid"
 msgstr ""
 
-#: src/components/trade/components/account-mode-control.tsx:34
+#: src/components/trade/components/account-mode-control.tsx:44
 msgid "Separate spot and perps balances. You move funds between them."
 msgstr ""
 
@@ -2354,7 +2395,7 @@ msgstr ""
 msgid "Set the most you will pay to buy or the least you will accept to sell. The order can fill immediately if a matching price is already available."
 msgstr ""
 
-#: src/components/trade/tradebox/price-input-with-percent.tsx:61
+#: src/components/trade/tradebox/price-input-with-percent.tsx:123
 msgid "Set to {p}%"
 msgstr ""
 
@@ -2374,7 +2415,7 @@ msgstr ""
 msgid "Short"
 msgstr "空"
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:160
+#: src/components/trade/positions/position-tpsl-modal.tsx:182
 msgid "short position"
 msgstr ""
 
@@ -2422,14 +2463,14 @@ msgstr ""
 msgid "Signer not ready"
 msgstr "签名器未就绪"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:628
+#: src/components/trade/mobile/mobile-trade-view.tsx:653
 msgid "Signing..."
 msgstr ""
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:111
 #: src/components/trade/mobile/mobile-orders-tab.tsx:255
 #: src/components/trade/mobile/mobile-position-card.tsx:166
-#: src/components/trade/mobile/mobile-trade-view.tsx:398
+#: src/components/trade/mobile/mobile-trade-view.tsx:414
 #: src/components/trade/mobile/mobile-twap-tab.tsx:116
 #: src/components/trade/orderbook/orderbook-panel.tsx:211
 #: src/components/trade/orderbook/trades-panel.tsx:111
@@ -2439,10 +2480,10 @@ msgstr ""
 #: src/components/trade/positions/orders-tab.tsx:190
 #: src/components/trade/positions/position-limit-close-modal.tsx:123
 #: src/components/trade/positions/position-limit-close-modal.tsx:151
-#: src/components/trade/positions/position-tpsl-modal.tsx:166
+#: src/components/trade/positions/position-tpsl-modal.tsx:188
 #: src/components/trade/positions/positions-tab.tsx:64
 #: src/components/trade/positions/twap-tab.tsx:60
-#: src/components/trade/tradebox/trade-form-fields.tsx:224
+#: src/components/trade/tradebox/trade-form-fields.tsx:222
 msgid "Size"
 msgstr "数量"
 
@@ -2462,10 +2503,10 @@ msgstr ""
 msgid "Size per Suborder"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:428
-#: src/components/trade/mobile/mobile-trade-view.tsx:440
-#: src/components/trade/tradebox/trade-form-fields.tsx:255
-#: src/components/trade/tradebox/trade-form-fields.tsx:267
+#: src/components/trade/mobile/mobile-trade-view.tsx:444
+#: src/components/trade/mobile/mobile-trade-view.tsx:456
+#: src/components/trade/tradebox/trade-form-fields.tsx:253
+#: src/components/trade/tradebox/trade-form-fields.tsx:265
 msgid "Size percentage"
 msgstr ""
 
@@ -2473,30 +2514,30 @@ msgstr ""
 msgid "SL"
 msgstr ""
 
-#: src/lib/errors/definitions/tpsl.ts:50
+#: src/lib/errors/definitions/tpsl.ts:52
 msgid "SL must be above entry"
 msgstr ""
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:89
+#: src/components/trade/positions/position-tpsl-modal.tsx:100
 msgid "SL must be above mark price"
 msgstr ""
 
-#: src/lib/errors/definitions/tpsl.ts:50
+#: src/lib/errors/definitions/tpsl.ts:52
 msgid "SL must be below entry"
 msgstr ""
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:89
+#: src/components/trade/positions/position-tpsl-modal.tsx:99
 msgid "SL must be below mark price"
 msgstr ""
 
-#: src/components/trade/tradebox/tp-sl-section.tsx:94
-#: src/components/trade/tradebox/tp-sl-section.tsx:125
+#: src/components/trade/tradebox/price-input-with-percent.tsx:84
+#: src/components/trade/tradebox/tp-sl-section.tsx:109
 msgid "SL Price"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:501
-#: src/components/trade/tradebox/order-summary.tsx:70
-#: src/components/trade/tradebox/order-summary.tsx:76
+#: src/components/trade/mobile/mobile-trade-view.tsx:519
+#: src/components/trade/tradebox/order-summary.tsx:78
+#: src/components/trade/tradebox/order-summary.tsx:84
 msgid "Slippage"
 msgstr "滑点"
 
@@ -2579,12 +2620,12 @@ msgstr ""
 msgid "Stop Lmt"
 msgstr ""
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:194
-#: src/components/trade/tradebox/tp-sl-section.tsx:96
+#: src/components/trade/positions/position-tpsl-modal.tsx:216
+#: src/components/trade/tradebox/tp-sl-section.tsx:111
 msgid "Stop Loss"
 msgstr ""
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:98
+#: src/components/trade/positions/position-tpsl-modal.tsx:120
 msgid "Stop loss removed"
 msgstr ""
 
@@ -2630,7 +2671,7 @@ msgid "Submit market orders to close all {0} positions shown here. Market slippa
 msgstr ""
 
 #: src/components/trade/positions/position-limit-close-modal.tsx:203
-#: src/components/trade/positions/position-tpsl-modal.tsx:241
+#: src/components/trade/positions/position-tpsl-modal.tsx:267
 msgid "Submitting..."
 msgstr ""
 
@@ -2646,7 +2687,7 @@ msgstr ""
 #: src/components/trade/mobile/mobile-balances-tab.tsx:175
 #: src/components/trade/positions/balances-tab.tsx:229
 #: src/components/trade/positions/balances-tab.tsx:246
-#: src/components/trade/tradebox/trade-form-fields.tsx:163
+#: src/components/trade/tradebox/trade-form-fields.tsx:161
 msgid "Swap"
 msgstr ""
 
@@ -2658,7 +2699,7 @@ msgstr ""
 msgid "Swap failed"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:405
+#: src/components/trade/mobile/mobile-trade-view.tsx:421
 msgid "Switch size unit"
 msgstr ""
 
@@ -2687,22 +2728,30 @@ msgstr ""
 msgid "Switch to {displayName} market, short position"
 msgstr ""
 
-#: src/components/trade/components/account-mode-control.tsx:49
+#: src/components/trade/components/account-mode-control.tsx:59
 msgid "Switch to {target}"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:597
+#: src/components/trade/mobile/mobile-trade-view.tsx:622
 #: src/components/trade/tradebox/deposit/wrong-network-screen.tsx:65
 #: src/lib/trade/use-button-content.ts:54
 msgid "Switch to Arbitrum"
 msgstr "切换到 Arbitrum"
+
+#: src/components/trade/tradebox/price-input-with-percent.tsx:101
+msgid "Switch to dollars"
+msgstr "切换为美元"
 
 #: src/components/auto-trader/auto-trader-gate.tsx:22
 #: src/components/trade/testnet-banner.tsx:29
 msgid "Switch to Mainnet"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:597
+#: src/components/trade/tradebox/price-input-with-percent.tsx:101
+msgid "Switch to percent"
+msgstr "切换为百分比"
+
+#: src/components/trade/mobile/mobile-trade-view.tsx:622
 #: src/components/trade/tradebox/deposit/wrong-network-screen.tsx:62
 #: src/lib/trade/use-button-content.ts:54
 msgid "Switching..."
@@ -2716,12 +2765,12 @@ msgstr ""
 msgid "Take Market"
 msgstr ""
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:185
-#: src/components/trade/tradebox/tp-sl-section.tsx:86
+#: src/components/trade/positions/position-tpsl-modal.tsx:207
+#: src/components/trade/tradebox/tp-sl-section.tsx:101
 msgid "Take Profit"
 msgstr ""
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:294
+#: src/components/trade/tradebox/trade-form-fields.tsx:292
 msgid "Take Profit / Stop Loss"
 msgstr "止盈 / 止损"
 
@@ -2733,7 +2782,7 @@ msgstr "止盈 / 止损"
 #~ msgid "Take Profit Market"
 #~ msgstr ""
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:98
+#: src/components/trade/positions/position-tpsl-modal.tsx:120
 msgid "Take profit removed"
 msgstr ""
 
@@ -2756,6 +2805,11 @@ msgstr ""
 #: src/components/trade/positions/history-tab.tsx:112
 msgid "Taker"
 msgstr ""
+
+#: src/components/trade/mobile/mobile-trade-view.tsx:540
+#: src/components/trade/tradebox/order-summary.tsx:100
+msgid "Taker / Maker Fee"
+msgstr "吃单 / 挂单手续费"
 
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:42
 msgid "Taking longer than expected"
@@ -2856,7 +2910,7 @@ msgstr ""
 msgid "To Spot"
 msgstr ""
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:231
+#: src/components/trade/tradebox/trade-form-fields.tsx:229
 msgid "Toggle size mode"
 msgstr "切换数量模式"
 
@@ -2877,7 +2931,7 @@ msgstr "合计"
 msgid "Total ({displayAsset})"
 msgstr "累计 ({displayAsset})"
 
-#: src/components/trade/tradebox/account-panel.tsx:230
+#: src/components/trade/tradebox/account-panel.tsx:218
 msgid "Total absolute perpetual position value across DEXs divided by portfolio value. This is account exposure, not an individual order’s leverage setting."
 msgstr ""
 
@@ -2909,32 +2963,32 @@ msgstr ""
 msgid "TP Mkt"
 msgstr ""
 
-#: src/lib/errors/definitions/tpsl.ts:36
+#: src/lib/errors/definitions/tpsl.ts:38
 msgid "TP must be above entry"
 msgstr ""
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:88
+#: src/components/trade/positions/position-tpsl-modal.tsx:94
 msgid "TP must be above mark price"
 msgstr ""
 
-#: src/lib/errors/definitions/tpsl.ts:36
+#: src/lib/errors/definitions/tpsl.ts:38
 msgid "TP must be below entry"
 msgstr ""
 
-#: src/components/trade/positions/position-tpsl-modal.tsx:88
+#: src/components/trade/positions/position-tpsl-modal.tsx:95
 msgid "TP must be below mark price"
 msgstr ""
 
-#: src/components/trade/tradebox/tp-sl-section.tsx:84
-#: src/components/trade/tradebox/tp-sl-section.tsx:111
+#: src/components/trade/tradebox/price-input-with-percent.tsx:84
+#: src/components/trade/tradebox/tp-sl-section.tsx:99
 msgid "TP Price"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-position-card.tsx:237
-#: src/components/trade/mobile/mobile-trade-view.tsx:474
+#: src/components/trade/mobile/mobile-trade-view.tsx:490
 #: src/components/trade/positions/orders-history-tab.tsx:94
 #: src/components/trade/positions/orders-tab.tsx:196
-#: src/components/trade/tradebox/trade-form-fields.tsx:298
+#: src/components/trade/tradebox/trade-form-fields.tsx:296
 msgid "TP/SL"
 msgstr "止盈止损"
 
@@ -3034,7 +3088,7 @@ msgstr ""
 msgid "Trigger Conditions"
 msgstr ""
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:195
+#: src/components/trade/tradebox/trade-form-fields.tsx:193
 msgid "Trigger Price"
 msgstr ""
 
@@ -3073,27 +3127,27 @@ msgstr "TWAP 订单"
 msgid "Type"
 msgstr ""
 
-#: src/components/trade/components/account-mode-control.tsx:100
-#: src/components/trade/components/account-mode-control.tsx:116
+#: src/components/trade/components/account-mode-control.tsx:110
+#: src/components/trade/components/account-mode-control.tsx:126
 msgid "Unavailable"
 msgstr ""
 
-#: src/components/trade/components/account-mode-control.tsx:30
-#: src/components/trade/components/account-mode-control.tsx:39
-#: src/components/trade/components/account-mode-control.tsx:73
+#: src/components/trade/components/account-mode-control.tsx:40
+#: src/components/trade/components/account-mode-control.tsx:49
+#: src/components/trade/components/account-mode-control.tsx:83
 #: src/components/trade/positions/balances-tab.tsx:129
 msgid "Unified"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:225
+#: src/components/trade/tradebox/account-panel.tsx:213
 msgid "Unified Account Leverage"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:223
+#: src/components/trade/tradebox/account-panel.tsx:211
 msgid "Unified Account Ratio"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:222
+#: src/components/trade/tradebox/account-panel.tsx:210
 msgid "Unified Account Summary"
 msgstr ""
 
@@ -3110,11 +3164,11 @@ msgid "Unknown symbol: {symbolName}"
 msgstr "未知交易对: {symbolName}"
 
 #: src/components/trade/positions/position-limit-close-modal.tsx:127
-#: src/components/trade/positions/position-tpsl-modal.tsx:170
+#: src/components/trade/positions/position-tpsl-modal.tsx:192
 msgid "Unrealized P&L"
 msgstr ""
 
-#: src/components/trade/tradebox/account-panel.tsx:94
+#: src/components/trade/tradebox/account-panel.tsx:93
 msgid "Unrealized PNL"
 msgstr "未实现盈亏"
 
@@ -3235,8 +3289,8 @@ msgstr ""
 
 #: src/components/trade/positions/balances-tab.tsx:182
 #: src/components/trade/positions/balances-tab.tsx:243
-#: src/components/trade/tradebox/account-panel.tsx:122
-#: src/components/trade/tradebox/account-panel.tsx:125
+#: src/components/trade/tradebox/account-panel.tsx:126
+#: src/components/trade/tradebox/account-panel.tsx:129
 msgid "Withdraw"
 msgstr "提款"
 
@@ -3300,7 +3354,7 @@ msgstr ""
 msgid "Your bridge is still processing. Funds are safe."
 msgstr ""
 
-#: src/components/trade/tradebox/trade-form-fields.tsx:183
+#: src/components/trade/tradebox/trade-form-fields.tsx:181
 msgid "Your current open position on this market"
 msgstr ""
 

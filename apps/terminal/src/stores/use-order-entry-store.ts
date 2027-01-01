@@ -26,6 +26,8 @@ interface FormState {
 	tpSlEnabled: boolean;
 	tpPrice: string;
 	slPrice: string;
+	tpInvalidAmount: string | null;
+	slInvalidAmount: string | null;
 	tif: LimitTif;
 }
 
@@ -49,6 +51,8 @@ interface OrderEntryActions {
 	setTpSlEnabled: (enabled: boolean) => void;
 	setTpPrice: (price: string) => void;
 	setSlPrice: (price: string) => void;
+	setTpInvalidAmount: (amount: string) => void;
+	setSlInvalidAmount: (amount: string) => void;
 	setTif: (tif: LimitTif) => void;
 
 	resetForm: () => void;
@@ -78,6 +82,8 @@ const DEFAULT_FORM: FormState = {
 	tpSlEnabled: false,
 	tpPrice: "",
 	slPrice: "",
+	tpInvalidAmount: null,
+	slInvalidAmount: null,
 	tif: "Gtc",
 };
 
@@ -132,8 +138,10 @@ const useOrderEntryStore = create<OrderEntryStore>()(
 					setTwapRandomize: (twapRandomize) => set({ twapRandomize }),
 					setReduceOnly: (reduceOnly) => set({ reduceOnly }),
 					setTpSlEnabled: (tpSlEnabled) => set({ tpSlEnabled }),
-					setTpPrice: (tpPrice) => set({ tpPrice }),
-					setSlPrice: (slPrice) => set({ slPrice }),
+					setTpPrice: (tpPrice) => set({ tpPrice, tpInvalidAmount: null }),
+					setSlPrice: (slPrice) => set({ slPrice, slInvalidAmount: null }),
+					setTpInvalidAmount: (tpInvalidAmount) => set({ tpInvalidAmount }),
+					setSlInvalidAmount: (slInvalidAmount) => set({ slInvalidAmount }),
 					setTif: (tif) => set({ tif }),
 
 					resetForm: () => set({ ...DEFAULT_FORM }),
@@ -146,6 +154,8 @@ const useOrderEntryStore = create<OrderEntryStore>()(
 							scaleEnd: "",
 							tpPrice: "",
 							slPrice: "",
+							tpInvalidAmount: null,
+							slInvalidAmount: null,
 						}),
 				},
 			}),
@@ -217,6 +227,12 @@ export function useTpPrice() {
 }
 export function useSlPrice() {
 	return useOrderEntryStore((s) => s.slPrice);
+}
+export function useTpInvalidAmount() {
+	return useOrderEntryStore((s) => s.tpInvalidAmount);
+}
+export function useSlInvalidAmount() {
+	return useOrderEntryStore((s) => s.slInvalidAmount);
 }
 
 export function useTif() {

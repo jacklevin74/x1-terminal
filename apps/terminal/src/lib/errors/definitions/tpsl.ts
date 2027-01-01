@@ -9,6 +9,8 @@ export interface TpSlContext {
 	canUseTpSl: boolean;
 	tpPriceNum: number | null;
 	slPriceNum: number | null;
+	tpInvalid: boolean;
+	slInvalid: boolean;
 	price: number;
 	side: Side;
 }
@@ -56,4 +58,28 @@ export const slPriceValidator: Validator<TpSlContext> = createValidator({
 	},
 });
 
-export const tpSlValidators: Validator<TpSlContext>[] = [enterTpSlPriceValidator, tpPriceValidator, slPriceValidator];
+export const tpEntryValidator: Validator<TpSlContext> = createValidator({
+	id: "tp-entry-invalid",
+	code: "TPSL_004",
+	category: "tpsl",
+	priority: 201,
+	getMessage: () => t`Enter a valid TP`,
+	validate: (ctx) => !ctx.tpSlEnabled || !ctx.canUseTpSl || !ctx.tpInvalid,
+});
+
+export const slEntryValidator: Validator<TpSlContext> = createValidator({
+	id: "sl-entry-invalid",
+	code: "TPSL_005",
+	category: "tpsl",
+	priority: 202,
+	getMessage: () => t`Enter a valid SL`,
+	validate: (ctx) => !ctx.tpSlEnabled || !ctx.canUseTpSl || !ctx.slInvalid,
+});
+
+export const tpSlValidators: Validator<TpSlContext>[] = [
+	enterTpSlPriceValidator,
+	tpEntryValidator,
+	slEntryValidator,
+	tpPriceValidator,
+	slPriceValidator,
+];

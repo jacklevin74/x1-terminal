@@ -6,7 +6,6 @@ import { Collapse } from "@/components/ui/collapse";
 import { InfoRow, InfoRowGroup } from "@/components/ui/info-row";
 import { NumberInput } from "@/components/ui/number-input";
 import { PriceInput } from "@/components/ui/price-input";
-import { FALLBACK_VALUE_PLACEHOLDER } from "@/config/app";
 import { ORDER_MIN_NOTIONAL_USD } from "@/config/trade";
 import { getSliderValue } from "@/domain/trade/order/size";
 import { getMidPx, useDefaultLimitPrice } from "@/hooks/trade/use-default-limit-price";
@@ -123,7 +122,6 @@ export function TradeFormFields({
 	}
 
 	function formatAvailableBalance(): string {
-		if (!isConnected) return FALLBACK_VALUE_PLACEHOLDER;
 		const isBaseToken = isReducing || (isSpotMarket && side === "sell");
 		const decimals = isBaseToken ? szDecimals : 2;
 		return formatToken(availableBalance, { decimals, symbol: availableBalanceToken ?? undefined });
@@ -152,12 +150,12 @@ export function TradeFormFields({
 							}
 							side="top"
 						>
-							<span>{isReducing ? t`Reducible` : t`Available`}</span>
+							<span>{isReducing ? t`Reducible` : t`Available to Trade`}</span>
 						</Tooltip>
 					}
 					value={
 						<span className="inline-flex items-center gap-2">
-							{isConnected ? <span className="text-fg">{formatAvailableBalance()}</span> : null}
+							<span className={isConnected ? "text-fg" : "text-fg-muted"}>{formatAvailableBalance()}</span>
 							{isConnected && swapTargetToken ? (
 								<Button variant="link" intent="brand" size="xxs" onClick={onSwapClick}>
 									{t`Swap`}
@@ -177,15 +175,15 @@ export function TradeFormFields({
 						</span>
 					}
 				/>
-				{!isSpotMarket && positionSize !== 0 ? (
+				{!isSpotMarket ? (
 					<InfoRow
 						label={
 							<Tooltip content={t`Your current open position on this market`} side="top">
-								<span>{t`Position`}</span>
+								<span>{t`Current Position`}</span>
 							</Tooltip>
 						}
 						value={`${positionSize > 0 ? "+" : ""}${formatDecimalFloor(positionSize, szDecimals)} ${baseToken}`}
-						valueClassName={getValueColorClass(positionSize)}
+						valueClassName={positionSize === 0 ? "text-fg-muted" : getValueColorClass(positionSize)}
 					/>
 				) : null}
 			</InfoRowGroup>

@@ -101,6 +101,8 @@ const context: PerpOrderContext = {
 	canUseTpSl: false,
 	tpPriceNum: null,
 	slPriceNum: null,
+	tpInvalid: false,
+	slInvalid: false,
 	stopOrder: false,
 	takeProfitOrder: false,
 	scaleOrder: false,

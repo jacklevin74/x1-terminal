@@ -1,4 +1,4 @@
-import { type Big, type Numeric, toBig, toSafeBig } from "./numbers";
+import { type Big, isPositive, type Numeric, toBig, toSafeBig } from "./numbers";
 import type { Side } from "./types";
 
 function toPositivePriceString(price: Big, decimals: number): string | null {
@@ -80,6 +80,10 @@ export function validateSlPrice(referencePrice: Numeric, slPrice: Numeric, side:
 	return side === "buy" ? sl.lt(ref) : sl.gt(ref);
 }
 
+export function isInvalidLegEntry(price: string, invalidAmount: string | null): boolean {
+	return invalidAmount !== null || (price.trim() !== "" && !isPositive(price));
+}
+
 export function getTpSlValidationError(
 	referencePrice: Numeric,
 	tpPrice: Numeric,
@@ -129,4 +133,43 @@ export function formatRiskRewardRatio(ratio: Numeric): RiskRewardDisplay | null 
 		label: `${isWhole ? Math.round(rounded) : rounded.toFixed(1)}:1`,
 		isFavorable,
 	};
+}
+
+export function getSignedDistance(price: number | null, referencePrice: number, pnl: number | null): number | null {
+	if (!isPositive(price) || !isPositive(referencePrice) || pnl === null) return null;
+	return (Math.abs(price - referencePrice) / referencePrice) * Math.sign(pnl);
+}
+
+export type TargetUnit = "percent" | "usd";
+
+interface TargetPriceInput extends TpSlCalcParams {
+	type: "tp" | "sl";
+	unit: TargetUnit;
+	amount: string;
+	decimals: number;
+}
+
+export function getTargetPrice(input: TargetPriceInput): string | null {
+	const ref = toSafeBig(input.referencePrice);
+	const size = toSafeBig(input.size);
+	if (ref.lte(0) || (input.unit === "usd" && size.lte(0))) return null;
+	const percent = input.unit === "usd" ? toSafeBig(input.amount).div(ref.times(size)).times(100) : input.amount;
+	const calculate = input.type === "tp" ? calculateTpPrice : calculateSlPrice;
+	const price = calculate(ref.toString(), input.side, percent.toString(), input.decimals);
+	return price && toSafeBig(price).gt(0) ? price : null;
+}
+
+export function getTargetAmount(
+	params: TpSlCalcParams & { type: "tp" | "sl"; unit: TargetUnit },
+	targetPrice: Numeric,
+): string {
+	if (params.unit === "percent") {
+		const percent = calculatePercentFromPrice(params.referencePrice, targetPrice, params.side, params.type);
+		return percent === null ? "" : toSafeBig(percent).round(2).toString();
+	}
+	const pnl = calculateEstimatedPnl(params, targetPrice);
+	if (pnl === null) return "";
+	return toSafeBig(params.type === "tp" ? pnl : -pnl)
+		.round(2)
+		.toString();
 }
