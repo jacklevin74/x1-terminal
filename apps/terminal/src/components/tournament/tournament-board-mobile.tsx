@@ -16,7 +16,7 @@ import {
 	traderName,
 } from "./data";
 import { Identicon, RankMove, RoundSpark } from "./parts";
-import { RoundStatus } from "./round-status";
+import { RoundHeader } from "./round-header";
 import { RulesPopover } from "./rules-popover";
 import { TopThree } from "./top-three";
 
@@ -26,12 +26,9 @@ export function TournamentBoardMobile() {
 
 	return (
 		<div className="flex flex-col">
-			<div className="flex flex-col px-4 pt-6">
-				<h1 className="text-lg font-semibold">Tournament</h1>
-				<RoundStatus className="mt-2" />
-			</div>
+			<RoundHeader tier={tier} />
 
-			<div className="mt-4 flex h-10 items-stretch justify-between border-b border-stroke-weak px-4">
+			<div className="mt-1 flex h-10 items-stretch justify-between border-b border-stroke-weak px-4">
 				<Tabs value={tierId} onValueChange={(v) => setTierId(v as TierId)} variant="underline" className="h-full">
 					<TabsList className="h-full border-b-0">
 						{tierIds.map((id) => (

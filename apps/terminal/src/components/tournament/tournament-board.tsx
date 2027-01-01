@@ -19,7 +19,7 @@ import {
 	usdCompact,
 } from "./data";
 import { Identicon, RankMove, RoundSpark } from "./parts";
-import { RoundStatus } from "./round-status";
+import { RoundHeader } from "./round-header";
 import { RulesPopover } from "./rules-popover";
 import { TopThree } from "./top-three";
 
@@ -30,69 +30,66 @@ export function TournamentBoard() {
 	const tier = tiers[tierId];
 
 	return (
-		<div className="mx-auto flex w-full max-w-[1440px] flex-col px-8 pt-8">
-			<header className="flex items-end justify-between gap-8">
-				<div className="flex flex-col gap-2">
-					<h1 className="text-lg font-semibold">Tournament</h1>
-					<RoundStatus />
-				</div>
-			</header>
+		<div className="flex w-full flex-col">
+			<RoundHeader tier={tier} />
 
-			<div className="mt-6 flex h-10 items-stretch justify-between border-b border-stroke-weak">
-				<Tabs value={tierId} onValueChange={(v) => setTierId(v as TierId)} variant="underline" className="h-full">
-					<TabsList className="h-full border-b-0">
-						{tierIds.map((id) => (
-							<TabsTrigger key={id} value={id} className="h-full py-0">
-								{tiers[id].label}
-							</TabsTrigger>
-						))}
-					</TabsList>
-				</Tabs>
-				<div className="flex items-center">
-					<RulesPopover tier={tier} />
-				</div>
-			</div>
-
-			<div
-				key={tierId}
-				className="mt-6 flex flex-col gap-4 duration-200 motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-97"
-			>
-				<TopThree tier={tier} />
-			</div>
-
-			<section className="mt-10 flex flex-col">
-				<div className="flex items-baseline gap-3 px-3">
-					<h2 className="text-sm font-medium">Standings</h2>
-					<span className="text-xs text-fg-muted tabular-nums">
-						{tier.count.toLocaleString()} traders {tier.short}
-					</span>
-				</div>
-				<div className={cn("mt-3 grid h-8 items-center gap-2 px-3 text-xs text-fg-muted", COLS)}>
-					<span>Rank</span>
-					<span>24h</span>
-					<span>Trader</span>
-					<span className="text-right">Account value</span>
-					<span className="text-right">Round PNL</span>
-					<span className="text-right">ROI</span>
-					<span className="text-right">Volume</span>
-					<span className="pl-4">30d PNL</span>
-					<span className="text-right">24h PNL</span>
-				</div>
-				{tier.traders.map((r) => (
-					<Row key={r.address} r={r} />
-				))}
-			</section>
-
-			<div className="sticky bottom-0 -mx-4 mt-2 bg-background px-2 pt-2 pb-4">
-				{tierId === MY_TIER ? (
-					<div className="rounded-8 bg-control px-2">
-						<Row r={me} you />
+			<div className="mx-auto flex w-full max-w-[1440px] flex-col px-8">
+				<div className="mt-2 flex h-10 items-stretch justify-between border-b border-stroke-weak">
+					<Tabs value={tierId} onValueChange={(v) => setTierId(v as TierId)} variant="underline" className="h-full">
+						<TabsList className="h-full border-b-0">
+							{tierIds.map((id) => (
+								<TabsTrigger key={id} value={id} className="h-full py-0">
+									{tiers[id].label}
+								</TabsTrigger>
+							))}
+						</TabsList>
+					</Tabs>
+					<div className="flex items-center">
+						<RulesPopover tier={tier} />
 					</div>
-				) : (
-					<div className="flex h-11 items-center rounded-8 bg-control px-4 text-xs text-fg-muted">
-						You play at the {tiers[MY_TIER].label.toLowerCase()} (account {usd(me.accountValue)}).
+				</div>
+
+				<div
+					key={tierId}
+					className="mt-6 flex flex-col gap-4 duration-200 motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-97"
+				>
+					<TopThree tier={tier} />
+				</div>
+
+				<section className="mt-10 flex flex-col">
+					<div className="flex items-baseline gap-3 px-3">
+						<h2 className="text-sm font-medium">Standings</h2>
+						<span className="text-xs text-fg-muted tabular-nums">
+							{tier.count.toLocaleString()} traders {tier.short}
+						</span>
 					</div>
-				)}
+					<div className={cn("mt-3 grid h-8 items-center gap-2 px-3 text-xs text-fg-muted", COLS)}>
+						<span>Rank</span>
+						<span>24h</span>
+						<span>Trader</span>
+						<span className="text-right">Account value</span>
+						<span className="text-right">Round PNL</span>
+						<span className="text-right">ROI</span>
+						<span className="text-right">Volume</span>
+						<span className="pl-4">30d PNL</span>
+						<span className="text-right">24h PNL</span>
+					</div>
+					{tier.traders.map((r) => (
+						<Row key={r.address} r={r} />
+					))}
+				</section>
+
+				<div className="sticky bottom-0 -mx-4 mt-2 bg-background px-2 pt-2 pb-4">
+					{tierId === MY_TIER ? (
+						<div className="rounded-8 bg-control px-2">
+							<Row r={me} you />
+						</div>
+					) : (
+						<div className="flex h-11 items-center rounded-8 bg-control px-4 text-xs text-fg-muted">
+							You play at the {tiers[MY_TIER].label.toLowerCase()} (account {usd(me.accountValue)}).
+						</div>
+					)}
+				</div>
 			</div>
 		</div>
 	);
