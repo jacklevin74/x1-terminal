@@ -16,6 +16,7 @@ import { ProviderNotFoundError } from "./errors";
 import { registerChaosHarness } from "./internal/websocket/chaos";
 import { registerDebugSnapshot, setDebugStore } from "./internal/websocket/debug";
 import { registerHealthReport } from "./internal/websocket/health";
+import type { AssertCanOrder } from "./order-assets";
 import type { BuilderConfig, HyperliquidEnv } from "./signing/types";
 import { createHyperliquidStore, type HyperliquidStore, type HyperliquidStoreState } from "./store";
 
@@ -32,8 +33,8 @@ export interface HyperliquidContextValue {
 	agentName: string;
 	clientKey: string;
 	vaultAddress?: `0x${string}`;
-	/** Throws when an order must not be sent. Runs before every request that places or changes an order. */
-	assertCanOrder?: () => void;
+	/** Throws when an order for any of these assets must not be sent. Runs before every request that places or changes an order. */
+	assertCanOrder?: AssertCanOrder;
 }
 
 export const HyperliquidContext = createContext<HyperliquidContextValue | null>(null);
@@ -46,7 +47,7 @@ export interface HyperliquidProviderProps {
 	vaultAddress?: `0x${string}`;
 	builderConfig: BuilderConfig;
 	agentName?: string;
-	assertCanOrder?: () => void;
+	assertCanOrder?: AssertCanOrder;
 }
 
 function shouldExposeDiagnostics(): boolean {

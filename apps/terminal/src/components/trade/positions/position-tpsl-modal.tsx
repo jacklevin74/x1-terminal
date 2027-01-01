@@ -17,7 +17,7 @@ import { buildPositionTpSlUpdate } from "@/domain/trade/position-tpsl-update";
 import { useSubmitPlan } from "@/hooks/trade/use-submit-plan";
 import { cn } from "@/lib/cn";
 import { formatPercent, formatPrice, formatToken, formatUSD } from "@/lib/format";
-import { useExchange } from "@/lib/hyperliquid";
+import { useExchange, useHyperliquid } from "@/lib/hyperliquid";
 import { interpretOrderStatuses } from "@/lib/trade/extract-order-status";
 import { isPositive, toNumber } from "@/lib/trade/numbers";
 import { validateSlPrice, validateTpPrice } from "@/lib/trade/tpsl";
@@ -66,6 +66,7 @@ function PositionTpSlModalBody({ position, onOpenChange }: BodyProps) {
 	const existingTpPrice = tpRemoved ? undefined : position.existingTpPrice;
 	const existingSlPrice = slRemoved ? undefined : position.existingSlPrice;
 
+	const { assertCanOrder } = useHyperliquid();
 	const { submitPlan, isSubmitting: isPlacing } = useSubmitPlan();
 	const { mutateAsync: cancelOrders, isPending: isCancelling } = useExchange("cancel");
 	const [refreshRequired, setRefreshRequired] = useState(false);
@@ -124,6 +125,14 @@ function PositionTpSlModalBody({ position, onOpenChange }: BodyProps) {
 			existingSlPrice,
 		});
 		setSubmitError(null);
+		try {
+			if (update.orders.length) assertCanOrder?.(update.orders.map((order) => order.a));
+		} catch (error) {
+			const message = error instanceof Error ? error.message : "Failed to update TP/SL orders";
+			setSubmitError(message);
+			toast.error(message);
+			return;
+		}
 		let cancelled = false;
 		try {
 			if (update.cancels.length) {

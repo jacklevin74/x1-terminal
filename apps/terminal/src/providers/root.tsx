@@ -74,7 +74,7 @@ function HyperliquidBridge({ children }: { children: React.ReactNode }) {
 			vaultAddress={subaccount?.address}
 			builderConfig={DEFAULT_BUILDER_CONFIG}
 			agentName={APP_NAME}
-			assertCanOrder={() => assertMarketsReady(queryClient, network, selectedNetwork)}
+			assertCanOrder={(assetIds) => assertMarketsReady(queryClient, network, selectedNetwork, assetIds)}
 		>
 			<MarketsProvider>
 				<Fragment key={`${address ?? "disconnected"}:${subaccount?.address ?? "main"}`}>{children}</Fragment>
