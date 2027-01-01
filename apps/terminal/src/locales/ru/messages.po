@@ -44,7 +44,7 @@ msgstr "{p}%"
 msgid "{target} mode active"
 msgstr "Режим «{target}» активен"
 
-#: src/components/trade/components/account-mode-control.tsx:72
+#: src/components/trade/components/account-mode-control.tsx:80
 msgid "{target} mode is active."
 msgstr "Режим «{target}» активен."
 
@@ -113,7 +113,7 @@ msgstr "Рыночный стоп-ордер следует за ценой ма
 
 #: src/components/trade/components/global-settings-modal.tsx:97
 #: src/components/trade/mobile/mobile-positions-view.tsx:34
-#: src/components/trade/tradebox/account-panel.tsx:50
+#: src/components/trade/tradebox/account-panel.tsx:62
 msgid "Account"
 msgstr "Аккаунт"
 
@@ -125,16 +125,16 @@ msgstr "Балансы аккаунта"
 msgid "Account changed. Review the send again."
 msgstr "Аккаунт изменился. Проверьте перевод ещё раз."
 
-#: src/components/trade/tradebox/account-panel.tsx:218
+#: src/components/trade/tradebox/account-panel.tsx:230
 msgid "Account Leverage"
 msgstr "Плечо аккаунта"
 
-#: src/components/trade/components/account-mode-control.tsx:106
+#: src/components/trade/components/account-mode-control.tsx:114
 msgid "Account mode"
 msgstr "Режим счёта"
 
 #. placeholder {0}: mode.isError ? t`Unavailable` : current
-#: src/components/trade/components/account-mode-control.tsx:91
+#: src/components/trade/components/account-mode-control.tsx:99
 msgid "Account mode: {0}"
 msgstr "Режим счёта: {0}"
 
@@ -142,11 +142,11 @@ msgstr "Режим счёта: {0}"
 msgid "Account readiness"
 msgstr "Готовность аккаунта"
 
-#: src/components/trade/tradebox/account-panel.tsx:55
+#: src/components/trade/tradebox/account-panel.tsx:67
 msgid "Account summary"
 msgstr "Сводка по аккаунту"
 
-#: src/components/trade/tradebox/account-panel.tsx:230
+#: src/components/trade/tradebox/account-panel.tsx:242
 msgid "Account Summary"
 msgstr "Сводка по аккаунту"
 
@@ -211,7 +211,7 @@ msgstr "Остаток, который не удастся исполнить с
 
 #. placeholder {0}: address.slice(0, 6)
 #. placeholder {1}: address.slice(-4)
-#: src/components/trade/components/account-mode-control.tsx:156
+#: src/components/trade/components/account-mode-control.tsx:164
 msgid "Applies to {0}…{1}. A wallet signature is required."
 msgstr "Для адреса {0}…{1}. Требуется подпись в кошельке."
 
@@ -331,8 +331,8 @@ msgid "Bought"
 msgstr "Куплено"
 
 #: src/components/trade/mobile/mobile-account-view.tsx:167
-#: src/components/trade/tradebox/account-panel.tsx:131
-#: src/components/trade/tradebox/account-panel.tsx:134
+#: src/components/trade/tradebox/account-panel.tsx:143
+#: src/components/trade/tradebox/account-panel.tsx:146
 msgid "Bridge"
 msgstr "Мост"
 
@@ -462,7 +462,7 @@ msgstr "Выберите способ пополнения"
 msgid "Choose a fixed distance or percentage. A sell stop follows the highest mark price observed and only moves up. A buy stop follows the lowest mark and only moves down. A reversal to the confirmed trigger sends a market order."
 msgstr "Задайте отступ в единицах цены или процентах. Стоп на продажу следует за максимальной наблюдаемой ценой маркировки и движется только вверх. Стоп на покупку следует за минимальной ценой и движется только вниз. При возврате цены к подтверждённому уровню отправляется рыночный ордер."
 
-#: src/components/trade/components/account-mode-control.tsx:111
+#: src/components/trade/components/account-mode-control.tsx:119
 msgid "Choose account mode"
 msgstr "Выберите режим счёта"
 
@@ -552,7 +552,7 @@ msgstr "Подключите кошелёк для настройки автот
 msgid "Connect Wallet"
 msgstr "Подключить кошелёк"
 
-#: src/components/trade/tradebox/account-panel.tsx:51
+#: src/components/trade/tradebox/account-panel.tsx:63
 msgid "Connect wallet to view account"
 msgstr "Подключите кошелёк для просмотра аккаунта"
 
@@ -660,7 +660,7 @@ msgstr "Не удалось получить балансы токенов"
 msgid "Could not link mobile device."
 msgstr "Не удалось привязать мобильное устройство."
 
-#: src/components/trade/components/account-mode-control.tsx:164
+#: src/components/trade/components/account-mode-control.tsx:172
 msgid "Could not read the account mode. Retry"
 msgstr "Не удалось получить режим счёта. Повторить"
 
@@ -710,7 +710,7 @@ msgstr "Создание отдельного API-кошелька не запу
 msgid "Cross"
 msgstr "Кросс"
 
-#: src/components/trade/tradebox/account-panel.tsx:93
+#: src/components/trade/tradebox/account-panel.tsx:105
 msgid "Cross maintenance margin reported by Hyperliquid, summed across perpetual DEXs for the selected account."
 msgstr "Поддерживающая кросс-маржа по данным Hyperliquid, суммарно по всем DEX бессрочных контрактов для выбранного аккаунта."
 
@@ -718,21 +718,21 @@ msgstr "Поддерживающая кросс-маржа по данным Hyp
 msgid "Cross Margin"
 msgstr "Кросс-маржа"
 
-#: src/components/trade/tradebox/account-panel.tsx:231
+#: src/components/trade/tradebox/account-panel.tsx:243
 msgid "Cross Margin Ratio"
 msgstr "Коэффициент кросс-маржи"
 
-#: src/components/trade/tradebox/account-panel.tsx:215
+#: src/components/trade/tradebox/account-panel.tsx:227
 msgid "Cross-perpetual exposure divided by the value of balances used as perpetual collateral. Other spot holdings are excluded."
 msgstr "Объём позиций по бессрочным контрактам с кросс-маржой, делённый на стоимость активов в обеспечении этих контрактов. Прочие спотовые активы не учитываются."
 
-#: src/components/trade/components/account-mode-control.tsx:145
+#: src/components/trade/components/account-mode-control.tsx:153
 #: src/components/trade/tradebox/margin-mode-modal.tsx:174
 msgid "Current"
 msgstr "Текущий"
 
 #. placeholder {0}: mode.isError ? t`Unavailable` : current
-#: src/components/trade/components/account-mode-control.tsx:107
+#: src/components/trade/components/account-mode-control.tsx:115
 msgid "Current mode: {0}"
 msgstr "Текущий режим: {0}"
 
@@ -760,8 +760,8 @@ msgstr "По умолчанию"
 #: src/components/trade/header/top-nav.tsx:83
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:165
 #: src/components/trade/mobile/mobile-trade-view.tsx:606
-#: src/components/trade/tradebox/account-panel.tsx:121
-#: src/components/trade/tradebox/account-panel.tsx:124
+#: src/components/trade/tradebox/account-panel.tsx:133
+#: src/components/trade/tradebox/account-panel.tsx:136
 #: src/components/trade/tradebox/deposit-modal.tsx:99
 #: src/components/trade/tradebox/deposit-modal.tsx:121
 #: src/components/trade/tradebox/deposit-modal.tsx:142
@@ -995,7 +995,7 @@ msgstr "Не удалось загрузить балансы"
 msgid "Failed to load balances."
 msgstr "Не удалось загрузить балансы."
 
-#: src/components/trade/chart/kline-chart.tsx:332
+#: src/components/trade/chart/kline-chart.tsx:334
 msgid "Failed to load chart."
 msgstr "Не удалось загрузить график."
 
@@ -1145,11 +1145,11 @@ msgstr "Скрыть мелкие"
 msgid "Hide Small Balances"
 msgstr "Скрыть мелкие балансы"
 
-#: src/components/trade/tradebox/account-panel.tsx:213
+#: src/components/trade/tradebox/account-panel.tsx:225
 msgid "Highest collateral-token maintenance ratio across perpetual DEXs. Isolated margin is deducted from that token’s available balance. A higher ratio means less margin headroom."
 msgstr "Наибольший коэффициент поддерживающей маржи по токену обеспечения среди DEX бессрочных контрактов. Изолированная маржа вычитается из доступного баланса токена. Чем выше коэффициент, тем меньше запас маржи."
 
-#: src/components/trade/tradebox/account-panel.tsx:232
+#: src/components/trade/tradebox/account-panel.tsx:244
 msgid "Highest cross maintenance margin divided by cross account equity across perpetual DEXs."
 msgstr "Наибольшее отношение поддерживающей кросс-маржи к капиталу кросс-счёта среди DEX бессрочных контрактов."
 
@@ -1299,7 +1299,7 @@ msgid "Live fast top of book with refreshed depth at every size."
 msgstr "Лучшие заявки в реальном времени с обновлением глубины стакана при любом размере."
 
 #: src/components/trade/chart/chart-panel.tsx:65
-#: src/components/trade/chart/kline-chart.tsx:331
+#: src/components/trade/chart/kline-chart.tsx:333
 #: src/components/ui/spinner.tsx:9
 msgid "Loading"
 msgstr "Загрузка"
@@ -1413,7 +1413,7 @@ msgstr "Настроить TP/SL для шорта по {0}"
 #: src/components/trade/auto/trade-mode-switch.tsx:40
 #: src/components/trade/components/account-mode-control.tsx:33
 #: src/components/trade/components/account-mode-control.tsx:42
-#: src/components/trade/components/account-mode-control.tsx:64
+#: src/components/trade/components/account-mode-control.tsx:72
 msgid "Manual"
 msgstr "Вручную"
 
@@ -1858,7 +1858,7 @@ msgstr "Только бессрочные контракты"
 msgid "Perps Account"
 msgstr "Счёт бессрочных контрактов"
 
-#: src/components/trade/tradebox/account-panel.tsx:92
+#: src/components/trade/tradebox/account-panel.tsx:104
 msgid "Perps Maintenance Margin"
 msgstr "Поддерживающая маржа бессрочных контрактов"
 
@@ -1922,19 +1922,19 @@ msgstr "PnL (ROE %)"
 msgid "Portfolio"
 msgstr "Портфель"
 
-#: src/components/trade/tradebox/account-panel.tsx:223
+#: src/components/trade/tradebox/account-panel.tsx:235
 msgid "Portfolio Margin Ratio"
 msgstr "Коэффициент портфельной маржи"
 
-#: src/components/trade/tradebox/account-panel.tsx:224
+#: src/components/trade/tradebox/account-panel.tsx:236
 msgid "Portfolio margin risk requires portfolio-specific collateral and borrowing data. It is unavailable in this summary."
 msgstr "Для оценки риска портфельной маржи нужны данные об обеспечении и займах конкретного портфеля. В этой сводке они недоступны."
 
-#: src/components/trade/tradebox/account-panel.tsx:222
+#: src/components/trade/tradebox/account-panel.tsx:234
 msgid "Portfolio Margin Summary"
 msgstr "Сводка по портфельной марже"
 
-#: src/components/trade/tradebox/account-panel.tsx:73
+#: src/components/trade/tradebox/account-panel.tsx:85
 msgid "Portfolio Value"
 msgstr "Стоимость портфеля"
 
@@ -2092,7 +2092,7 @@ msgstr "До сброса"
 msgid "Resetting..."
 msgstr "Сброс…"
 
-#: src/components/trade/components/account-mode-control.tsx:95
+#: src/components/trade/components/account-mode-control.tsx:103
 #: src/components/trade/mobile/offline-banner.tsx:80
 #: src/components/trade/positions/orders-history-tab.tsx:276
 #: src/components/trade/tradebox/deposit-modal.tsx:132
@@ -2714,7 +2714,7 @@ msgstr "ТОКЕН"
 msgid "Total"
 msgstr "Итого"
 
-#: src/components/trade/tradebox/account-panel.tsx:219
+#: src/components/trade/tradebox/account-panel.tsx:231
 msgid "Total absolute perpetual position value across DEXs divided by portfolio value. This is account exposure, not an individual order’s leverage setting."
 msgstr "Сумма абсолютных стоимостей позиций по бессрочным контрактам на всех DEX, делённая на стоимость портфеля. Это общая нагрузка на счёт, а не настройка плеча отдельного ордера."
 
@@ -2910,27 +2910,27 @@ msgstr "Ордера TWAP"
 msgid "Type"
 msgstr "Тип"
 
-#: src/components/trade/components/account-mode-control.tsx:91
-#: src/components/trade/components/account-mode-control.tsx:107
+#: src/components/trade/components/account-mode-control.tsx:99
+#: src/components/trade/components/account-mode-control.tsx:115
 msgid "Unavailable"
 msgstr "Недоступно"
 
 #: src/components/trade/components/account-mode-control.tsx:30
 #: src/components/trade/components/account-mode-control.tsx:39
-#: src/components/trade/components/account-mode-control.tsx:64
+#: src/components/trade/components/account-mode-control.tsx:72
 #: src/components/trade/positions/balances-tab.tsx:129
 msgid "Unified"
 msgstr "Единый"
 
-#: src/components/trade/tradebox/account-panel.tsx:214
+#: src/components/trade/tradebox/account-panel.tsx:226
 msgid "Unified Account Leverage"
 msgstr "Плечо единого счёта"
 
-#: src/components/trade/tradebox/account-panel.tsx:212
+#: src/components/trade/tradebox/account-panel.tsx:224
 msgid "Unified Account Ratio"
 msgstr "Коэффициент единого счёта"
 
-#: src/components/trade/tradebox/account-panel.tsx:211
+#: src/components/trade/tradebox/account-panel.tsx:223
 msgid "Unified Account Summary"
 msgstr "Сводка по единому счёту"
 
@@ -2951,7 +2951,7 @@ msgstr "Неизвестный символ: {symbolName}"
 msgid "Unrealized P&L"
 msgstr "Нереализованный PnL"
 
-#: src/components/trade/tradebox/account-panel.tsx:83
+#: src/components/trade/tradebox/account-panel.tsx:95
 msgid "Unrealized PNL"
 msgstr "Нереализованный PnL"
 
@@ -3063,8 +3063,8 @@ msgstr "При цене маркировки 100 $ вы задаёте стоп 
 
 #: src/components/trade/positions/balances-tab.tsx:182
 #: src/components/trade/positions/balances-tab.tsx:254
-#: src/components/trade/tradebox/account-panel.tsx:111
-#: src/components/trade/tradebox/account-panel.tsx:114
+#: src/components/trade/tradebox/account-panel.tsx:123
+#: src/components/trade/tradebox/account-panel.tsx:126
 msgid "Withdraw"
 msgstr "Вывести"
 
