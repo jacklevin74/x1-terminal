@@ -4,6 +4,7 @@ import { createContext, use, useRef } from "react";
 import { useStore } from "zustand";
 import {
 	createWsReconnectTrigger,
+	getDisplayInfoClient,
 	getHttpTransport,
 	getInfoClient,
 	getSubscriptionClient,
@@ -22,6 +23,8 @@ const DIAGNOSTICS_STORAGE_KEY = "hl-diagnostics-enabled";
 
 export interface HyperliquidContextValue {
 	info: InfoClient;
+	/** Charts, history and portfolio pages only. May be proxied or delayed, so never feed it into an order. */
+	displayInfo: InfoClient;
 	subscription: SubscriptionClient;
 	env: HyperliquidEnv;
 	isTestnet: boolean;
@@ -103,6 +106,7 @@ export function HyperliquidProvider({
 
 	const value = {
 		info: getInfoClient(isTestnet),
+		displayInfo: getDisplayInfoClient(isTestnet),
 		subscription: getSubscriptionClient(isTestnet),
 		env,
 		isTestnet,

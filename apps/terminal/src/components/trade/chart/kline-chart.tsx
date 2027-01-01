@@ -9,8 +9,9 @@ import { candleEventToKLineData, candlesToKLineData } from "@/lib/chart/candle";
 import { formatShortDate, formatTime, formatTooltipDate } from "@/lib/chart/format";
 import { buildKlineStyles } from "@/lib/chart/kline-styles";
 import { RESOLUTIONS } from "@/lib/chart/resolution";
+import { isRateLimited } from "@/lib/chart/retry";
 import { browserChartTimezone } from "@/lib/chart/timezone";
-import { getInfoClient, useSubscription } from "@/lib/hyperliquid";
+import { getDisplayInfoClient, useSubscription } from "@/lib/hyperliquid";
 import { setChartResolution, useChartIntervalStore } from "@/stores/use-chart-interval-store";
 import { ChartMarksMenu } from "./chart-marks-menu";
 import type { ChartSource, ChartSourceToggleIntentHandlers } from "./chart-source-toggle";
@@ -30,7 +31,7 @@ interface Props {
 
 const CANDLE_FETCH_RETRY_DELAYS_MS = [750, 2_000] as const;
 
-type CandleSnapshotParams = Parameters<ReturnType<typeof getInfoClient>["candleSnapshot"]>[0];
+type CandleSnapshotParams = Parameters<ReturnType<typeof getDisplayInfoClient>["candleSnapshot"]>[0];
 
 function delay(ms: number) {
 	return new Promise((resolve) => window.setTimeout(resolve, ms));
@@ -52,8 +53,9 @@ async function fetchCandlesWithRetry(params: CandleSnapshotParams, shouldContinu
 		if (!shouldContinue()) return [];
 
 		try {
-			return await getInfoClient().candleSnapshot(params);
+			return await getDisplayInfoClient().candleSnapshot(params);
 		} catch (err) {
+			if (isRateLimited(err)) throw err;
 			lastError = err;
 		}
 	}

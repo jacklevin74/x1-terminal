@@ -22,9 +22,12 @@ const state = vi.hoisted(() => ({
 	approve: vi.fn(),
 	sealed: null as Record<string, unknown> | null,
 	pub: "",
+	info: { client: "direct" },
+	displayInfo: { client: "display" },
 }));
 vi.mock("@/lib/auto-trader/close-now", () => ({
-	closeNow: vi.fn(async () => {
+	closeNow: vi.fn(async ({ info }: { info: unknown }) => {
+		expect(info).toBe(state.info);
 		expect(state.status.state).toBe("paused");
 		return 2;
 	}),
@@ -42,7 +45,7 @@ vi.mock("@/config/hyperliquid", () => ({
 vi.mock("@/lib/hyperliquid", () => ({
 	readAgentFromStorage: () => null,
 	useAgentWallet: () => ({ isReady: true }),
-	useHyperliquid: () => ({ env: state.env }),
+	useHyperliquid: () => ({ env: state.env, info: state.info, displayInfo: state.displayInfo }),
 	useExchange: (method: string) => ({
 		mutateAsync: async (p: Record<string, unknown>) => {
 			state.approve(method, p);

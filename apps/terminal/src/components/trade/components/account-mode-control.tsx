@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { useConnection } from "wagmi";
 import { autoTraderErrorMessage } from "@/lib/auto-trader/error-message";
 import { cn } from "@/lib/cn";
-import { getInfoClient, useExchange } from "@/lib/hyperliquid";
+import { getInfoClient, useExchange, useSubscription } from "@/lib/hyperliquid";
 import { useIsTestnet } from "@/stores/use-global-settings-store";
 
 type Mode = "disabled" | "unifiedAccount";
@@ -52,13 +52,22 @@ function AccountModeContent({ address, testnet }: { address: `0x${string}`; test
 	const [open, setOpen] = useState(false);
 	const [selected, setSelected] = useState<Mode>("disabled");
 	const popup = useRef<HTMLDivElement>(null);
-	const mode = useQuery({
+	const stream = useSubscription("webData3", { user: address });
+	const liveMode = stream.status === "active" && !stream.isStale ? stream.data?.userState.abstraction : undefined;
+	const snapshot = useQuery({
+		enabled: liveMode == null,
 		queryKey: ["account-mode", address, testnet],
 		queryFn: ({ signal }) => getInfoClient().userAbstraction({ user: address }, signal),
 		staleTime: 10_000,
-		refetchInterval: 15_000,
+		refetchInterval: 60_000,
 		retry: 1,
 	});
+	const verified = snapshot.isFetching || snapshot.isError ? undefined : snapshot.data;
+	const mode = {
+		data: open ? verified : (liveMode ?? snapshot.data),
+		isError: snapshot.isError && (open || liveMode == null),
+		refetch: snapshot.refetch,
+	};
 	const change = useExchange("userSetAbstraction");
 	const current = modeLabel(mode.data);
 	const target = selected === "disabled" ? t`Manual` : t`Unified`;

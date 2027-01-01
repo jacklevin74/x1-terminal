@@ -44,7 +44,7 @@ msgstr "{p}%"
 msgid "{target} mode active"
 msgstr "Aktywny tryb: {target}"
 
-#: src/components/trade/components/account-mode-control.tsx:72
+#: src/components/trade/components/account-mode-control.tsx:81
 msgid "{target} mode is active."
 msgstr "Tryb {target} jest aktywny."
 
@@ -113,7 +113,7 @@ msgstr "Zlecenie Stop Market podąża za korzystnymi zmianami ceny mark."
 
 #: src/components/trade/components/global-settings-modal.tsx:97
 #: src/components/trade/mobile/mobile-positions-view.tsx:34
-#: src/components/trade/tradebox/account-panel.tsx:50
+#: src/components/trade/tradebox/account-panel.tsx:61
 msgid "Account"
 msgstr "Konto"
 
@@ -125,16 +125,16 @@ msgstr "Salda konta"
 msgid "Account changed. Review the send again."
 msgstr "Zmieniono konto. Ponownie sprawdź dane przelewu."
 
-#: src/components/trade/tradebox/account-panel.tsx:218
+#: src/components/trade/tradebox/account-panel.tsx:229
 msgid "Account Leverage"
 msgstr "Dźwignia konta"
 
-#: src/components/trade/components/account-mode-control.tsx:106
+#: src/components/trade/components/account-mode-control.tsx:115
 msgid "Account mode"
 msgstr "Tryb konta"
 
 #. placeholder {0}: mode.isError ? t`Unavailable` : current
-#: src/components/trade/components/account-mode-control.tsx:91
+#: src/components/trade/components/account-mode-control.tsx:100
 msgid "Account mode: {0}"
 msgstr "Tryb konta: {0}"
 
@@ -142,11 +142,11 @@ msgstr "Tryb konta: {0}"
 msgid "Account readiness"
 msgstr "Gotowość konta"
 
-#: src/components/trade/tradebox/account-panel.tsx:55
+#: src/components/trade/tradebox/account-panel.tsx:66
 msgid "Account summary"
 msgstr "Podsumowanie konta"
 
-#: src/components/trade/tradebox/account-panel.tsx:230
+#: src/components/trade/tradebox/account-panel.tsx:241
 msgid "Account Summary"
 msgstr "Podsumowanie konta"
 
@@ -211,7 +211,7 @@ msgstr "Część niezrealizowana natychmiast zostanie anulowana."
 
 #. placeholder {0}: address.slice(0, 6)
 #. placeholder {1}: address.slice(-4)
-#: src/components/trade/components/account-mode-control.tsx:156
+#: src/components/trade/components/account-mode-control.tsx:165
 msgid "Applies to {0}…{1}. A wallet signature is required."
 msgstr "Dotyczy adresu {0}…{1}. Wymagany jest podpis w portfelu."
 
@@ -331,8 +331,8 @@ msgid "Bought"
 msgstr "Kupiono"
 
 #: src/components/trade/mobile/mobile-account-view.tsx:167
-#: src/components/trade/tradebox/account-panel.tsx:131
-#: src/components/trade/tradebox/account-panel.tsx:134
+#: src/components/trade/tradebox/account-panel.tsx:142
+#: src/components/trade/tradebox/account-panel.tsx:145
 msgid "Bridge"
 msgstr "Most"
 
@@ -462,7 +462,7 @@ msgstr "Wybierz sposób wpłaty"
 msgid "Choose a fixed distance or percentage. A sell stop follows the highest mark price observed and only moves up. A buy stop follows the lowest mark and only moves down. A reversal to the confirmed trigger sends a market order."
 msgstr "Wybierz stałą odległość lub procent. Stop sprzedaży śledzi najwyższą zaobserwowaną cenę mark i przesuwa się tylko w górę. Stop kupna śledzi najniższą cenę mark i przesuwa się tylko w dół. Powrót ceny do potwierdzonego progu aktywuje zlecenie rynkowe."
 
-#: src/components/trade/components/account-mode-control.tsx:111
+#: src/components/trade/components/account-mode-control.tsx:120
 msgid "Choose account mode"
 msgstr "Wybierz tryb konta"
 
@@ -552,7 +552,7 @@ msgstr "Połącz portfel, aby skonfigurować Auto Tradera."
 msgid "Connect Wallet"
 msgstr "Połącz portfel"
 
-#: src/components/trade/tradebox/account-panel.tsx:51
+#: src/components/trade/tradebox/account-panel.tsx:62
 msgid "Connect wallet to view account"
 msgstr "Połącz portfel, aby zobaczyć konto"
 
@@ -660,7 +660,7 @@ msgstr "Nie udało się pobrać sald tokenów"
 msgid "Could not link mobile device."
 msgstr "Nie udało się połączyć urządzenia mobilnego."
 
-#: src/components/trade/components/account-mode-control.tsx:164
+#: src/components/trade/components/account-mode-control.tsx:173
 msgid "Could not read the account mode. Retry"
 msgstr "Nie udało się odczytać trybu konta. Spróbuj ponownie"
 
@@ -710,7 +710,7 @@ msgstr "Utworzenie osobnego portfela API nie uruchamia handlu. Zarejestruj portf
 msgid "Cross"
 msgstr "Cross"
 
-#: src/components/trade/tradebox/account-panel.tsx:93
+#: src/components/trade/tradebox/account-panel.tsx:104
 msgid "Cross maintenance margin reported by Hyperliquid, summed across perpetual DEXs for the selected account."
 msgstr "Wymagany depozyt utrzymania w trybie cross według Hyperliquid, łącznie ze wszystkich giełd DEX kontraktów bezterminowych dla wybranego konta."
 
@@ -718,21 +718,21 @@ msgstr "Wymagany depozyt utrzymania w trybie cross według Hyperliquid, łączni
 msgid "Cross Margin"
 msgstr "Wspólny depozyt"
 
-#: src/components/trade/tradebox/account-panel.tsx:231
+#: src/components/trade/tradebox/account-panel.tsx:242
 msgid "Cross Margin Ratio"
 msgstr "Wskaźnik depozytu cross"
 
-#: src/components/trade/tradebox/account-panel.tsx:215
+#: src/components/trade/tradebox/account-panel.tsx:226
 msgid "Cross-perpetual exposure divided by the value of balances used as perpetual collateral. Other spot holdings are excluded."
 msgstr "Ekspozycja na kontrakty bezterminowe w trybie cross podzielona przez wartość sald stanowiących ich zabezpieczenie. Pozostałe aktywa spot są pomijane."
 
-#: src/components/trade/components/account-mode-control.tsx:145
+#: src/components/trade/components/account-mode-control.tsx:154
 #: src/components/trade/tradebox/margin-mode-modal.tsx:174
 msgid "Current"
 msgstr "Obecnie"
 
 #. placeholder {0}: mode.isError ? t`Unavailable` : current
-#: src/components/trade/components/account-mode-control.tsx:107
+#: src/components/trade/components/account-mode-control.tsx:116
 msgid "Current mode: {0}"
 msgstr "Bieżący tryb: {0}"
 
@@ -760,8 +760,8 @@ msgstr "Domyślne"
 #: src/components/trade/header/top-nav.tsx:83
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:165
 #: src/components/trade/mobile/mobile-trade-view.tsx:606
-#: src/components/trade/tradebox/account-panel.tsx:121
-#: src/components/trade/tradebox/account-panel.tsx:124
+#: src/components/trade/tradebox/account-panel.tsx:132
+#: src/components/trade/tradebox/account-panel.tsx:135
 #: src/components/trade/tradebox/deposit-modal.tsx:99
 #: src/components/trade/tradebox/deposit-modal.tsx:121
 #: src/components/trade/tradebox/deposit-modal.tsx:142
@@ -995,7 +995,7 @@ msgstr "Nie udało się wczytać sald"
 msgid "Failed to load balances."
 msgstr "Nie udało się wczytać sald."
 
-#: src/components/trade/chart/kline-chart.tsx:332
+#: src/components/trade/chart/kline-chart.tsx:334
 msgid "Failed to load chart."
 msgstr "Nie udało się wczytać wykresu."
 
@@ -1145,11 +1145,11 @@ msgstr "Ukryj małe salda"
 msgid "Hide Small Balances"
 msgstr "Ukryj małe salda"
 
-#: src/components/trade/tradebox/account-panel.tsx:213
+#: src/components/trade/tradebox/account-panel.tsx:224
 msgid "Highest collateral-token maintenance ratio across perpetual DEXs. Isolated margin is deducted from that token’s available balance. A higher ratio means less margin headroom."
 msgstr "Najwyższy wskaźnik depozytu utrzymania dla tokena zabezpieczającego na giełdach DEX kontraktów bezterminowych. Depozyt izolowany jest odejmowany od dostępnego salda tokena. Im wyższy wskaźnik, tym mniejsza rezerwa."
 
-#: src/components/trade/tradebox/account-panel.tsx:232
+#: src/components/trade/tradebox/account-panel.tsx:243
 msgid "Highest cross maintenance margin divided by cross account equity across perpetual DEXs."
 msgstr "Najwyższy na giełdach DEX kontraktów bezterminowych stosunek depozytu utrzymania w trybie cross do kapitału konta cross."
 
@@ -1299,7 +1299,7 @@ msgid "Live fast top of book with refreshed depth at every size."
 msgstr "Najlepsze oferty w czasie rzeczywistym i aktualna głębokość rynku dla każdej wielkości zlecenia."
 
 #: src/components/trade/chart/chart-panel.tsx:65
-#: src/components/trade/chart/kline-chart.tsx:331
+#: src/components/trade/chart/kline-chart.tsx:333
 #: src/components/ui/spinner.tsx:9
 msgid "Loading"
 msgstr "Wczytywanie"
@@ -1413,7 +1413,7 @@ msgstr "Zarządzaj TP/SL pozycji krótkiej na {0}"
 #: src/components/trade/auto/trade-mode-switch.tsx:40
 #: src/components/trade/components/account-mode-control.tsx:33
 #: src/components/trade/components/account-mode-control.tsx:42
-#: src/components/trade/components/account-mode-control.tsx:64
+#: src/components/trade/components/account-mode-control.tsx:73
 msgid "Manual"
 msgstr "Ręczny"
 
@@ -1858,7 +1858,7 @@ msgstr "Tylko kontrakty bezterminowe"
 msgid "Perps Account"
 msgstr "Konto Perp"
 
-#: src/components/trade/tradebox/account-panel.tsx:92
+#: src/components/trade/tradebox/account-panel.tsx:103
 msgid "Perps Maintenance Margin"
 msgstr "Depozyt utrzymania kontraktów bezterminowych"
 
@@ -1922,19 +1922,19 @@ msgstr "PnL (ROE %)"
 msgid "Portfolio"
 msgstr "Portfel"
 
-#: src/components/trade/tradebox/account-panel.tsx:223
+#: src/components/trade/tradebox/account-panel.tsx:234
 msgid "Portfolio Margin Ratio"
 msgstr "Wskaźnik depozytu portfelowego"
 
-#: src/components/trade/tradebox/account-panel.tsx:224
+#: src/components/trade/tradebox/account-panel.tsx:235
 msgid "Portfolio margin risk requires portfolio-specific collateral and borrowing data. It is unavailable in this summary."
 msgstr "Ocena ryzyka depozytu portfelowego wymaga danych o zabezpieczeniach i pożyczkach danego portfela. Nie jest dostępna w tym podsumowaniu."
 
-#: src/components/trade/tradebox/account-panel.tsx:222
+#: src/components/trade/tradebox/account-panel.tsx:233
 msgid "Portfolio Margin Summary"
 msgstr "Podsumowanie depozytu portfelowego"
 
-#: src/components/trade/tradebox/account-panel.tsx:73
+#: src/components/trade/tradebox/account-panel.tsx:84
 msgid "Portfolio Value"
 msgstr "Wartość portfela"
 
@@ -2092,7 +2092,7 @@ msgstr "Reset za"
 msgid "Resetting..."
 msgstr "Resetowanie…"
 
-#: src/components/trade/components/account-mode-control.tsx:95
+#: src/components/trade/components/account-mode-control.tsx:104
 #: src/components/trade/mobile/offline-banner.tsx:80
 #: src/components/trade/positions/orders-history-tab.tsx:276
 #: src/components/trade/tradebox/deposit-modal.tsx:132
@@ -2714,7 +2714,7 @@ msgstr "TOKEN"
 msgid "Total"
 msgstr "Łącznie"
 
-#: src/components/trade/tradebox/account-panel.tsx:219
+#: src/components/trade/tradebox/account-panel.tsx:230
 msgid "Total absolute perpetual position value across DEXs divided by portfolio value. This is account exposure, not an individual order’s leverage setting."
 msgstr "Suma wartości bezwzględnych pozycji na kontraktach bezterminowych na wszystkich giełdach DEX podzielona przez wartość portfela. To ekspozycja całego konta, a nie dźwignia pojedynczego zlecenia."
 
@@ -2910,27 +2910,27 @@ msgstr "Zlecenia TWAP"
 msgid "Type"
 msgstr "Typ"
 
-#: src/components/trade/components/account-mode-control.tsx:91
-#: src/components/trade/components/account-mode-control.tsx:107
+#: src/components/trade/components/account-mode-control.tsx:100
+#: src/components/trade/components/account-mode-control.tsx:116
 msgid "Unavailable"
 msgstr "Niedostępny"
 
 #: src/components/trade/components/account-mode-control.tsx:30
 #: src/components/trade/components/account-mode-control.tsx:39
-#: src/components/trade/components/account-mode-control.tsx:64
+#: src/components/trade/components/account-mode-control.tsx:73
 #: src/components/trade/positions/balances-tab.tsx:129
 msgid "Unified"
 msgstr "Zunifikowany"
 
-#: src/components/trade/tradebox/account-panel.tsx:214
+#: src/components/trade/tradebox/account-panel.tsx:225
 msgid "Unified Account Leverage"
 msgstr "Dźwignia konta zunifikowanego"
 
-#: src/components/trade/tradebox/account-panel.tsx:212
+#: src/components/trade/tradebox/account-panel.tsx:223
 msgid "Unified Account Ratio"
 msgstr "Wskaźnik konta zunifikowanego"
 
-#: src/components/trade/tradebox/account-panel.tsx:211
+#: src/components/trade/tradebox/account-panel.tsx:222
 msgid "Unified Account Summary"
 msgstr "Podsumowanie konta zunifikowanego"
 
@@ -2951,7 +2951,7 @@ msgstr "Nieznany symbol: {symbolName}"
 msgid "Unrealized P&L"
 msgstr "Niezrealizowany PnL"
 
-#: src/components/trade/tradebox/account-panel.tsx:83
+#: src/components/trade/tradebox/account-panel.tsx:94
 msgid "Unrealized PNL"
 msgstr "Niezrealizowany PnL"
 
@@ -3063,8 +3063,8 @@ msgstr "Przy cenie mark 100 USD ustawiasz stop sprzedaży na 95 USD i limit na 9
 
 #: src/components/trade/positions/balances-tab.tsx:182
 #: src/components/trade/positions/balances-tab.tsx:254
-#: src/components/trade/tradebox/account-panel.tsx:111
-#: src/components/trade/tradebox/account-panel.tsx:114
+#: src/components/trade/tradebox/account-panel.tsx:122
+#: src/components/trade/tradebox/account-panel.tsx:125
 msgid "Withdraw"
 msgstr "Wypłać"
 

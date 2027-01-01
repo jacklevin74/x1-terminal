@@ -7,7 +7,7 @@ import { RollingNumber } from "@/components/ui/rolling-number";
 import { FALLBACK_VALUE_PLACEHOLDER } from "@/config/app";
 import { useAllDexsAccountState } from "@/hooks/trade/use-account-balances";
 import { formatPercent, formatUSD } from "@/lib/format";
-import { useInfo } from "@/lib/hyperliquid";
+import { useInfo, useSubscription } from "@/lib/hyperliquid";
 import { spotUsdPrices, summarizeAccount } from "@/lib/positions/account-summary";
 import { getValueColorClass } from "@/lib/ui/value-color";
 import { useDepositModalActions } from "@/stores/use-global-modal-store";
@@ -18,10 +18,17 @@ export function AccountPanel() {
 	const { open: openDepositModal } = useDepositModalActions();
 	const { isConnected } = useConnection();
 	const state = useAllDexsAccountState();
-	const metaOptions = { enabled: isConnected, staleTime: 300_000 };
+	const metaOptions = { enabled: isConnected, staleTime: 300_000, persist: true };
 	const metas = useInfo("allPerpMetas", undefined, metaOptions);
 	const dexs = useInfo("perpDexs", undefined, metaOptions);
-	const spot = useInfo("spotMetaAndAssetCtxs", undefined, { enabled: isConnected, refetchInterval: 30_000 });
+	const spotMeta = useInfo("spotMeta", undefined, metaOptions);
+	const live = useSubscription("spotAssetCtxs", undefined, { enabled: isConnected, throttleMs: 5000 });
+	const contexts = live.status === "active" && spotMeta.data ? live.data : undefined;
+	const spot = useInfo("spotMetaAndAssetCtxs", undefined, {
+		enabled: isConnected && !contexts,
+		staleTime: 30_000,
+		refetchInterval: 30_000,
+	});
 
 	const collateral: Record<string, number> = {};
 	if (metas.data && dexs.data && !metas.isError && !dexs.isError) {
@@ -30,7 +37,11 @@ export function AccountPanel() {
 			if (name !== undefined) collateral[name] = meta.collateralToken;
 		});
 	}
-	const prices = spot.data ? spotUsdPrices(spot.data[0].universe, spot.data[1]) : { 0: 1 };
+	const [universe, spotContexts] =
+		contexts && spotMeta.data
+			? [spotMeta.data.universe, contexts]
+			: [spot.data?.[0].universe ?? [], spot.data?.[1] ?? []];
+	const prices = spotUsdPrices(universe, spotContexts);
 
 	const summary = summarizeAccount({
 		states: state.clearinghouseStates,

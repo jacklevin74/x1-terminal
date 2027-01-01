@@ -34,6 +34,9 @@ function createManualChunks(id: string) {
 }
 
 const config = defineConfig({
+  // Only embed the switch. Node addresses and provider credentials stay on the server.
+  // Routing is opt-in: a provider secret in the environment must not turn it on.
+  define: { __X1_INFO_PROXY__: JSON.stringify(process.env.X1_INFO_PROXY === 'true') },
   envDir: "../..",
   server: {
     strictPort: false,

@@ -12,7 +12,7 @@ vi.mock("@/hooks/use-trading-account", () => ({
 }));
 vi.mock("@/lib/network", () => ({ getNetwork: () => state.network }));
 vi.mock("@/lib/hyperliquid", () => ({
-	useHyperliquid: () => ({ info: { userFillsByTime: state.request } }),
+	useHyperliquid: () => ({ displayInfo: { userFillsByTime: state.request } }),
 	useSubscription: () => ({ data: state.live }),
 }));
 let root: ReturnType<typeof createRoot>;
@@ -106,4 +106,29 @@ it("keeps fills older than 24 hours when a longer window is requested", async ()
 	expect(month!.fills.map((fill) => fill.tid)).toEqual([2, 1]);
 	const starts = state.request.mock.calls.map((call) => now - call[0].startTime);
 	expect(starts.some((age) => age > 29 * 86_400_000)).toBe(true);
+});
+
+it("uses a fresh complete chart cache for the same account's day without a second request", async () => {
+	client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+	const now = Date.now(),
+		day = 86400000;
+	const recent = { coin: "BTC", tid: 1, hash: "0xab", time: now - 1000 };
+	client.setQueryData(["persisted", `trade-history-${30 * day}-v1`, "mainnet", "0x111", false], {
+		fills: [recent, { ...recent, tid: 2, time: now - 2 * day }],
+		limited: false,
+		through: now,
+		from: now - 30 * day,
+	});
+	let result: ReturnType<typeof useTradeHistory>;
+	function Probe() {
+		result = useTradeHistory();
+		return null;
+	}
+	root = createRoot(document.createElement("div"));
+	await act(async () => root.render(createElement(QueryClientProvider, { client }, createElement(Probe))));
+	await act(async () => {
+		await new Promise((resolve) => setTimeout(resolve, 20));
+	});
+	expect(result!.fills).toEqual([recent]);
+	expect(state.request).not.toHaveBeenCalled();
 });

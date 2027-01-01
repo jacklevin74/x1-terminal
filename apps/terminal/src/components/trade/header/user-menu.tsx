@@ -27,18 +27,18 @@ export function UserMenu() {
 	const mutating = useIsMutating() > 0;
 	const select = useTradingAccountStore((s) => s.select);
 	const { resetForm } = useOrderEntryActions();
+	const [menuOpen, setMenuOpen] = useState(false);
 	const subaccounts = useInfo(
 		"subAccounts",
 		{ user: address ?? zeroAddress },
-		{ enabled: isConnected && !!address, refetchOnWindowFocus: true, refetchInterval: 30000 },
+		{ enabled: menuOpen && isConnected && !!address, staleTime: 10_000, refetchInterval: 30_000 },
 	);
 	const main = useInfo(
 		"clearinghouseState",
 		{ user: address ?? zeroAddress },
-		{ enabled: isConnected && !!address, refetchOnWindowFocus: true, refetchInterval: 30000 },
+		{ enabled: menuOpen && isConnected && !!address, staleTime: 10_000, refetchInterval: 30_000 },
 	);
 	const [open, setOpen] = useState(false);
-	const [menuOpen, setMenuOpen] = useState(false);
 	const [exportOpen, setExportOpen] = useState(false);
 
 	if (!isConnected || !address) {

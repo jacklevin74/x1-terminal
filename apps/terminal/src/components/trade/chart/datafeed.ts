@@ -8,7 +8,7 @@ import { withRetry } from "@/lib/chart/retry";
 import { getCandleStore, streamKey } from "@/lib/chart/store";
 import { coinFromSymbolName, inferPriceScaleFromMids, symbolFromCoin } from "@/lib/chart/symbol";
 import { colorToHex, getChartColors } from "@/lib/chart/theme-colors";
-import { getDexFromName, getInfoClient, getMarketKindFromName } from "@/lib/hyperliquid";
+import { getDexFromName, getDisplayInfoClient, getInfoClient, getMarketKindFromName } from "@/lib/hyperliquid";
 import type {
 	Bar,
 	DatafeedConfiguration,
@@ -274,7 +274,7 @@ export function createDatafeed(getFills: () => readonly ExecutionFill[] = () => 
 				const key = cacheKey(symbolInfo, resolution);
 				const beforeRequest = store.getState().getLastBar(key);
 				const candles = await withRetry(() =>
-					getInfoClient().candleSnapshot({
+					getDisplayInfoClient().candleSnapshot({
 						coin,
 						interval,
 						startTime: fromMs,
@@ -348,7 +348,9 @@ export function createDatafeed(getFills: () => readonly ExecutionFill[] = () => 
 				if (endTime <= startTime) return;
 				refreshing = true;
 				try {
-					const candles = await withRetry(() => getInfoClient().candleSnapshot({ coin, interval, startTime, endTime }));
+					const candles = await withRetry(() =>
+						getDisplayInfoClient().candleSnapshot({ coin, interval, startTime, endTime }),
+					);
 					if (!active()) return;
 					for (const bar of filterAndSortBars(candles.map(candleSnapshotToBar), startTime, endTime)) {
 						if (!pending.has(bar.time)) pending.set(bar.time, bar);

@@ -8,6 +8,7 @@ export {
 	calculateAssetId,
 	createExchangeClient,
 	createKey,
+	displayInfoQueryOptions,
 	type ExchangeMethod,
 	type ExchangeParams,
 	type ExchangeResponse,
@@ -99,6 +100,7 @@ export {
 export type { MarketKind } from "@/domain/market";
 
 import {
+	getDisplayInfoClient as getDisplayInfoClientBase,
 	getInfoClient as getInfoClientBase,
 	getSubscriptionClient as getSubscriptionClientBase,
 } from "@hypeterminal/hl-react";
@@ -106,6 +108,10 @@ import { isTestnet } from "@/lib/network";
 
 export function getInfoClient() {
 	return getInfoClientBase(isTestnet());
+}
+
+export function getDisplayInfoClient() {
+	return getDisplayInfoClientBase(isTestnet());
 }
 
 export function getSubscriptionClient() {

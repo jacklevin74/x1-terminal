@@ -28,6 +28,7 @@ function createMockSubscriptionClient(): SubscriptionClient {
 export function MockHyperliquidProvider({ children, value = EMPTY_MOCK_VALUE }: MockHyperliquidProviderProps) {
 	const mockValue: HyperliquidContextValue = {
 		info: createMockInfoClient(),
+		displayInfo: createMockInfoClient(),
 		subscription: createMockSubscriptionClient(),
 		env: "Testnet" as HyperliquidEnv,
 		isTestnet: true,

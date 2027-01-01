@@ -7,7 +7,7 @@ import { loadFillsForward } from "@/lib/trade/fill-history";
 
 export function useXntRewards(enabled = true) {
 	const { address, isConnected } = useTradingAccount();
-	const { info } = useHyperliquid();
+	const { displayInfo } = useHyperliquid();
 	const active = enabled && isConnected && !!address;
 	return useQuery({
 		queryKey: ["xnt-rewards-v1", getNetwork(), address?.toLowerCase()],
@@ -17,7 +17,7 @@ export function useXntRewards(enabled = true) {
 		queryFn: async ({ signal }) => {
 			const now = Date.now();
 			const { fills, limited } = await loadFillsForward(
-				(startTime, endTime) => info.userFillsByTime({ user: address!, startTime, endTime }, signal),
+				(startTime, endTime) => displayInfo.userFillsByTime({ user: address!, startTime, endTime }, signal),
 				now,
 				0,
 			);
