@@ -60,6 +60,7 @@ export type {
 	SpotToken as MarketSpotToken,
 	UnifiedMarket,
 } from "./markets/types";
+export type { AssertCanOrder } from "./order-assets";
 export type { HyperliquidContextValue, HyperliquidProviderProps } from "./provider";
 export { HyperliquidProvider, useConfig, useHyperliquid, useHyperliquidOptional } from "./provider";
 export { createKey, infoKeys, serializeKey, subscriptionKeys } from "./query/keys";

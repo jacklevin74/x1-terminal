@@ -4,8 +4,9 @@ export function getWalletConnectProjectId(env: PublicEnv = import.meta.env): str
 	return env.VITE_WALLET_CONNECT_PROJECT_ID?.trim() || undefined;
 }
 
+/** Mainnet is the default. Only an explicit "true" selects testnet. */
 export function isHyperliquidTestnet(env: PublicEnv = import.meta.env): boolean {
-	return env.VITE_HYPERLIQUID_TESTNET !== "false";
+	return env.VITE_HYPERLIQUID_TESTNET?.trim() === "true";
 }
 
 export function isPerfEnabled(env: PublicEnv = import.meta.env): boolean {

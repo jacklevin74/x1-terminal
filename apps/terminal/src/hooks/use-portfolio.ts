@@ -19,7 +19,7 @@ export function usePortfolio(viewAddress?: `0x${string}`): { address: `0x${strin
 	const live = { enabled, display: true, staleTime: 10_000, refetchInterval: REFRESH_MS };
 	const history = { enabled, display: true, staleTime: 45_000, refetchInterval: 60_000 };
 	const [fundingStart] = useState(() => Date.now() - FUNDING_WINDOW_MS);
-	const { displayInfo } = useHyperliquid();
+	const { displayInfo, env } = useHyperliquid();
 
 	const portfolio = useInfo("portfolio", { user: u }, live);
 	const main = useInfo("clearinghouseState", { user: u }, live);
@@ -27,7 +27,7 @@ export function usePortfolio(viewAddress?: `0x${string}`): { address: `0x${strin
 	const builderDexs = (dexs.data ?? []).flatMap((d) => (d?.name ? [d.name] : []));
 	const builders = useQueries({
 		queries: builderDexs.map((dex) => ({
-			...displayInfoQueryOptions(displayInfo, "clearinghouseState", { user: u, dex }),
+			...displayInfoQueryOptions(env, displayInfo, "clearinghouseState", { user: u, dex }),
 			enabled,
 			staleTime: 10_000,
 			refetchInterval: REFRESH_MS,

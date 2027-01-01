@@ -1,6 +1,7 @@
 import type { ExchangeClient } from "@nktkas/hyperliquid";
 import { type UseMutationResult, useMutation } from "@tanstack/react-query";
 import { assertExchange } from "../errors";
+import { getOrderAssetIds } from "../order-assets";
 import { useHyperliquid } from "../provider";
 import { getExchangeMethodConfig } from "../registries/exchange";
 import type { HyperliquidQueryError, MutationParameter } from "../types";
@@ -12,7 +13,7 @@ export function useExchange<M extends ExchangeMethod>(
 	options: MutationParameter<ExchangeResponse<M>, ExchangeParams<M>> = {},
 ): UseMutationResult<ExchangeResponse<M>, HyperliquidQueryError, ExchangeParams<M>> {
 	const { trading, user } = useHyperliquidClients();
-	const { builderConfig, clientKey, vaultAddress } = useHyperliquid();
+	const { builderConfig, clientKey, vaultAddress, assertCanOrder } = useHyperliquid();
 
 	const config = getExchangeMethodConfig(method);
 	const exchange = config.client === "user" ? user : trading;
@@ -20,6 +21,8 @@ export function useExchange<M extends ExchangeMethod>(
 	const mutationKey = config.useClientKey ? ["hl", method, clientKey] : ["hl", method];
 
 	const mutationFn = (params: ExchangeParams<M>): Promise<ExchangeResponse<M>> => {
+		const orderAssetIds = getOrderAssetIds(method, params);
+		if (orderAssetIds) assertCanOrder?.(orderAssetIds);
 		const subaccountMethods = new Set([
 			"order",
 			"cancel",

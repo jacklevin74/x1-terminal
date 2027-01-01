@@ -15,7 +15,7 @@ pnpm dev
 
 Set `VITE_BUILDER_ADDRESS` in the root `.env` to your public Ethereum builder address. Never enter a private key. Without a valid nonzero builder address, markets remain available but setup and order submission are blocked. Vite reads environment files from the repository root.
 
-Testnet is the default. Settings and the testnet banner allow switching networks; switching reloads the app. `VITE_HYPERLIQUID_TESTNET=false` changes the default to mainnet for new sessions.
+Mainnet is the default. Settings and the testnet banner allow switching networks; switching reloads the app. `VITE_HYPERLIQUID_TESTNET=true` changes the default to testnet for new sessions.
 
 ```sh
 pnpm typecheck
@@ -67,7 +67,7 @@ For the configured mainnet build, run `npm run deploy:vercel` from this checkout
 1. Push this repository to a new GitHub repository.
 2. In Vercel, choose **Add New → Project**, import that repository, and give it a new project name. Do not link an existing project.
 3. Use the repository root as Root Directory and **Other** for the framework. The included `vercel.json` declares the install command, build command, static output, and SPA rewrite.
-4. Select Node 22.x or newer. Add `VITE_BUILDER_ADDRESS` and `VITE_HYPERLIQUID_TESTNET=true` to Preview and Production environment settings. These are build-time public values; redeploy after changing them.
+4. Select Node 22.x or newer. Add `VITE_BUILDER_ADDRESS` to Preview and Production environment settings. Add `VITE_HYPERLIQUID_TESTNET=false` to Production and `VITE_HYPERLIQUID_TESTNET=true` to Preview. Git deployments use these settings and do not run `scripts/deploy-vercel.sh`. These are build-time public values; redeploy after changing them.
 5. Deploy. Branch pushes create preview deployments. Open the preview and complete the real-wallet checklist in BUILD-REPORT.md on testnet before enabling mainnet.
 
 CLI alternative, from a checkout with Vercel CLI installed:

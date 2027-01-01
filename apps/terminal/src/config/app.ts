@@ -1,3 +1,5 @@
+import { isHyperliquidTestnet } from "./env";
+
 export const APP_NAME = "X1 Terminal";
 export const APP_VERSION = "v0.1.0";
 
@@ -21,10 +23,11 @@ export const STORAGE_KEYS = {
 	LOCALE: "x1-display-language",
 	MARKET_PREFS: "market-prefs-v2",
 	// Keep saved network choices separate when the deployment default changes.
-	GLOBAL_SETTINGS: `x1-global-settings-v1-${import.meta.env.VITE_HYPERLIQUID_TESTNET === "false" ? "mainnet" : "testnet"}`,
+	GLOBAL_SETTINGS: `x1-global-settings-v1-${isHyperliquidTestnet() ? "testnet" : "mainnet"}`,
 	META_CACHE: "hyperliquid-meta-cache-v2",
 	SIDEBAR_STATE: "sidebar_state-v2",
 	ORDER_ENTRY: "order-entry-v2",
+	// Market caches: add the network with networkStorageKey().
 	LAST_MARK: "hl-last-mark-v1",
 	MARKETS_STATS: "hl-mkt-stats-v1",
 	RECENT_WALLETS: "hypeterminal:recent-wallets",
@@ -32,7 +35,7 @@ export const STORAGE_KEYS = {
 	LEGACY_METADATA: "hl-markets-meta-v1",
 } as const;
 
-export const RQ_CACHE_BUSTER = "v1";
+export const RQ_CACHE_BUSTER = "v2";
 
 export const GITHUB_URL = "https://github.com/vipineth/hypeterminal/";
 export const TOKEN_ICON_BASE_URL = "https://app.hyperliquid.xyz/coins";

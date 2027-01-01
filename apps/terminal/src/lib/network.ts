@@ -1,4 +1,5 @@
 import { STORAGE_KEYS } from "@/config/app";
+import { isHyperliquidTestnet } from "@/config/env";
 import { getDemoAddress } from "@/lib/demo/demo-mode";
 export type Network = "mainnet" | "testnet";
 export function getStoredNetwork(): Network {
@@ -8,12 +9,18 @@ export function getStoredNetwork(): Network {
 			if (network === "mainnet" || network === "testnet") return network;
 		} catch {}
 	}
-	return import.meta.env.VITE_HYPERLIQUID_TESTNET === "false" ? "mainnet" : "testnet";
+	return isHyperliquidTestnet() ? "testnet" : "mainnet";
 }
+let pageNetwork: Network | undefined;
+/** The network this page loaded with. A switch here or in another tab applies only after a reload. */
 export function getNetwork(): Network {
-	if (getDemoAddress()) return "mainnet";
-	return getStoredNetwork();
+	pageNetwork ??= getDemoAddress() ? "mainnet" : getStoredNetwork();
+	return pageNetwork;
 }
 export function isTestnet() {
 	return getNetwork() === "testnet";
+}
+/** Asset indexes and prices differ by network, so each network keeps its own saved copy. */
+export function networkStorageKey(key: string) {
+	return `${key}-${getNetwork()}`;
 }

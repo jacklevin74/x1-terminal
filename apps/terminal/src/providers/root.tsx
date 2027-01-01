@@ -2,7 +2,7 @@ import { HyperliquidProvider, PERSISTED_QUERY_PREFIX } from "@hypeterminal/hl-re
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persister";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { connect, reconnect } from "@wagmi/core";
 import { Fragment, useEffect } from "react";
@@ -14,7 +14,9 @@ import { RQ_CACHE_MAX_AGE_MS } from "@/config/time";
 import { config, DEMO_ADDRESS } from "@/config/wagmi";
 import { useTradingAccount } from "@/hooks/use-trading-account";
 import { MarketsProvider } from "@/lib/hyperliquid/markets";
-import { getNetwork } from "@/lib/network";
+import { getNetwork, networkStorageKey } from "@/lib/network";
+import { assertMarketsReady } from "@/lib/trade/order-guard";
+import { useNetwork } from "@/stores/use-global-settings-store";
 import "@/lib/i18n";
 
 const network = getNetwork();
@@ -25,6 +27,10 @@ const isServer = typeof document === "undefined";
 if (!isServer) {
 	try {
 		localStorage.removeItem(STORAGE_KEYS.LEGACY_METADATA);
+		// Saved before the keys named a network, so the data can belong to either one.
+		localStorage.removeItem(STORAGE_KEYS.RQ_CACHE);
+		localStorage.removeItem(STORAGE_KEYS.MARKETS_STATS);
+		localStorage.removeItem(STORAGE_KEYS.LAST_MARK);
 	} catch {}
 }
 
@@ -32,7 +38,7 @@ const persister = isServer
 	? null
 	: createSyncStoragePersister({
 			storage: window.localStorage,
-			key: STORAGE_KEYS.RQ_CACHE,
+			key: networkStorageKey(STORAGE_KEYS.RQ_CACHE),
 			throttleTime: 1000,
 		});
 
@@ -58,6 +64,8 @@ function HyperliquidBridge({ children }: { children: React.ReactNode }) {
 		};
 	}, []);
 	const { ownerAddress: address, subaccount } = useTradingAccount();
+	const queryClient = useQueryClient();
+	const selectedNetwork = useNetwork();
 
 	return (
 		<HyperliquidProvider
@@ -66,6 +74,7 @@ function HyperliquidBridge({ children }: { children: React.ReactNode }) {
 			vaultAddress={subaccount?.address}
 			builderConfig={DEFAULT_BUILDER_CONFIG}
 			agentName={APP_NAME}
+			assertCanOrder={(assetIds) => assertMarketsReady(queryClient, network, selectedNetwork, assetIds)}
 		>
 			<MarketsProvider>
 				<Fragment key={`${address ?? "disconnected"}:${subaccount?.address ?? "main"}`}>{children}</Fragment>
