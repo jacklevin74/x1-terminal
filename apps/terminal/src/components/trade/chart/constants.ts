@@ -42,3 +42,6 @@ export {
 	CHART_ALL_MIDS_TTL_MS as ALL_MIDS_TTL_MS,
 	CHART_DATAFEED_CONFIG,
 };
+
+export const TRADINGVIEW_PLOT_CLASS = "top-10 left-13";
+export const KLINE_PLOT_CLASS = "top-8 max-md:top-10";

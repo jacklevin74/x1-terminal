@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 import { formatDateTimeShort, formatPercent } from "@/lib/format";
 import { niceTicks } from "@/lib/portfolio/format";
 import { getValueColorClass } from "@/lib/ui/value-color";
+import { ChartCover } from "./chart-cover";
 import { ChartStatus } from "./chart-status";
 
 const INTERVALS = [
@@ -172,7 +173,7 @@ export function FundingChart({ coin }: Props) {
 			>
 				{last > first && xLabels.map((time) => <span key={time}>{formatDay(time)}</span>)}
 			</div>
-			{isLoading && <ChartStatus label={t`Loading`} pulse className="top-9" />}
+			<ChartCover loading={isLoading} plotClassName="top-9" />
 			{!isLoading && series.length < 2 && <ChartStatus label={getStatusLabel()} className="top-9" />}
 		</div>
 	);

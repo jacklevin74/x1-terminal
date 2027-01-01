@@ -2,11 +2,10 @@ import { cn } from "@/lib/cn";
 
 interface Props {
 	label: string;
-	pulse?: boolean;
 	className?: string;
 }
 
-export function ChartStatus({ label, pulse = false, className }: Props) {
+export function ChartStatus({ label, className }: Props) {
 	return (
 		<output
 			className={cn(
@@ -14,7 +13,7 @@ export function ChartStatus({ label, pulse = false, className }: Props) {
 				className,
 			)}
 		>
-			<span className={cn(pulse && "animate-pulse motion-reduce:animate-none")}>{label}</span>
+			{label}
 		</output>
 	);
 }

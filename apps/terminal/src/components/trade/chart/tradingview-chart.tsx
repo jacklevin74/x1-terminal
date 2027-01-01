@@ -14,7 +14,9 @@ import { browserChartTimezone } from "@/lib/chart/timezone";
 import { setChartResolution, useChartIntervalStore } from "@/stores/use-chart-interval-store";
 import { chartMarksLabel, toggleChartMarks, useChartMarksStore } from "@/stores/use-chart-marks-store";
 import type { ActionId, IChartingLibraryWidget, ResolutionString } from "@/types/charting_library";
+import { ChartCover } from "./chart-cover";
 import { ChartLineTags } from "./chart-line-tags";
+import { ChartStatus } from "./chart-status";
 import {
 	CHART_CUSTOM_FONT_FAMILY,
 	CHART_DISABLED_FEATURES,
@@ -26,8 +28,9 @@ import {
 	CHART_WIDGET_DEFAULTS,
 	DEFAULT_CHART_SYMBOL,
 	DEFAULT_CHART_THEME,
+	TRADINGVIEW_PLOT_CLASS,
 } from "./constants";
-import { createDatafeed } from "./datafeed";
+import { createDatafeed, type HistoryStatus } from "./datafeed";
 import { useExecutionFills } from "./use-execution-fills";
 import { useTradingViewLines } from "./use-tradingview-lines";
 
@@ -51,6 +54,11 @@ export function TradingViewChart({
 	const chartKey = `${locale}:${symbol}:${interval}:${theme}`;
 	const [readyWidget, setReadyWidget] = useState<{ widget: IChartingLibraryWidget; key: string } | null>(null);
 	const activeWidget = readyWidget?.key === chartKey ? readyWidget.widget : null;
+	const [headerKey, setHeaderKey] = useState<string | null>(null);
+	const [history, setHistory] = useState<{ key: string; status: HistoryStatus } | null>(null);
+	const historyStatus = history?.key === chartKey ? history.status : "loading";
+	const hasFailed = historyStatus === "failed";
+	const isLoading = !hasFailed && (historyStatus === "loading" || !activeWidget);
 	const lineTags = useTradingViewLines(activeWidget, symbol, positionDex);
 	const hidden = useChartMarksStore((state) => state.hidden);
 	const fills = useExecutionFills();
@@ -76,6 +84,7 @@ export function TradingViewChart({
 		let stopIntervalTracking: (() => void) | undefined;
 		let stopMarksButton: (() => void) | undefined;
 		chartReadyRef.current = false;
+		setHistory(null);
 
 		const initWidget = async () => {
 			try {
@@ -106,7 +115,12 @@ export function TradingViewChart({
 				const widget = new window.TradingView.widget({
 					container: containerRef.current,
 					library_path: CHART_LIBRARY_PATH,
-					datafeed: createDatafeed(() => fillsRef.current),
+					datafeed: createDatafeed(
+						() => fillsRef.current,
+						(status) => {
+							if (!disposed) setHistory({ key: chartKey, status });
+						},
+					),
 					symbol: symbol,
 					interval: (interval ?? useChartIntervalStore.getState().resolution) as ResolutionString,
 					locale,
@@ -159,6 +173,7 @@ export function TradingViewChart({
 
 				widget.headerReady().then(() => {
 					if (disposed || widgetRef.current !== widget) return;
+					setHeaderKey(chartKey);
 					stopMarksButton = mountMarksHeaderButton(widget);
 				});
 
@@ -200,7 +215,7 @@ export function TradingViewChart({
 					});
 				}
 			} catch {
-				// widgetRef stays null on failure; source toggle then shows default chart
+				if (!disposed) setHistory({ key: chartKey, status: "failed" });
 			}
 		};
 
@@ -211,6 +226,7 @@ export function TradingViewChart({
 			stopIntervalTracking?.();
 			stopMarksButton?.();
 			setReadyWidget(null);
+			setHeaderKey(null);
 			if (widgetRef.current) {
 				widgetRef.current.remove();
 				widgetRef.current = null;
@@ -227,6 +243,13 @@ export function TradingViewChart({
 		<div className="relative w-full h-full" style={{ minHeight: CHART_MIN_HEIGHT_PX }}>
 			<div ref={containerRef} className="w-full h-full" />
 			<ChartLineTags widget={activeWidget} tags={lineTags} />
+			<ChartCover
+				loading={isLoading}
+				framed={headerKey === chartKey}
+				overChart={!!activeWidget}
+				plotClassName={TRADINGVIEW_PLOT_CLASS}
+			/>
+			{hasFailed && <ChartStatus label={t`Failed to load chart.`} className={TRADINGVIEW_PLOT_CLASS} />}
 		</div>
 	);
 }

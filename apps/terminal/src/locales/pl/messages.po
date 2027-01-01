@@ -96,7 +96,7 @@ msgstr "Wolumen 24 h"
 msgid "30 days"
 msgstr "30 dni"
 
-#: src/components/trade/chart/funding-chart.tsx:104
+#: src/components/trade/chart/funding-chart.tsx:105
 msgid "30-day total"
 msgstr "Suma z 30 dni"
 
@@ -469,7 +469,7 @@ msgstr "Nie można przejść do trybu izolowanego przy otwartej pozycji. Najpier
 msgid "Change leverage"
 msgstr "Zmień dźwignię"
 
-#: src/components/trade/chart/chart-panel.tsx:44
+#: src/components/trade/chart/chart-panel.tsx:45
 #: src/components/trade/mobile/mobile-market-panel.tsx:25
 msgid "Chart"
 msgstr "Wykres"
@@ -696,7 +696,7 @@ msgstr "Nie udało się pobrać sald tokenów"
 msgid "Could not link mobile device."
 msgstr "Nie udało się połączyć urządzenia mobilnego."
 
-#: src/components/trade/chart/funding-chart.tsx:181
+#: src/components/trade/chart/funding-chart.tsx:182
 msgid "Could not load funding history"
 msgstr "Nie udało się wczytać historii finansowania"
 
@@ -798,7 +798,7 @@ msgid "Daily loss stop reached. Opens and adds are blocked; the executor can onl
 msgstr "Osiągnięto dzienny limit straty. Otwieranie i zwiększanie pozycji jest zablokowane. Do północy UTC automat może tylko zmniejszać ekspozycję."
 
 #: src/components/trade/chart/chart-source-toggle.tsx:46
-#: src/components/trade/chart/tradingview-chart.tsx:184
+#: src/components/trade/chart/tradingview-chart.tsx:199
 msgid "Default"
 msgstr "Domyślne"
 
@@ -1044,7 +1044,8 @@ msgstr "Nie udało się wczytać sald"
 msgid "Failed to load balances."
 msgstr "Nie udało się wczytać sald."
 
-#: src/components/trade/chart/kline-chart.tsx:343
+#: src/components/trade/chart/kline-chart.tsx:344
+#: src/components/trade/chart/tradingview-chart.tsx:252
 msgid "Failed to load chart."
 msgstr "Nie udało się wczytać wykresu."
 
@@ -1137,7 +1138,7 @@ msgstr "Częstotliwość"
 msgid "From"
 msgstr "Z"
 
-#: src/components/trade/chart/chart-panel.tsx:47
+#: src/components/trade/chart/chart-panel.tsx:48
 #: src/components/trade/chart/token-selector-columns.ts:83
 #: src/components/trade/chart/token-selector-content.tsx:25
 #: src/components/trade/mobile/mobile-market-bar.tsx:90
@@ -1160,11 +1161,11 @@ msgstr "Finansowanie / Odliczanie"
 msgid "Funding History"
 msgstr "Historia finansowania"
 
-#: src/components/trade/chart/funding-chart.tsx:100
+#: src/components/trade/chart/funding-chart.tsx:101
 msgid "Funding rate"
 msgstr "Stawka finansowania"
 
-#: src/components/trade/chart/funding-chart.tsx:132
+#: src/components/trade/chart/funding-chart.tsx:133
 msgid "Funding rate chart"
 msgstr "Wykres stawki finansowania"
 
@@ -1374,9 +1375,7 @@ msgid "Live fast top of book with refreshed depth at every size."
 msgstr "Najlepsze oferty w czasie rzeczywistym i aktualna głębokość rynku dla każdej wielkości zlecenia."
 
 #: src/components/portfolio/portfolio-chart.tsx:70
-#: src/components/trade/chart/chart-panel.tsx:97
-#: src/components/trade/chart/funding-chart.tsx:175
-#: src/components/trade/chart/kline-chart.tsx:342
+#: src/components/trade/chart/chart-cover.tsx:56
 #: src/components/ui/spinner.tsx:9
 msgid "Loading"
 msgstr "Wczytywanie"
@@ -1717,7 +1716,7 @@ msgstr "Brak sald pasujących do filtrów."
 msgid "No fills found."
 msgstr "Brak realizacji."
 
-#: src/components/trade/chart/funding-chart.tsx:182
+#: src/components/trade/chart/funding-chart.tsx:183
 msgid "No funding history for this market"
 msgstr "Brak historii finansowania dla tego rynku"
 
@@ -2960,7 +2959,7 @@ msgid "Trading key still approved until {agentExpiresLabel}. Create a new link t
 msgstr "Klucz handlowy jest nadal ważny do {agentExpiresLabel}. Utwórz nowy link do importu na telefonie."
 
 #: src/components/trade/chart/chart-source-toggle.tsx:59
-#: src/components/trade/chart/tradingview-chart.tsx:174
+#: src/components/trade/chart/tradingview-chart.tsx:189
 msgid "TradingView"
 msgstr "TradingView"
 
@@ -3084,7 +3083,7 @@ msgstr "Podsumowanie konta zunifikowanego"
 msgid "Unknown error"
 msgstr "Nieznany błąd"
 
-#: src/components/trade/chart/datafeed.ts:238
+#: src/components/trade/chart/datafeed.ts:244
 msgid "Unknown symbol: {symbolName}"
 msgstr "Nieznany symbol: {symbolName}"
 
@@ -3102,7 +3101,7 @@ msgid "Unsaved settings. Save before enabling. Changes to an active trader apply
 msgstr "Masz niezapisane ustawienia. Zapisz je przed włączeniem. Zmiany w działającym automacie zaczną obowiązywać w następnym cyklu."
 
 #. placeholder {0}: String(resolution)
-#: src/components/trade/chart/datafeed.ts:278
+#: src/components/trade/chart/datafeed.ts:287
 msgid "Unsupported resolution: {0}"
 msgstr "Nieobsługiwany interwał: {0}"
 

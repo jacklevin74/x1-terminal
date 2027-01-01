@@ -11,7 +11,8 @@ import { createLazyComponent } from "@/lib/lazy";
 import { useRenderCommitTrack } from "@/lib/performance/render-profile";
 import { getMarketPriceDecimals } from "@/lib/trade/price-decimals";
 import { useTheme } from "@/stores/use-global-settings-store";
-import { ChartStatus } from "./chart-status";
+import { ChartCover } from "./chart-cover";
+import { KLINE_PLOT_CLASS, TRADINGVIEW_PLOT_CLASS } from "./constants";
 import { FundingChart } from "./funding-chart";
 
 const TradingViewChart = createLazyComponent(() => import("./tradingview-chart"), "TradingViewChart");
@@ -57,7 +58,7 @@ export function ChartPanel({ yAxisInside = false }: { yAxisInside?: boolean } = 
 			<div className={cn("min-h-0 flex-1", view === "funding" && "hidden")}>
 				{chartType === "default" && selectedMarket && (
 					<ClientOnly>
-						<Suspense fallback={<ChartLoadingFallback />}>
+						<Suspense fallback={<ChartLoadingFallback plotClassName={KLINE_PLOT_CLASS} />}>
 							<KlineChart
 								yAxisInside={yAxisInside}
 								symbol={selectedMarket.name}
@@ -76,7 +77,7 @@ export function ChartPanel({ yAxisInside = false }: { yAxisInside?: boolean } = 
 				)}
 				{chartType === "tradingview" && selectedMarket && (
 					<ClientOnly>
-						<Suspense fallback={<ChartLoadingFallback />}>
+						<Suspense fallback={<ChartLoadingFallback plotClassName={TRADINGVIEW_PLOT_CLASS} />}>
 							<TradingViewChart
 								positionDex={getPositionDex(selectedMarket)}
 								symbol={selectedMarket.name}
@@ -91,10 +92,14 @@ export function ChartPanel({ yAxisInside = false }: { yAxisInside?: boolean } = 
 	);
 }
 
-function ChartLoadingFallback() {
+interface FallbackProps {
+	plotClassName: string;
+}
+
+function ChartLoadingFallback({ plotClassName }: FallbackProps) {
 	return (
 		<div className="relative h-full w-full">
-			<ChartStatus label={t`Loading`} pulse />
+			<ChartCover loading framed={false} plotClassName={plotClassName} />
 		</div>
 	);
 }
