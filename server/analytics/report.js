@@ -47,7 +47,8 @@ export async function buildReport(params,directory=dataDirectory()) {
   }catch(error){files.push({name:basename(name),status:"invalid",reason:error instanceof Error ? error.message.slice(0,160) : "Cannot read file"});}
  }
  let collection=null;
- try {const saved=JSON.parse(await readFile(resolve(directory,"collection.json"),"utf8"));if(saved.source==="quicknode_sql" && saved.builder===params.builder)collection=saved;}catch{}
+ try {const saved=JSON.parse(await readFile(resolve(directory,"collection.json"),"utf8"));if(saved.source==="quicknode_sql" && saved.builder===params.builder)collection=saved;}
+ catch(error) {if(error.code!=="ENOENT")warnings.push("Local collection.json is unreadable or invalid; collection state cannot be verified.");}
  const loaded=files.filter(f=>f.status==="loaded").length;
  const report=aggregateFills(fills,quotes);const selected=params.address?report.users.filter(u=>u.address===params.address):report.users;
  const users=selected.slice(params.offset,params.offset+params.limit);

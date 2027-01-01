@@ -46,13 +46,20 @@ function blobSettings(builder,token) {
 }
 async function boundedJson(response) {
  if(Number(response.headers.get("content-length"))>MAX_SNAPSHOT_BYTES)throw new RemoteError("Snapshot exceeds size limit.",413);
- const chunks=[];let bytes=0;for await(const chunk of response.body){bytes+=chunk.length;if(bytes>MAX_SNAPSHOT_BYTES)throw new RemoteError("Snapshot exceeds size limit.",413);chunks.push(chunk);}
+ if(!response.body)throw new RemoteError("Stored analytics snapshot is invalid.");
+ const chunks=[];let bytes=0;
+ try{for await(const chunk of response.body){bytes+=chunk.length;if(bytes>MAX_SNAPSHOT_BYTES)throw new RemoteError("Snapshot exceeds size limit.",413);chunks.push(chunk);}}
+ catch(error){if(error instanceof RemoteError)throw error;throw new RemoteError("Remote analytics storage is unavailable.");}
  try{return JSON.parse(Buffer.concat(chunks).toString("utf8"));}catch{throw new RemoteError("Stored analytics snapshot is invalid.");}
 }
 // Token-based HTTP protocol used by @vercel/blob 2.8 (API version 12).
 // Private downloads use cache=0, matching the SDK's useCache:false behavior.
 export async function readRemoteSnapshot(builder,{fetcher=fetch,token=process.env.BLOB_READ_WRITE_TOKEN,databaseUrl=neonDatabaseUrl()}={}) {
- if(databaseUrl){try{const snapshot=await readNeonSnapshot(builder,{fetcher,databaseUrl});return snapshot?{snapshot:validateSnapshot(snapshot,builder),etag:null}:null;}catch{throw new RemoteError("Neon analytics storage is unavailable.");}}
+ if(databaseUrl){
+  let snapshot;try{snapshot=await readNeonSnapshot(builder,{fetcher,databaseUrl});}
+  catch(error){throw new RemoteError(error instanceof SyntaxError?"Stored analytics snapshot is invalid.":"Neon analytics storage is unavailable.");}
+  return snapshot?{snapshot:validateSnapshot(snapshot,builder),etag:null}:null;
+ }
  const {url}=blobSettings(builder,token);let response;
  try{response=await fetcher(url,{headers:{Authorization:`Bearer ${token}`},cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000)});}catch{throw new RemoteError("Remote analytics storage is unavailable.");}
  if(response.status===404)return null;if(!response.ok)throw new RemoteError("Cannot read remote analytics storage.");
