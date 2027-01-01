@@ -278,7 +278,7 @@ msgstr "Activo"
 msgid "Assets"
 msgstr ""
 
-#: src/components/trade/tradebox/order-toast.tsx:111
+#: src/components/trade/tradebox/order-toast.tsx:107
 msgid "at"
 msgstr ""
 
@@ -881,7 +881,7 @@ msgstr ""
 #~ msgstr ""
 
 #: src/components/trade/mobile/offline-banner.tsx:87
-#: src/components/trade/tradebox/order-toast.tsx:137
+#: src/components/trade/tradebox/order-toast.tsx:133
 msgid "Dismiss"
 msgstr "Descartar"
 

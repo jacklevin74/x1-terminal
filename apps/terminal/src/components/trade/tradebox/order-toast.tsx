@@ -5,7 +5,7 @@ import { ORDER_TOAST_SUCCESS_DURATION_MS } from "@/config/time";
 import { cn } from "@/lib/cn";
 import { type OrderQueueItem, useOrderQueue, useOrderQueueActions } from "@/stores/use-order-queue-store";
 
-const RING = 2 * Math.PI * 13;
+const RING = 100;
 
 function useAutoRemove(order: OrderQueueItem, onRemove: () => void) {
 	useEffect(() => {
@@ -66,16 +66,17 @@ function StatusRing({ o }: { o: OrderQueueItem }) {
 	const done = o.status === "success";
 	return (
 		<span className="relative flex size-8 shrink-0 items-center justify-center">
-			<svg viewBox="0 0 32 32" className="absolute inset-0 -rotate-90" aria-hidden="true">
-				<circle cx="16" cy="16" r="13" fill="none" strokeWidth="2" className="stroke-control" />
+			<svg viewBox="0 0 32 32" className="absolute inset-0" aria-hidden="true">
+				<rect x="3" y="3" width="26" height="26" fill="none" strokeWidth="2" className="stroke-stroke-weak" />
 				{done && (
-					<circle
-						cx="16"
-						cy="16"
-						r="13"
+					<rect
+						x="3"
+						y="3"
+						width="26"
+						height="26"
+						pathLength={RING}
 						fill="none"
 						strokeWidth="2"
-						strokeLinecap="round"
 						strokeDasharray={RING}
 						className="stroke-market-up animate-ring-drain"
 						style={{ animationDuration: `${ORDER_TOAST_SUCCESS_DURATION_MS}ms`, ["--ring" as string]: RING }}
@@ -94,26 +95,21 @@ function Pill({ o, onRemove }: { o: OrderQueueItem; onRemove: () => void }) {
 	const type = typeLabel(o);
 	const failed = o.status === "failed";
 	return (
-		<div
-			className={cn(
-				"flex w-fit max-w-[min(360px,calc(100vw-48px))] items-center gap-3 rounded-full bg-black py-2 pr-5 pl-2 shadow-menu",
-				failed && "rounded-[22px]",
-			)}
-		>
+		<div className="flex w-fit max-w-[min(360px,calc(100vw-48px))] items-center gap-3 rounded-4 bg-control-hover py-2 pr-5 pl-2 shadow-menu">
 			<StatusRing o={o} />
 			<div className="flex min-w-0 flex-col">
 				<span className="truncate text-sm text-fg tabular-nums">
-					{type && <span className="text-fg-muted">{type} </span>}
+					{type && <span className="text-fg-secondary">{type} </span>}
 					{verb(o)} {o.size} {o.market}
 					{o.price && (
-						<span className="text-fg-muted">
+						<span className="text-fg-secondary">
 							{" "}
 							{t`at`} {o.price}
 						</span>
 					)}
 				</span>
 				{(o.tpPrice || o.slPrice) && (
-					<span className="text-xs text-fg-muted tabular-nums">
+					<span className="text-xs text-fg-secondary tabular-nums">
 						{o.tpPrice && <>TP {o.tpPrice} </>}
 						{o.slPrice && <>SL {o.slPrice}</>}
 					</span>
@@ -125,7 +121,7 @@ function Pill({ o, onRemove }: { o: OrderQueueItem; onRemove: () => void }) {
 					"ml-2 shrink-0 text-xs",
 					o.outcome === "filled" && "text-market-up",
 					failed && "text-market-down",
-					!failed && o.outcome !== "filled" && "text-fg-muted",
+					!failed && o.outcome !== "filled" && "text-fg-secondary",
 				)}
 			>
 				{outcomeWord(o)}
@@ -135,7 +131,7 @@ function Pill({ o, onRemove }: { o: OrderQueueItem; onRemove: () => void }) {
 					type="button"
 					onClick={onRemove}
 					aria-label={t`Dismiss`}
-					className="-mr-2 flex size-6 shrink-0 items-center justify-center rounded-full text-fg-muted transition-colors hover:bg-control hover:text-fg"
+					className="-mr-2 flex size-6 shrink-0 items-center justify-center rounded-4 text-fg-secondary transition-colors hover:bg-control hover:text-fg"
 				>
 					<XIcon className="size-3.5" />
 				</button>
