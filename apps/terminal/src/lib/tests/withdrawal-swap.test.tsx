@@ -9,7 +9,10 @@ vi.mock("@lingui/core/macro", () => ({
 	t: (strings: TemplateStringsArray, ...values: unknown[]) =>
 		strings.reduce((s, part, i) => s + part + (values[i] ?? ""), ""),
 }));
-vi.mock("@lingui/react/macro", () => ({ Trans: ({ children }: { children: ReactNode }) => children }));
+vi.mock("@lingui/react/macro", () => ({
+	Trans: ({ children }: { children: ReactNode }) => children,
+	useLingui: () => ({ t: String.raw }),
+}));
 vi.mock("@/lib/hyperliquid/hooks/useMarketsInfo", () => ({
 	useMarketsInfo: () => ({
 		spotMarkets: [

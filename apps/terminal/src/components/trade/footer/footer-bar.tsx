@@ -9,6 +9,7 @@ import { cn } from "@/lib/cn";
 import { formatTime } from "@/lib/format";
 import { type ApiStatus, useApiStatus } from "@/lib/hyperliquid";
 import { useCommandMenuActions } from "@/stores/use-global-modal-store";
+import { DbIpAttribution } from "../components/db-ip-attribution";
 import { FooterStatusDot } from "./footer-status-dot";
 
 function getStatusDisplay(status: ApiStatus) {
@@ -64,6 +65,8 @@ export function FooterBar() {
 				<kbd className="pointer-events-none font-sans tabular-nums text-fg-disabled">{"⌘K"}</kbd>
 			</Button>
 			<div className="flex shrink-0 items-center gap-3">
+				<DbIpAttribution />
+				<Divider orientation="vertical" className="h-3 self-center" />
 				<ClientOnly>
 					<FooterClock />
 				</ClientOnly>

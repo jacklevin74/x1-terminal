@@ -4,6 +4,7 @@ import { zeroAddress } from "viem";
 import { useConnection } from "wagmi";
 import { AUTO_TRADER_BUILDER, AUTO_TRADER_MIN_EQUITY } from "@/config/auto-trader";
 import { useSubmitPlan } from "@/hooks/trade/use-submit-plan";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { useTradingAccount } from "@/hooks/use-trading-account";
 import { type ChoiceFields, submitChoice } from "@/lib/auto-trader/choice";
 import { closeNow } from "@/lib/auto-trader/close-now";
@@ -14,6 +15,7 @@ import { autoTraderPhase } from "@/lib/auto-trader/phase";
 import { accountEquity, allowedMarkets, validateSettings } from "@/lib/auto-trader/targets";
 import type { AutoTraderSettings } from "@/lib/auto-trader/types";
 import { useAgentWallet, useHyperliquid, useInfo } from "@/lib/hyperliquid";
+import { assertTradingAllowed } from "@/lib/trading-access";
 
 type Op = "start" | "pause" | "settings" | "flatten" | "remove";
 
@@ -23,6 +25,7 @@ export function useAutoTrader() {
 	const { env, info } = useHyperliquid();
 	const { submitPlan } = useSubmitPlan();
 	const tradingAgent = useAgentWallet();
+	const { canTrade } = useTradingAccess();
 	const master = address ?? zeroAddress;
 	const available = env === "Mainnet" && isConnected && !!address;
 	const status = useAutoTraderStatus(master, available);
@@ -142,6 +145,7 @@ export function useAutoTrader() {
 					await control.mutateAsync({ action: "pause", body: {} });
 					return;
 				}
+				assertTradingAllowed();
 				if (!tradingAgent.isReady) {
 					window.dispatchEvent(new Event("x1:setup"));
 					throw new Error("Enable trading first, then close the positions.");
@@ -177,6 +181,7 @@ export function useAutoTrader() {
 
 	return {
 		demo: isDemoSession(),
+		blocked: !canTrade && !isDemoSession(),
 		available,
 		env,
 		phase,

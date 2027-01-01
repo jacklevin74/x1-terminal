@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { autoTraderErrorMessage } from "@/lib/auto-trader/error-message";
 import { formatUSD } from "@/lib/format";
 import { useHyperliquidClients } from "@/lib/hyperliquid";
+import { assertTradingAllowed } from "@/lib/trading-access";
 
 interface Target {
 	address: `0x${string}`;
@@ -22,6 +23,7 @@ export function useSubaccountActions() {
 		setBusy(true);
 		const id = toast.loading("Confirm in your wallet.");
 		try {
+			assertTradingAllowed();
 			await job(user);
 			toast.success(done, { id });
 			return true;

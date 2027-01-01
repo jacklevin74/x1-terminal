@@ -32,6 +32,7 @@ function Icon({ className }: { className?: string }) {
 
 vi.mock("@lingui/react/macro", () => ({
 	Trans: ({ children }: { children: ReactNode }) => renderChildren(children),
+	useLingui: () => ({ t: String.raw }),
 }));
 
 vi.mock("@lingui/core/macro", () => ({

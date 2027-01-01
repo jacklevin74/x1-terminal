@@ -22,6 +22,7 @@ import { HL_ALL_DEXS } from "@/config/app";
 import { buildOrderPlan } from "@/domain/trade/order-intent";
 import { useSubmitPlan } from "@/hooks/trade/use-submit-plan";
 import { useAutoManaged } from "@/hooks/use-auto-managed";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { useTradingAccount } from "@/hooks/use-trading-account";
 import { cn } from "@/lib/cn";
 import { useMarkets, useSubscription, useUserPositions } from "@/lib/hyperliquid";
@@ -103,6 +104,7 @@ export function PositionsTab() {
 	const [closingAssetIds, setClosingAssetIds] = useState<Set<number>>(() => new Set());
 
 	const { submitPlan } = useSubmitPlan();
+	const { canTrade, blockedMessage } = useTradingAccess();
 	const [actionError, setActionError] = useState<string | null>(null);
 
 	const { positions, isLoading: positionsLoading, hasError: positionsError } = useUserPositions();
@@ -323,7 +325,8 @@ export function PositionsTab() {
 											<button
 												type="button"
 												className={accountHeadActionClass}
-												disabled={!canCloseAll || closingAll}
+												title={blockedMessage}
+												disabled={!canTrade || !canCloseAll || closingAll}
 												onClick={() => setCloseAllOpen(true)}
 											>
 												{closingAll ? t`Closing...` : t`Close All`}
@@ -387,7 +390,7 @@ export function PositionsTab() {
 							intent="neutral"
 							size="md"
 							className="flex-1"
-							disabled={!canCloseAll || closingAll}
+							disabled={!canTrade || !canCloseAll || closingAll}
 							onClick={() => void handleCloseAll()}
 						>
 							{t`Close all at market`}

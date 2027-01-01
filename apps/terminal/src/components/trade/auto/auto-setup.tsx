@@ -91,7 +91,7 @@ export function AutoSetup() {
 					size="md"
 					className="w-full"
 					onClick={action.run}
-					disabled={setup.busy !== null || (action.needsBuilder && !setup.configured)}
+					disabled={setup.blocked || setup.busy !== null || (action.needsBuilder && !setup.configured)}
 					iconLeft={spinner(setup.current)}
 				>
 					{action.label}

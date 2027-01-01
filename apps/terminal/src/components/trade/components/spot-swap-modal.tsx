@@ -4,6 +4,7 @@ import { Trans } from "@lingui/react/macro";
 import { ArrowsDownUpIcon, CaretDownIcon, CaretLeftIcon, SpinnerGapIcon } from "@phosphor-icons/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
+import { TradingAccessNotice } from "@/components/trade/components/trading-access-notice";
 import { InfoRow, InfoRowGroup } from "@/components/ui/info-row";
 import { NumberInput } from "@/components/ui/number-input";
 import { DEFAULT_QUOTE_TOKEN } from "@/config/app";
@@ -339,6 +340,7 @@ export function SpotSwapModalContent({
 					</ModalTitle>
 				</ModalHeader>
 				<ModalContent className="flex flex-col gap-3">
+					<TradingAccessNotice />
 					{picking ? (
 						<SwapTokenPicker
 							tokens={picking === "from" ? availableFromTokens : availableToTokens}

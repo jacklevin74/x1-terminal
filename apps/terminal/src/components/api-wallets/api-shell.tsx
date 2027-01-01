@@ -1,4 +1,5 @@
 import { type ReactNode, Suspense } from "react";
+import { TradingAccessNotice } from "@/components/trade/components/trading-access-notice";
 import { APP_HEADER_OFFSET_CLASS, APP_HEADER_PLUS_BANNER_OFFSET_CLASS } from "@/config/layout";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/cn";
@@ -23,6 +24,7 @@ export function ApiShell({ children }: Props) {
 			{isMobile ? (
 				<div className="min-h-dvh w-full bg-background font-sans text-fg">
 					<MobileHeader />
+					<TradingAccessNotice className="mx-auto mt-3 w-[calc(100%-1.5rem)] max-w-3xl" />
 					{children}
 				</div>
 			) : (
@@ -34,6 +36,7 @@ export function ApiShell({ children }: Props) {
 				>
 					<TestnetBanner />
 					<TopNav />
+					<TradingAccessNotice className="mx-auto mt-3 w-[calc(100%-1.5rem)] max-w-3xl" />
 					{children}
 				</div>
 			)}

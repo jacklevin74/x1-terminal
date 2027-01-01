@@ -6,6 +6,7 @@ import { type Address, zeroAddress } from "viem";
 import { useConnection, useSwitchChain, useWalletClient } from "wagmi";
 import { ARBITRUM_CHAIN_ID } from "@/config/contracts";
 import { useCopyToClipboard } from "@/hooks/ui/use-copy-to-clipboard";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { cn } from "@/lib/cn";
 import {
 	createEc2Key,
@@ -150,6 +151,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 	const ownSubaccounts = (data: typeof subaccounts.data) =>
 		(data ?? []).filter((a) => a.master.toLowerCase() === owner?.toLowerCase());
 	const approve = useExchange("approveAgent");
+	const { canTrade } = useTradingAccess();
 	const approved = (key: Ec2Key) =>
 		approvals.data?.some(
 			(a) => a.address.toLowerCase() === key.agent.toLowerCase() && agentApprovalCurrent(a.validUntil),
@@ -480,7 +482,9 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 				</div>
 				<button
 					type="button"
-					disabled={!ready || !keys.data?.canCreate || !wallet || busy || !/^[-\w ]{1,16}$/.test(name.trim())}
+					disabled={
+						!canTrade || !ready || !keys.data?.canCreate || !wallet || busy || !/^[-\w ]{1,16}$/.test(name.trim())
+					}
 					onClick={() => mutation.mutate({ action: "create" })}
 					className={apiPrimaryButton}
 				>
@@ -545,6 +549,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 									<button
 										type="button"
 										disabled={
+											!canTrade ||
 											busy ||
 											!wallet ||
 											!usable ||
@@ -570,7 +575,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 									{step && (
 										<button
 											type="button"
-											disabled={busy || !wallet || (step !== "disable" && !approved(key))}
+											disabled={busy || !wallet || (step !== "disable" && (!canTrade || !approved(key)))}
 											onClick={() => register(key, step)}
 											className={cn(apiControlButton, step === "disable" && apiWarningButton)}
 										>
@@ -616,7 +621,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 										<button
 											type="button"
 											aria-label={`Enable KMS key ${key.name}`}
-											disabled={busy || !manage}
+											disabled={!canTrade || busy || !manage}
 											onClick={() => ask("enable", key)}
 											className={apiControlButton}
 										>
@@ -746,6 +751,7 @@ export function Ec2KmsKeys({ onAuthorized }: { onAuthorized: () => void }) {
 								type="button"
 								disabled={
 									busy ||
+									(!canTrade && pending.op === "enable") ||
 									(pending.op === "rename" &&
 										(!/^[-\w ]{1,16}$/.test(rename.trim()) || rename.trim() === pending.key.name))
 								}

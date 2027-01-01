@@ -14,6 +14,7 @@ import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { CaretDownIcon, CheckIcon, ShieldIcon, SpinnerGapIcon, StackIcon, WarningIcon } from "@phosphor-icons/react";
 import { useState } from "react";
+import { TradingAccessNotice } from "@/components/trade/components/trading-access-notice";
 import { FieldLabel } from "@/components/ui/field-label";
 import { MARGIN_MODE_SUCCESS_DURATION_MS } from "@/config/time";
 import { useAutoCloseSuccess } from "@/hooks/ui/use-auto-close-success";
@@ -154,6 +155,7 @@ function MarginModeModalBody({
 			</ModalHeader>
 
 			<ModalContent className="flex flex-col gap-4">
+				<TradingAccessNotice />
 				<div className="flex flex-col gap-2">
 					<FieldLabel>
 						<Trans>Margin mode</Trans>

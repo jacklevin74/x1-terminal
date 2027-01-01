@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useId, useRef, useState } from "react";
 import { isAddress, parseEther, zeroAddress } from "viem";
 import { useConnection } from "wagmi";
+import { TradingAccessNotice } from "@/components/trade/components/trading-access-notice";
 import { FieldLabel } from "@/components/ui/field-label";
 import { InfoRow, InfoRowGroup } from "@/components/ui/info-row";
 import { Input } from "@/components/ui/input";
@@ -11,6 +12,7 @@ import { NumberInput } from "@/components/ui/number-input";
 import { getTokenTransferDecimals } from "@/domain/market";
 import { getSpotAvailable } from "@/domain/trade/balances";
 import { useDefaultDexBalances } from "@/hooks/trade/use-account-balances";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { getInfoClient, useExchange } from "@/lib/hyperliquid";
 import { useSpotTokens } from "@/lib/hyperliquid/markets/use-spot-tokens";
 import { isTestnet } from "@/lib/network";
@@ -95,6 +97,7 @@ export function NativeWithdrawForm({
 	const { mutateAsync: spotSend, isPending: isSpotPending } = useExchange("spotSend");
 	const { mutateAsync: sendAsset, isPending: isAssetPending } = useExchange("sendAsset");
 	const isPending = isSpotPending || isAssetPending;
+	const { canTrade } = useTradingAccess();
 	const busy = preparing || isPending || swapBusy;
 	useEffect(() => {
 		onBusyChange?.(busy);
@@ -160,6 +163,7 @@ export function NativeWithdrawForm({
 		/* Input validation only. */
 	}
 	const canSubmit =
+		canTrade &&
 		isConnected &&
 		!!address &&
 		!!token &&
@@ -291,6 +295,7 @@ export function NativeWithdrawForm({
 			</ModalHeader>
 			<ModalContent>
 				<div className="space-y-3 text-xs">
+					<TradingAccessNotice />
 					{submitted ? (
 						<div className="space-y-2">
 							<output className="block text-market-up">Withdrawal submitted. Delivery to {chain} is processing.</output>
@@ -384,7 +389,7 @@ export function NativeWithdrawForm({
 										variant="link"
 										intent="neutral"
 										size="xs"
-										disabled={busy || review || !walletReady}
+										disabled={!canTrade || busy || review || !walletReady}
 										onClick={() => {
 											setSwapSubmitted(false);
 											setSwapDirection("buy");
@@ -395,7 +400,13 @@ export function NativeWithdrawForm({
 								</div>
 							)}
 							{!hasUnifiedSpotBalance(accountAbstraction) && !(usdcAvailable > 0) && Number(withdrawable) > 0 && (
-								<Button variant="link" intent="neutral" size="xs" disabled={busy} onClick={() => setTransferOpen(true)}>
+								<Button
+									variant="link"
+									intent="neutral"
+									size="xs"
+									disabled={!canTrade || busy}
+									onClick={() => setTransferOpen(true)}
+								>
 									Move USDC from perps to spot
 								</Button>
 							)}
@@ -428,7 +439,7 @@ export function NativeWithdrawForm({
 										variant="link"
 										intent="neutral"
 										size="xs"
-										disabled={busy}
+										disabled={!canTrade || busy}
 										onClick={() => setSwapDirection("gas")}
 									>
 										Swap some {asset} for USDC

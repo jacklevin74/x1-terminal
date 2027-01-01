@@ -1,7 +1,6 @@
 import { RabbyIcon } from "@/components/icons/rabby-icon";
 
 const WALLET_ICONS: Record<string, string> = {
-	x1: "/wallets/x1-wallet.svg",
 	phantom: "/wallets/phantom.svg",
 };
 

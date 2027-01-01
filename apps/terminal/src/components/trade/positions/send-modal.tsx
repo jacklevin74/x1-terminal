@@ -14,11 +14,13 @@ import { PaperPlaneTiltIcon, SpinnerGapIcon, WarningCircleIcon } from "@phosphor
 import { type ChangeEvent, useCallback, useMemo, useRef, useState } from "react";
 import { isAddress } from "viem";
 import { useConnection } from "wagmi";
+import { TradingAccessNotice } from "@/components/trade/components/trading-access-notice";
 import { NumberInput } from "@/components/ui/number-input";
 import { DEFAULT_QUOTE_TOKEN } from "@/config/app";
 import { exceedsBalance, getTokenTransferDecimals, isAmountWithinBalance } from "@/domain/market";
 import { type BalanceRow, getPerpAvailable, getSpotAvailable, getSpotAvailableValue } from "@/domain/trade/balances";
 import { useDefaultDexBalances } from "@/hooks/trade/use-account-balances";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { useExchange } from "@/lib/hyperliquid";
 import { useSpotTokens } from "@/lib/hyperliquid/markets/use-spot-tokens";
 import { floorToString, limitDecimalInput } from "@/lib/trade/numbers";
@@ -80,6 +82,7 @@ function SendModalBody({ onOpenChange, initialAsset, initialAccountType }: BodyP
 	const { perpSummary, spotBalances, spotAvailableAfterMaintenance } = useDefaultDexBalances();
 
 	const isPending = isSendAssetPending || isSpotSendPending;
+	const { canTrade } = useTradingAccess();
 
 	const availableSpotTokens = useMemo((): BalanceRow[] => {
 		if (!spotBalances?.length) return [];
@@ -121,7 +124,7 @@ function SendModalBody({ onOpenChange, initialAsset, initialAccountType }: BodyP
 
 	const isValidDestination = isAddress(destination);
 	const isValidAmount = isAmountWithinBalance(amount, availableBalance);
-	const canSend = isValidDestination && isValidAmount && !!tokenId && !isPending;
+	const canSend = canTrade && isValidDestination && isValidAmount && !!tokenId && !isPending;
 
 	function handleAccountTypeChange(value: string | null) {
 		if (!value) return;
@@ -219,6 +222,7 @@ function SendModalBody({ onOpenChange, initialAsset, initialAccountType }: BodyP
 
 			<ModalContent>
 				<div className="space-y-3">
+					<TradingAccessNotice />
 					{accountType === "spot" && (selectedToken === "USOL" || selectedToken === "UETH") && (
 						<Button
 							variant="secondary"

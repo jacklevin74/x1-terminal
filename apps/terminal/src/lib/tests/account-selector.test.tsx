@@ -29,7 +29,6 @@ vi.mock("@/lib/hyperliquid", () => ({
 }));
 vi.mock("@/components/trade/components/account-mode-control", () => ({ AccountModeControl: () => null }));
 vi.mock("@/components/trade/components/wallet-modal", () => ({ WalletModal: () => null }));
-vi.mock("@/components/trade/components/export-key-modal", () => ({ ExportKeyModal: () => null }));
 vi.mock("@hypeterminal/ui", () => ({ Button: () => null, dropdownTriggerVariants: () => "" }));
 vi.mock("@/components/ui/popover", () => ({
 	Popover: ({ children }: { children: ReactNode }) => <div>{children}</div>,

@@ -7,7 +7,7 @@ import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client
 import { connect, reconnect } from "@wagmi/core";
 import { Fragment, useEffect } from "react";
 import { WagmiProvider } from "wagmi";
-import { JurisdictionGate } from "@/components/trade/components/jurisdiction-gate";
+import { JurisdictionCheck } from "@/components/trade/components/jurisdiction-check";
 import { APP_NAME, RQ_CACHE_BUSTER, STORAGE_KEYS } from "@/config/app";
 import { DEFAULT_BUILDER_CONFIG } from "@/config/hyperliquid";
 import { RQ_CACHE_MAX_AGE_MS } from "@/config/time";
@@ -15,6 +15,7 @@ import { config, DEMO_ADDRESS } from "@/config/wagmi";
 import { useTradingAccount } from "@/hooks/use-trading-account";
 import { MarketsProvider } from "@/lib/hyperliquid/markets";
 import { getNetwork } from "@/lib/network";
+import { assertTradingAllowed } from "@/lib/trading-access";
 import "@/lib/i18n";
 
 const network = getNetwork();
@@ -51,7 +52,7 @@ function HyperliquidBridge({ children }: { children: React.ReactNode }) {
 		const resume = () => {
 			void reconnect(config);
 		};
-		const events = ["x1Wallet#initialized", "ethereum#initialized", "solana#initialized"];
+		const events = ["ethereum#initialized", "solana#initialized"];
 		for (const event of events) window.addEventListener(event, resume);
 		return () => {
 			for (const event of events) window.removeEventListener(event, resume);
@@ -65,6 +66,7 @@ function HyperliquidBridge({ children }: { children: React.ReactNode }) {
 			userAddress={address}
 			vaultAddress={subaccount?.address}
 			builderConfig={DEFAULT_BUILDER_CONFIG}
+			assertWriteAllowed={assertTradingAllowed}
 			agentName={APP_NAME}
 		>
 			<MarketsProvider>
@@ -80,9 +82,8 @@ export function RootProvider({ children, queryClient }: { children: React.ReactN
 			<WagmiProvider config={config}>
 				<QueryClientProvider client={queryClient}>
 					<I18nProvider i18n={i18n}>
-						<JurisdictionGate>
-							<HyperliquidBridge>{children}</HyperliquidBridge>
-						</JurisdictionGate>
+						<JurisdictionCheck />
+						<HyperliquidBridge>{children}</HyperliquidBridge>
 					</I18nProvider>
 				</QueryClientProvider>
 			</WagmiProvider>
@@ -103,9 +104,8 @@ export function RootProvider({ children, queryClient }: { children: React.ReactN
 				}}
 			>
 				<I18nProvider i18n={i18n}>
-					<JurisdictionGate>
-						<HyperliquidBridge>{children}</HyperliquidBridge>
-					</JurisdictionGate>
+					<JurisdictionCheck />
+					<HyperliquidBridge>{children}</HyperliquidBridge>
 				</I18nProvider>
 			</PersistQueryClientProvider>
 		</WagmiProvider>

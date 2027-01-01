@@ -31,6 +31,7 @@ interface Props {
 	days: number;
 	busy: boolean;
 	canAuthorize: boolean;
+	canTrade: boolean;
 	onName: (value: string) => void;
 	onAgent: (value: string) => void;
 	onDays: (value: number) => void;
@@ -205,7 +206,7 @@ export function ApiKeysView(props: Props) {
 													type="button"
 													aria-label={`Remove API wallet ${label}`}
 													onClick={() => props.onRequestRemove(agent.address)}
-													disabled={props.busy}
+													disabled={props.busy || !props.canTrade}
 													className="text-error transition-colors hover:brightness-125 disabled:cursor-not-allowed disabled:text-fg-disabled"
 												>
 													Remove
@@ -268,7 +269,7 @@ export function ApiKeysView(props: Props) {
 								</button>
 								<button
 									type="button"
-									disabled={props.busy}
+									disabled={props.busy || !props.canTrade}
 									onClick={() => props.onRemove(removing)}
 									className={apiDangerButton}
 								>

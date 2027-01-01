@@ -70,7 +70,7 @@ export function useAutoTraderMutation(master: Address) {
 					throw new Error("Wallet or network changed. Reconnect the intended owner account.");
 			};
 			assertAccount();
-			if (!wallet) throw new Error("Unlock and connect your Rabby, X1 or Phantom owner wallet to continue.");
+			if (!wallet) throw new Error("Unlock and connect your Rabby or Phantom owner wallet to continue.");
 			const abort = new AbortController();
 			controller.current = abort;
 			try {

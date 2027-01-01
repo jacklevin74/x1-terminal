@@ -12,6 +12,7 @@ import {
 } from "wagmi";
 import { ARBITRUM_CHAIN_ID, CONTRACTS, MIN_DEPOSIT_USDC, USDC_DECIMALS } from "@/config/contracts";
 import { isTestnet } from "@/lib/network";
+import { assertTradingAllowed } from "@/lib/trading-access";
 
 export type DepositStatus = "idle" | "pending" | "confirming" | "success" | "error";
 
@@ -110,6 +111,7 @@ export function useDeposit(): UseDepositResult {
 
 	const deposit = useCallback(
 		(amount: string) => {
+			assertTradingAllowed();
 			if (!address || isTestnet()) return;
 			write(
 				{

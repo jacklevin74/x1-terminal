@@ -1,4 +1,5 @@
 import { type Address, type Hex, isAddress, keccak256, toBytes } from "viem";
+import { assertTradingAllowed } from "@/lib/trading-access";
 import {
 	buildReadMessage,
 	buildRegistrationMessage,
@@ -235,6 +236,7 @@ export async function createEc2Key({
 	days,
 	...signer
 }: Omit<Signer, "owner"> & { owner: Address; name: string; days: number }) {
+	assertTradingAllowed();
 	signer.assertOwner();
 	if (!isAddress(owner) || !NAME.test(name) || name !== name.trim() || ![7, 30, 90].includes(days))
 		throw Error("Choose a key name and a supported expiry.");
@@ -255,6 +257,7 @@ export async function manageEc2Key({
 	days,
 	...signer
 }: Omit<Signer, "owner"> & { op: Ec2ManageOp; owner: Address; id: string; name?: string; days?: number }) {
+	if (op === "enable") assertTradingAllowed();
 	signer.assertOwner();
 	if (!isAddress(owner) || !ID.test(id)) throw Error("Select a key belonging to this owner.");
 	if (op === "rename" && (!name || !NAME.test(name) || name !== name.trim()))
@@ -352,6 +355,7 @@ export async function registerEc2Key({
 	assertOwner: () => void;
 	fetcher?: typeof fetch;
 }) {
+	if (action !== "disable") assertTradingAllowed();
 	assertOwner();
 	const message = buildRegistrationMessage({ action, owner, key, binding, limits }),
 		{ result, registration } = await relay(owner, message, sign, assertOwner, fetcher);

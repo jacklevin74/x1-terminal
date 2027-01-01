@@ -1,6 +1,7 @@
 import { Modal, ModalContent, ModalFooter, ModalHeader, ModalPopup, ModalTitle } from "@hypeterminal/ui";
 import { useState } from "react";
 import type { Address } from "viem";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import type { Ec2Key } from "@/lib/ec2-keys/api";
 import {
 	CAP_CEILINGS,
@@ -36,6 +37,7 @@ interface Props {
 }
 
 export function KmsRegistrationModal({ kmsKey, owner, subaccounts, busy, message, error, onClose, onSubmit }: Props) {
+	const { canTrade } = useTradingAccess();
 	const registration = hasDetails(kmsKey.registration) && kmsKey.registration.registered ? kmsKey.registration : null;
 	const [vault, setVault] = useState<string>(registration?.vault ?? "");
 	const [limits, setLimits] = useState<RegistrationLimits>(registration ? limitsOf(registration) : NO_LIMITS);
@@ -132,7 +134,7 @@ export function KmsRegistrationModal({ kmsKey, owner, subaccounts, busy, message
 					</button>
 					<button
 						type="button"
-						disabled={busy || !valid}
+						disabled={!canTrade || busy || !valid}
 						onClick={() => onSubmit(binding, limits)}
 						className={apiPrimaryButton}
 					>

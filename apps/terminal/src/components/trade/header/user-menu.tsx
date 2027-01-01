@@ -1,5 +1,5 @@
 import { Button, dropdownTriggerVariants } from "@hypeterminal/ui";
-import { CaretDownIcon, CodeIcon, KeyIcon, SignOutIcon, SlidersHorizontalIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, CodeIcon, SignOutIcon, SlidersHorizontalIcon } from "@phosphor-icons/react";
 import { useIsMutating } from "@tanstack/react-query";
 import { useState } from "react";
 import { zeroAddress } from "viem";
@@ -11,10 +11,8 @@ import { cn } from "@/lib/cn";
 import { exitDemoMode } from "@/lib/demo/demo-mode";
 import { removeAgentFromStorage, useInfo } from "@/lib/hyperliquid";
 import { getNetwork } from "@/lib/network";
-import { clearX1Session } from "@/lib/x1/provider";
 import { useOrderEntryActions } from "@/stores/use-order-entry-store";
 import { useTradingAccountStore } from "@/stores/use-trading-account-store";
-import { ExportKeyModal } from "../components/export-key-modal";
 import { WalletLogo } from "../components/wallet-logo";
 import { WalletModal } from "../components/wallet-modal";
 import { AccountMenu } from "./account-menu";
@@ -39,7 +37,6 @@ export function UserMenu() {
 	);
 	const [open, setOpen] = useState(false);
 	const [menuOpen, setMenuOpen] = useState(false);
-	const [exportOpen, setExportOpen] = useState(false);
 
 	if (!isConnected || !address) {
 		return (
@@ -59,9 +56,8 @@ export function UserMenu() {
 	}
 
 	const owner = address;
-	const derived = connector?.id === "x1";
 	const demo = connector?.type === "mock";
-	const walletName = getWalletName(derived, connector);
+	const walletName = getWalletName(connector);
 	const activeAddress = active.address ?? owner;
 	const rows = (subaccounts.data ?? []).filter((row) => row.master.toLowerCase() === owner.toLowerCase());
 
@@ -101,7 +97,6 @@ export function UserMenu() {
 		}
 		removeAgentFromStorage("Testnet", owner);
 		removeAgentFromStorage("Mainnet", owner);
-		clearX1Session();
 		disconnect();
 	}
 
@@ -117,15 +112,6 @@ export function UserMenu() {
 			detail: "0.05% fee",
 			onSelect: () => window.dispatchEvent(new Event("x1:setup")),
 		},
-		...(derived
-			? [
-					{
-						label: "Export private key",
-						icon: <KeyIcon className="size-4" />,
-						onSelect: () => setExportOpen(true),
-					},
-				]
-			: []),
 	];
 
 	return (
@@ -155,7 +141,7 @@ export function UserMenu() {
 					<AccountMenu
 						accounts={accounts}
 						activeAddress={activeAddress}
-						walletLabel={getAccountLabel(derived, demo, walletName)}
+						walletLabel={demo ? "Read-only demo account" : walletName}
 						canManage={!demo}
 						switchDisabled={mutating}
 						loadError={!!subaccounts.isError}
@@ -175,13 +161,11 @@ export function UserMenu() {
 					/>
 				</PopoverContent>
 			</Popover>
-			{derived && exportOpen && <ExportKeyModal key={owner} address={owner} onClose={() => setExportOpen(false)} />}
 		</>
 	);
 }
 
-function getWalletName(derived: boolean, connector: { id: string; name: string } | undefined) {
-	if (derived) return "X1";
+function getWalletName(connector: { id: string; name: string } | undefined) {
 	if (connector?.id === "rabby") return "Rabby";
 	return connector?.name ?? "Wallet";
 }
@@ -200,10 +184,4 @@ function WalletLabel({ connector, demo, name }: WalletLabelProps) {
 			{name && <span className="truncate text-fg-muted max-md:hidden">{name}</span>}
 		</>
 	);
-}
-
-function getAccountLabel(derived: boolean, demo: boolean, walletName: string) {
-	if (demo) return "Read-only demo account";
-	if (derived) return "X1 Wallet derived key";
-	return walletName;
 }

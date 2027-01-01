@@ -4,8 +4,10 @@ import { createRoot } from "react-dom/client";
 import { restoreLocale } from "./lib/i18n";
 import { getRouter } from "./router";
 import "./styles.css";
+import { clearLegacySession } from "./lib/storage/clear-legacy-session";
 import { trackInputModality } from "./lib/ui/input-modality";
 
+clearLegacySession();
 trackInputModality();
 void restoreLocale().then(() => {
 	const router = getRouter();

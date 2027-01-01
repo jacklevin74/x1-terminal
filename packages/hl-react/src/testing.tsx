@@ -34,6 +34,7 @@ export function MockHyperliquidProvider({ children, value = EMPTY_MOCK_VALUE }: 
 		builderConfig: { b: "0x0000000000000000000000000000000000000000", f: 0 } as BuilderConfig,
 		agentName: "test",
 		clientKey: "mock",
+		assertWriteAllowed: () => {},
 		...value,
 	};
 

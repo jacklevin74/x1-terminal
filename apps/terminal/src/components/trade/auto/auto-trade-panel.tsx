@@ -89,6 +89,7 @@ function AutoControls({ auto }: { auto: ReturnType<typeof useAutoTrader> }) {
 	const { title, subtitle } = autoStatusText(auto.phase, status, timing?.at ? timing.label : null, now);
 	const settings = auto.settings;
 	const busy = auto.pending !== null || setup.busy !== null;
+	const locked = busy || auto.blocked;
 	const expiresSoon = !!status?.validUntil && (status.renewSoon || status.validUntil - now < RENEW_WINDOW_MS);
 	const live = auto.phase === "active" || auto.phase === "waiting";
 
@@ -107,12 +108,13 @@ function AutoControls({ auto }: { auto: ReturnType<typeof useAutoTrader> }) {
 					live={live}
 					stateLabel={live ? "Live" : PHASE_SHORT_LABEL[auto.phase]}
 					disabled={busy || auto.phase === "closing"}
+					changeDisabled={locked || auto.phase === "closing"}
 					onPause={() => void auto.pause()}
 					onApply={(fields) => void auto.applyChoice(fields)}
 				/>
 			) : (
 				<AutoChoice
-					startDisabled={busy || !settings || auto.phase === "closing"}
+					startDisabled={locked || !settings || auto.phase === "closing"}
 					onStart={(mode) => setStarting(choiceFields(mode))}
 					status={
 						<AutoStatusCard
@@ -148,7 +150,12 @@ function AutoControls({ auto }: { auto: ReturnType<typeof useAutoTrader> }) {
 					<span className="text-warning">
 						Trading key expires {new Date(status.validUntil).toLocaleDateString([], { month: "short", day: "numeric" })}
 					</span>
-					<button type="button" className="font-medium text-fg hover:opacity-80" onClick={() => setConfirm("renew")}>
+					<button
+						type="button"
+						disabled={locked}
+						className="font-medium text-fg hover:opacity-80 disabled:opacity-50"
+						onClick={() => setConfirm("renew")}
+					>
 						Renew
 					</button>
 				</div>
@@ -172,8 +179,9 @@ function AutoControls({ auto }: { auto: ReturnType<typeof useAutoTrader> }) {
 						<>
 							<button
 								type="button"
+								disabled={auto.blocked}
 								onClick={() => setEditingMarkets(true)}
-								className="flex items-center gap-3 rounded-8 bg-control px-3 py-2 text-left transition-colors hover:bg-control-hover"
+								className="disabled:opacity-50 flex items-center gap-3 rounded-8 bg-control px-3 py-2 text-left transition-colors hover:bg-control-hover"
 							>
 								<AutoIconStack coins={auto.markets} max={5} />
 								<span className="flex-1 text-xs text-fg-secondary">
@@ -186,7 +194,7 @@ function AutoControls({ auto }: { auto: ReturnType<typeof useAutoTrader> }) {
 								key={JSON.stringify(settings)}
 								saved={settings}
 								saving={auto.pending === "settings"}
-								disabled={busy || auto.phase === "closing"}
+								disabled={locked || auto.phase === "closing"}
 								onSave={auto.saveSettings}
 							/>
 						</>
@@ -197,7 +205,7 @@ function AutoControls({ auto }: { auto: ReturnType<typeof useAutoTrader> }) {
 			<div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-fg-secondary">
 				<button
 					type="button"
-					disabled={busy}
+					disabled={locked}
 					className="hover:text-fg disabled:opacity-50"
 					onClick={() => setConfirm("flatten")}
 				>
@@ -205,7 +213,7 @@ function AutoControls({ auto }: { auto: ReturnType<typeof useAutoTrader> }) {
 				</button>
 				<button
 					type="button"
-					disabled={busy}
+					disabled={locked}
 					className="hover:text-fg disabled:opacity-50"
 					onClick={() => setConfirm("renew")}
 				>

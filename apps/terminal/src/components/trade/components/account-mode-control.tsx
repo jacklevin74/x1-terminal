@@ -5,6 +5,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { useConnection } from "wagmi";
+import { TradingAccessNotice } from "@/components/trade/components/trading-access-notice";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { autoTraderErrorMessage } from "@/lib/auto-trader/error-message";
 import { cn } from "@/lib/cn";
 import { getInfoClient, useExchange } from "@/lib/hyperliquid";
@@ -60,6 +62,7 @@ function AccountModeContent({ address, testnet }: { address: `0x${string}`; test
 		retry: 1,
 	});
 	const change = useExchange("userSetAbstraction");
+	const { canTrade, blockedLabel } = useTradingAccess();
 	const current = modeLabel(mode.data);
 	const target = selected === "disabled" ? t`Manual` : t`Unified`;
 	const same = isCurrent(selected, mode.data);
@@ -107,6 +110,7 @@ function AccountModeContent({ address, testnet }: { address: `0x${string}`; test
 						<ModalDescription>{t`Current mode: ${mode.isError ? t`Unavailable` : current}`}</ModalDescription>
 					</ModalHeader>
 					<ModalContent className="flex flex-col gap-3">
+						<TradingAccessNotice />
 						<fieldset disabled={change.isPending} className="flex flex-col gap-2">
 							<legend className="sr-only">{t`Choose account mode`}</legend>
 							{options.map((option) => {
@@ -164,8 +168,13 @@ function AccountModeContent({ address, testnet }: { address: `0x${string}`; test
 								{t`Could not read the account mode. Retry`}
 							</button>
 						)}
-						<Button size="md" className="w-full" disabled={!mode.data || same || change.isPending} onClick={submit}>
-							{submitLabel(change.isPending, same, target)}
+						<Button
+							size="md"
+							className="w-full"
+							disabled={!canTrade || !mode.data || same || change.isPending}
+							onClick={submit}
+						>
+							{blockedLabel ?? submitLabel(change.isPending, same, target)}
 						</Button>
 					</ModalContent>
 				</ModalPopup>

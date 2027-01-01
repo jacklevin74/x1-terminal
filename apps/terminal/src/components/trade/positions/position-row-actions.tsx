@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { AutoLockedClose } from "@/components/trade/auto/auto-locked-close";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 
 interface Props {
 	disabled: boolean;
@@ -15,6 +16,8 @@ const action =
 
 export function PositionRowActions({ disabled, closing, lockedCoin, onLimit, onMarket, onReverse }: Props) {
 	const { t } = useLingui();
+	const { canTrade, blockedMessage } = useTradingAccess();
+	const blocked = disabled || !canTrade;
 	if (lockedCoin)
 		return (
 			<div className="inline-flex items-center justify-end gap-1">
@@ -34,14 +37,14 @@ export function PositionRowActions({ disabled, closing, lockedCoin, onLimit, onM
 			</div>
 		);
 	return (
-		<div className="inline-flex items-center justify-end gap-1">
-			<button type="button" className={action} onClick={onLimit} disabled={disabled}>
+		<div className="inline-flex items-center justify-end gap-1" title={blockedMessage}>
+			<button type="button" className={action} onClick={onLimit} disabled={blocked}>
 				{t`Limit`}
 			</button>
-			<button type="button" className={action} onClick={onMarket} disabled={disabled}>
+			<button type="button" className={action} onClick={onMarket} disabled={blocked}>
 				{closing ? t`Closing...` : t`Market`}
 			</button>
-			<button type="button" className={action} onClick={onReverse} disabled={disabled}>
+			<button type="button" className={action} onClick={onReverse} disabled={blocked}>
 				{t`Reverse`}
 			</button>
 		</div>

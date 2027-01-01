@@ -6,7 +6,11 @@ import { expect, it, vi } from "vitest";
 const state = vi.hoisted(() => ({ trading: null as null | { order: ReturnType<typeof vi.fn> } }));
 vi.mock("@tanstack/react-query", () => ({ useMutation: (options: unknown) => options }));
 vi.mock("@hypeterminal/hl-react/provider", () => ({
-	useHyperliquid: () => ({ builderConfig: { b: `0x${"ab".repeat(20)}`, f: 5 }, clientKey: "test" }),
+	useHyperliquid: () => ({
+		assertWriteAllowed: () => {},
+		builderConfig: { b: `0x${"ab".repeat(20)}`, f: 5 },
+		clientKey: "test",
+	}),
 }));
 vi.mock("@hypeterminal/hl-react/hooks/useClients", () => ({
 	useHyperliquidClients: () => ({ trading: state.trading, user: null }),

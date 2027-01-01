@@ -8,6 +8,7 @@ import { AutoTraderPanel } from "@/components/auto-trader/auto-trader-panel";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { BUILDER_CONFIGURED, DEFAULT_BUILDER_CONFIG } from "@/config/hyperliquid";
 import { useCopyToClipboard } from "@/hooks/ui/use-copy-to-clipboard";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { useTradingAccount } from "@/hooks/use-trading-account";
 import { cn } from "@/lib/cn";
 import { readAgentFromStorage, removeAgentFromStorage, useExchange, useHyperliquid, useInfo } from "@/lib/hyperliquid";
@@ -38,7 +39,7 @@ node --env-file=.env.agent apps/terminal/scripts/x1-agent.mjs order --file examp
 # Add --execute to submit the order`;
 export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: boolean }) {
 	const { address: tradingAddress } = useTradingAccount();
-	const { address, connector } = useConnection();
+	const { address } = useConnection();
 	const { data: wallet } = useWalletClient();
 	const { env } = useHyperliquid();
 	const ownerRef = useRef(address);
@@ -57,6 +58,7 @@ export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: bo
 	);
 	const approve = useExchange("approveAgent"),
 		approveFee = useExchange("approveBuilderFee");
+	const { canTrade } = useTradingAccess();
 	const [name, setName] = useState("X1 Bot"),
 		[agent, setAgent] = useState(""),
 		[days, setDays] = useState(30);
@@ -141,11 +143,7 @@ export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: bo
 					throw new Error(
 						"Unlock and connect the account owner's wallet to approve the fee. An API wallet cannot approve it.",
 					);
-				setFeeMessage(
-					connector?.id === "x1"
-						? "Submitting approval with your X1-derived Hyperliquid account…"
-						: `Confirm the ${builderFeeRate} builder fee approval in your wallet.`,
-				);
+				setFeeMessage(`Confirm the ${builderFeeRate} builder fee approval in your wallet.`);
 				await approveFee.mutateAsync({ builder: builderAddress, maxFeeRate: builderFeeRate });
 				check();
 			}
@@ -286,7 +284,8 @@ export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: bo
 					agent={agent}
 					days={days}
 					busy={busy}
-					canAuthorize={!busy && !!address && !!agent && (!secret || saved)}
+					canTrade={canTrade}
+					canAuthorize={canTrade && !busy && !!address && !!agent && (!secret || saved)}
 					onName={setName}
 					onAgent={(value) => {
 						setAgent(value);
@@ -364,10 +363,7 @@ export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: bo
 							</output>
 						</div>
 						<p className={apiNote}>
-							{connector?.id === "x1"
-								? "Approve with your X1-derived Hyperliquid account."
-								: "Approve with the account owner's wallet."}{" "}
-							This is separate from API wallet authorization.
+							Approve with the account owner's wallet. This is separate from API wallet authorization.
 						</p>
 						<dl className="flex flex-col gap-2 text-xs">
 							<FeeRow label="Account" value={`${address ?? "—"}, ${env}`} mono />
@@ -378,7 +374,7 @@ export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: bo
 							/>
 						</dl>
 						<div className="flex flex-wrap items-center gap-2">
-							<Button size="sm" disabled={!canSignFee} onClick={() => void updateFeeApproval(true)}>
+							<Button size="sm" disabled={!canTrade || !canSignFee} onClick={() => void updateFeeApproval(true)}>
 								{feeApproved ? `Reapprove ${builderFeeRate} fee` : `Approve ${builderFeeRate} fee`}
 							</Button>
 							<Button
@@ -455,7 +451,7 @@ export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: bo
 						<Button
 							size="md"
 							className="w-full"
-							disabled={busy || !address || !agent || !BUILDER_CONFIGURED || (!!secret && !saved)}
+							disabled={!canTrade || busy || !address || !agent || !BUILDER_CONFIGURED || (!!secret && !saved)}
 							onClick={() => void authorize()}
 						>
 							{busy ? "Confirm in wallet…" : "Authorize API Wallet"}
@@ -530,7 +526,7 @@ export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: bo
 												variant="ghost"
 												intent="error"
 												size="xs"
-												disabled={busy}
+												disabled={busy || !canTrade}
 												aria-label={`Remove API wallet ${label}`}
 												onClick={() => {
 													setPendingRemove(row.address);
@@ -571,7 +567,7 @@ export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: bo
 												variant="secondary"
 												intent="neutral"
 												size="xs"
-												disabled={!canSignFee}
+												disabled={!canTrade || !canSignFee}
 												title="Signed by the owner; applies to all agents of this account"
 												aria-label={`Approve account fee for ${label}`}
 												onClick={() => void updateFeeApproval(true)}
@@ -599,7 +595,12 @@ export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: bo
 													the owner wallet.
 												</p>
 												<div className="flex flex-wrap gap-2">
-													<Button intent="error" size="xs" disabled={busy} onClick={() => void authorize(row)}>
+													<Button
+														intent="error"
+														size="xs"
+														disabled={busy || !canTrade}
+														onClick={() => void authorize(row)}
+													>
 														{busy ? "Confirm in wallet…" : "Confirm removal"}
 													</Button>
 													<Button

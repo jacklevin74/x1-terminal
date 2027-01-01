@@ -1,6 +1,7 @@
 import nacl from "tweetnacl";
 import { type Address, type Hex, hexToBytes, isAddress, keccak256, toBytes } from "viem";
 import { AUTO_TRADER_API, AUTO_TRADER_BUILDER, AUTO_TRADER_SIGNAL } from "@/config/auto-trader";
+import { assertTradingAllowed } from "@/lib/trading-access";
 import type { AutoTraderAction, AutoTraderStatus, SealedAgentKey, Signal } from "./types";
 export const AUTH_DOMAIN = { name: "X1CopyBot", version: "1" } as const;
 export const AUTH_TYPES = {
@@ -136,6 +137,9 @@ export async function getNonce({
 }
 // Construct and hash the body exactly once. Registration seals inside this callback,
 // after fetching the nonce/public key; raw private keys never enter mutation variables.
+/** Allowed even where trading is blocked: they only stop the service from trading for the user. */
+const STOP_ACTIONS: ReadonlySet<AutoTraderAction> = new Set(["pause", "remove"]);
+
 export async function signedCall(
 	action: AutoTraderAction,
 	body: object | ((serverPublicKey: string) => object),
@@ -147,6 +151,7 @@ export async function signedCall(
 		(context.owner !== undefined && !isAddress(context.owner))
 	)
 		throw new Error("Invalid Auto Trader action.");
+	if (!STOP_ACTIONS.has(action)) assertTradingAllowed();
 	const { master, sign, assertAccount, signal, fetcher = fetch, api = AUTO_TRADER_API } = context;
 	assertAccount();
 	const n = await getNonce({ api, signal, fetcher });

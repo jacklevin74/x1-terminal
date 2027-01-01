@@ -25,9 +25,11 @@ import {
 } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import { useConnection } from "wagmi";
+import { TradingAccessNotice } from "@/components/trade/components/trading-access-notice";
 import { CopyStateIcon } from "@/components/ui/copy-state-icon";
 import { CopySwapLabel } from "@/components/ui/copy-swap-label";
 import { useCopyToClipboard } from "@/hooks/ui/use-copy-to-clipboard";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { shortenAddress } from "@/lib/format";
 import { useAgentWalletActions, useAgentWalletStorage, useExchange, useHyperliquid } from "@/lib/hyperliquid";
 import { createMobileAgentSyncUrl } from "@/lib/mobile-sync/sync-core";
@@ -64,6 +66,7 @@ export function MobileAgentSyncModal({ open, onOpenChange }: MobileAgentSyncModa
 	const localAgent = useAgentWalletStorage(env, address);
 	const { clearAgent } = useAgentWalletActions();
 	const approveAgent = useExchange("approveAgent");
+	const { canTrade } = useTradingAccess();
 	const { copied: copiedPhoneLink, copy: copyPhoneLink } = useCopyToClipboard();
 	const { copied: copiedPairingCode, copy: copyPairingCode } = useCopyToClipboard();
 	const [syncState, setSyncState] = useState<SyncState>({ status: "idle" });
@@ -243,6 +246,7 @@ export function MobileAgentSyncModal({ open, onOpenChange }: MobileAgentSyncModa
 			</ModalHeader>
 
 			<ModalContent className="space-y-4">
+				<TradingAccessNotice />
 				<div className="flex items-center justify-between gap-3 rounded-8 bg-control px-3 py-2 text-xs">
 					<span className="text-fg-muted">
 						<Trans>Using</Trans>
@@ -300,12 +304,16 @@ export function MobileAgentSyncModal({ open, onOpenChange }: MobileAgentSyncModa
 				)}
 
 				{isLinkExpired && (
-					<ExpiredLinkPanel state={syncState} onCreateNew={handleCreateSync} disabled={isPending || !address} />
+					<ExpiredLinkPanel
+						state={syncState}
+						onCreateNew={handleCreateSync}
+						disabled={!canTrade || isPending || !address}
+					/>
 				)}
 
 				<ResetMobileAccessPanel
 					state={resetState}
-					disabled={isPending || isResetting || !address}
+					disabled={!canTrade || isPending || isResetting || !address}
 					onReset={handleResetMobileAccess}
 				/>
 			</ModalContent>
@@ -318,7 +326,7 @@ export function MobileAgentSyncModal({ open, onOpenChange }: MobileAgentSyncModa
 						intent="brand"
 						size="sm"
 						onClick={handleCreateSync}
-						disabled={isPending || !address}
+						disabled={!canTrade || isPending || !address}
 						iconLeft={
 							isPending ? (
 								<SpinnerGapIcon className="size-3.5 animate-spin" />

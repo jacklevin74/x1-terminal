@@ -28,7 +28,7 @@ export function AutoMarketWarning({ coin, label, isPerp, className }: Props) {
 				</span>
 				<button
 					type="button"
-					disabled={busy}
+					disabled={busy || auto.blocked}
 					onClick={() => void auto.saveSettings(withoutMarket(settings, auto.universe, coin))}
 					className="shrink-0 text-fg-secondary transition-colors hover:text-fg disabled:opacity-50"
 				>

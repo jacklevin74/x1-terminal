@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import "./orders-table.css";
 import { Button, Checkbox, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@hypeterminal/ui";
 import { PencilIcon } from "@phosphor-icons/react";
@@ -76,6 +77,7 @@ export function OrdersTab() {
 	const [pendingScopes, setPendingScopes] = useState<Set<CancelScope>>(() => new Set());
 
 	const { mutate: cancelOrders, error: cancelError, reset: resetCancelError } = useExchange("cancel");
+	const { canTrade, blockedMessage } = useTradingAccess();
 
 	const openOrders = openOrdersEvent?.orders ?? [];
 	const editingOrder = editing ? openOrders.find((order) => order.oid === editing.oid) : undefined;
@@ -178,8 +180,8 @@ export function OrdersTab() {
 		handleCancel(openOrders, "all");
 	}
 
-	const disableCancelSelected = pendingScopes.has("selected") || selectedCount === 0;
-	const disableCancelAll = pendingScopes.has("all") || openOrders.length === 0;
+	const disableCancelSelected = !canTrade || pendingScopes.has("selected") || selectedCount === 0;
+	const disableCancelAll = !canTrade || pendingScopes.has("all") || openOrders.length === 0;
 	const actionError = cancelError?.message;
 
 	function renderPlaceholder() {
@@ -360,8 +362,8 @@ export function OrdersTab() {
 									const cancelling = cancellingOids.has(order.oid);
 									const buy = order.side === "B";
 									const closeOrder = isClosePositionOrder(order);
-									const editable = canAmendRestingOrder(order) && !cancelling;
-									const priceEditable = canAmendOrderPrice(order) && !cancelling;
+									const editable = canTrade && canAmendRestingOrder(order) && !cancelling;
+									const priceEditable = canTrade && canAmendOrderPrice(order) && !cancelling;
 									const size = formatToken(order.sz, decimals);
 									const price = formatPrice(order.limitPx, { szDecimals: decimals, style: "decimal", compact: false });
 									return (
@@ -439,7 +441,8 @@ export function OrdersTab() {
 													size="xs"
 													aria-label="Cancel order"
 													onClick={() => handleCancelRow([order])}
-													disabled={cancelling}
+													title={blockedMessage}
+													disabled={cancelling || !canTrade}
 												>
 													{cancelling ? t`Canceling...` : "Cancel"}
 												</Button>

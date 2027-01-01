@@ -2,6 +2,7 @@ import type { RouteExtended } from "@lifi/sdk";
 import { convertQuoteToRoute, executeRoute } from "@lifi/sdk";
 import { useRef, useState } from "react";
 import { isSafeHttpUrl } from "@/lib/safe-url";
+import { assertTradingAllowed } from "@/lib/trading-access";
 import type { BridgeQuote } from "./use-quote";
 
 type BridgeStatus = "idle" | "executing" | "success" | "error";
@@ -110,6 +111,7 @@ export function useBridgeExecutor() {
 		});
 
 		try {
+			assertTradingAllowed();
 			const route = convertQuoteToRoute(quote.step);
 
 			const result = await executeRoute(route, {

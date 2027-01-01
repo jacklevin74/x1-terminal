@@ -8,6 +8,7 @@ import {
 } from "@phosphor-icons/react";
 import { useState } from "react";
 import { useSubaccountActions } from "@/hooks/use-subaccount-actions";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { cn } from "@/lib/cn";
 import { formatUSD } from "@/lib/format";
 import { AccountMenuDetail } from "./account-menu-detail";
@@ -206,6 +207,7 @@ function Item({ item }: { item: MenuItem }) {
 function CreateForm({ onDone }: { onDone: () => void }) {
 	const [name, setName] = useState("");
 	const actions = useSubaccountActions();
+	const { canTrade, blockedMessage } = useTradingAccess();
 	async function submit() {
 		if (!(await actions.create(name))) return;
 		setName("");
@@ -226,7 +228,8 @@ function CreateForm({ onDone }: { onDone: () => void }) {
 				/>
 				<button
 					type="button"
-					disabled={actions.busy}
+					title={blockedMessage}
+					disabled={!canTrade || actions.busy}
 					onClick={() => void submit()}
 					className="h-8 rounded-8 bg-fill px-3 text-xs font-medium text-fg-inverse hover:opacity-90 disabled:opacity-50"
 				>

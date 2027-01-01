@@ -14,6 +14,7 @@ import {
 } from "@/config/auto-trader";
 import { BUILDER_CONFIGURED, DEFAULT_BUILDER_CONFIG } from "@/config/hyperliquid";
 import { useSubmitPlan } from "@/hooks/trade/use-submit-plan";
+import { useTradingAccess } from "@/hooks/use-trading-access";
 import { useTradingAccount } from "@/hooks/use-trading-account";
 import { sealAgentKey } from "@/lib/auto-trader/api";
 import { closeNow } from "@/lib/auto-trader/close-now";
@@ -23,6 +24,7 @@ import { accountEquity, validateSettings } from "@/lib/auto-trader/targets";
 import type { AutoTraderSettings } from "@/lib/auto-trader/types";
 import { cn } from "@/lib/cn";
 import { readAgentFromStorage, useAgentWallet, useExchange, useHyperliquid, useInfo } from "@/lib/hyperliquid";
+import { assertTradingAllowed } from "@/lib/trading-access";
 import { AutoTraderGate } from "./auto-trader-gate";
 import { ForecastPreview } from "./forecast-preview";
 import { HelpTip } from "./help-tip";
@@ -117,6 +119,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 	const { address: target, subaccount } = useTradingAccount();
 	const { submitPlan } = useSubmitPlan();
 	const tradingAgent = useAgentWallet();
+	const { canTrade } = useTradingAccess();
 	const identity = useRef({ address, target, env });
 	identity.current = { address, target, env };
 	const alive = useRef(true),
@@ -320,6 +323,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 		setMessage("Registered and paused. Review settings, then enable Auto Trader.");
 	}
 	async function closeImmediately() {
+		assertTradingAllowed();
 		if (!tradingAgent.isReady) {
 			window.dispatchEvent(new Event("x1:setup"));
 			throw new Error("Complete terminal trading approval before closing positions.");
@@ -432,9 +436,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 						<Check
 							label="Owner wallet"
 							ok={!!wallet}
-							detail={
-								wallet ? "Connected — signs control requests locally" : "Connect or unlock Rabby / X1 Wallet / Phantom"
-							}
+							detail={wallet ? "Connected — signs control requests locally" : "Connect or unlock Rabby / Phantom"}
 						/>
 						<Check
 							label="Account equity"
@@ -491,7 +493,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 						<button
 							type="button"
 							className={autoButton}
-							disabled={busy || !wallet || !configured}
+							disabled={!canTrade || busy || !wallet || !configured}
 							onClick={() =>
 								void run(async () => {
 									setProgress("Approve the 0.05% builder fee.");
@@ -570,7 +572,14 @@ function AutoTraderAccount({ master }: { master: Address }) {
 								type="button"
 								className={autoButton}
 								disabled={
-									busy || !funded || !feeApproved || !configured || status.isError || !status.data || !!validationError
+									!canTrade ||
+									busy ||
+									!funded ||
+									!feeApproved ||
+									!configured ||
+									status.isError ||
+									!status.data ||
+									!!validationError
 								}
 								onClick={() => void run(useExisting)}
 							>
@@ -601,6 +610,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 								type="button"
 								className={autoButton}
 								disabled={
+									!canTrade ||
 									busy ||
 									!wallet ||
 									!funded ||
@@ -620,6 +630,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 								type="button"
 								className={autoButton}
 								disabled={
+									!canTrade ||
 									busy ||
 									!funded ||
 									!agentApproved ||
@@ -638,7 +649,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 								<button
 									type="button"
 									className="text-sm text-brand disabled:opacity-40"
-									disabled={busy || !wallet || !configured || status.isError}
+									disabled={!canTrade || busy || !wallet || !configured || status.isError}
 									onClick={() => setConfirm("renew")}
 								>
 									<Trans>Renew API wallet</Trans>
@@ -651,7 +662,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 								<button
 									type="button"
 									className={autoButton}
-									disabled={busy || !hasChanges || status.isError || !!validationError}
+									disabled={!canTrade || busy || !hasChanges || status.isError || !!validationError}
 									onClick={() => void run(() => action("settings"))}
 								>
 									<Trans>Save settings</Trans>
@@ -714,6 +725,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 							type="button"
 							className={autoButton}
 							disabled={
+								!canTrade ||
 								busy ||
 								!selectedMatches ||
 								status.isError ||
@@ -748,7 +760,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 						<button
 							type="button"
 							className="rounded-8 bg-control px-4 py-2 text-sm transition-colors hover:bg-control-hover disabled:text-fg-disabled disabled:hover:bg-control"
-							disabled={busy || status.data?.state === "flatten-requested"}
+							disabled={!canTrade || busy || status.data?.state === "flatten-requested"}
 							onClick={() => setConfirm("flatten")}
 						>
 							<Trans>Close & pause</Trans>
@@ -844,7 +856,7 @@ function AutoTraderAccount({ master }: { master: Address }) {
 							<button
 								type="button"
 								className={`${autoButton} flex-1`}
-								disabled={busy}
+								disabled={busy || (!canTrade && confirm !== "remove")}
 								onClick={() => {
 									const op = confirm;
 									setConfirm(null);
