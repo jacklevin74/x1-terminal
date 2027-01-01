@@ -96,7 +96,7 @@ msgstr "Объём за 24 ч"
 msgid "30 days"
 msgstr "30 дней"
 
-#: src/components/trade/chart/funding-chart.tsx:104
+#: src/components/trade/chart/funding-chart.tsx:105
 msgid "30-day total"
 msgstr "Итого за 30 дней"
 
@@ -469,7 +469,7 @@ msgstr "Нельзя перейти на изолированную маржу �
 msgid "Change leverage"
 msgstr "Изменить плечо"
 
-#: src/components/trade/chart/chart-panel.tsx:44
+#: src/components/trade/chart/chart-panel.tsx:45
 #: src/components/trade/mobile/mobile-market-panel.tsx:25
 msgid "Chart"
 msgstr "График"
@@ -696,7 +696,7 @@ msgstr "Не удалось получить балансы токенов"
 msgid "Could not link mobile device."
 msgstr "Не удалось привязать мобильное устройство."
 
-#: src/components/trade/chart/funding-chart.tsx:181
+#: src/components/trade/chart/funding-chart.tsx:182
 msgid "Could not load funding history"
 msgstr "Не удалось загрузить историю финансирования"
 
@@ -798,7 +798,7 @@ msgid "Daily loss stop reached. Opens and adds are blocked; the executor can onl
 msgstr "Достигнут дневной лимит убытка. Открытие и увеличение позиций заблокировано. До полуночи UTC автотрейдер может только сокращать позиции."
 
 #: src/components/trade/chart/chart-source-toggle.tsx:46
-#: src/components/trade/chart/tradingview-chart.tsx:184
+#: src/components/trade/chart/tradingview-chart.tsx:199
 msgid "Default"
 msgstr "По умолчанию"
 
@@ -1044,7 +1044,8 @@ msgstr "Не удалось загрузить балансы"
 msgid "Failed to load balances."
 msgstr "Не удалось загрузить балансы."
 
-#: src/components/trade/chart/kline-chart.tsx:343
+#: src/components/trade/chart/kline-chart.tsx:344
+#: src/components/trade/chart/tradingview-chart.tsx:252
 msgid "Failed to load chart."
 msgstr "Не удалось загрузить график."
 
@@ -1137,7 +1138,7 @@ msgstr "Частота"
 msgid "From"
 msgstr "Откуда"
 
-#: src/components/trade/chart/chart-panel.tsx:47
+#: src/components/trade/chart/chart-panel.tsx:48
 #: src/components/trade/chart/token-selector-columns.ts:83
 #: src/components/trade/chart/token-selector-content.tsx:25
 #: src/components/trade/mobile/mobile-market-bar.tsx:90
@@ -1160,11 +1161,11 @@ msgstr "Финансирование / Отсчёт"
 msgid "Funding History"
 msgstr "История финансирования"
 
-#: src/components/trade/chart/funding-chart.tsx:100
+#: src/components/trade/chart/funding-chart.tsx:101
 msgid "Funding rate"
 msgstr "Ставка финансирования"
 
-#: src/components/trade/chart/funding-chart.tsx:132
+#: src/components/trade/chart/funding-chart.tsx:133
 msgid "Funding rate chart"
 msgstr "График ставки финансирования"
 
@@ -1374,9 +1375,7 @@ msgid "Live fast top of book with refreshed depth at every size."
 msgstr "Лучшие заявки в реальном времени с обновлением глубины стакана при любом размере."
 
 #: src/components/portfolio/portfolio-chart.tsx:70
-#: src/components/trade/chart/chart-panel.tsx:97
-#: src/components/trade/chart/funding-chart.tsx:175
-#: src/components/trade/chart/kline-chart.tsx:342
+#: src/components/trade/chart/chart-cover.tsx:56
 #: src/components/ui/spinner.tsx:9
 msgid "Loading"
 msgstr "Загрузка"
@@ -1717,7 +1716,7 @@ msgstr "Нет балансов по выбранным фильтрам."
 msgid "No fills found."
 msgstr "Нет исполнений."
 
-#: src/components/trade/chart/funding-chart.tsx:182
+#: src/components/trade/chart/funding-chart.tsx:183
 msgid "No funding history for this market"
 msgstr "Нет истории финансирования для этого рынка"
 
@@ -2960,7 +2959,7 @@ msgid "Trading key still approved until {agentExpiresLabel}. Create a new link t
 msgstr "Торговый ключ по-прежнему действует до {agentExpiresLabel}. Создайте новую ссылку для импорта на телефоне."
 
 #: src/components/trade/chart/chart-source-toggle.tsx:59
-#: src/components/trade/chart/tradingview-chart.tsx:174
+#: src/components/trade/chart/tradingview-chart.tsx:189
 msgid "TradingView"
 msgstr "TradingView"
 
@@ -3084,7 +3083,7 @@ msgstr "Сводка по единому счёту"
 msgid "Unknown error"
 msgstr "Неизвестная ошибка"
 
-#: src/components/trade/chart/datafeed.ts:238
+#: src/components/trade/chart/datafeed.ts:244
 msgid "Unknown symbol: {symbolName}"
 msgstr "Неизвестный символ: {symbolName}"
 
@@ -3102,7 +3101,7 @@ msgid "Unsaved settings. Save before enabling. Changes to an active trader apply
 msgstr "Есть несохранённые настройки. Сохраните их перед включением. Изменения для активного автотрейдера вступят в силу со следующего цикла."
 
 #. placeholder {0}: String(resolution)
-#: src/components/trade/chart/datafeed.ts:278
+#: src/components/trade/chart/datafeed.ts:287
 msgid "Unsupported resolution: {0}"
 msgstr "Неподдерживаемый интервал: {0}"
 

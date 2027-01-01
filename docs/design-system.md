@@ -17,7 +17,7 @@ The screen is plain. The price, the numbers and the market colors carry it.
 - No tick or tally scales. Sliders, gauges and depth use solid tracks and bars.
 - No accent color on tabs or buttons. The active tab is a text color and weight change only, with no underline.
 - Cyan stays in the logo. Blue appears only in the X1 dots on a loading or empty chart.
-- The X1 dots (`components/ui/dot-field.tsx`) come from the x1.xyz banner. They appear in the empty right end of the market bar, where they are grey and a soft wave crosses them once in 14 seconds, with no trade colors, and behind a portfolio chart or account table that has nothing to show yet.
+- The X1 dots (`components/ui/dot-field.tsx`) come from the x1.xyz banner. They appear in two places only: the empty right end of the market bar, where they are grey and a soft wave crosses them once in 14 seconds, with no trade colors, and any chart that is loading or has nothing to show yet, where they gather at the lower corners and fade before the centred label. Apart from that slow wave, they move only while something loads. When a chart is ready, the dots fade out over it in 180ms (`lib/ui/chart-cover.ts`). Loads under 180ms show no dots. Never put them behind text or numbers.
 - Labels use sentence case. No uppercase micro-labels, except tickers and DEX names.
 - The trade screen shows every value that Hyperliquid's own trade screen shows for the same market and account.
 

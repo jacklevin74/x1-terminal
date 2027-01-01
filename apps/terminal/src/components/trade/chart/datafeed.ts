@@ -169,7 +169,12 @@ const configuration: DatafeedConfiguration = {
 	supports_timescale_marks: false,
 };
 
-export function createDatafeed(getFills: () => readonly ExecutionFill[] = () => []): IBasicDataFeed {
+export type HistoryStatus = "loading" | "ready" | "failed";
+
+export function createDatafeed(
+	getFills: () => readonly ExecutionFill[] = () => [],
+	onHistoryStatus: (status: HistoryStatus) => void = () => {},
+): IBasicDataFeed {
 	const store = getCandleStore();
 	const listenerToStream = new Map<string, string>();
 	const refreshers = new Map<string, () => void>();
@@ -235,6 +240,7 @@ export function createDatafeed(getFills: () => readonly ExecutionFill[] = () => 
 				const displayName = symbolFromCoin(coin);
 
 				if (!(await withRetry(() => isKnownCoin(coin)))) {
+					onHistoryStatus("failed");
 					onError(t`Unknown symbol: ${symbolName}`);
 					return;
 				}
@@ -261,6 +267,7 @@ export function createDatafeed(getFills: () => readonly ExecutionFill[] = () => 
 
 				onResolve(symbolInfo);
 			})().catch((error) => {
+				onHistoryStatus("failed");
 				onError(error instanceof Error ? error.message : String(error));
 			});
 		},
@@ -272,9 +279,11 @@ export function createDatafeed(getFills: () => readonly ExecutionFill[] = () => 
 			onResult: HistoryCallback,
 			onError: DatafeedErrorCallback,
 		) => {
+			if (periodParams.firstDataRequest) onHistoryStatus("loading");
 			void (async () => {
 				const interval = resolutionToInterval(resolution);
 				if (!interval) {
+					onHistoryStatus("failed");
 					onError(t`Unsupported resolution: ${String(resolution)}`);
 					return;
 				}
@@ -285,6 +294,7 @@ export function createDatafeed(getFills: () => readonly ExecutionFill[] = () => 
 
 				if (toMs <= fromMs) {
 					onResult([], { noData: true });
+					onHistoryStatus("ready");
 					return;
 				}
 
@@ -303,6 +313,7 @@ export function createDatafeed(getFills: () => readonly ExecutionFill[] = () => 
 
 				if (bars.length === 0) {
 					onResult([], { noData: true });
+					onHistoryStatus("ready");
 					return;
 				}
 
@@ -319,7 +330,9 @@ export function createDatafeed(getFills: () => readonly ExecutionFill[] = () => 
 				}
 
 				onResult(bars, { noData: false });
+				onHistoryStatus("ready");
 			})().catch((error) => {
+				if (periodParams.firstDataRequest) onHistoryStatus("failed");
 				onError(error instanceof Error ? error.message : String(error));
 			});
 		},

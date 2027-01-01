@@ -96,7 +96,7 @@ msgstr "24h volume"
 msgid "30 days"
 msgstr "30 days"
 
-#: src/components/trade/chart/funding-chart.tsx:104
+#: src/components/trade/chart/funding-chart.tsx:105
 msgid "30-day total"
 msgstr "30-day total"
 
@@ -473,7 +473,7 @@ msgstr "Cannot switch to Isolated mode with an open position. Close your positio
 msgid "Change leverage"
 msgstr "Change leverage"
 
-#: src/components/trade/chart/chart-panel.tsx:44
+#: src/components/trade/chart/chart-panel.tsx:45
 #: src/components/trade/mobile/mobile-market-panel.tsx:25
 msgid "Chart"
 msgstr "Chart"
@@ -708,7 +708,7 @@ msgstr "Could not fetch your token balances"
 msgid "Could not link mobile device."
 msgstr "Could not link mobile device."
 
-#: src/components/trade/chart/funding-chart.tsx:181
+#: src/components/trade/chart/funding-chart.tsx:182
 msgid "Could not load funding history"
 msgstr "Could not load funding history"
 
@@ -810,7 +810,7 @@ msgid "Daily loss stop reached. Opens and adds are blocked; the executor can onl
 msgstr "Daily loss stop reached. Opens and adds are blocked; the executor can only reduce exposure until the UTC daily reset."
 
 #: src/components/trade/chart/chart-source-toggle.tsx:46
-#: src/components/trade/chart/tradingview-chart.tsx:184
+#: src/components/trade/chart/tradingview-chart.tsx:199
 msgid "Default"
 msgstr "Default"
 
@@ -1064,7 +1064,8 @@ msgstr "Failed to load balances"
 msgid "Failed to load balances."
 msgstr "Failed to load balances."
 
-#: src/components/trade/chart/kline-chart.tsx:343
+#: src/components/trade/chart/kline-chart.tsx:344
+#: src/components/trade/chart/tradingview-chart.tsx:252
 msgid "Failed to load chart."
 msgstr "Failed to load chart."
 
@@ -1165,7 +1166,7 @@ msgstr "Frequency"
 msgid "From"
 msgstr "From"
 
-#: src/components/trade/chart/chart-panel.tsx:47
+#: src/components/trade/chart/chart-panel.tsx:48
 #: src/components/trade/chart/token-selector-columns.ts:83
 #: src/components/trade/chart/token-selector-content.tsx:25
 #: src/components/trade/mobile/mobile-market-bar.tsx:90
@@ -1188,11 +1189,11 @@ msgstr "Funding / Countdown"
 msgid "Funding History"
 msgstr "Funding History"
 
-#: src/components/trade/chart/funding-chart.tsx:100
+#: src/components/trade/chart/funding-chart.tsx:101
 msgid "Funding rate"
 msgstr "Funding rate"
 
-#: src/components/trade/chart/funding-chart.tsx:132
+#: src/components/trade/chart/funding-chart.tsx:133
 msgid "Funding rate chart"
 msgstr "Funding rate chart"
 
@@ -1406,9 +1407,7 @@ msgid "Live fast top of book with refreshed depth at every size."
 msgstr "Live fast top of book with refreshed depth at every size."
 
 #: src/components/portfolio/portfolio-chart.tsx:70
-#: src/components/trade/chart/chart-panel.tsx:97
-#: src/components/trade/chart/funding-chart.tsx:175
-#: src/components/trade/chart/kline-chart.tsx:342
+#: src/components/trade/chart/chart-cover.tsx:56
 #: src/components/ui/spinner.tsx:9
 msgid "Loading"
 msgstr "Loading"
@@ -1762,7 +1761,7 @@ msgstr "No balances match these filters."
 msgid "No fills found."
 msgstr "No fills found."
 
-#: src/components/trade/chart/funding-chart.tsx:182
+#: src/components/trade/chart/funding-chart.tsx:183
 msgid "No funding history for this market"
 msgstr "No funding history for this market"
 
@@ -3074,7 +3073,7 @@ msgid "Trading key still approved until {agentExpiresLabel}. Create a new link t
 msgstr "Trading key still approved until {agentExpiresLabel}. Create a new link to import on your phone."
 
 #: src/components/trade/chart/chart-source-toggle.tsx:59
-#: src/components/trade/chart/tradingview-chart.tsx:174
+#: src/components/trade/chart/tradingview-chart.tsx:189
 msgid "TradingView"
 msgstr "TradingView"
 
@@ -3198,7 +3197,7 @@ msgstr "Unified Account Summary"
 msgid "Unknown error"
 msgstr "Unknown error"
 
-#: src/components/trade/chart/datafeed.ts:238
+#: src/components/trade/chart/datafeed.ts:244
 msgid "Unknown symbol: {symbolName}"
 msgstr "Unknown symbol: {symbolName}"
 
@@ -3216,7 +3215,7 @@ msgid "Unsaved settings. Save before enabling. Changes to an active trader apply
 msgstr "Unsaved settings. Save before enabling. Changes to an active trader apply on its next cycle."
 
 #. placeholder {0}: String(resolution)
-#: src/components/trade/chart/datafeed.ts:278
+#: src/components/trade/chart/datafeed.ts:287
 msgid "Unsupported resolution: {0}"
 msgstr "Unsupported resolution: {0}"
 

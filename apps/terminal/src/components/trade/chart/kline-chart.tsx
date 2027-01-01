@@ -13,6 +13,7 @@ import { isRateLimited } from "@/lib/chart/retry";
 import { browserChartTimezone } from "@/lib/chart/timezone";
 import { getDisplayInfoClient, useSubscription } from "@/lib/hyperliquid";
 import { setChartResolution, useChartIntervalStore } from "@/stores/use-chart-interval-store";
+import { ChartCover } from "./chart-cover";
 import { ChartMarksMenu } from "./chart-marks-menu";
 import type { ChartSource, ChartSourceToggleIntentHandlers } from "./chart-source-toggle";
 import { ChartStatus } from "./chart-status";
@@ -339,7 +340,7 @@ export function KlineChart({
 			<ChartMarksMenu>
 				<div className="relative h-full min-h-0">
 					<div ref={containerRef} className="absolute inset-0" />
-					{isLoading ? <ChartStatus label={t`Loading`} pulse /> : null}
+					<ChartCover loading={isLoading} />
 					{hasFailed ? <ChartStatus label={t`Failed to load chart.`} /> : null}
 				</div>
 			</ChartMarksMenu>
