@@ -46,21 +46,21 @@ export function MoodBar({ score }: { score: number }) {
 			/>
 			<span
 				className="absolute top-1/2 h-0.5 -translate-y-1/2 transition-all"
-				style={{ ...box, background: color, borderRadius: up ? "0 99px 99px 0" : "99px 0 0 99px" }}
+				style={{ ...box, background: color, borderRadius: up ? "0 2px 2px 0" : "2px 0 0 2px" }}
 			/>
 			{score !== 0 && (
 				<>
 					<span
-						className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full blur-[5px] transition-all"
+						className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 blur-[5px] transition-all"
 						style={{ left: tip, background: color }}
 					/>
 					<span
-						className="absolute top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fg transition-all"
+						className="absolute top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 bg-fg transition-all"
 						style={{ left: tip }}
 					/>
 				</>
 			)}
-			<span className="absolute top-1/2 left-1/2 h-4 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fg" />
+			<span className="absolute top-1/2 left-1/2 h-4 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-4 bg-fg" />
 		</span>
 	);
 }

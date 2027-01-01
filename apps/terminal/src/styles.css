@@ -732,12 +732,6 @@ html[data-input="pointer"] :focus-visible:not(input, textarea, [contenteditable=
 
 /* Mood Ring */
 :root {
-  --mood-bear-rim: oklch(0.36 0.14 355);
-  --mood-bear-mid: oklch(0.62 0.2 22);
-  --mood-bear-core: oklch(0.9 0.06 35);
-  --mood-bull-rim: oklch(0.36 0.08 205);
-  --mood-bull-mid: oklch(0.72 0.15 165);
-  --mood-bull-core: oklch(0.95 0.06 170);
 }
 .mood-view-next { animation: mood-view-next 320ms cubic-bezier(0.23, 1, 0.32, 1) both; }
 .mood-view-prev { animation: mood-view-prev 320ms cubic-bezier(0.23, 1, 0.32, 1) both; }

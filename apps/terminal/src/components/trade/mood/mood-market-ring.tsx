@@ -23,7 +23,7 @@ import { useExchangeScope } from "@/providers/exchange-scope";
 import { useMarketActions } from "@/stores/use-market-store";
 import { MoodMarketStepper } from "./mood-back-nav";
 import { MoodHeroGauge } from "./mood-hero-gauge";
-import { ScoreArc } from "./mood-parts";
+import { MoodMark, ThinBar } from "./mood-parts";
 import { MoodTraderPage, MoodTradersCard, MoodTradersPage } from "./mood-traders";
 
 interface Props {
@@ -94,17 +94,17 @@ export function MoodMarketRing({ signal, coin, marketName, score, pool, selected
 				setPage(null);
 			}}
 		>
-			<DrawerTrigger className="flex shrink-0 items-center gap-2.5 rounded-8 px-2 py-1 transition-colors hover:bg-fill-hover">
-				<ScoreArc value={s} size={26} stroke={3.5} />
+			<DrawerTrigger className="flex shrink-0 items-center gap-2.5 rounded-4 px-2 py-1 transition-colors hover:bg-fill-hover">
+				<MoodMark score={s} size={24} />
 				<span className="text-left">
-					<span className="block text-2xs tracking-micro text-fg-muted uppercase">{t`Mood`}</span>
+					<span className="block text-2xs text-fg-muted">{t`Mood`}</span>
 					<span className="block text-xs tabular-nums" style={{ color: score === null ? undefined : moodColor(s) }}>
 						{score === null ? t`No pool data` : `${signedScore(s)} ${sentiment[moodLabel(s)]}`}
 					</span>
 				</span>
 			</DrawerTrigger>
-			<DrawerContent className="inset-y-2 right-2 w-[420px] max-w-[calc(100vw-16px)] overflow-hidden rounded-16">
-				<div className="flex h-14 flex-none items-center gap-3 px-4">
+			<DrawerContent className="w-[420px] overflow-hidden bg-background">
+				<div className="flex h-14 flex-none items-center gap-3 bg-overlay px-4">
 					{page ? (
 						<PageHeader
 							key={page.kind === "trader" ? page.usr : "edit"}
@@ -119,7 +119,7 @@ export function MoodMarketRing({ signal, coin, marketName, score, pool, selected
 								</div>
 							) : (
 								<div key="title" className="mood-fade-in">
-									<div className="text-sm font-medium">Mood Ring</div>
+									<div className="text-sm font-medium">Mood</div>
 									<div className="text-2xs text-fg-muted">Updated {updated}</div>
 								</div>
 							)}
@@ -145,8 +145,8 @@ export function MoodMarketRing({ signal, coin, marketName, score, pool, selected
 						<XIcon className="size-4" />
 					</DrawerClose>
 				</div>
-				<div ref={scroller} className="flex-1 overflow-x-hidden overflow-y-auto px-4 pb-4">
-					<div key={`${tab}:${focus ?? ""}:${pageKey}`} className={viewClass(dir)}>
+				<div ref={scroller} className="mt-0.5 flex-1 overflow-x-hidden overflow-y-auto">
+					<div key={`${tab}:${focus ?? ""}:${pageKey}`} className={cn("flex min-h-full flex-col", viewClass(dir))}>
 						{page && shown && pool ? (
 							<PageBody
 								page={page}
@@ -188,7 +188,7 @@ function TradeMarketBar({ coin }: { coin: string }) {
 	if (!market) return null;
 	const name = market.name;
 	return (
-		<div key={coin} className="mood-fade-in flex-none px-4 pt-2 pb-4">
+		<div key={coin} className="mood-fade-in flex-none bg-overlay p-4">
 			<DrawerClose
 				onClick={() => setSelectedMarket(scope, name)}
 				render={<Button variant="filled" intent="brand" size="lg" className="w-full text-sm font-semibold" />}
@@ -207,10 +207,10 @@ function TabSwitch({ market, tab, onChange }: { market: string; tab: Tab; onChan
 		if (el) setThumb({ left: el.offsetLeft, width: el.offsetWidth });
 	}, [tab, market]);
 	return (
-		<div className="relative flex rounded-full bg-control p-0.5">
+		<div className="relative flex rounded-4 bg-control p-0.5">
 			{thumb && (
 				<span
-					className="absolute top-0.5 bottom-0.5 rounded-full bg-control-hover transition-[left,width] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
+					className="absolute top-0.5 bottom-0.5 rounded-4 bg-control-hover transition-[left,width] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
 					style={{ left: thumb.left, width: thumb.width }}
 				/>
 			)}
@@ -223,7 +223,7 @@ function TabSwitch({ market, tab, onChange }: { market: string; tab: Tab; onChan
 					type="button"
 					onClick={() => onChange(t)}
 					className={cn(
-						"relative h-7 rounded-full px-3 text-xs transition-colors",
+						"relative h-7 rounded-4 px-3 text-xs transition-colors",
 						tab === t ? "font-medium text-fg" : "text-fg-muted hover:text-fg",
 						!thumb && tab === t && "bg-control-hover",
 					)}
@@ -247,7 +247,7 @@ interface MarketTabProps {
 function MarketTab({ coin, name, score, pool, selected, onEdit }: MarketTabProps) {
 	if (!coin) {
 		return (
-			<div className="mt-2 rounded-12 bg-surface p-5 text-center">
+			<div className="flex-1 bg-overlay p-5 text-center">
 				<div className="text-sm font-medium">No pool data for {name}</div>
 				<p className="mt-1 text-xs text-fg-muted">
 					The {MOOD_POOL_SIZE} traders do not hold or trade {name}. Open All markets to see the markets they trade.
@@ -261,21 +261,22 @@ function MarketTab({ coin, name, score, pool, selected, onEdit }: MarketTabProps
 	const counted = pool?.filter((t) => selected.has(t.usr)).length ?? 0;
 	const custom = !!pool?.length && counted < pool.length;
 	return (
-		<div className="space-y-3">
-			<section className="relative overflow-hidden rounded-12 bg-surface px-5 pt-5 pb-4">
+		<div className="flex flex-1 flex-col gap-0.5">
+			<section className="bg-overlay px-4 py-6">
 				<MoodHeroGauge score={score} name={name} />
-				<div className="relative mt-3 flex items-center justify-center gap-2 text-xs">
-					{custom ? (
-						<span className="text-fg-muted tabular-nums">
-							From your {counted} of {pool?.length} traders
-						</span>
-					) : (
-						<span className="tabular-nums" style={{ color: moodColor(delta * 3) }}>
-							{signedScore(delta)} in 24h
-						</span>
-					)}
-				</div>
 			</section>
+			<div className="flex h-9 flex-none items-center justify-between bg-overlay px-4 text-xs text-fg-muted tabular-nums">
+				{custom ? (
+					<span>
+						From your {counted} of {pool?.length} traders
+					</span>
+				) : (
+					<>
+						<span>Change in 24h</span>
+						<span style={{ color: moodColor(delta * 3) }}>{signedScore(delta)}</span>
+					</>
+				)}
+			</div>
 
 			{pool?.length ? (
 				<MoodTradersCard pool={pool} coin={coin.coin} selected={selected} onEdit={onEdit}>
@@ -290,7 +291,7 @@ function MarketTab({ coin, name, score, pool, selected, onEdit }: MarketTabProps
 					)}
 				</MoodTradersCard>
 			) : (
-				<section className="rounded-12 bg-surface p-4">
+				<section className="bg-overlay p-4">
 					<SectionTitle
 						aside={
 							<span className="tabular-nums">
@@ -358,7 +359,7 @@ function PageHeader({ title, onBack }: { title: string; onBack: () => void }) {
 				type="button"
 				onClick={onBack}
 				aria-label="Back"
-				className="grid size-8 flex-none place-items-center rounded-full bg-control transition-colors hover:bg-control-hover"
+				className="grid size-8 flex-none place-items-center rounded-4 bg-control transition-colors hover:bg-control-hover"
 			>
 				<CaretLeftIcon weight="bold" className="size-3.5" />
 			</button>
@@ -397,7 +398,7 @@ function PageBody({ page, pool, coin, name, selected, onOpen }: PageBodyProps) {
 function ScoreBreakdown({ children }: { children: React.ReactNode }) {
 	const [open, setOpen] = useState(false);
 	return (
-		<section className="rounded-12 bg-surface">
+		<section className="flex-1 bg-overlay">
 			<button
 				type="button"
 				onClick={() => setOpen(!open)}
@@ -449,7 +450,6 @@ function Driver({
 	value: number;
 	detail: React.ReactNode;
 }) {
-	const w = Math.abs(value) / 2;
 	return (
 		<div>
 			<div className="flex items-baseline justify-between text-xs">
@@ -461,17 +461,8 @@ function Driver({
 					{signedScore(value)}
 				</span>
 			</div>
-			<div className="relative mt-2 h-2 rounded-full bg-control">
-				<div
-					className="absolute inset-y-0 transition-[width,left] duration-500"
-					style={{
-						background: moodColor(value),
-						width: `${w}%`,
-						left: value >= 0 ? "50%" : `${50 - w}%`,
-						borderRadius: value >= 0 ? "0 9999px 9999px 0" : "9999px 0 0 9999px",
-					}}
-				/>
-				<div className="absolute inset-y-[-3px] left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-fg-muted" />
+			<div className="mt-1.5">
+				<ThinBar score={value} />
 			</div>
 			<div className="mt-2">{detail}</div>
 		</div>
@@ -483,9 +474,9 @@ function NotionalSplit({ long, short }: { long: number; short: number }) {
 	const pl = (long / total) * 100;
 	return (
 		<div>
-			<div className="flex h-1 gap-0.5 overflow-hidden rounded-full">
-				<div className="rounded-full bg-market-up" style={{ width: `${pl}%` }} />
-				<div className="flex-1 rounded-full bg-market-down" />
+			<div className="flex h-0.5 gap-1">
+				<div className="bg-market-up" style={{ width: `${pl}%` }} />
+				<div className="flex-1 bg-market-down" />
 			</div>
 			<div className="mt-1.5 flex justify-between text-2xs tabular-nums">
 				<span className="text-fg-muted">
@@ -501,11 +492,11 @@ function NotionalSplit({ long, short }: { long: number; short: number }) {
 
 function TraderPips({ long, short }: { long: number; short: number }) {
 	return (
-		<div className="grid grid-cols-[repeat(19,minmax(0,1fr))] gap-1">
+		<div className="flex flex-wrap gap-0.5">
 			{Array.from({ length: MOOD_POOL_SIZE }, (_, i) => {
 				const cls = i < long ? "bg-market-up" : i < long + short ? "bg-market-down" : "bg-control";
 				// biome-ignore lint/suspicious/noArrayIndexKey: fixed-length decorative grid
-				return <span key={i} className={cn("aspect-square rounded-full", cls)} />;
+				return <span key={i} className={cn("size-[5px]", cls)} />;
 			})}
 		</div>
 	);
@@ -514,9 +505,8 @@ function TraderPips({ long, short }: { long: number; short: number }) {
 function AutoTraderCard({ score, name }: { score: number; name: string }) {
 	const w = targetWeight(score);
 	const pct = Math.abs(Math.round(w * 100));
-	const half = Math.abs(w) * 50;
 	return (
-		<section className="rounded-12 bg-surface p-4">
+		<section className="bg-overlay p-4">
 			<SectionTitle aside={<span className="text-fg-muted">Weight = score ÷ 100</span>}>
 				<span className="inline-flex items-center gap-1.5">
 					<RobotIcon className="size-3.5 text-fg-muted" />
@@ -531,23 +521,8 @@ function AutoTraderCard({ score, name }: { score: number; name: string }) {
 					{w === 0 ? `Score is inside ±${MOOD_DEADBAND}, so no ${name} position` : `of equity × leverage on ${name}`}
 				</span>
 			</div>
-			<div className="relative mt-3 h-2 rounded-full bg-control">
-				<div
-					className="absolute inset-y-0 rounded-full bg-control-hover"
-					style={{ left: `${50 - MOOD_DEADBAND / 2}%`, width: `${MOOD_DEADBAND}%` }}
-				/>
-				{w !== 0 && (
-					<div
-						className="absolute inset-y-0"
-						style={{
-							background: moodColor(score),
-							width: `${half}%`,
-							left: w > 0 ? "50%" : `${50 - half}%`,
-							borderRadius: w > 0 ? "0 9999px 9999px 0" : "9999px 0 0 9999px",
-						}}
-					/>
-				)}
-				<div className="absolute inset-y-[-3px] left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-fg-muted" />
+			<div className="mt-3">
+				<ThinBar score={w * 100} band={MOOD_DEADBAND} />
 			</div>
 			<div className="mt-1.5 flex justify-between text-2xs tabular-nums text-fg-muted">
 				<span>Short 100%</span>
@@ -570,28 +545,25 @@ function AllTab({
 	const { overall } = signal;
 	const sorted = [...signal.coins].sort((a, b) => b.score - a.score);
 	return (
-		<div className="space-y-3">
-			<section className="relative overflow-hidden rounded-12 bg-surface p-4">
+		<div className="flex flex-1 flex-col gap-0.5">
+			<section className="relative overflow-hidden bg-overlay p-4">
 				<div className="relative flex items-center gap-4">
-					<div className="relative">
-						<ScoreArc value={overall.score} size={64} stroke={6} />
-						<span
-							className="absolute inset-0 grid place-items-center text-base font-semibold tabular-nums"
-							style={{ color: moodColor(overall.score) }}
-						>
-							{signedScore(overall.score)}
-						</span>
-					</div>
+					<MoodMark score={overall.score} size={48} />
 					<div className="min-w-0 flex-1">
 						<div className="text-xs text-fg-muted">All markets</div>
-						<div className="text-base font-medium">{moodLabel(overall.score)}</div>
+						<div className="flex items-baseline gap-2 text-base font-medium">
+							<span className="tabular-nums" style={{ color: moodColor(overall.score) }}>
+								{signedScore(overall.score)}
+							</span>
+							{moodLabel(overall.score)}
+						</div>
 						<div className="text-2xs text-fg-muted">Mean of {signal.coins.length} markets, weighted by 24h volume</div>
 					</div>
 				</div>
-				<div className="relative mt-4 flex h-1.5 gap-0.5 overflow-hidden rounded-full">
-					<div className="rounded-full bg-market-up" style={{ flex: overall.bullish }} />
-					<div className="rounded-full bg-control-hover" style={{ flex: overall.neutral }} />
-					<div className="rounded-full bg-market-down" style={{ flex: overall.bearish }} />
+				<div className="mt-4 flex h-0.5 gap-1">
+					<div className="bg-market-up" style={{ flex: overall.bullish }} />
+					<div className="bg-fg-muted" style={{ flex: overall.neutral }} />
+					<div className="bg-market-down" style={{ flex: overall.bearish }} />
 				</div>
 				<div className="relative mt-1.5 flex justify-between text-2xs tabular-nums text-fg-muted">
 					<span>
@@ -604,42 +576,28 @@ function AllTab({
 				</div>
 			</section>
 
-			<section className="rounded-12 bg-surface p-1.5">
-				{sorted.map((c) => {
-					const w = Math.abs(c.score) / 2;
-					return (
-						<button
-							key={c.coin}
-							type="button"
-							onClick={() => onPick(c.coin)}
-							className={cn(
-								"group grid w-full grid-cols-[76px_1fr_36px_12px] items-center gap-3 rounded-8 px-2.5 py-2 text-left transition-colors hover:bg-fill-hover",
-								c.coin === current && "bg-control",
-							)}
-						>
-							<span className="flex items-center gap-1.5 truncate text-xs font-medium">
-								{coinName(c.coin)}
-								{c.coin === current && <span className="size-1 flex-none rounded-full bg-fg" />}
-							</span>
-							<span className="relative h-1.5 rounded-full bg-control">
-								<span
-									className="absolute inset-y-0"
-									style={{
-										background: moodColor(c.score),
-										width: `${w}%`,
-										left: c.score >= 0 ? "50%" : `${50 - w}%`,
-										borderRadius: c.score >= 0 ? "0 9999px 9999px 0" : "9999px 0 0 9999px",
-									}}
-								/>
-								<span className="absolute inset-y-[-2px] left-1/2 w-px -translate-x-1/2 bg-fg-muted" />
-							</span>
-							<span className="text-right text-xs font-medium tabular-nums" style={{ color: moodColor(c.score) }}>
-								{signedScore(c.score)}
-							</span>
-							<CaretRightIcon className="size-3 text-fg-muted opacity-0 transition-opacity group-hover:opacity-100" />
-						</button>
-					);
-				})}
+			<section className="flex-1 bg-overlay py-1.5">
+				{sorted.map((c) => (
+					<button
+						key={c.coin}
+						type="button"
+						onClick={() => onPick(c.coin)}
+						className={cn(
+							"group grid w-full grid-cols-[76px_1fr_36px_12px] items-center gap-3 px-4 py-2 text-left transition-colors hover:bg-fill-hover",
+							c.coin === current && "bg-control",
+						)}
+					>
+						<span className="flex items-center gap-1.5 truncate text-xs font-medium">
+							{coinName(c.coin)}
+							{c.coin === current && <span className="size-1 flex-none bg-fg" />}
+						</span>
+						<ThinBar score={c.score} />
+						<span className="text-right text-xs font-medium tabular-nums" style={{ color: moodColor(c.score) }}>
+							{signedScore(c.score)}
+						</span>
+						<CaretRightIcon className="size-3 text-fg-muted opacity-0 transition-opacity group-hover:opacity-100" />
+					</button>
+				))}
 			</section>
 		</div>
 	);

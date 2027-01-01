@@ -8,12 +8,12 @@ interface StepperProps {
 
 export function MoodMarketStepper({ index, total, onStep }: StepperProps) {
 	return (
-		<div className="flex h-8 items-center rounded-full bg-control text-xs">
+		<div className="flex h-8 items-center rounded-4 bg-control text-xs">
 			<button
 				type="button"
 				onClick={() => onStep(-1)}
 				disabled={index <= 0}
-				className="grid size-8 place-items-center rounded-full transition-colors hover:bg-control-hover disabled:opacity-40 disabled:hover:bg-transparent"
+				className="grid size-8 place-items-center rounded-4 transition-colors hover:bg-control-hover disabled:opacity-40 disabled:hover:bg-transparent"
 				aria-label="Previous market"
 			>
 				<CaretLeftIcon className="size-3.5" />
@@ -25,7 +25,7 @@ export function MoodMarketStepper({ index, total, onStep }: StepperProps) {
 				type="button"
 				onClick={() => onStep(1)}
 				disabled={index >= total - 1}
-				className="grid size-8 place-items-center rounded-full transition-colors hover:bg-control-hover disabled:opacity-40 disabled:hover:bg-transparent"
+				className="grid size-8 place-items-center rounded-4 transition-colors hover:bg-control-hover disabled:opacity-40 disabled:hover:bg-transparent"
 				aria-label="Next market"
 			>
 				<CaretRightIcon className="size-3.5" />
