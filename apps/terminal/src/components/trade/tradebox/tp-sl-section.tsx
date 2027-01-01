@@ -1,12 +1,18 @@
 import { useLingui } from "@lingui/react/macro";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { NumberInput } from "@/components/ui/number-input";
 import { SL_QUICK_PERCENT_OPTIONS, TP_QUICK_PERCENT_OPTIONS } from "@/config/trade";
 import { getRiskRewardRatio } from "@/domain/market";
 import { cn } from "@/lib/cn";
 import { formatUSD, szDecimalsToPriceDecimals } from "@/lib/format";
 import { isPositive, toNumber } from "@/lib/trade/numbers";
-import { calculateEstimatedPnl, calculateSlPrice, calculateTpPrice, formatRiskRewardRatio } from "@/lib/trade/tpsl";
+import {
+	calculateEstimatedPnl,
+	calculateSlPrice,
+	calculateTpPrice,
+	formatRiskRewardRatio,
+	type TargetUnit,
+} from "@/lib/trade/tpsl";
 import { PriceInputWithPercent } from "./price-input-with-percent";
 
 interface Props {
@@ -43,6 +49,7 @@ export function TpSlSection({
 	hideSl,
 }: Props) {
 	const { t } = useLingui();
+	const [unit, setUnit] = useState<TargetUnit>("percent");
 	const tpPriceNum = toNumber(tpPrice);
 	const slPriceNum = toNumber(slPrice);
 
@@ -108,7 +115,12 @@ export function TpSlSection({
 		<div className="flex min-w-0 flex-col gap-3">
 			{!hideTp && (
 				<PriceInputWithPercent
-					label={t`TP Price`}
+					type="tp"
+					side={side}
+					size={size}
+					priceDecimals={priceDecimals}
+					unit={unit}
+					onUnitChange={setUnit}
 					value={tpPrice}
 					onChange={onTpPriceChange}
 					percentOptions={TP_QUICK_PERCENT_OPTIONS}
@@ -122,7 +134,12 @@ export function TpSlSection({
 
 			{!hideSl && (
 				<PriceInputWithPercent
-					label={t`SL Price`}
+					type="sl"
+					side={side}
+					size={size}
+					priceDecimals={priceDecimals}
+					unit={unit}
+					onUnitChange={setUnit}
 					value={slPrice}
 					onChange={onSlPriceChange}
 					percentOptions={SL_QUICK_PERCENT_OPTIONS}
@@ -147,16 +164,16 @@ export function TpSlSection({
 						{riskRewardDisplay ? riskRewardDisplay.rrDisplay.label : "-"}
 					</span>
 				</div>
-				<div className="flex h-1 gap-0.5 overflow-hidden rounded-full bg-control">
+				<div className="flex h-1 gap-0.5 overflow-hidden rounded-4 bg-control">
 					{riskRewardDisplay && (
 						<>
 							<div
-								className="rounded-full bg-market-down"
+								className="rounded-4 bg-market-down"
 								style={{
 									width: `${(riskRewardDisplay.rrDisplay.risk / (riskRewardDisplay.rrDisplay.risk + riskRewardDisplay.rrDisplay.reward)) * 100}%`,
 								}}
 							/>
-							<div className="flex-1 rounded-full bg-market-up" />
+							<div className="flex-1 rounded-4 bg-market-up" />
 						</>
 					)}
 				</div>

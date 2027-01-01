@@ -7,6 +7,7 @@ import { getPositionDex } from "@/domain/market";
 import { getMarketQuoteToken } from "@/domain/trade/balances";
 import { getLiquidationInfo, getOrderMetrics } from "@/domain/trade/order/metrics";
 import { getOrderPrice } from "@/domain/trade/order/price";
+import { getBookSizeInput } from "@/domain/trade/order/size";
 import { getMidPx } from "@/hooks/trade/use-default-limit-price";
 import { useFeeRates } from "@/hooks/trade/use-fee-rates";
 import { useOrderEntryData } from "@/hooks/trade/use-order-entry-data";
@@ -149,9 +150,21 @@ export function TradePanel() {
 		if (selectedPrice !== null) {
 			setOrderType("limit");
 			setLimitPrice(String(selectedPrice));
+			const { selectedSize } = getOrderbookActionsStore();
+			if (selectedSize !== null) {
+				setSize(
+					getBookSizeInput({
+						size: selectedSize,
+						maxSize,
+						sizeMode,
+						price: selectedPrice,
+						szDecimals: market?.szDecimals ?? 0,
+					}),
+				);
+			}
 			getOrderbookActionsStore().actions.clearSelectedPrice();
 		}
-	}, [selectedPrice, setOrderType, setLimitPrice]);
+	}, [selectedPrice, setOrderType, setLimitPrice, setSize, maxSize, sizeMode, market?.szDecimals]);
 
 	useEffect(() => {
 		if (isSpotMarket && (triggerOrder || orderType === "trailingStop")) {
@@ -364,7 +377,10 @@ export function TradePanel() {
 				orderValue={orderValue}
 				marginRequired={marginRequired}
 				estimatedFee={estimatedFee}
-				feeRatePercent={feeRatePercent}
+				feeRatesLabel={`${(takerRate * 100).toFixed(4)}% / ${(makerRate * 100).toFixed(4)}%`}
+				coin={market?.name ?? ""}
+				side={side}
+				size={sizeValue}
 				slippagePercent={slippagePercent}
 				szDecimals={market?.szDecimals}
 				onSlippageClick={openSettingsDialog}

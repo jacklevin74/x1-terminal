@@ -1,13 +1,16 @@
 import { Button } from "@hypeterminal/ui";
 import { useLingui } from "@lingui/react/macro";
+import { useState } from "react";
 import { NumberInput } from "@/components/ui/number-input";
 import { cn } from "@/lib/cn";
-import { formatUSD } from "@/lib/format";
-import { isPositive } from "@/lib/trade/numbers";
+import { formatPercent, formatUSD } from "@/lib/format";
+import { isPositive, toNumber } from "@/lib/trade/numbers";
+import { getSignedDistance, getTargetAmount, getTargetPrice, type TargetUnit } from "@/lib/trade/tpsl";
+import type { Side } from "@/lib/trade/types";
 import { getValueColorClass } from "@/lib/ui/value-color";
 
 interface Props {
-	label: string;
+	type: "tp" | "sl";
 	value: string;
 	onChange: (value: string) => void;
 	percentOptions: readonly number[];
@@ -16,10 +19,15 @@ interface Props {
 	error?: string | null;
 	disabled?: boolean;
 	referencePrice: number;
+	side: Side;
+	size: number;
+	priceDecimals: number;
+	unit: TargetUnit;
+	onUnitChange: (unit: TargetUnit) => void;
 }
 
 export function PriceInputWithPercent({
-	label,
+	type,
 	value,
 	onChange,
 	percentOptions,
@@ -28,25 +36,62 @@ export function PriceInputWithPercent({
 	error,
 	disabled,
 	referencePrice,
+	side,
+	size,
+	priceDecimals,
+	unit: preferredUnit,
+	onUnitChange,
 }: Props) {
 	const { t } = useLingui();
+	const [draft, setDraft] = useState<string | null>(null);
 	const hasReference = isPositive(referencePrice);
+	const hasSize = isPositive(size);
+	const unit = hasSize ? preferredUnit : "percent";
+	const target = { type, unit, referencePrice, side, size };
+	const distance = getSignedDistance(toNumber(value), referencePrice, pnlValue);
+	const amountLabel = type === "tp" ? t`Gain` : t`Loss`;
+
+	function handleAmountChange(amount: string) {
+		setDraft(amount);
+		onChange(getTargetPrice({ ...target, amount, decimals: priceDecimals }) ?? "");
+	}
+
+	function toggleUnit() {
+		setDraft(null);
+		onUnitChange(unit === "percent" ? "usd" : "percent");
+	}
 
 	return (
-		<div className="flex min-w-0 flex-col gap-1">
-			<NumberInput
-				inlineLabel={label}
-				placeholder={t`Price`}
-				value={value}
-				onChange={(e) => onChange(e.target.value)}
-				invalid={!!error}
-				error={error || undefined}
-				disabled={disabled}
-			/>
-			<div className="flex min-h-5 min-w-0 items-center gap-2">
+		<div className="@container flex min-w-0 flex-col gap-1">
+			<div className="grid gap-2 @2xs:grid-cols-2">
+				<NumberInput
+					inlineLabel={type === "tp" ? t`TP Price` : t`SL Price`}
+					placeholder={t`Price`}
+					value={value}
+					onChange={(e) => onChange(e.target.value)}
+					invalid={!!error}
+					disabled={disabled}
+				/>
+				<NumberInput
+					inlineLabel={amountLabel}
+					placeholder="0"
+					value={draft ?? getTargetAmount(target, value)}
+					onChange={(e) => handleAmountChange(e.target.value)}
+					onBlur={() => setDraft(null)}
+					maxAllowedDecimals={2}
+					suffix={unit === "percent" ? "%" : "$"}
+					onSuffixClick={hasSize ? toggleUnit : undefined}
+					suffixAriaLabel={unit === "percent" ? t`Switch to dollars` : t`Switch to percent`}
+					disabled={disabled || !hasReference}
+				/>
+			</div>
+			{error && <p className="text-xs text-market-down">{error}</p>}
+			<div className="flex min-h-5 min-w-0 flex-wrap items-center gap-1">
 				{pnlValue !== null && (
-					<span className={cn("min-w-0 truncate text-xs tabular-nums", getValueColorClass(pnlValue))}>
-						{formatUSD(pnlValue, { signDisplay: "exceptZero" })}
+					<span className={cn("text-xs tabular-nums", getValueColorClass(pnlValue))}>
+						{unit === "percent"
+							? formatUSD(pnlValue, { signDisplay: "exceptZero" })
+							: formatPercent(distance, { signDisplay: "exceptZero" })}
 					</span>
 				)}
 				<div className="ml-auto flex shrink-0 items-center gap-1">

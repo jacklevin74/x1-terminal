@@ -9,6 +9,8 @@ import { cn } from "@/lib/cn";
 import { bpsToPercentage, formatPrice, formatUSD } from "@/lib/format";
 import type { MarketKind } from "@/lib/hyperliquid";
 import { isMarketExecutionOrderType } from "@/lib/trade/order-types";
+import type { Side } from "@/lib/trade/types";
+import { EstimatedSlippage } from "./estimated-slippage";
 
 interface Props {
 	liqPrice: number | null;
@@ -16,7 +18,10 @@ interface Props {
 	orderValue: number;
 	marginRequired: number;
 	estimatedFee: number;
-	feeRatePercent: string;
+	feeRatesLabel: string;
+	coin: string;
+	side: Side;
+	size: number;
 	slippagePercent: number;
 	szDecimals: number | undefined;
 	onSlippageClick: () => void;
@@ -34,7 +39,10 @@ export function OrderSummary({
 	orderValue,
 	marginRequired,
 	estimatedFee,
-	feeRatePercent,
+	feeRatesLabel,
+	coin,
+	side,
+	size,
 	slippagePercent,
 	szDecimals,
 	onSlippageClick,
@@ -48,7 +56,7 @@ export function OrderSummary({
 	return (
 		<InfoRowGroup>
 			{isLeveraged && (
-				<SummaryRow label={t`Liq. Price`}>
+				<SummaryRow label={t`Liquidation Price`}>
 					<span className={cn(liqPrice ? (liqWarning ? "text-market-down" : "text-fg") : "text-fg-muted")}>
 						{liqPrice ? formatPrice(liqPrice, { szDecimals }) : FALLBACK_VALUE_PLACEHOLDER}
 					</span>
@@ -56,13 +64,13 @@ export function OrderSummary({
 			)}
 			<SummaryRow label={t`Order Value`}>
 				<span className={orderValue > 0 ? "text-fg" : "text-fg-muted"}>
-					{orderValue > 0 ? formatUSD(orderValue) : FALLBACK_VALUE_PLACEHOLDER}
+					{orderValue > 0 ? formatUSD(orderValue, { compact: false }) : FALLBACK_VALUE_PLACEHOLDER}
 				</span>
 			</SummaryRow>
 			{isLeveraged && (
-				<SummaryRow label={t`Margin Req.`}>
+				<SummaryRow label={t`Margin Required`}>
 					<span className={marginRequired > 0 ? "text-fg" : "text-fg-muted"}>
-						{marginRequired > 0 ? formatUSD(marginRequired) : FALLBACK_VALUE_PLACEHOLDER}
+						{marginRequired > 0 ? formatUSD(marginRequired, { compact: false }) : FALLBACK_VALUE_PLACEHOLDER}
 					</span>
 				</SummaryRow>
 			)}
@@ -77,15 +85,19 @@ export function OrderSummary({
 						iconRight={<PencilSimpleIcon className="size-3 text-fg-muted" />}
 						className="-mr-1 tabular-nums"
 					>
-						{slippagePercent}%
+						<span>
+							<EstimatedSlippage coin={coin} side={side} size={size} />
+							{t`Max ${slippagePercent}%`}
+						</span>
 					</Button>
 				</SummaryRow>
 			)}
 			<SummaryRow label={t`Est. Fee`}>
-				<span className="text-fg-muted">
-					{orderValue > 0 ? `${feeRatePercent} (${formatUSD(estimatedFee)})` : feeRatePercent}
+				<span className={orderValue > 0 ? "text-fg" : "text-fg-muted"}>
+					{orderValue > 0 ? formatUSD(estimatedFee) : FALLBACK_VALUE_PLACEHOLDER}
 				</span>
 			</SummaryRow>
+			<SummaryRow label={t`Taker / Maker Fee`}>{feeRatesLabel}</SummaryRow>
 			{DEFAULT_BUILDER_CONFIG?.f && (
 				<SummaryRow label={t`Builder Fee`}>
 					<span className="text-fg-muted">{`${bpsToPercentage(DEFAULT_BUILDER_CONFIG?.f)}%`}</span>

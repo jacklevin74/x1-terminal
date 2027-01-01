@@ -11,9 +11,13 @@ vi.mock("wagmi", () => ({
 	useDisconnect: () => ({ mutate: vi.fn() }),
 }));
 vi.mock("@lingui/core/macro", () => ({ t: (s: TemplateStringsArray) => s.join("") }));
-vi.mock("@/stores/use-global-settings-store", () => ({ getResolvedFormatLocale: () => "en-US" }));
+vi.mock("@/stores/use-global-settings-store", () => ({
+	getResolvedFormatLocale: () => "en-US",
+	useIsTestnet: () => false,
+}));
 vi.mock("@/stores/use-global-modal-store", () => ({ useDepositModalActions: () => ({ open: vi.fn() }) }));
 vi.mock("@/hooks/ui/use-copy-to-clipboard", () => ({ useCopyToClipboard: () => ({ copy: vi.fn(), copied: false }) }));
+vi.mock("@/components/trade/components/account-mode-control", () => ({ AccountModeControl: () => null }));
 vi.mock("@/components/trade/components/wallet-modal", () => ({ WalletModal: () => null }));
 vi.mock("@hypeterminal/ui", () => ({
 	Button: ({ children }: { children: ReactNode }) => createElement("button", { type: "button" }, children),

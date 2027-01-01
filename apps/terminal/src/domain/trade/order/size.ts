@@ -189,3 +189,19 @@ export function getSliderValue(sizeValue: number, maxSize: number): number {
 	if (!sz || !max || sz.lte(0) || max.lte(0)) return 0;
 	return Math.min(100, sz.div(max).times(100).toNumber());
 }
+
+export function getBookSizeInput(input: {
+	size: number;
+	maxSize: number;
+	sizeMode: SizeMode;
+	price: number;
+	szDecimals: number;
+}): string {
+	const size = floorToDecimals(input.maxSize > 0 ? Math.min(input.size, input.maxSize) : input.size, input.szDecimals);
+	return getSizeValueForModeToggle({
+		sizeValue: size,
+		sizeMode: input.sizeMode === "quote" ? "base" : "quote",
+		price: input.price,
+		szDecimals: input.szDecimals,
+	});
+}

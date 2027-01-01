@@ -28,24 +28,13 @@ export function AutoTradePanel() {
 	if (!auto.available) return <AutoNote text="Connect a wallet to use Auto Trader." />;
 	if (auto.loading) return <AutoNote text="Loading Auto Trader…" />;
 	if (auto.statusError && !auto.status) return <AutoNote text="Auto Trader status is unavailable. Try again soon." />;
-	const body =
-		auto.phase === "setup" ? (
-			<>
-				<div className="px-3 pt-4">
-					<AutoChoice />
-				</div>
-				<AutoSetup />
-			</>
-		) : (
-			<AutoControls auto={auto} />
-		);
-	if (!auto.demo) return body;
+	if (auto.phase !== "setup") return <AutoControls auto={auto} />;
 	return (
 		<>
-			<p className="px-3 pt-3 text-xs text-fg-muted">
-				Demo account. Auto Trader actions are simulated and sign nothing.
-			</p>
-			{body}
+			<div className="px-3 pt-4">
+				<AutoChoice />
+			</div>
+			<AutoSetup />
 		</>
 	);
 }
