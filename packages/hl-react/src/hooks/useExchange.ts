@@ -7,12 +7,14 @@ import type { HyperliquidQueryError, MutationParameter } from "../types";
 import type { ExchangeMethod, ExchangeParams, ExchangeResponse } from "../types/clients";
 import { useHyperliquidClients } from "./useClients";
 
+const ORDER_METHODS: ReadonlySet<string> = new Set(["order", "modify", "batchModify", "twapOrder"]);
+
 export function useExchange<M extends ExchangeMethod>(
 	method: M,
 	options: MutationParameter<ExchangeResponse<M>, ExchangeParams<M>> = {},
 ): UseMutationResult<ExchangeResponse<M>, HyperliquidQueryError, ExchangeParams<M>> {
 	const { trading, user } = useHyperliquidClients();
-	const { builderConfig, clientKey, vaultAddress } = useHyperliquid();
+	const { builderConfig, clientKey, vaultAddress, assertCanOrder } = useHyperliquid();
 
 	const config = getExchangeMethodConfig(method);
 	const exchange = config.client === "user" ? user : trading;
@@ -20,6 +22,7 @@ export function useExchange<M extends ExchangeMethod>(
 	const mutationKey = config.useClientKey ? ["hl", method, clientKey] : ["hl", method];
 
 	const mutationFn = (params: ExchangeParams<M>): Promise<ExchangeResponse<M>> => {
+		if (ORDER_METHODS.has(method)) assertCanOrder?.();
 		const subaccountMethods = new Set([
 			"order",
 			"cancel",

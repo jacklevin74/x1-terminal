@@ -32,6 +32,8 @@ export interface HyperliquidContextValue {
 	agentName: string;
 	clientKey: string;
 	vaultAddress?: `0x${string}`;
+	/** Throws when an order must not be sent. Runs before every request that places or changes an order. */
+	assertCanOrder?: () => void;
 }
 
 export const HyperliquidContext = createContext<HyperliquidContextValue | null>(null);
@@ -44,6 +46,7 @@ export interface HyperliquidProviderProps {
 	vaultAddress?: `0x${string}`;
 	builderConfig: BuilderConfig;
 	agentName?: string;
+	assertCanOrder?: () => void;
 }
 
 function shouldExposeDiagnostics(): boolean {
@@ -75,17 +78,16 @@ export function HyperliquidProvider({
 	vaultAddress,
 	builderConfig,
 	agentName = "app",
+	assertCanOrder,
 }: HyperliquidProviderProps) {
 	const isTestnet = env === "Testnet";
 
-	const initRef = useRef(false);
-	if (!initRef.current) {
-		initializeClients(isTestnet);
-		initRef.current = true;
-	}
-
+	// One store per network, so a late message from the previous network cannot reach this one.
 	const storeRef = useRef<HyperliquidStore | null>(null);
-	if (!storeRef.current) {
+	const storeEnvRef = useRef(env);
+	if (!storeRef.current || storeEnvRef.current !== env) {
+		initializeClients(isTestnet);
+		storeEnvRef.current = env;
 		storeRef.current = createHyperliquidStore(
 			createHyperliquidConfig({
 				httpTransport: getHttpTransport(isTestnet),
@@ -114,6 +116,7 @@ export function HyperliquidProvider({
 		agentName,
 		clientKey,
 		vaultAddress,
+		assertCanOrder,
 	};
 
 	return (
