@@ -72,6 +72,10 @@ export function useOrderQueue() {
 	return useOrderQueueStore((state) => state.orders);
 }
 
+export function getOrderQueue() {
+	return useOrderQueueStore.getState().orders;
+}
+
 export function useOrderQueueActions() {
 	return useOrderQueueStore((state) => state.actions);
 }

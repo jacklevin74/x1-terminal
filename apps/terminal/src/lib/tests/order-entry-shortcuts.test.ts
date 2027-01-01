@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getBookSizeInput } from "@/domain/trade/order/size";
+import { getFillAlerts } from "@/lib/trade/fill-alerts";
+import type { HistoryFill } from "@/lib/trade/fill-history";
 import { getTargetAmount, getTargetPrice } from "@/lib/trade/tpsl";
 
 describe("typed gain and loss", () => {
@@ -44,5 +46,15 @@ describe("getBookSizeInput", () => {
 
 	it("converts to the quote asset", () => {
 		expect(getBookSizeInput({ ...input, sizeMode: "quote" })).toBe("345.00");
+	});
+});
+
+describe("getFillAlerts", () => {
+	const fill = (tid: number, oid: number, sz: string, px: string) =>
+		({ tid, oid, sz, px, coin: "BTC", side: "B", crossed: false }) as HistoryFill;
+
+	it("skips known fills and joins the parts of one order", () => {
+		const alerts = getFillAlerts([fill(3, 9, "1", "110"), fill(2, 9, "1", "100"), fill(1, 8, "5", "90")], new Set([1]));
+		expect(alerts).toEqual([{ oid: 9, coin: "BTC", side: "buy", size: "2", price: "105", crossed: false }]);
 	});
 });
