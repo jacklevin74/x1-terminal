@@ -366,8 +366,7 @@ export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: bo
 						<p className={apiNote}>
 							{connector?.id === "x1"
 								? "Approve with your X1-derived Hyperliquid account."
-								: "Approve with the account owner's wallet."}{" "}
-							This is separate from API wallet authorization.
+								: "Approve with the account owner's wallet."}
 						</p>
 						<dl className="flex flex-col gap-2 text-xs">
 							<FeeRow label="Account" value={`${address ?? "—"}, ${env}`} mono />
@@ -472,8 +471,7 @@ export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: bo
 							account or subaccount’s balance; the signing key needs no separate deposit.
 						</p>
 						<p className={apiNote}>
-							Orders sent through the X1 script include a 0.05% builder fee, in addition to exchange fees. Authorization
-							requires your connected wallet.
+							Orders sent through the X1 script include a 0.05% builder fee, in addition to exchange fees.
 						</p>
 					</section>
 				</div>
@@ -496,10 +494,6 @@ export function ApiWalletsPage({ managementOnly = false }: { managementOnly?: bo
 									Refresh wallets
 								</Button>
 							</div>
-							<p className={apiNote}>
-								Trading access for your owner account. These addresses are for signing, not deposits. Builder fee
-								approval is shared across its API wallets.
-							</p>
 							{!agents.data?.length && (
 								<p className="py-6 text-center text-sm text-fg-secondary">
 									{walletsEmptyText(!!address, agents.isError, agents.isLoading)}

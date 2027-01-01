@@ -3,15 +3,7 @@ import {
 	createMobileAgentRevocationApproval,
 	isStoredMobileAgent,
 } from "@hypeterminal/hl-react/signing/mobile-agent";
-import {
-	AdaptiveModal,
-	Button,
-	ModalContent,
-	ModalDescription,
-	ModalFooter,
-	ModalHeader,
-	ModalTitle,
-} from "@hypeterminal/ui";
+import { AdaptiveModal, Button, ModalContent, ModalFooter, ModalHeader, ModalTitle } from "@hypeterminal/ui";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import {
@@ -237,9 +229,6 @@ export function MobileAgentSyncModal({ open, onOpenChange }: MobileAgentSyncModa
 						<Trans>Link mobile device</Trans>
 					</ModalTitle>
 				</div>
-				<ModalDescription>
-					<Trans>Create secure phone access for trading from this account.</Trans>
-				</ModalDescription>
 			</ModalHeader>
 
 			<ModalContent className="space-y-4">

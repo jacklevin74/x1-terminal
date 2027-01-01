@@ -1,14 +1,4 @@
-import {
-	Button,
-	Modal,
-	ModalContent,
-	ModalDescription,
-	ModalHeader,
-	ModalPopup,
-	ModalTitle,
-	Select,
-	TextInput,
-} from "@hypeterminal/ui";
+import { Button, Modal, ModalContent, ModalHeader, ModalPopup, ModalTitle, Select, TextInput } from "@hypeterminal/ui";
 import { t } from "@lingui/core/macro";
 import { PaperPlaneTiltIcon, SpinnerGapIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import { type ChangeEvent, useCallback, useMemo, useRef, useState } from "react";
@@ -214,7 +204,6 @@ function SendModalBody({ onOpenChange, initialAsset, initialAccountType }: BodyP
 		<>
 			<ModalHeader>
 				<ModalTitle>{t`Send Tokens`}</ModalTitle>
-				<ModalDescription>{t`Send tokens to another account on the Hyperliquid L1.`}</ModalDescription>
 			</ModalHeader>
 
 			<ModalContent>

@@ -103,9 +103,8 @@ export function SubaccountsSection() {
 				</div>
 			)}
 			<p className={apiNote}>
-				Subaccounts have separate trading balances under your owner account. Hyperliquid currently requires $100,000 in
-				trading volume to unlock creation and enforces account limits. Creating one transfers no funds and does not
-				start a bot.
+				Hyperliquid currently requires $100,000 in trading volume to unlock creation and enforces account limits.
+				Creating one transfers no funds and does not start a bot.
 			</p>
 			<form
 				className="flex flex-wrap items-end gap-3"
