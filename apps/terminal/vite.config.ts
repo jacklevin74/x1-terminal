@@ -34,6 +34,9 @@ function createManualChunks(id: string) {
 }
 
 const config = defineConfig({
+  // Only embed the switch. QuickNode credentials stay on the server.
+  define: { __X1_INFO_PROXY__: JSON.stringify(process.env.X1_INFO_PROXY === 'true' ||
+    (process.env.X1_INFO_PROXY !== 'false' && !!process.env.VERCEL && !!(process.env.QUICKNODE_HL_INFO_URL || process.env.HYPERLIQUID_EVM_RPC_URL))) },
   envDir: "../..",
   server: {
     strictPort: false,

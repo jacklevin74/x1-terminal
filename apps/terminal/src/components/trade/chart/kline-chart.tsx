@@ -9,6 +9,7 @@ import { candleEventToKLineData, candlesToKLineData } from "@/lib/chart/candle";
 import { formatShortDate, formatTime, formatTooltipDate } from "@/lib/chart/format";
 import { buildKlineStyles } from "@/lib/chart/kline-styles";
 import { RESOLUTIONS } from "@/lib/chart/resolution";
+import { isRateLimited } from "@/lib/chart/retry";
 import { browserChartTimezone } from "@/lib/chart/timezone";
 import { getInfoClient, useSubscription } from "@/lib/hyperliquid";
 import { setChartResolution, useChartIntervalStore } from "@/stores/use-chart-interval-store";
@@ -54,6 +55,7 @@ async function fetchCandlesWithRetry(params: CandleSnapshotParams, shouldContinu
 		try {
 			return await getInfoClient().candleSnapshot(params);
 		} catch (err) {
+			if (isRateLimited(err)) throw err;
 			lastError = err;
 		}
 	}

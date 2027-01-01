@@ -28,7 +28,7 @@ export function useApiStatus(): ApiStatusResult {
 		},
 		enabled: !config.ssr,
 		refetchInterval: HTTP_STATUS_INTERVAL_MS,
-		refetchIntervalInBackground: true,
+		refetchIntervalInBackground: false,
 		refetchOnWindowFocus: false,
 		retry: false,
 	});

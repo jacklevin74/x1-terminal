@@ -11,6 +11,7 @@ import {
 } from "@nktkas/hyperliquid";
 import type { AbstractWallet } from "@nktkas/hyperliquid/signing";
 import type { PrivateKeyAccount } from "viem/accounts";
+import { infoTransport } from "./info-transport";
 import { getSdkReconnectionDelayMs } from "./internal/websocket/reliability";
 import { LRU } from "./lru";
 import { createL1AgentWallet } from "./signing/l1-agent-wallet";
@@ -65,8 +66,17 @@ export function createWsReconnectTrigger(isTestnet: boolean): () => void {
 	return () => socket.close(undefined, undefined, false);
 }
 
+declare const __X1_INFO_PROXY__: boolean;
+
 export function getInfoClient(isTestnet: boolean): InfoClient {
-	return getOrCreate(`info:${isTestnet}`, () => new InfoClient({ transport: getHttpTransport(isTestnet) }));
+	return getOrCreate(`info:${isTestnet}`, () => {
+		const enabled =
+			typeof __X1_INFO_PROXY__ !== "undefined" && __X1_INFO_PROXY__ && !isTestnet && typeof window !== "undefined";
+		const proxy = enabled
+			? new HttpTransport({ apiUrl: new URL("/api/hl/", window.location.origin).href, timeout: 6000 })
+			: undefined;
+		return new InfoClient({ transport: infoTransport(getHttpTransport(isTestnet), proxy) });
+	});
 }
 
 export function getSubscriptionClient(isTestnet: boolean): SubscriptionClient {

@@ -21,6 +21,7 @@ vi.mock("@tanstack/react-query", () => ({
 }));
 vi.mock("@/lib/hyperliquid", () => ({
 	getInfoClient: () => ({}),
+	useSubscription: () => ({ status: "idle" }),
 	useExchange: () => ({ mutateAsync: state.send, isPending: false }),
 }));
 vi.mock("@hypeterminal/ui", () => {
