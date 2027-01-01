@@ -86,6 +86,7 @@ All colors come from tokens in `apps/terminal/src/styles.css` (app layer) and `p
 - 9999: token icons, status dots, radios and slider thumbs only.
 - Drawers dock to the screen edge. Their sections run edge to edge in `bg-overlay`, 2px apart on `bg-background`. No rounded cards inside a drawer.
 - Card groups (top three, Portfolio) sit 2px apart.
+- Chart price axis: only the last price is a solid colour block. Entry, liquidation and order labels are dark with coloured text, and labels never overlap.
 
 ### Spacing
 4px grid: **4 / 8 / 12 / 16 / 24**. Use 2 only as the segmented-control inset.

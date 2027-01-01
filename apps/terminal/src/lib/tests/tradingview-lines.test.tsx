@@ -33,27 +33,12 @@ vi.mock("@/lib/hyperliquid", () => ({
 }));
 
 function fakeChart() {
-	const removed = vi.fn();
-	const texts: string[] = [];
-	const createPositionLine = vi.fn(() => {
-		const adapter: Record<string, unknown> = {};
-		const chain = new Proxy(adapter, {
-			get: (_target, key) => {
-				if (key === "remove") return removed;
-				return (value: unknown) => {
-					if (key === "setText") texts.push(String(value));
-					return chain;
-				};
-			},
-		});
-		return chain;
-	});
-	const chart = { dataReady: () => true, createPositionLine, removeEntity: vi.fn(), createShape: vi.fn() };
-	return { chart, removed, texts, widget: { activeChart: () => chart } as unknown as IChartingLibraryWidget };
+	const chart = { createPositionLine: vi.fn() };
+	return { chart, widget: { activeChart: () => chart } as unknown as IChartingLibraryWidget };
 }
 
-it("draws only orders as chart lines and keeps position and liquidation as overlay tags", async () => {
-	const { chart, removed, widget } = fakeChart();
+it("returns position, liquidation and orders as overlay tags and draws nothing in the chart", async () => {
+	const { chart, widget } = fakeChart();
 	let tags: ReturnType<typeof useTradingViewLines> = [];
 	function Harness() {
 		tags = useTradingViewLines(widget, "BTC");
@@ -61,16 +46,15 @@ it("draws only orders as chart lines and keeps position and liquidation as overl
 	}
 	const root = createRoot(document.createElement("div"));
 	await act(async () => root.render(createElement(Harness)));
-	expect(chart.createPositionLine).toHaveBeenCalledTimes(1);
-	expect(tags.map((tag) => [tag.body, tag.interactive])).toEqual([
-		["PNL $5.00", false],
-		["Liq. 80", false],
-		[expect.any(String), true],
+	expect(tags.map((tag) => [tag.body, tag.price])).toEqual([
+		["PNL $5.00", 100],
+		["Liq. 80", 80],
+		[expect.any(String), 90],
 	]);
 	state.connected = false;
 	await act(async () => root.render(createElement(Harness)));
-	expect(removed).toHaveBeenCalledTimes(1);
-	expect(chart.removeEntity).not.toHaveBeenCalled();
+	expect(tags).toEqual([]);
+	expect(chart.createPositionLine).not.toHaveBeenCalled();
 	await act(async () => root.unmount());
 	state.connected = true;
 });
@@ -78,17 +62,18 @@ it("draws only orders as chart lines and keeps position and liquidation as overl
 it("hides all trading lines and restores them", async () => {
 	const { useChartMarksStore } = await import("@/stores/use-chart-marks-store");
 	useChartMarksStore.setState({ hidden: false });
-	const { chart, removed, widget } = fakeChart();
+	const { widget } = fakeChart();
+	let tags: ReturnType<typeof useTradingViewLines> = [];
 	function Harness() {
-		useTradingViewLines(widget, "BTC");
+		tags = useTradingViewLines(widget, "BTC");
 		return null;
 	}
 	const root = createRoot(document.createElement("div"));
 	await act(async () => root.render(createElement(Harness)));
-	expect(chart.createPositionLine).toHaveBeenCalledTimes(1);
+	expect(tags).toHaveLength(3);
 	await act(async () => useChartMarksStore.setState({ hidden: true }));
-	expect(removed).toHaveBeenCalledTimes(1);
+	expect(tags).toEqual([]);
 	await act(async () => useChartMarksStore.setState({ hidden: false }));
-	expect(chart.createPositionLine).toHaveBeenCalledTimes(2);
+	expect(tags).toHaveLength(3);
 	await act(async () => root.unmount());
 });
