@@ -13,7 +13,7 @@ export function BookMidPrice({ price, decimals }: Props) {
 
 	return (
 		<span ref={priceRef} title={t`Mid price`} className="text-base font-medium tabular-nums text-fg">
-			{formatNumber(price, { minimumFractionDigits: decimals, maximumFractionDigits: decimals + 1 })}
+			{formatNumber(price, decimals)}
 		</span>
 	);
 }
