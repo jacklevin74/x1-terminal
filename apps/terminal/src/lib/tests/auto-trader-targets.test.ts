@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import { executionLabel } from "@/components/auto-trader/status-card";
 import { AUTO_TRADER_DEFAULTS } from "@/config/auto-trader";
+import type { AllDexsAccountState } from "@/hooks/trade/use-account-balances";
 import {
 	accountEquity,
 	allowedMarkets,
@@ -8,6 +9,7 @@ import {
 	selectableMarkets,
 	validateSettings,
 } from "@/lib/auto-trader/targets";
+import { summarizeAccount } from "@/lib/positions/account-summary";
 
 const settings = { ...AUTO_TRADER_DEFAULTS, leverage: 5 };
 it("validates settings and filters supported markets without calculating targets", () => {
@@ -32,6 +34,31 @@ it("uses unified spot USDC equity without adding unrealized PNL twice", () => {
 	expect(accountEquity("disabled", main, xyz, spot)).toBe(700);
 	expect(accountEquity("unifiedAccount", main, xyz, undefined)).toBeNull();
 	expect(accountEquity("portfolioMargin", main, xyz, spot)).toBeNull();
+});
+it("agrees with the account summary on unified and portfolio-margin equity", () => {
+	const venue = (pnl: string) => ({
+		crossMaintenanceMarginUsed: "0",
+		marginSummary: { accountValue: "250" },
+		crossMarginSummary: { accountValue: "250", totalNtlPos: "1000" },
+		assetPositions: [{ position: { szi: "1", positionValue: "1000", unrealizedPnl: pnl, marginUsed: "0" } }],
+	});
+	const main = venue("92.070956"),
+		xyz = venue("-70.135493"),
+		balances = [{ coin: "USDC", token: 0, total: "40281.131688", hold: "23000.034529", entryNtl: "0" }];
+	const summary = (mode: string) =>
+		summarizeAccount({
+			states: [
+				["", main],
+				["xyz", xyz],
+			] as unknown as AllDexsAccountState["clearinghouseStates"],
+			balances,
+			mode,
+		}).portfolioValue;
+	for (const mode of ["unifiedAccount", "portfolioMargin"])
+		expect(accountEquity(mode, main, xyz, { balances })).toBe(summary(mode));
+	expect(accountEquity("unifiedAccount", main, xyz, { balances })).toBe(40281.131688);
+	expect(accountEquity("dexAbstraction", main, xyz, { balances })).toBe(500);
+	expect(accountEquity("default", main, xyz, { balances })).toBe(500);
 });
 it("never calls a resumed or active account live without a live executor cycle", () => {
 	expect(executionLabel({ registered: true, state: "active", dryRun: false })).toBe("WAITING FOR CYCLE");

@@ -1,3 +1,4 @@
+import { AUTO_TRADER_DEFAULTS } from "@/config/auto-trader";
 import { getDemoAddress } from "@/lib/demo/demo-mode";
 import { allowedMarkets } from "./targets";
 import type { AutoTraderAction, AutoTraderSettings, AutoTraderStatus, PlanRow, SignalCoin } from "./types";
@@ -63,7 +64,16 @@ export function demoStatus(master: string): AutoTraderStatus {
 	const store = read();
 	const row = account(store, master);
 	const status = row.status;
-	if (status.state === "active" && status.lastCycle && Date.now() - status.lastCycle >= CYCLE_MS) {
+	if (status.state === "flatten-requested") {
+		// The next simulated cycle closes everything and pauses, like the executor.
+		status.state = "paused";
+		status.lastCycle = Date.now();
+		if (status.plan) {
+			status.plan.ts = status.lastCycle;
+			status.plan.rows = status.plan.rows?.map((r) => ({ ...r, curNtl: 0, tgtNtl: 0, acts: [] }));
+		}
+		write(store);
+	} else if (status.state === "active" && status.lastCycle && Date.now() - status.lastCycle >= CYCLE_MS) {
 		status.lastCycle = Date.now();
 		if (status.plan) {
 			status.plan.ts = status.lastCycle;
@@ -91,6 +101,16 @@ export function demoSetContext(master: string, equity: number, coins: SignalCoin
 	});
 }
 
+// A mutation body is the settings object for "settings" and a registration record
+// ({ master, agent, sealedKey, settings }) for "register". Sealing callbacks are never
+// invoked in demo mode, so no key material is handled.
+export function demoBodySettings(action: AutoTraderAction, body: unknown): AutoTraderSettings | undefined {
+	if (!body || typeof body !== "object") return undefined;
+	if (action === "settings") return body as AutoTraderSettings;
+	if (action === "register") return (body as { settings?: AutoTraderSettings }).settings;
+	return undefined;
+}
+
 export function demoAction(master: string, action: AutoTraderAction, settings?: AutoTraderSettings) {
 	update(master, (row) => {
 		const status = row.status;
@@ -100,7 +120,7 @@ export function demoAction(master: string, action: AutoTraderAction, settings?: 
 				hasKey: true,
 				agent: DEMO_AGENT,
 				state: "paused",
-				settings,
+				settings: settings ?? status.settings ?? AUTO_TRADER_DEFAULTS,
 				validUntil: Date.now() + 90 * 86_400_000,
 				created: Date.now(),
 			};
@@ -112,6 +132,7 @@ export function demoAction(master: string, action: AutoTraderAction, settings?: 
 		}
 		if (action === "settings" && settings) status.settings = settings;
 		if (action === "pause") status.state = "paused";
+		if (action === "flatten" && status.registered) status.state = "flatten-requested";
 		if (action === "resume" && status.settings) {
 			status.state = "active";
 			status.lastCycle = Date.now();

@@ -5,7 +5,7 @@ import { useConnection, useWalletClient } from "wagmi";
 import { useTradingAccount } from "@/hooks/use-trading-account";
 import { useHyperliquid } from "@/lib/hyperliquid";
 import { getSignal, getStatus, signedCall } from "./api";
-import { demoAction, demoStatus, isDemoSession } from "./demo-sim";
+import { demoAction, demoBodySettings, demoStatus, isDemoSession } from "./demo-sim";
 import type { AutoTraderAction } from "./types";
 export const ACTIVE_STATUS_POLL_MS = 5000;
 export function useAutoTraderStatus(address: Address, enabled = true) {
@@ -53,7 +53,7 @@ export function useAutoTraderMutation(master: Address) {
 		retry: false,
 		mutationFn: async ({ action, body }: { action: AutoTraderAction; body: Parameters<typeof signedCall>[1] }) => {
 			if (isDemoSession()) {
-				demoAction(master, action, typeof body === "function" ? undefined : (body as never));
+				demoAction(master, action, demoBodySettings(action, body));
 				void queryClient.invalidateQueries({ queryKey: ["auto-trader", "status", master.toLowerCase()] });
 				return { ok: true };
 			}
