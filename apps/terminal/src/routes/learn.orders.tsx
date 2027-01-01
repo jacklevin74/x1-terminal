@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ApiShell } from "@/components/api-wallets/api-shell";
 import { OrderGuide } from "@/components/pages/order-guide";
 import { ORDER_TYPES } from "@/config/trade";
 import { buildPageHead } from "@/lib/seo";
@@ -11,5 +12,9 @@ export const Route = createFileRoute("/learn/orders")({
 
 function GuidePage() {
 	const { type } = Route.useSearch();
-	return <OrderGuide type={type} />;
+	return (
+		<ApiShell>
+			<OrderGuide type={type} />
+		</ApiShell>
+	);
 }

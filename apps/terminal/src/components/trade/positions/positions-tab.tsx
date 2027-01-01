@@ -237,7 +237,8 @@ export function PositionsTab() {
 	}
 
 	function renderPlaceholder() {
-		if (!isConnected) return <ConnectPlaceholder message={t`Connect your wallet to view positions.`} />;
+		if (!isConnected)
+			return <ConnectPlaceholder headings={POSITION_HEADINGS} message={t`Connect your wallet to view positions.`} />;
 		if (positionsLoading) return <LoadingRows label={t`Loading positions...`} />;
 		if (positionsError) return <Placeholder variant="error">{t`Failed to load positions.`}</Placeholder>;
 		if (positions.length === 0) return <Placeholder>{t`No active positions.`}</Placeholder>;

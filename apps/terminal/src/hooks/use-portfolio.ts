@@ -8,6 +8,18 @@ import { mapAccount, mapHistory, mapRows } from "@/lib/portfolio/map";
 import type { PortfolioData } from "@/lib/portfolio/model";
 
 const REFRESH_MS = 30_000;
+const IDLE: PortfolioData["loading"] = {
+	summary: false,
+	chart: false,
+	balances: false,
+	positions: false,
+	orders: false,
+	twap: false,
+	history: false,
+	funding: false,
+	"orders-history": false,
+	ledger: false,
+};
 const FUNDING_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 export function usePortfolio(viewAddress?: `0x${string}`): { address: `0x${string}` | undefined; data: PortfolioData } {
@@ -66,18 +78,20 @@ export function usePortfolio(viewAddress?: `0x${string}`): { address: `0x${strin
 			history: mapHistory(portfolio.data),
 			account: mapAccount(src),
 			rows: mapRows(src),
-			loading: {
-				summary: summaryLoading || portfolio.isPending,
-				chart: portfolio.isPending,
-				balances: summaryLoading,
-				positions: main.isPending,
-				orders: openOrders.isPending,
-				twap: !twaps.data,
-				history: fills.isPending,
-				funding: funding.isPending,
-				"orders-history": orderHistory.isPending,
-				ledger: ledger.isPending,
-			},
+			loading: !enabled
+				? IDLE
+				: {
+						summary: summaryLoading || portfolio.isPending,
+						chart: portfolio.isPending,
+						balances: summaryLoading,
+						positions: main.isPending,
+						orders: openOrders.isPending,
+						twap: !twaps.data,
+						history: fills.isPending,
+						funding: funding.isPending,
+						"orders-history": orderHistory.isPending,
+						ledger: ledger.isPending,
+					},
 			failed: {
 				balances: (main.isError && !main.data) || (spot.isError && !spot.data),
 				positions: main.isError && !main.data,

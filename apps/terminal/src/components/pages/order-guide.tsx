@@ -1,7 +1,6 @@
 import { t } from "@lingui/core/macro";
 import { ArrowUpRightIcon, InfoIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
-import X1TerminalLogo from "@/components/trade/header/x1-terminal-logo";
 import { ADVANCED_ORDER_TYPES, type OrderType, SPOT_ALLOWED_TYPES } from "@/config/trade";
 import { cn } from "@/lib/cn";
 import { getAdvancedOrderTypeLabel, isAdvancedOrderType } from "@/lib/trade/order-types";
@@ -84,69 +83,59 @@ export function OrderGuide({ type }: { type: OrderType }) {
 	const spot = !isAdvancedOrderType(type) || SPOT_ALLOWED_TYPES.includes(type);
 	const tracked = type === "chase" || type === "trailingStop";
 	return (
-		<div className="min-h-dvh bg-background text-fg">
-			<header className="border-b border-stroke-weak bg-surface">
-				<div className="mx-auto flex max-w-5xl items-center gap-5 px-5 py-5">
-					<a href="/">
-						<X1TerminalLogo />
-					</a>
-					<span className="border-l border-stroke-weak pl-5 text-sm text-fg-muted">{t`Order types`}</span>
-				</div>
-			</header>
-			<main className="mx-auto grid max-w-5xl gap-7 px-5 py-6 md:grid-cols-[12rem_1fr] md:gap-14 md:py-14">
-				<nav aria-label={t`Order types`} className="flex flex-wrap gap-1 self-start text-sm md:flex-col">
-					{types.map((key) => (
-						<Link
-							key={key}
-							to="/learn/orders"
-							search={{ type: key }}
-							activeOptions={{ exact: true }}
-							aria-current={type === key ? "page" : undefined}
-							className={cn(
-								"rounded-8 px-3 py-2 hover:bg-control hover:text-fg",
-								type === key ? "bg-control font-medium text-market-up" : "text-fg-muted",
-							)}
-						>
-							{label(key)}
-						</Link>
-					))}
-				</nav>
-				<article className="max-w-2xl space-y-7 leading-7 text-fg-secondary">
-					<div>
-						<p className="mb-2 text-sm text-market-up">{spot ? t`Spot and perpetuals` : t`Perpetuals only`}</p>
-						<h1 className="mb-4 text-4xl font-semibold tracking-tight text-fg">{label(type)}</h1>
-						<p>{how}</p>
-					</div>
-					<section className="rounded-12 border border-stroke-weak bg-surface p-5">
-						<h2 className="mb-2 font-medium text-fg">{t`Example`}</h2>
-						<p>{example}</p>
-					</section>
-					<section className="space-y-2">
-						<h2 className="text-xl font-medium text-fg">{t`What to watch for`}</h2>
-						<p>{risk}</p>
-						{!spot && (
-							<p>{t`If you only want to close part or all of a position, select Reduce Only. This prevents the order from opening a position in the opposite direction.`}</p>
+		<main className="mx-auto grid max-w-5xl gap-7 px-5 py-6 md:grid-cols-[12rem_1fr] md:gap-14 md:py-14">
+			<nav aria-label={t`Order types`} className="flex flex-wrap gap-1 self-start text-sm md:flex-col">
+				{types.map((key) => (
+					<Link
+						key={key}
+						to="/learn/orders"
+						search={{ type: key }}
+						activeOptions={{ exact: true }}
+						aria-current={type === key ? "page" : undefined}
+						className={cn(
+							"rounded-4 px-3 py-1.5 font-display transition-colors hover:bg-control hover:text-fg",
+							type === key ? "bg-control font-medium text-fg" : "text-fg-muted",
 						)}
-					</section>
-					{tracked && (
-						<aside className="flex gap-3 rounded-12 bg-control p-4 text-sm leading-6">
-							<InfoIcon size={20} className="mt-0.5 shrink-0 text-market-up" />
-							<p>{t`Keep the original ticket open and connected. X1 updates this order in your browser. Leaving the ticket or choosing “Stop updating and keep order” stops tracking. The last confirmed order can still fill. Check Open Orders to cancel it.`}</p>
-						</aside>
+					>
+						{label(key)}
+					</Link>
+				))}
+			</nav>
+			<article className="max-w-2xl space-y-7 leading-7 text-fg-secondary">
+				<div>
+					<p className="mb-2 text-sm text-fg-muted">{spot ? t`Spot and perpetuals` : t`Perpetuals only`}</p>
+					<h1 className="mb-4 font-display text-3xl font-medium tracking-tight text-fg">{label(type)}</h1>
+					<p>{how}</p>
+				</div>
+				<section className="rounded-8 bg-surface p-5">
+					<h2 className="mb-2 font-medium text-fg">{t`Example`}</h2>
+					<p>{example}</p>
+				</section>
+				<section className="space-y-2">
+					<h2 className="font-display text-xl font-medium text-fg">{t`What to watch for`}</h2>
+					<p>{risk}</p>
+					{!spot && (
+						<p>{t`If you only want to close part or all of a position, select Reduce Only. This prevents the order from opening a position in the opposite direction.`}</p>
 					)}
-					<footer className="border-t border-stroke-weak pt-4">
-						<a
-							className="inline-flex items-center gap-1 text-sm text-fg-muted hover:text-fg"
-							href="https://hyperliquid.gitbook.io/hyperliquid-docs/trading/order-types"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{t`Hyperliquid order reference`}
-							<ArrowUpRightIcon aria-hidden="true" />
-						</a>
-					</footer>
-				</article>
-			</main>
-		</div>
+				</section>
+				{tracked && (
+					<aside className="flex gap-3 rounded-12 bg-control p-4 text-sm leading-6">
+						<InfoIcon size={20} className="mt-0.5 shrink-0 text-fg-muted" />
+						<p>{t`Keep the original ticket open and connected. X1 updates this order in your browser. Leaving the ticket or choosing “Stop updating and keep order” stops tracking. The last confirmed order can still fill. Check Open Orders to cancel it.`}</p>
+					</aside>
+				)}
+				<footer className="border-t border-stroke-weak pt-4">
+					<a
+						className="inline-flex items-center gap-1 text-sm text-fg-muted hover:text-fg"
+						href="https://hyperliquid.gitbook.io/hyperliquid-docs/trading/order-types"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{t`Hyperliquid order reference`}
+						<ArrowUpRightIcon aria-hidden="true" />
+					</a>
+				</footer>
+			</article>
+		</main>
 	);
 }

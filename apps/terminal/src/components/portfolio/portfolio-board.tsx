@@ -1,9 +1,7 @@
-import { Button } from "@hypeterminal/ui";
-import { type ReactNode, useState } from "react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { pct, pnlClass, signedUsd, usd, usdCompact } from "@/lib/portfolio/format";
 import { type PortfolioData, rangeStats } from "@/lib/portfolio/model";
-import { WalletModal } from "../trade/components/wallet-modal";
 import { enter, useChartState } from "./controls";
 import { BiasBar, Meter, WinDots } from "./parts";
 import { PortfolioTop } from "./portfolio-top";
@@ -114,24 +112,6 @@ export function StatRow({ stat }: { stat: Stat }) {
 	);
 }
 
-function ConnectPrompt({ mobile }: { mobile?: boolean }) {
-	const [open, setOpen] = useState(false);
-	return (
-		<section
-			className={cn(
-				"flex flex-col items-center gap-4 rounded-8 bg-surface p-10 text-center",
-				mobile ? "mx-4 mt-4" : "mt-5",
-			)}
-		>
-			<p className="text-sm text-fg-secondary">Connect a wallet to see your portfolio.</p>
-			<Button variant="filled" intent="brand" size="md" onClick={() => setOpen(true)}>
-				Connect Wallet
-			</Button>
-			<WalletModal open={open} onOpenChange={setOpen} />
-		</section>
-	);
-}
-
 interface Props {
 	data: PortfolioData;
 	connected: boolean;
@@ -147,22 +127,18 @@ export function PortfolioBoard({ data, connected, header, readOnly }: Props) {
 		<div className="mx-auto flex w-full max-w-[1440px] flex-col gap-0.5 px-8 pt-8 pb-10">
 			<div className="flex flex-col">
 				{header ?? <h1 className="text-lg font-semibold">Portfolio</h1>}
-				{connected ? <PortfolioTop c={c} data={data} readOnly={readOnly} /> : <ConnectPrompt />}
+				<PortfolioTop c={c} data={data} readOnly={readOnly} connected={connected} />
 			</div>
-			{connected && (
-				<>
-					<div key={c.range} className={cn("grid grid-cols-3 gap-2", enter)}>
-						{cols.map((col) => (
-							<div key={col[0].label} className="flex flex-col rounded-8 bg-surface py-1">
-								{col.map((st) => (
-									<StatRow key={st.label} stat={st} />
-								))}
-							</div>
+			<div key={c.range} className={cn("grid grid-cols-3 gap-0.5", enter)}>
+				{cols.map((col) => (
+					<div key={col[0].label} className="flex flex-col rounded-8 bg-surface py-1">
+						{col.map((st) => (
+							<StatRow key={st.label} stat={st} />
 						))}
 					</div>
-					<TabPanel data={data} readOnly={readOnly} />
-				</>
-			)}
+				))}
+			</div>
+			{connected && <TabPanel data={data} readOnly={readOnly} />}
 		</div>
 	);
 }
@@ -174,18 +150,14 @@ export function PortfolioBoardMobile({ data, connected, header, readOnly }: Prop
 		<div className="flex flex-col pb-6">
 			<div className="flex flex-col">
 				{header ?? <h1 className="px-4 pt-6 text-lg font-semibold">Portfolio</h1>}
-				{connected ? <PortfolioTop c={c} data={data} mobile readOnly={readOnly} /> : <ConnectPrompt mobile />}
+				<PortfolioTop c={c} data={data} mobile readOnly={readOnly} connected={connected} />
 			</div>
-			{connected && (
-				<>
-					<div key={c.range} className={cn("mt-2 flex flex-col rounded-8 bg-surface py-1 mx-4", enter)}>
-						{list.map((st) => (
-							<StatRow key={st.label} stat={st} />
-						))}
-					</div>
-					<TabPanel data={data} mobile readOnly={readOnly} />
-				</>
-			)}
+			<div key={c.range} className={cn("mt-0.5 flex flex-col rounded-8 bg-surface py-1 mx-4", enter)}>
+				{list.map((st) => (
+					<StatRow key={st.label} stat={st} />
+				))}
+			</div>
+			{connected && <TabPanel data={data} mobile readOnly={readOnly} />}
 		</div>
 	);
 }

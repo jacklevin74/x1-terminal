@@ -1,6 +1,7 @@
 import { cn } from "@/lib/cn";
 import { pnlClass, signedUsd, usd } from "@/lib/portfolio/format";
 import { type PortfolioData, RANGES, rangeStats, SERIES, seriesFor } from "@/lib/portfolio/model";
+import { ConnectButton } from "./connect-button";
 import { type ChartState, Dropdown, TextToggle } from "./controls";
 import { CountUp } from "./count-up";
 import { Actions } from "./parts";
@@ -11,9 +12,10 @@ interface SummaryProps {
 	data: PortfolioData;
 	mobile?: boolean;
 	readOnly?: boolean;
+	connected?: boolean;
 }
 
-function Summary({ c, data, mobile, readOnly }: SummaryProps) {
+function Summary({ c, data, mobile, readOnly, connected = true }: SummaryProps) {
 	const stats = rangeStats(data.history, c.range);
 	const { account, loading } = data;
 	return (
@@ -48,7 +50,8 @@ function Summary({ c, data, mobile, readOnly }: SummaryProps) {
 					<dd>{loading.summary ? "-" : usd(account.withdrawable)}</dd>
 				</div>
 			</dl>
-			{!readOnly && <Actions size={mobile ? "md" : "sm"} className="mt-6" />}
+			{!connected && <ConnectButton className="mt-6" />}
+			{connected && !readOnly && <Actions size={mobile ? "md" : "sm"} className="mt-6" />}
 		</section>
 	);
 }
@@ -58,9 +61,10 @@ interface ChartProps {
 	data: PortfolioData;
 	height: number;
 	mobile?: boolean;
+	connected?: boolean;
 }
 
-function ChartCard({ c, data, height, mobile }: ChartProps) {
+function ChartCard({ c, data, height, mobile, connected = true }: ChartProps) {
 	return (
 		<section className={cn("relative flex flex-col overflow-hidden rounded-8 bg-surface", mobile ? "p-4" : "p-6")}>
 			<div className="flex items-center justify-between">
@@ -74,6 +78,7 @@ function ChartCard({ c, data, height, mobile }: ChartProps) {
 					range={c.range}
 					height={height}
 					loading={data.loading.chart}
+					emptyText={connected ? undefined : "Connect a wallet to see your portfolio."}
 				/>
 			</div>
 		</section>
@@ -85,20 +90,21 @@ interface Props {
 	data: PortfolioData;
 	mobile?: boolean;
 	readOnly?: boolean;
+	connected?: boolean;
 }
 
-export function PortfolioTop({ c, data, mobile, readOnly }: Props) {
+export function PortfolioTop({ c, data, mobile, readOnly, connected = true }: Props) {
 	if (mobile)
 		return (
-			<div className="mt-4 flex flex-col gap-2 px-4">
-				<Summary c={c} data={data} mobile readOnly={readOnly} />
-				<ChartCard c={c} data={data} height={180} mobile />
+			<div className="mt-4 flex flex-col gap-0.5 px-4">
+				<Summary c={c} data={data} mobile readOnly={readOnly} connected={connected} />
+				<ChartCard c={c} data={data} height={180} mobile connected={connected} />
 			</div>
 		);
 	return (
-		<div className="mt-5 grid grid-cols-[340px_minmax(0,1fr)] gap-2">
-			<Summary c={c} data={data} readOnly={readOnly} />
-			<ChartCard c={c} data={data} height={176} />
+		<div className="mt-5 grid grid-cols-[340px_minmax(0,1fr)] gap-0.5">
+			<Summary c={c} data={data} readOnly={readOnly} connected={connected} />
+			<ChartCard c={c} data={data} height={176} connected={connected} />
 		</div>
 	);
 }

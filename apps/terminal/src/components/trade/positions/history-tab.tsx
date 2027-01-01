@@ -62,16 +62,6 @@ export function HistoryTab() {
 		.slice()
 		.sort((a, b) => (descending ? b.time - a.time : a.time - b.time));
 	const fills = matchingFills.slice(0, visible);
-	function renderPlaceholder() {
-		if (!isConnected) return <ConnectPlaceholder message={t`Connect your wallet to view trade history.`} />;
-		if (status === "subscribing") return <LoadingRows label={t`Loading trade history...`} />;
-		if (!fills.length) {
-			return <Placeholder>{allFills.length ? t`No trades match these filters.` : t`No fills found.`}</Placeholder>;
-		}
-		return null;
-	}
-
-	const placeholder = renderPlaceholder();
 	const headings = [
 		{ label: t`Time`, numeric: false },
 		{ label: t`Market`, numeric: false },
@@ -82,6 +72,18 @@ export function HistoryTab() {
 		{ label: t`Fee`, numeric: true },
 		{ label: t`Closed PNL`, numeric: true },
 	];
+
+	function renderPlaceholder() {
+		if (!isConnected)
+			return <ConnectPlaceholder headings={headings} message={t`Connect your wallet to view trade history.`} />;
+		if (status === "subscribing") return <LoadingRows label={t`Loading trade history...`} />;
+		if (!fills.length) {
+			return <Placeholder>{allFills.length ? t`No trades match these filters.` : t`No fills found.`}</Placeholder>;
+		}
+		return null;
+	}
+
+	const placeholder = renderPlaceholder();
 	const filters = [
 		{
 			label: t`Type`,

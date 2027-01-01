@@ -128,7 +128,8 @@ export function FundingTab() {
 	}
 
 	function renderPlaceholder() {
-		if (!isConnected) return <ConnectPlaceholder message={t`Connect your wallet to view funding payments.`} />;
+		if (!isConnected)
+			return <ConnectPlaceholder headings={headings} message={t`Connect your wallet to view funding payments.`} />;
 		if (status === "subscribing" || status === "idle") return <LoadingRows label={t`Loading funding history...`} />;
 		if (status === "error") {
 			return (

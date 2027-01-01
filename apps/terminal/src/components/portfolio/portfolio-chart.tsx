@@ -1,4 +1,6 @@
+import { t } from "@lingui/core/macro";
 import { useEffect, useState } from "react";
+import { DotField } from "@/components/ui/dot-field";
 import { cn } from "@/lib/cn";
 import { axisUsd, hoverLabel, niceTicks, signedUsd, timeLabel, usd } from "@/lib/portfolio/format";
 import type { Point, RangeId, SeriesId } from "@/lib/portfolio/model";
@@ -45,23 +47,28 @@ interface Props {
 	range: RangeId;
 	height: number;
 	loading?: boolean;
+	emptyText?: string;
 }
 
-export function PortfolioChart({ points, series, range, height, loading }: Props) {
+export function PortfolioChart({
+	points,
+	series,
+	range,
+	height,
+	loading,
+	emptyText = "No history for this range.",
+}: Props) {
 	const { ref, w } = useWidth();
 	const [hover, setHover] = useState<number | null>(null);
 
 	if (points.length < 2) {
 		return (
 			<div className="flex min-w-0 flex-col gap-2">
-				<div
-					className={cn(
-						"flex items-center justify-center rounded-6 text-xs text-fg-muted",
-						loading && "animate-pulse bg-control motion-reduce:animate-none",
-					)}
-					style={{ height: height + 24 }}
-				>
-					{loading ? null : "No history for this range."}
+				<div className="flex items-center justify-center text-xs text-fg-muted" style={{ height: height + 24 }}>
+					<DotField shape="edges" waiting={loading} className="absolute inset-x-0 top-14 bottom-0" />
+					<span className={cn("relative", loading && "animate-pulse motion-reduce:animate-none")}>
+						{loading ? t`Loading` : emptyText}
+					</span>
 				</div>
 			</div>
 		);
