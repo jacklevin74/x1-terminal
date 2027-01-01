@@ -1,5 +1,16 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { contentSecurityPolicy, cspDirectives } from "@/config/security-headers";
+import { contentSecurityPolicy, cspDirectives, securityHeaders } from "@/config/security-headers";
+
+interface VercelHeaderRule {
+	source: string;
+	headers: { key: string; value: string }[];
+}
+
+const vercelConfig = JSON.parse(readFileSync(resolve(import.meta.dirname, "../../../../../vercel.json"), "utf8")) as {
+	headers: VercelHeaderRule[];
+};
 
 describe("security-headers CSP", () => {
 	it("allows only the SSR bootstrap-compatible script sources", () => {
@@ -47,5 +58,29 @@ describe("security-headers CSP", () => {
 		for (const directive of Object.keys(cspDirectives)) {
 			expect(contentSecurityPolicy).toContain(directive);
 		}
+	});
+
+	it("does not repeat sources within a directive", () => {
+		for (const value of Object.values(cspDirectives)) {
+			const sources = value.split(" ");
+			expect(new Set(sources).size).toBe(sources.length);
+		}
+	});
+});
+
+describe("vercel.json security headers", () => {
+	it("serves exactly the headers defined in security-headers.ts on every path", () => {
+		const rules = vercelConfig.headers.filter((rule) => rule.source === "/(.*)");
+		expect(rules).toHaveLength(1);
+		const served = Object.fromEntries(rules[0].headers.map(({ key, value }) => [key.toLowerCase(), value]));
+		expect(served).toEqual(securityHeaders);
+	});
+
+	it("does not override the security headers on narrower paths", () => {
+		const overridden = vercelConfig.headers
+			.filter((rule) => rule.source !== "/(.*)")
+			.flatMap((rule) => rule.headers.map(({ key }) => key.toLowerCase()))
+			.filter((key) => key in securityHeaders);
+		expect(overridden).toEqual([]);
 	});
 });
