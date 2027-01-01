@@ -3,7 +3,7 @@ import type { Tier } from "@/components/tournament/data";
 import { traderName } from "@/components/tournament/data";
 import { Identicon } from "@/components/tournament/parts";
 import { cn } from "@/lib/cn";
-import { AssetStack, Countdown, Laurel, PnlArea, Prize, signedUsd, usd, usdCompact } from "./winner-parts";
+import { AssetStack, Laurel, PnlArea, Prize, signedUsd, usdCompact } from "./winner-parts";
 
 interface Props {
 	tier: Tier;
@@ -13,21 +13,7 @@ interface Props {
 export function TopThree({ tier, className }: Props) {
 	const { trader } = useSearch({ from: "/tournament" });
 	return (
-		<section
-			className={cn(
-				"grid grid-cols-[236px_repeat(3,minmax(0,1fr))] gap-0.5 overflow-hidden rounded-4 text-fg max-md:grid-cols-1",
-				className,
-			)}
-		>
-			<div className="flex flex-col justify-between gap-4 bg-overlay p-4">
-				<div className="flex flex-col gap-1">
-					<span className="text-xs text-fg-muted">Example prize pool</span>
-					<span className="flex items-baseline gap-1.5 text-2xl leading-none font-semibold tracking-tight tabular-nums">
-						{usd(tier.pot)}
-					</span>
-				</div>
-				<Countdown dark={false} className="text-base" />
-			</div>
+		<section className={cn("grid grid-cols-3 gap-0.5 overflow-hidden rounded-4 text-fg max-md:grid-cols-1", className)}>
 			{tier.traders.slice(0, 3).map((t) => (
 				<article
 					key={t.address}
