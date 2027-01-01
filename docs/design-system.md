@@ -87,6 +87,7 @@ All colors come from tokens in `apps/terminal/src/styles.css` (app layer) and `p
 - Drawers dock to the screen edge. Their sections run edge to edge in `bg-overlay`, 2px apart on `bg-background`. No rounded cards inside a drawer.
 - Card groups (top three, Portfolio) sit 2px apart.
 - Gauges are thin and square. The Mood gauge is a field of X1 dots that light from the centre to the score, and the small Mood mark is the same field. Score bars have a 1px track, a 2px fill and a white tip. Split bars and the margin ratio are 2px. Trader marks are 5px squares. Notification timers are 2px square frames.
+- Order notifications use `bg-control-hover`, never black, so they stand out on the black page.
 - Chart price axis: only the last price is a solid colour block. Entry, liquidation and order labels are dark with coloured text, and labels never overlap.
 
 ### Spacing
