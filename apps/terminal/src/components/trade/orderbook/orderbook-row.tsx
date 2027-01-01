@@ -8,6 +8,9 @@ import { useOrderbookActions } from "@/stores/use-orderbook-actions-store";
 const LEVEL_FLASH_KEYFRAMES: Keyframe[] = [{ opacity: 0.2 }, { opacity: 0.2, offset: 0.35 }, { opacity: 0 }];
 const LEVEL_FLASH_OPTIONS: KeyframeAnimationOptions = { duration: 150, easing: "ease-out" };
 
+const SIZE_BUTTON_CLASS =
+	"h-full cursor-pointer truncate text-right text-fg-secondary hover:text-fg focus-visible:underline focus-visible:outline-none";
+
 interface Props {
 	level: BookLevel;
 	side: "ask" | "bid";
@@ -77,8 +80,12 @@ function OrderbookRowComponent({
 				>
 					{formatNumber(level.price, priceDecimals)}
 				</button>
-				<div className="truncate text-right text-fg-secondary">{sizeText}</div>
-				<div className="truncate text-right text-fg-secondary">{totalText}</div>
+				<button type="button" onClick={() => setSelectedPrice(level.price, level.size)} className={SIZE_BUTTON_CLASS}>
+					{sizeText}
+				</button>
+				<button type="button" onClick={() => setSelectedPrice(level.price, level.total)} className={SIZE_BUTTON_CLASS}>
+					{totalText}
+				</button>
 			</div>
 		</div>
 	);

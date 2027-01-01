@@ -32,7 +32,7 @@ msgstr ""
 msgid "{coin} position reversed"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:145
+#: src/components/trade/orderbook/orderbook-panel.tsx:150
 msgid "{levels} levels"
 msgstr ""
 
@@ -56,26 +56,43 @@ msgstr ""
 msgid "{TWAP_SUBORDER_INTERVAL_SECONDS} seconds"
 msgstr ""
 
-#: src/components/trade/market-overview.tsx:34
+#: src/components/trade/chart/funding-outlook.tsx:15
 msgid "1 year"
 msgstr ""
 
 #: src/components/trade/market-overview.tsx:138
-msgid "24h"
-msgstr ""
+#~ msgid "24h"
+#~ msgstr ""
+
+#: src/components/trade/market-overview.tsx:92
+msgid "24h change"
+msgstr "تغير 24 ساعة"
 
 #: src/components/trade/chart/token-selector-columns.ts:64
 #: src/components/trade/chart/token-selector-content.tsx:19
 msgid "24h Change"
 msgstr ""
 
+#: src/components/trade/market-overview.tsx:100
+msgid "24h high"
+msgstr "أعلى 24 ساعة"
+
+#: src/components/trade/market-overview.tsx:101
+msgid "24h low"
+msgstr "أدنى 24 ساعة"
+
 #: src/components/trade/market-overview.tsx:145
 #: src/components/trade/market-overview.tsx:155
 #: src/components/trade/mobile/mobile-market-bar.tsx:78
-msgid "24H VOL"
-msgstr ""
+#~ msgid "24H VOL"
+#~ msgstr ""
 
-#: src/components/trade/market-overview.tsx:33
+#: src/components/trade/market-overview.tsx:105
+#: src/components/trade/market-overview.tsx:121
+msgid "24h volume"
+msgstr "حجم 24 ساعة"
+
+#: src/components/trade/chart/funding-outlook.tsx:14
 msgid "30 days"
 msgstr ""
 
@@ -83,7 +100,7 @@ msgstr ""
 #~ msgid "5 levels uses the fast feed. 10, 15 and 20 use the depth feed."
 #~ msgstr ""
 
-#: src/components/trade/market-overview.tsx:32
+#: src/components/trade/chart/funding-outlook.tsx:13
 msgid "7 days"
 msgstr ""
 
@@ -235,11 +252,11 @@ msgstr ""
 msgid "Approve in wallet..."
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:627
+#: src/components/trade/mobile/mobile-trade-view.tsx:629
 msgid "Approve trading"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:219
+#: src/components/trade/orderbook/orderbook-panel.tsx:224
 msgid "Ask levels"
 msgstr ""
 
@@ -287,7 +304,7 @@ msgid "Auto Trader settings"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:148
-#: src/components/trade/mobile/mobile-trade-view.tsx:386
+#: src/components/trade/mobile/mobile-trade-view.tsx:388
 #: src/components/trade/positions/position-limit-close-modal.tsx:165
 #: src/components/trade/positions/send-modal.tsx:252
 #: src/components/trade/positions/transfer-modal.tsx:220
@@ -330,7 +347,7 @@ msgstr ""
 msgid "Bearish"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:258
+#: src/components/trade/orderbook/orderbook-panel.tsx:266
 msgid "Bid levels"
 msgstr ""
 
@@ -476,7 +493,7 @@ msgstr ""
 
 #: src/components/trade/mobile/mobile-position-card.tsx:241
 #: src/components/trade/mobile/mobile-position-card.tsx:271
-#: src/components/trade/mobile/mobile-trade-view.tsx:354
+#: src/components/trade/mobile/mobile-trade-view.tsx:356
 #: src/components/trade/positions/position-actions-dropdown.tsx:20
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:55
 #: src/components/trade/tradebox/bridge/executing-screen.tsx:117
@@ -557,8 +574,8 @@ msgstr ""
 #: src/components/trade/mobile/mobile-account-view.tsx:67
 #: src/components/trade/mobile/mobile-account-view.tsx:73
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:176
-#: src/components/trade/mobile/mobile-positions-view.tsx:155
-#: src/components/trade/mobile/mobile-trade-view.tsx:587
+#: src/components/trade/mobile/mobile-positions-view.tsx:161
+#: src/components/trade/mobile/mobile-trade-view.tsx:589
 #: src/components/trade/positions/connect-placeholder.tsx:39
 #: src/lib/trade/use-button-content.ts:46
 msgid "Connect Wallet"
@@ -568,7 +585,7 @@ msgstr "ربط المحفظة"
 msgid "Connect wallet to view account"
 msgstr "اربط المحفظة لعرض الحساب"
 
-#: src/components/trade/mobile/mobile-positions-view.tsx:153
+#: src/components/trade/mobile/mobile-positions-view.tsx:159
 msgid "Connect wallet to view positions"
 msgstr ""
 
@@ -775,7 +792,7 @@ msgstr ""
 
 #: src/components/trade/header/top-nav.tsx:83
 #: src/components/trade/mobile/mobile-nav-drawer.tsx:165
-#: src/components/trade/mobile/mobile-trade-view.tsx:603
+#: src/components/trade/mobile/mobile-trade-view.tsx:605
 #: src/components/trade/tradebox/account-panel.tsx:132
 #: src/components/trade/tradebox/account-panel.tsx:135
 #: src/components/trade/tradebox/deposit-modal.tsx:99
@@ -878,7 +895,7 @@ msgstr ""
 msgid "Edit price"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:504
+#: src/components/trade/mobile/mobile-trade-view.tsx:506
 msgid "Edit slippage"
 msgstr ""
 
@@ -891,7 +908,7 @@ msgid "Edit value"
 msgstr ""
 
 #: src/components/trade/components/trading-action-button.tsx:24
-#: src/components/trade/mobile/mobile-trade-view.tsx:628
+#: src/components/trade/mobile/mobile-trade-view.tsx:630
 #: src/lib/trade/use-button-content.ts:34
 msgid "Enable Trading"
 msgstr "تفعيل التداول"
@@ -941,7 +958,7 @@ msgstr ""
 msgid "Environment"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:513
+#: src/components/trade/mobile/mobile-trade-view.tsx:515
 #: src/components/trade/tradebox/order-summary.tsx:84
 #: src/components/trade/tradebox/scale-order-summary.tsx:67
 msgid "Est. Fee"
@@ -1006,7 +1023,7 @@ msgstr ""
 msgid "Failed to close position"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:232
+#: src/components/trade/mobile/mobile-trade-view.tsx:233
 msgid "Failed to enable trading"
 msgstr ""
 
@@ -1019,7 +1036,7 @@ msgstr ""
 msgid "Failed to load balances."
 msgstr "فشل في تحميل الأرصدة."
 
-#: src/components/trade/chart/kline-chart.tsx:334
+#: src/components/trade/chart/kline-chart.tsx:343
 msgid "Failed to load chart."
 msgstr ""
 
@@ -1118,7 +1135,7 @@ msgstr ""
 
 #: src/components/trade/chart/token-selector-columns.ts:83
 #: src/components/trade/chart/token-selector-content.tsx:25
-#: src/components/trade/mobile/mobile-market-bar.tsx:85
+#: src/components/trade/mobile/mobile-market-bar.tsx:90
 #: src/components/trade/mobile/mobile-position-card.tsx:187
 #: src/components/trade/mobile/mobile-positions-view.tsx:38
 #: src/components/trade/positions/positions-tab.tsx:74
@@ -1126,8 +1143,12 @@ msgid "Funding"
 msgstr "التمويل"
 
 #: src/components/trade/market-overview.tsx:148
-msgid "FUNDING"
-msgstr ""
+#~ msgid "FUNDING"
+#~ msgstr ""
+
+#: src/components/trade/market-overview.tsx:108
+msgid "Funding / Countdown"
+msgstr "التمويل / العد التنازلي"
 
 #: src/components/trade/mobile/mobile-funding-tab.tsx:68
 #: src/components/trade/positions/positions-panel.tsx:33
@@ -1165,7 +1186,7 @@ msgstr ""
 msgid "Hide buy and sell marks"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-market-bar.tsx:60
+#: src/components/trade/mobile/mobile-market-bar.tsx:62
 msgid "Hide market stats"
 msgstr ""
 
@@ -1299,7 +1320,7 @@ msgstr ""
 msgid "Limit close order placed"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:445
+#: src/components/trade/mobile/mobile-trade-view.tsx:447
 #: src/components/trade/tradebox/trade-form-fields.tsx:209
 msgid "Limit Price"
 msgstr "السعر المحدد"
@@ -1312,7 +1333,7 @@ msgstr ""
 msgid "Liq"
 msgstr "التصفية"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:481
+#: src/components/trade/mobile/mobile-trade-view.tsx:483
 #: src/components/trade/tradebox/order-summary.tsx:51
 msgid "Liq. Price"
 msgstr "سعر التصفية"
@@ -1330,13 +1351,13 @@ msgstr ""
 msgid "Live"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:189
+#: src/components/trade/orderbook/orderbook-panel.tsx:194
 msgid "Live fast top of book with refreshed depth at every size."
 msgstr ""
 
 #: src/components/portfolio/portfolio-chart.tsx:70
-#: src/components/trade/chart/chart-panel.tsx:65
-#: src/components/trade/chart/kline-chart.tsx:333
+#: src/components/trade/chart/chart-panel.tsx:71
+#: src/components/trade/chart/kline-chart.tsx:342
 #: src/components/ui/spinner.tsx:9
 msgid "Loading"
 msgstr "جارٍ التحميل"
@@ -1479,12 +1500,13 @@ msgstr ""
 msgid "Margin mode and leverage"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:494
+#: src/components/trade/mobile/mobile-trade-view.tsx:496
 #: src/components/trade/tradebox/order-summary.tsx:63
 #: src/components/trade/tradebox/scale-order-summary.tsx:61
 msgid "Margin Req."
 msgstr "الهامش المطلوب"
 
+#: src/components/trade/market-overview.tsx:86
 #: src/components/trade/mobile/mobile-position-card.tsx:177
 #: src/components/trade/positions/positions-tab.tsx:67
 msgid "Mark"
@@ -1547,6 +1569,10 @@ msgstr ""
 
 #: src/components/ui/price-input.tsx:30
 msgid "Mid"
+msgstr ""
+
+#: src/components/trade/orderbook/book-mid-price.tsx:15
+msgid "Mid price"
 msgstr ""
 
 #: src/lib/errors/definitions/spot-input.ts:37
@@ -1760,10 +1786,12 @@ msgstr ""
 
 #: src/components/trade/market-overview.tsx:146
 #: src/components/trade/mobile/mobile-market-bar.tsx:81
-msgid "OPEN INT"
-msgstr ""
+#~ msgid "OPEN INT"
+#~ msgstr ""
 
 #: src/components/trade/chart/token-selector-content.tsx:21
+#: src/components/trade/market-overview.tsx:106
+#: src/components/trade/mobile/mobile-market-bar.tsx:86
 msgid "Open Interest"
 msgstr "العقود المفتوحة"
 
@@ -1772,16 +1800,21 @@ msgstr "العقود المفتوحة"
 msgid "Open Orders"
 msgstr "الأوامر المفتوحة"
 
-#: src/components/trade/market-overview.tsx:144
-#: src/components/trade/mobile/mobile-market-bar.tsx:76
-msgid "ORACLE"
+#: src/components/trade/market-overview.tsx:104
+#: src/components/trade/mobile/mobile-market-bar.tsx:79
+msgid "Oracle"
 msgstr "أوراكل"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:160
+#: src/components/trade/market-overview.tsx:144
+#: src/components/trade/mobile/mobile-market-bar.tsx:76
+#~ msgid "ORACLE"
+#~ msgstr "أوراكل"
+
+#: src/components/trade/orderbook/orderbook-panel.tsx:165
 msgid "Order Book"
 msgstr "دفتر الأوامر"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:193
+#: src/components/trade/orderbook/orderbook-panel.tsx:198
 msgid "Order book depth per side"
 msgstr ""
 
@@ -1790,7 +1823,7 @@ msgstr ""
 msgid "Order book in quote asset"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:212
+#: src/components/trade/orderbook/orderbook-panel.tsx:217
 msgid "Order book levels"
 msgstr ""
 
@@ -1832,7 +1865,7 @@ msgstr ""
 msgid "Order types"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:489
+#: src/components/trade/mobile/mobile-trade-view.tsx:491
 #: src/components/trade/positions/orders-history-tab.tsx:90
 #: src/components/trade/positions/orders-tab.tsx:192
 #: src/components/trade/positions/orders-tab.tsx:273
@@ -2030,7 +2063,7 @@ msgstr ""
 #: src/components/trade/chart/token-selector-content.tsx:17
 #: src/components/trade/mobile/mobile-history-tab.tsx:110
 #: src/components/trade/mobile/mobile-orders-tab.tsx:251
-#: src/components/trade/orderbook/orderbook-panel.tsx:205
+#: src/components/trade/orderbook/orderbook-panel.tsx:210
 #: src/components/trade/orderbook/trades-panel.tsx:105
 #: src/components/trade/positions/history-tab.tsx:69
 #: src/components/trade/positions/orders-history-tab.tsx:91
@@ -2061,7 +2094,7 @@ msgstr ""
 msgid "Price crossed the proposed trigger before the update. Check the last exchange stop immediately."
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:171
+#: src/components/trade/orderbook/orderbook-panel.tsx:176
 msgid "Price grouping"
 msgstr ""
 
@@ -2095,7 +2128,7 @@ msgstr ""
 msgid "Rate"
 msgstr "المعدل"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:464
+#: src/components/trade/mobile/mobile-trade-view.tsx:466
 #: src/components/trade/positions/orders-history-tab.tsx:92
 #: src/components/trade/positions/orders-tab.tsx:194
 #: src/components/trade/positions/twap-tab.tsx:64
@@ -2104,7 +2137,7 @@ msgstr "المعدل"
 msgid "Reduce Only"
 msgstr "تقليل فقط"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:386
+#: src/components/trade/mobile/mobile-trade-view.tsx:388
 #: src/components/trade/tradebox/trade-form-fields.tsx:155
 msgid "Reducible"
 msgstr ""
@@ -2155,8 +2188,8 @@ msgid "Reset to saved"
 msgstr ""
 
 #: src/components/trade/market-overview.tsx:40
-msgid "Resets in"
-msgstr ""
+#~ msgid "Resets in"
+#~ msgstr ""
 
 #: src/components/trade/components/mobile-agent-sync-modal.tsx:548
 msgid "Resetting..."
@@ -2359,7 +2392,7 @@ msgstr ""
 msgid "Show Less"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-market-bar.tsx:60
+#: src/components/trade/mobile/mobile-market-bar.tsx:62
 msgid "Show market stats"
 msgstr ""
 
@@ -2389,16 +2422,16 @@ msgstr ""
 msgid "Signer not ready"
 msgstr "المُوقِّع غير جاهز"
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:626
+#: src/components/trade/mobile/mobile-trade-view.tsx:628
 msgid "Signing..."
 msgstr ""
 
 #: src/components/trade/mobile/mobile-history-tab.tsx:111
 #: src/components/trade/mobile/mobile-orders-tab.tsx:255
 #: src/components/trade/mobile/mobile-position-card.tsx:166
-#: src/components/trade/mobile/mobile-trade-view.tsx:396
+#: src/components/trade/mobile/mobile-trade-view.tsx:398
 #: src/components/trade/mobile/mobile-twap-tab.tsx:116
-#: src/components/trade/orderbook/orderbook-panel.tsx:206
+#: src/components/trade/orderbook/orderbook-panel.tsx:211
 #: src/components/trade/orderbook/trades-panel.tsx:111
 #: src/components/trade/positions/funding-tab.tsx:64
 #: src/components/trade/positions/history-tab.tsx:70
@@ -2413,7 +2446,11 @@ msgstr ""
 msgid "Size"
 msgstr "الحجم"
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:181
+#: src/components/trade/orderbook/orderbook-panel.tsx:211
+msgid "Size ({displayAsset})"
+msgstr "الحجم ({displayAsset})"
+
+#: src/components/trade/orderbook/orderbook-panel.tsx:186
 msgid "Size and total unit"
 msgstr ""
 
@@ -2425,8 +2462,8 @@ msgstr ""
 msgid "Size per Suborder"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:426
-#: src/components/trade/mobile/mobile-trade-view.tsx:438
+#: src/components/trade/mobile/mobile-trade-view.tsx:428
+#: src/components/trade/mobile/mobile-trade-view.tsx:440
 #: src/components/trade/tradebox/trade-form-fields.tsx:255
 #: src/components/trade/tradebox/trade-form-fields.tsx:267
 msgid "Size percentage"
@@ -2457,7 +2494,7 @@ msgstr ""
 msgid "SL Price"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:499
+#: src/components/trade/mobile/mobile-trade-view.tsx:501
 #: src/components/trade/tradebox/order-summary.tsx:70
 #: src/components/trade/tradebox/order-summary.tsx:76
 msgid "Slippage"
@@ -2513,7 +2550,7 @@ msgstr ""
 msgid "Spot and perpetuals"
 msgstr ""
 
-#: src/components/trade/orderbook/orderbook-panel.tsx:250
+#: src/components/trade/orderbook/orderbook-panel.tsx:257
 msgid "Spread"
 msgstr "الفارق"
 
@@ -2621,7 +2658,7 @@ msgstr ""
 msgid "Swap failed"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:403
+#: src/components/trade/mobile/mobile-trade-view.tsx:405
 msgid "Switch size unit"
 msgstr ""
 
@@ -2654,7 +2691,7 @@ msgstr ""
 msgid "Switch to {target}"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:595
+#: src/components/trade/mobile/mobile-trade-view.tsx:597
 #: src/components/trade/tradebox/deposit/wrong-network-screen.tsx:65
 #: src/lib/trade/use-button-content.ts:54
 msgid "Switch to Arbitrum"
@@ -2665,7 +2702,7 @@ msgstr "التبديل إلى Arbitrum"
 msgid "Switch to Mainnet"
 msgstr ""
 
-#: src/components/trade/mobile/mobile-trade-view.tsx:595
+#: src/components/trade/mobile/mobile-trade-view.tsx:597
 #: src/components/trade/tradebox/deposit/wrong-network-screen.tsx:62
 #: src/lib/trade/use-button-content.ts:54
 msgid "Switching..."
@@ -2823,14 +2860,22 @@ msgstr ""
 msgid "Toggle size mode"
 msgstr "تبديل وضع الحجم"
 
+#: src/components/trade/market-overview.tsx:124
+msgid "Token"
+msgstr "الرمز"
+
 #: src/components/trade/market-overview.tsx:158
-msgid "TOKEN"
-msgstr ""
+#~ msgid "TOKEN"
+#~ msgstr ""
 
 #: src/components/trade/mobile/mobile-balances-tab.tsx:149
-#: src/components/trade/orderbook/orderbook-panel.tsx:207
+#: src/components/trade/orderbook/orderbook-panel.tsx:212
 msgid "Total"
 msgstr "الإجمالي"
+
+#: src/components/trade/orderbook/orderbook-panel.tsx:212
+msgid "Total ({displayAsset})"
+msgstr "الإجمالي ({displayAsset})"
 
 #: src/components/trade/tradebox/account-panel.tsx:230
 msgid "Total absolute perpetual position value across DEXs divided by portfolio value. This is account exposure, not an individual order’s leverage setting."
@@ -2886,7 +2931,7 @@ msgid "TP Price"
 msgstr ""
 
 #: src/components/trade/mobile/mobile-position-card.tsx:237
-#: src/components/trade/mobile/mobile-trade-view.tsx:472
+#: src/components/trade/mobile/mobile-trade-view.tsx:474
 #: src/components/trade/positions/orders-history-tab.tsx:94
 #: src/components/trade/positions/orders-tab.tsx:196
 #: src/components/trade/tradebox/trade-form-fields.tsx:298
@@ -2919,7 +2964,7 @@ msgid "Trade Value"
 msgstr "Trade Value"
 
 #: src/components/trade/mobile/mobile-positions-view.tsx:36
-#: src/components/trade/orderbook/orderbook-panel.tsx:163
+#: src/components/trade/orderbook/orderbook-panel.tsx:168
 msgid "Trades"
 msgstr "الصفقات"
 
@@ -3060,7 +3105,7 @@ msgstr ""
 msgid "Unknown error"
 msgstr ""
 
-#: src/components/trade/chart/datafeed.ts:221
+#: src/components/trade/chart/datafeed.ts:238
 msgid "Unknown symbol: {symbolName}"
 msgstr "رمز غير معروف: {symbolName}"
 
@@ -3078,7 +3123,7 @@ msgid "Unsaved settings. Save before enabling. Changes to an active trader apply
 msgstr ""
 
 #. placeholder {0}: String(resolution)
-#: src/components/trade/chart/datafeed.ts:261
+#: src/components/trade/chart/datafeed.ts:278
 msgid "Unsupported resolution: {0}"
 msgstr "دقة غير مدعومة: {0}"
 
@@ -3145,6 +3190,7 @@ msgstr ""
 
 #: src/components/trade/chart/token-selector-columns.ts:76
 #: src/components/trade/chart/token-selector-content.tsx:23
+#: src/components/trade/mobile/mobile-market-bar.tsx:83
 msgid "Volume"
 msgstr "الحجم"
 

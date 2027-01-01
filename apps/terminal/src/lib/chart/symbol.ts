@@ -1,4 +1,5 @@
 import { CHART_DEFAULT_PRICESCALE, CHART_QUOTE_ASSET } from "@/config/chart";
+import { getMarketPriceDecimals } from "@/lib/trade/price-decimals";
 
 export function coinFromSymbolName(symbolName: string): string {
 	const trimmed = symbolName.trim();
@@ -23,22 +24,15 @@ export function symbolFromCoin(coin: string): string {
 	return `${coin}/${CHART_QUOTE_ASSET}`;
 }
 
-function inferDecimalPlaces(value: string): number {
-	const match = value.match(/\.(\d+)/);
-	if (!match) return 0;
-	return match[1]?.replace(/0+$/, "").length ?? 0;
-}
-
-export function priceScaleFromMid(mid: string): number {
-	const decimals = inferDecimalPlaces(mid);
-	const digits = Math.min(Math.max(decimals, 2), 8);
-	return 10 ** digits;
-}
-
-export function inferPriceScaleFromMids(coin: string, mids: Record<string, string>): number {
+export function inferPriceScaleFromMids(
+	coin: string,
+	mids: Record<string, string>,
+	szDecimals?: number,
+	isSpot = false,
+): number {
 	const mid = mids[coin];
 	if (typeof mid === "string" && mid.length > 0) {
-		return priceScaleFromMid(mid);
+		return 10 ** getMarketPriceDecimals(mid, szDecimals, isSpot);
 	}
 	return CHART_DEFAULT_PRICESCALE;
 }

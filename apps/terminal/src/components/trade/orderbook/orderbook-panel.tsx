@@ -4,6 +4,7 @@ import { useLingui } from "@lingui/react/macro";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { getBaseQuoteFromPairName, getPercent } from "@/domain/market";
+import { getMidPx } from "@/hooks/trade/use-default-limit-price";
 import { formatNumber, szDecimalsToPriceDecimals } from "@/lib/format";
 import { useSelectedMarketInfo } from "@/lib/hyperliquid";
 import { useRenderCommitTrack } from "@/lib/performance/render-profile";
@@ -12,6 +13,7 @@ import {
 	getMaxTotal,
 	getPriceGroupingKey,
 	getPriceGroupingOptions,
+	getSpreadInfo,
 	ORDERBOOK_DEPTH_OPTIONS,
 	type OrderbookDepth,
 	processLevels,
@@ -25,6 +27,7 @@ import {
 	isLevelInHover,
 } from "@/lib/trade/orderbook-hover";
 import { useGlobalSettings, useGlobalSettingsActions } from "@/stores/use-global-settings-store";
+import { BookMidPrice } from "./book-mid-price";
 import { OrderbookHoverCard } from "./orderbook-hover-card";
 import { OrderbookRow } from "./orderbook-row";
 import { TradesPanel } from "./trades-panel";
@@ -82,6 +85,8 @@ export function OrderbookPanel() {
 		return reversed;
 	}, [asks, depth]);
 	const maxTotal = useMemo(() => getMaxTotal(bids, asks), [asks, bids]);
+	const isFinestGrouping = selectedOption?.key === priceGroupingOptions[0]?.key;
+	const mid = isFinestGrouping ? getSpreadInfo(bids, asks).mid : getMidPx(selectedMarket) || undefined;
 	const spread = orderbook?.spread;
 	const spreadPct = getPercent(spread, selectedMarket?.markPx);
 
@@ -203,8 +208,8 @@ export function OrderbookPanel() {
 
 				<div className={HEADER_ROW_CLASS}>
 					<span className="min-w-0 truncate">{t`Price`}</span>
-					<span className="min-w-0 truncate text-right">{t`Size`}</span>
-					<span className="min-w-0 truncate text-right">{t`Total`}</span>
+					<span className="min-w-0 truncate text-right">{displayAsset ? t`Size (${displayAsset})` : t`Size`}</span>
+					<span className="min-w-0 truncate text-right">{displayAsset ? t`Total (${displayAsset})` : t`Total`}</span>
 				</div>
 
 				<section
@@ -247,9 +252,12 @@ export function OrderbookPanel() {
 						data-slot="orderbook-spread"
 						className="flex h-8 shrink-0 items-center justify-between gap-2 bg-band px-3 text-xs"
 					>
-						<span className="text-fg-muted">{t`Spread`}</span>
-						<span className="tabular-nums text-fg-secondary">
-							{`${formatNumber(spread, 2)} (${formatNumber(spreadPct, 3)}%)`}
+						<BookMidPrice price={mid} decimals={priceDecimals} />
+						<span className="flex min-w-0 items-center gap-1.5 whitespace-nowrap tabular-nums">
+							<span className="font-sans text-fg-muted">{t`Spread`}</span>
+							<span className="text-fg-secondary">
+								{`${formatNumber(spread, priceDecimals)} (${formatNumber(spreadPct, 3)}%)`}
+							</span>
 						</span>
 					</div>
 
